@@ -1,131 +1,130 @@
 export const frontmatter = {
   title: 'Killzones & Thời Gian Các Phiên (Session Timing)',
-  description: 'Hiểu các chu kỳ thời gian thuật toán của thị trường Forex và lý do tại sao khi nào bạn giao dịch cũng quan trọng như bạn giao dịch cái gì.'
+  description: 'Vàng giao dịch gần như 24 giờ, nhưng hoạt động không phân bố đều. Giờ các phiên theo UTC (có ghi chú DST), điều ICT tuyên bố về killzone, và điều gì chỉ là mô hình.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { KillzoneClock } from '../../components/KillzoneClock';
 
 {/* 1. Hook */}
-Hãy tưởng tượng bạn thiết lập một giao dịch hoàn hảo. Cấu trúc của bạn là tăng giá, bạn có một Fair Value Gap đẹp mắt, và một Order Block nằm hoàn hảo trong vùng Optimal Trade Entry. Bạn thực hiện giao dịch của mình lúc 6:00 PM EST. Thị trường hầu như không nhúc nhích. Trong bốn giờ tiếp theo, giá đi ngang, cuối cùng trôi vào Stop Loss của bạn chỉ một pip trước khi một động thái thực sự xảy ra vào sáng hôm sau. Thiết lập của bạn hoàn hảo, nhưng thời điểm của bạn thì tồi tệ.
-
-Trong giao dịch tổ chức, thời gian là biến số thống trị. Nếu bạn không giao dịch khi các thuật toán đang tích cực bơm khối lượng vào, các thiết lập của bạn sẽ không có lợi thế (edge).
+Cùng một setup có thể hành xử khác nhau tùy thời điểm trong ngày. Với vàng, một nhịp hồi vào lệnh trong thị trường mỏng lúc tối muộn có thể đi ngang trong khi spread đang rộng, còn cùng nhịp hồi đó vào lúc mở cửa London hoặc New York lại gặp tin tức theo lịch và hoạt động mạnh hơn. Biết *khi nào* nên quan sát là một bộ lọc bạn áp dụng trước cả khi mở biểu đồ.
 
 {/* 2. Definition */}
-Thị trường Forex và Crypto mở cửa 24 giờ một ngày, nhưng khối lượng không được phân bổ đều. Khối lượng tập trung cao độ vào giờ mở cửa của các trung tâm tài chính toàn cầu lớn.
-- **Phiên (Sessions):** Các khối thời gian vĩ mô khi một trung tâm tài chính mở cửa (Châu Á, London, New York).
-- **Killzones:** Một cửa sổ cụ thể, kéo dài 2 đến 3 giờ ở *đầu* của một phiên, nơi sự biến động thuật toán đạt mức cao nhất. Đây là lúc dòng lệnh (order flow) của tổ chức được khởi tạo.
+- **Phiên (Session):** khoảng giờ một trung tâm tài chính mở cửa. Với vàng: Tokyo, London, New York.
+- **Killzone:** một trong các khung giờ có tên của ICT, được tính theo **đồng hồ New York**, trong đó ông dạy rằng setup có khả năng hình thành cao nhất. Killzone là một **bộ lọc thời gian**, không phải tín hiệu.
+
+*Nội dung giáo dục, không phải khuyến nghị giao dịch.*
 
 {/* 3. Deep Explanation */}
-## Ba Phiên Giao Dịch Vĩ Mô
+## Điều đã được xác lập và điều chỉ là mô hình
 
-Thị trường di chuyển trong một chu kỳ hàng ngày có thể dự đoán cao được gọi là **Chu kỳ AMD** (Accumulation - Tích lũy, Manipulation - Thao túng, Distribution - Phân phối). Chu kỳ này phù hợp hoàn hảo với ba phiên giao dịch toàn cầu chính.
+**Đã được xác lập (sự thật).** Hoạt động trong ngày của thị trường ngoại hối và vàng không đồng đều. Các nghiên cứu học thuật về dữ liệu ngoại hối tần suất cao (ví dụ Andersen & Bollerslev, 1997; Dacorogna và cộng sự, *An Introduction to High-Frequency Finance*, 2001) cho thấy tính mùa vụ trong ngày rõ rệt: biến động và số lượng báo giá tăng khi các trung tâm tài chính chính mở cửa và đạt đỉnh ở nơi chúng chồng lấn. Với vàng, các sự kiện theo lịch cộng thêm vào đó: dữ liệu Mỹ (08:30 giờ New York), các phiên đấu giá **LBMA Gold Price** lúc **10:30 và 15:00 giờ London**, và quyết định của FOMC.
 
-### 1. Phiên Á (Tích Lũy)
-*Khoảng từ 18:00 đến 02:00 EST*
-Phiên Á (Tokyo/Sydney) thường đặc trưng bởi khối lượng thấp và sự tích lũy hẹp. Các ngân hàng lớn sử dụng khoảng thời gian yên tĩnh này để từ từ tích lũy các vị thế mà không làm xáo trộn giá cả.
-- **Kết Quả:** Sự đi ngang này xây dựng các vùng [Thanh Khoản Mua và Thanh Khoản Bán (Buy-Side and Sell-Side Liquidity)](/smc/buyside-sellside-liquidity) khổng lồ phía trên và phía dưới phạm vi Phiên Á.
+**Một tuyên bố của framework (ICT).** ICT dạy một ngày gồm ba pha lặp lại: **Tích lũy (Accumulation)** ở phiên Á, **Thao túng (Manipulation)** (một nhịp giả, tức [Judas swing](/ict/judas-swing)) lúc mở cửa London, **Phân phối (Distribution)** (nhịp thật) ở phiên New York, gọi là mô hình AMD. Ông giải thích bằng việc các ngân hàng tích lũy ở phiên Á rồi dàn dựng một nhịp giả. **Đây là lời giải thích của mô hình. Nó chưa được dữ liệu công khai chứng minh**, và "ý đồ của ngân hàng" không cần thiết để dùng mô hình giá. Là một *mô tả* về một dạng ngày phổ biến thì nó hữu ích. Là quy luật cho mọi ngày thì nó sai: nhiều ngày phá khuôn mẫu này (xem Ví dụ 2). Nguồn gốc là chu kỳ tích lũy/tăng giá và phân phối/giảm giá của Wyckoff (xem [Wyckoff](/wyckoff/phases-and-events)) áp dụng cho một ngày.
 
-### 2. Phiên London (Thao Túng)
-*Khoảng từ 03:00 đến 11:00 EST*
-London là thủ đô tài chính của thế giới Forex. Khi London mở cửa, khối lượng khổng lồ đổ vào thị trường.
-- **Kết Quả:** Các thuật toán hầu như luôn sử dụng đợt khối lượng ban đầu này để kích hoạt một [Judas Swing](/ict/judas-swing)—một động thái giả mạnh mẽ được thiết kế để quét thanh khoản nằm ngoài phạm vi Phiên Á. Sự thao túng này bẫy các nhà giao dịch breakout trước khi đảo chiều thành xu hướng thực sự của ngày.
+### Các phiên trên vàng, theo UTC
 
-### 3. Phiên New York (Phân Phối/Tiếp Diễn)
-*Khoảng từ 08:00 đến 17:00 EST*
-Khối lượng New York chồng chéo với nửa sau của phiên London. Sự chồng chéo này (08:00 đến 11:00 EST) là khoảng thời gian thanh khoản và biến động lớn nhất trong ngày.
-- **Kết Quả:** NY thường phân phối các vị thế đã được tích lũy ở Châu Á và bị thao túng ở London. Nếu London đã thiết lập đỉnh của ngày, NY sẽ tiếp tục xu hướng đi xuống. Đôi khi, NY sẽ tạo ra sự đảo chiều của riêng nó nếu tin tức lớn (như CPI hoặc NFP) được công bố lúc 08:30 EST.
+<CompareTable
+  title="Giờ các phiên (giờ mở cửa của trung tâm, theo UTC)"
+  headers={['Trung tâm', 'Giờ địa phương', 'UTC (Mỹ dùng EST, Anh dùng GMT)', 'UTC (Mỹ dùng EDT, Anh dùng BST)']}
+  rows={[
+    ['Tokyo', '09:00–18:00 JST (không có DST)', '00:00–09:00', '00:00–09:00'],
+    ['London', '08:00–16:30 giờ London', '08:00–16:30', '07:00–15:30'],
+    ['New York', '08:00–17:00 giờ New York', '13:00–22:00', '12:00–21:00'],
+  ]}
+/>
+
+Với **biên độ phiên Á của KB** trên vàng, chúng ta dùng khối cố định **00:00–07:00 UTC**. Nó không cần chỉnh DST và kết thúc trước giờ mở cửa London ở cả hai mùa. Các trader khác dùng 20:00–00:00 giờ New York (của ICT) hoặc chính phiên Tokyo; điều quan trọng là chọn một cách và giữ nhất quán.
+
+<Callout type="note" title="Giờ chốt ngày">
+Vàng giao ngay và CFD ngoại hối chốt ngày giao dịch lúc 17:00 giờ New York: 22:00 UTC mùa đông, 21:00 UTC mùa hè. Spread và swap thường bất thường quanh giờ chốt. Đây cũng là ranh giới KB dùng cho "đỉnh/đáy ngày trước" (xem [PDH/PDL](/key-levels/pdh-pdl-pwh-pwl)).
+</Callout>
 
 {/* 4. Visuals */}
-## Tương Tác: Đồng Hồ Killzone
+## Tương tác: đồng hồ killzone
 
-Sử dụng dòng thời gian tương tác bên dưới để hình dung cách các phiên chồng chéo lên nhau và nơi các Killzone biến động mạnh tọa lạc. Lưu ý rằng Killzones chỉ là *cửa sổ mở cửa* của một phiên rộng hơn.
+Chuyển giữa đồng hồ mùa đông và mùa hè của Mỹ/Anh và xem các killzone dịch chuyển theo UTC. Chúng được neo vào đồng hồ New York, không phải UTC.
 
 <KillzoneClock />
 
+### Các killzone ICT theo UTC
+
+<CompareTable
+  title="Các killzone ICT thường được trích dẫn (các nguồn lệch nhau khoảng một giờ ở biên)"
+  headers={['Khung giờ', 'Đồng hồ New York', 'UTC (Mỹ dùng EST)', 'UTC (Mỹ dùng EDT)']}
+  rows={[
+    ['Biên độ phiên Á', '20:00–00:00', '01:00–05:00', '00:00–04:00'],
+    ['Killzone mở cửa London', '02:00–05:00', '07:00–10:00', '06:00–09:00'],
+    ['Killzone mở cửa New York', '07:00–10:00', '12:00–15:00', '11:00–14:00'],
+    ['Killzone London đóng cửa', '10:00–12:00', '15:00–17:00', '14:00–16:00'],
+  ]}
+/>
+
 {/* 5. How to see it on a chart */}
-## Giao Dịch Trong Killzones
+## Dùng các phiên trên biểu đồ vàng
 
-"Killzone" không phải là một chiến lược; nó là một bộ lọc thời gian. Bạn chỉ nên tìm kiếm các thiết lập hạng A của mình (như giảm thiểu OB hoặc FVG) *trong* cửa sổ Killzone.
-
-Dưới đây là các Killzone tiêu chuẩn (Tất cả thời gian theo EST - Giờ địa phương New York):
-
-1. **Asian Killzone (20:00 - 00:00 EST):**
-   - Tốt nhất cho các cặp AUD, NZD, và JPY.
-   - Mong đợi các phạm vi hẹp, đi ngang. Nếu một thiết lập xảy ra ở đây, hãy nhắm đến lợi nhuận nhỏ hơn, vì các xu hướng vĩ mô hàng ngày hiếm khi bắt nguồn từ đây.
-
-2. **London Open Killzone (02:00 - 05:00 EST):**
-   - Tốt nhất cho các cặp EUR và GBP.
-   - Tìm kiếm Judas Swing. Chờ Đỉnh hoặc Đáy Phiên Á bị quét, sau đó tìm kiếm một mẫu hình đảo chiều (CHoCH) để bắt xu hướng thực sự trong ngày. Đỉnh hoặc đáy của toàn bộ ngày thường được hình thành từ 02:00 đến 04:00 EST.
-
-3. **New York AM Killzone (07:00 - 10:00 EST):**
-   - Tốt nhất cho các cặp USD, Chỉ số (SPX, NAS100) và Hàng hóa (Vàng, Dầu).
-   - Rất bùng nổ do lệnh cấm tin tức vĩ mô 08:30 EST. Thường cung cấp một cú hồi Optimal Trade Entry (OTE) để tiếp tục xu hướng do London thiết lập.
-
-4. **London Close Killzone (10:00 - 12:00 EST):**
-   - Đợt khối lượng cuối cùng khi các nhà giao dịch Châu Âu đóng sổ cho ngày làm việc. Thường dẫn đến sự thoái lui ngược lại xu hướng trong ngày.
+1. **Đặt biểu đồ theo UTC** (hoặc ghi nhớ độ lệch giờ máy chủ của sàn). Đánh dấu đỉnh và đáy phiên Á 00:00–07:00 UTC bằng hai đường ngang.
+2. **Quyết định bạn sẽ giao dịch khung giờ nào.** Chọn một killzone để chuyên sâu. Bạn không cần tất cả.
+3. **Ghi lại các sự kiện theo lịch** trong ngày (dữ liệu Mỹ, FOMC, phiên đấu giá LBMA theo UTC). Một killzone có tin lớn bên trong sẽ hành xử khác một killzone yên tĩnh.
+4. **Tìm phản ứng, không phải đồng hồ.** Lúc mở cửa London, hãy hỏi giá có quét đỉnh/đáy phiên Á rồi đóng cửa trở lại bên trong không (một [sweep](/smc/liquidity-sweep)), hay đóng cửa vượt qua và giữ được (một [BOS](/price-action/bos) hoặc cú phá được chấp nhận).
+5. **Chỉ vào lệnh khi phản ứng đã được xác nhận.** Ở trong killzone không biến một thứ thành setup. Áp dụng quy tắc vào lệnh, stop và mục tiêu thông thường của bạn.
 
 {/* 6. Worked Examples */}
-## Các Ví Dụ Thực Tế
+## Ví dụ minh họa
 
-### Ví Dụ 1: Sự Thao Túng London (Lý tưởng)
+### Ví dụ 1: Biên độ phiên Á bị quét lúc mở cửa London (minh họa, XAU/USD)
 
-**Kịch Bản:** GBP/USD đi ngang chặt chẽ trong Phiên Á, thiết lập một đỉnh ở 1.2550 và đáy ở 1.2500.
-1. Xu hướng vĩ mô hàng ngày là giảm.
-2. Lúc 02:30 EST (bên trong London Killzone), giá đột nhiên vọt lên 1.2560.
-3. Các nhà giao dịch breakout bán lẻ mua "động lượng mạnh" này.
-4. Đây là Judas Swing. Thuật toán đang quét Thanh Khoản Mua (Buy-Side Liquidity) phía trên Đỉnh Phiên Á để thiết lập các vị thế bán khống ở mức giá cao (Premium).
-5. Lúc 03:15 EST, giá từ chối mạnh mẽ, phá vỡ cấu trúc đi xuống, và giảm liên tục trong 6 giờ tiếp theo, rớt xuống 1.2400.
+*Số liệu minh họa, không phải một lệnh đã ghi nhận.* Biên độ phiên Á (00:00–07:00 UTC) là 2648,00–2656,00 (80 pip, 8,00). Xu hướng H4 tăng và giá đã hồi về vùng discount.
 
-**Phân Tích:**
-Nếu bạn giao dịch điều này lúc 01:00 EST, bạn sẽ bị cắt xén. Bằng cách chờ đợi London Killzone, bạn để sự thao túng diễn ra. Cú quét Đỉnh Phiên Á trong Killzone chính là kích hoạt để vào lệnh bán khống.
+1. Lúc 07:20 UTC (Mỹ dùng EDT, Anh dùng BST: nằm trong killzone London) giá rơi xuyên đáy phiên Á xuống 2646,50, vượt 15 pip (1,50).
+2. Nến M15 đóng cửa tại 2649,20, bên trong biên độ. Đó là một cú quét đáy phiên Á, không phải cú phá.
+3. Bạn không mua ngay tại giá đóng cửa. Bạn chờ một cú dịch chuyển cấu trúc M5 đi lên và một lần retest vùng vừa hình thành, rồi vào lệnh tại phản ứng M5 được xác nhận. Stop đặt vượt đáy cú quét (2646,50) cộng vùng đệm ATR.
+4. Mục tiêu đầu là đỉnh phiên Á 2656,00; mục tiêu hai là đỉnh ngày hôm trước.
 
-### Ví Dụ 2: Cạm Bẫy Vùng Chết (Thực tế)
+**Vì sao ví dụ này sạch:** cú quét đóng cửa trở lại bên trong, thiên hướng HTF đồng thuận, và có mục tiêu rõ ràng. Bỏ đi một trong ba thì lệnh yếu đi.
 
-**Kịch Bản:** EUR/USD đang có xu hướng rất đẹp suốt buổi sáng.
-1. Bạn ăn trưa xong và ngồi vào biểu đồ lúc 13:00 EST (1:00 PM).
-2. Bạn thấy một Fair Value Gap 5 phút hoàn hảo đang hình thành. Bạn đặt một lệnh mua giới hạn (buy limit).
-3. Lệnh của bạn được khớp. Giá có lãi được 3 pip, sau đó rớt xuống mức lỗ 4 pip.
-4. Nó cứ như vậy trong ba giờ tiếp theo.
-5. Chênh lệch (spread) giãn rộng vào lúc 17:00 EST, chạm Stop Loss của bạn.
+### Ví dụ 2: Khuôn mẫu thất bại (phản ví dụ)
 
-**Phân Tích:**
-Từ 13:00 đến 17:00 EST là "Vùng Chết" (Dead Zone). London đã nghỉ ngơi và các thuật toán New York đã hoàn tất đợt phân phối hàng ngày. Không có khối lượng tổ chức nào đẩy giao dịch của bạn đến mục tiêu. Thiết lập là hoàn hảo, nhưng thời điểm đã làm vô hiệu hóa nó.
+Cùng biên độ phiên Á. Lúc 07:20 UTC giá rơi xuyên đáy phiên Á xuống 2646,50, nhưng nến M15 **đóng cửa tại 2646,80**, dưới biên độ, và hai nến tiếp theo đóng cửa thấp hơn nữa. London đang *chấp nhận* giá ngoài biên độ. Đó là một BOS/nhịp xu hướng, không phải sweep, và mua nó như một "Judas swing" là lỗi kinh điển. Khuôn mẫu AMD không cho bạn biết bạn đang ở trường hợp nào trong hai; chỉ các giá đóng cửa mới nói điều đó.
 
 {/* 7. Trap Callout */}
-<Callout type="trap" title="Cạm Bẫy Giờ Mùa Hè (Daylight Savings)">
-  Killzones về cơ bản gắn liền với giờ địa phương của các nhân viên ngân hàng và tiếng chuông mở cửa sàn giao dịch ở London và New York. Do đó, khi Quy ước giờ mùa hè (Daylight Savings Time) thay đổi (điều này xảy ra vào các tuần khác nhau ở Mỹ so với Châu Âu), thời gian EST của các Killzone sẽ tạm thời dịch chuyển. Luôn đảm bảo bạn đang theo dõi đúng tiếng chuông mở cửa địa phương thực tế của các thị trường đó.
+<Callout type="trap" title="Hai cái bẫy: đồng hồ và câu chuyện">
+  (1) **Bẫy giờ mùa hè (DST).** Killzone gắn với đồng hồ New York, nên giờ UTC của chúng dịch chuyển theo DST của Mỹ, và Mỹ với Anh đổi giờ vào các ngày khác nhau. Nếu nền tảng của bạn chạy theo độ lệch cố định của máy chủ, hãy tính lại các khung giờ hai lần mỗi năm. (2) **Bẫy câu chuyện.** "Ngân hàng tích lũy ở phiên Á và thao túng ở London" là một câu chuyện. Nếu bạn giao dịch nó như điều chắc chắn, bạn sẽ coi mọi cú spike London là cú giả, kể cả những cú chính là xu hướng thật.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
-## Giải Thích Theo Khung Lý Thuyết Hiện Đại
+## Các framework liên quan
 
-- **SMC / ICT:** Khái niệm Killzones và chu kỳ AMD được Inner Circle Trader (ICT) phổ biến rộng rãi. Nó tạo thành nền tảng tuyệt đối cho các mô hình giao dịch dựa trên thời gian của ông.
-- **Phân Tích Kỹ Thuật Cổ Điển:** Tài liệu day trading cổ điển thường đề cập đến "Phiên Sáng" (9:30 AM đến 11:30 AM EST) và "Phiên Chiều" (1:30 PM đến 3:30 PM EST) trong chứng khoán, phản ánh hoàn hảo khái niệm về cửa sổ khối lượng NY, mặc dù nó bỏ qua chu kỳ Forex toàn cầu.
-- **Wyckoff:** Chu kỳ AMD (Châu Á = Tích lũy, London = Thao túng, NY = Phân phối) là một biểu hiện phân dạng (fractal), trong ngày của Chu kỳ Thị trường Wyckoff vĩ mô.
+- **ICT / SMC:** killzone và mô hình AMD là của ICT. Xem [Judas Swing](/ict/judas-swing) và [Session High/Low](/key-levels/session-high-low).
+- **Vi cấu trúc thị trường cổ điển:** hình chữ U của biến động và khối lượng trong ngày được ghi nhận độc lập với ICT (Andersen & Bollerslev, 1997).
+- **Wyckoff:** chu kỳ tích lũy → tăng → phân phối → giảm là phiên bản cũ hơn, quy mô lớn hơn của ý tưởng AMD. Xem [Wyckoff](/wyckoff/phases-and-events).
+- **Bảng thuật ngữ:** [Killzone, Judas swing, AMD](/together/glossary).
 
 {/* 9. FAQ */}
-## Câu Hỏi Thường Gặp (FAQ)
+## Câu hỏi thường gặp
 
-**H: Tôi có phải thức dậy lúc 2:00 AM EST để giao dịch London không?**
-Đ: Không! Bạn chỉ cần chọn *một* Killzone để chuyên tâm vào. Nếu bạn sống ở Châu Mỹ, hãy giao dịch NY Killzone (07:00-10:00 EST). Nếu bạn sống ở Châu Âu, hãy giao dịch London Killzone. Đừng hủy hoại giấc ngủ của bạn vì cố gắng giao dịch tất cả.
+**H: Tôi có bắt buộc giao dịch killzone London không?**
+Đ: Không. Hãy chọn một khung giờ hợp với múi giờ của bạn và chuyên sâu vào đó. Nếu bạn ở châu Á hoặc Úc, giờ mở cửa London có thể rơi vào buổi tối; nếu ở châu Mỹ, giờ mở cửa New York có thể là buổi sáng của bạn.
 
-**H: Còn về Crypto thì sao? Nó giao dịch 24/7.**
-Đ: Mặc dù Crypto về mặt lý thuyết là 24/7, nhưng Bitcoin và Ethereum đã trở nên thể chế hóa nặng nề. Chúng hiện tuân theo rất chặt chẽ với New York AM Killzone (cụ thể là lúc thị trường chứng khoán mở cửa lúc 09:30 EST), vì đây là lúc các Bitcoin ETF và các bàn giao dịch tổ chức hoạt động mạnh nhất.
+**H: Phiên Á có vô dụng với vàng không?**
+Đ: Thường yên tĩnh hơn, với biên độ nhỏ hơn, nhưng vàng vẫn dịch chuyển theo nhu cầu vàng vật chất châu Á và tin tức qua đêm. KB chủ yếu dùng biên độ phiên Á làm tham chiếu cho điều London làm tiếp theo.
 
-**H: Tôi có thể giữ một lệnh mở qua thời điểm đóng cửa ngày lúc 17:00 EST không?**
-Đ: Có thể, nhưng hãy cẩn thận: vào lúc 17:00 EST, thanh khoản của nhà môi giới giảm xuống gần bằng không khi máy chủ đặt lại cho nến ngày mới. Chênh lệch (Spread) có thể giãn ra rất lớn, thường xuyên kích hoạt các Stop Loss cách xa 10-20 pip.
+**H: Tôi có thể giữ lệnh qua giờ chốt ngày (22:00 / 21:00 UTC) không?**
+Đ: Được, nhưng spread CFD thường rộng hơn quanh giờ chốt và swap được tính hoặc cộng. Hãy kiểm tra spread qua đêm của sàn trước khi giữ lệnh có stop chặt qua mốc này.
+
+**H: Dữ liệu 08:30 giờ New York có quan trọng không?**
+Đ: Có với vàng: đó là lúc nhiều số liệu Mỹ (CPI, việc làm) được công bố, và vàng có thể biến động mạnh trong vài phút. Xem [Trading Around News](/gold-context/trading-around-news).
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Thời gian là biến số thống trị. Một thiết lập hoàn hảo nằm ngoài Killzone là một giao dịch xác suất thấp.",
-  "Killzones là các khoảng thời gian kéo dài 2-3 giờ với biến động thuật toán cực đại vào đầu các phiên chính.",
-  "Phiên Á tích lũy thanh khoản. London thao túng nó. New York phân phối nó.",
-  "London Killzone (02:00 - 05:00 EST) thường xuyên tạo ra đỉnh hoặc đáy của ngày.",
-  "New York Killzone (07:00 - 10:00 EST) có độ biến động cao nhất do sự chồng chéo với khối lượng của London và các thông báo tin tức vĩ mô của Mỹ."
+  "Hoạt động trong ngày tập trung quanh giờ mở cửa London, New York và các số liệu theo lịch. Điều này được ghi nhận trong nghiên cứu vi cấu trúc thị trường ngoại hối.",
+  "Killzone của ICT được tính theo **đồng hồ New York**. Theo UTC, chúng dịch chuyển một giờ theo DST của Mỹ.",
+  "AMD (Tích lũy–Thao túng–Phân phối) và 'ngân hàng tích lũy ở phiên Á' là mô hình của ICT, không phải sự thật đã xác lập. Dùng hình dạng, đừng dùng câu chuyện.",
+  "Killzone là một bộ lọc. Setup vẫn cần phản ứng được xác nhận: một sweep đóng cửa trở lại bên trong, hoặc một cú phá được chấp nhận.",
+  "Luôn ghi giờ phiên theo UTC kèm ghi chú DST. Biên độ phiên Á của KB là 00:00–07:00 UTC."
 ]} />
 
 ---
-*Tham khảo:*
-Các mô hình biến động dựa trên thời gian thuật toán. Chu kỳ AMD (Tích lũy, Thao túng, Phân phối) và thuật ngữ Killzone được phổ biến bởi Inner Circle Trader.
+*Tài liệu tham khảo:* Andersen, T. & Bollerslev, T. (1997). Intraday periodicity and volatility persistence in financial markets. *Journal of Empirical Finance*, 4. Dacorogna, M. và cộng sự (2001). *An Introduction to High-Frequency Finance*. LBMA Gold Price: đấu giá lúc 10:30 và 15:00 giờ London, do ICE Benchmark Administration quản lý (lbma.org.uk). Khung giờ killzone: tài liệu giảng dạy của ICT như được nhắc lại trong tài liệu chỉ báo công khai; các nguồn khác nhau ở phần biên.

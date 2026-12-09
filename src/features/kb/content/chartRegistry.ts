@@ -174,12 +174,12 @@ const CH: ChartData[] = [
  },
  {
   id:"BRT", title:"Breakout + Retest", sub:"strategy · Break & Retest",
-  def:"Trade only when price closes outside an important range and participation (volume) confirms — then enter on the retest of the broken level as it flips from resistance to support.",
+  def:"Trade only when price closes outside an important range and holds there — then enter on the first retest of the broken level as it flips from resistance to support. No retest means no trade.",
   read:[
     "Define the <b>range</b>: repeated highs form resistance, with orders pooled above.",
-    "Require a <b>close outside the range</b> on an expansion candle — ideally rising volume.",
+    "Require a <b>close outside the range</b> on an expansion candle (price evidence; tick volume on spot gold is only a weak extra).",
     "Let price return to <b>retest the broken level</b> (now support).",
-    "Enter on the hold; stop back inside the range. No close / no volume = no trade."
+    "Enter on a confirmed reaction at the level; the stop goes beyond the retest low. A close back inside the range = the break failed."
   ],
   trap:"Chasing the breakout candle itself. The retest gives defined risk; the naked breakout often traps and reverses.",
   pMin:2305,pMax:2337,
@@ -228,8 +228,8 @@ const CH: ChartData[] = [
   ]
  },
  {
-  id:"SCALE", title:"Scaling Into a Zone", sub:"execution · laddered entry / zone-DCA",
-  def:"Split one planned position across a zone instead of firing at a single price. Cap total risk with one stop beyond the zone; ladder the fills to improve the average entry, survive being early, and make partial profit-taking natural. This is planned scale-in — not averaging down.",
+  id:"SCALE", title:"Scaling Into a Zone", sub:"execution · laddered limit entries",
+  def:"Split one planned position across a zone instead of firing at a single price. Cap total risk (Σ leg size × distance to stop) with one stop beyond the zone; ladder the fills to improve the average entry and survive being early. A front-only fill is a smaller position. This is planned scale-in — not averaging down.",
   read:[
     "Treat the entry as a <b>zone, not a line</b>. Here: supply 4174–4180, one stop above at 4184.",
     "Decide <b>total size</b> so risk from the avg entry to the stop = your cap (0.20 lot ≈ 2%).",

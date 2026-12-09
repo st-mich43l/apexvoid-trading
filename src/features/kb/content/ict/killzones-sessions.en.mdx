@@ -1,131 +1,130 @@
 export const frontmatter = {
   title: 'Killzones & Session Timing',
-  description: 'Understanding the algorithmic time cycles of the Forex market and why when you trade is just as important as what you trade.'
+  description: 'Gold trades almost 24 hours, but activity is not spread evenly. Session windows in UTC (with DST), what ICT claims about killzones, and what is only a model.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { KillzoneClock } from '../../components/KillzoneClock';
 
 {/* 1. Hook */}
-Imagine setting up the perfect trade. Your structure is bullish, you have a beautiful Fair Value Gap, and an Order Block resting perfectly in the Optimal Trade Entry zone. You execute your trade at 6:00 PM EST. The market barely ticks. Over the next four hours, price chops sideways, eventually drifting into your stop loss by a single pip before the real move happens the next morning. Your setup was flawless, but your timing was terrible. 
-
-In institutional trading, time is the dominant variable. If you are not trading when the algorithms are actively injecting volume, your setups have zero edge.
+The same setup can behave differently at different times of day. On gold, a pullback entered in a thin, late-evening market can drift sideways while spreads are wide, whereas the same pullback at the London or New York open meets scheduled news and heavier activity. Knowing *when* to look is a filter you can apply before you open the chart.
 
 {/* 2. Definition */}
-The Forex and Crypto markets are open 24 hours a day, but volume is not distributed evenly. Volume is highly concentrated around the opening hours of the major global financial centers.
-- **Sessions:** The macro blocks of time when a financial center is open (Asia, London, New York).
-- **Killzones:** A specific, 2-to-3 hour window at the *beginning* of a session where algorithmic volatility is at its absolute highest. This is when institutional order flow is initiated.
+- **Session:** the hours when a financial centre is open. On gold: Tokyo, London, New York.
+- **Killzone:** one of ICT's named time windows, quoted on the **New York clock**, in which he teaches setups are most likely to form. A killzone is a **time filter**, not a signal.
+
+*Educational content, not trade advice.*
 
 {/* 3. Deep Explanation */}
-## The Three Macro Sessions
+## What is established, and what is a model
 
-The market moves in a highly predictable daily cycle known as the **AMD Cycle** (Accumulation, Manipulation, Distribution). This cycle aligns perfectly with the three major global trading sessions.
+**Established (fact).** Intraday activity in foreign-exchange and gold markets is not uniform. Academic work on high-frequency FX data (for example Andersen & Bollerslev, 1997; Dacorogna et al., *An Introduction to High-Frequency Finance*, 2001) finds clear intraday seasonality: volatility and quote activity rise as the main financial centres open and peak where they overlap. For gold, scheduled events add to this: US data releases (08:30 New York time), the **LBMA Gold Price** auctions at **10:30 and 15:00 London time**, and FOMC decisions.
 
-### 1. The Asian Session (Accumulation)
-*Roughly 18:00 to 02:00 EST*
-The Asian session (Tokyo/Sydney) is typically characterized by low volume and tight consolidation. Major banks use this quiet time to slowly accumulate positions without disturbing the price. 
-- **The Result:** This sideways chop builds massive pools of [Buy-Side and Sell-Side Liquidity](/smc/buyside-sellside-liquidity) above and below the Asian range.
+**A framework claim (ICT).** ICT teaches a repeating three-phase day: **Accumulation** in Asia, **Manipulation** (a false move, the [Judas swing](/ict/judas-swing)) at the London open, **Distribution** (the real move) in New York, the AMD model. He explains it as banks accumulating in Asia and then engineering a false move. **This is the model's explanation. It is not demonstrated by public data**, and the "bank intent" is not needed to use the pattern. As a *description* of one common day shape it is useful. As a rule of how every day will unfold it is wrong: many days break the template (see Example 2). The lineage is Wyckoff's accumulation/markup and distribution/markdown cycle (see [Wyckoff](/wyckoff/phases-and-events)) applied to a single day.
 
-### 2. The London Session (Manipulation)
-*Roughly 03:00 to 11:00 EST*
-London is the financial capital of the Forex world. When London opens, massive volume enters the market. 
-- **The Result:** The algorithms almost always use this initial burst of volume to trigger a [Judas Swing](/ict/judas-swing)—a violent, fake move designed to sweep the liquidity resting outside the Asian range. This manipulation traps breakout traders before reversing into the true trend of the day.
+### The sessions on gold, in UTC
 
-### 3. The New York Session (Distribution/Continuation)
-*Roughly 08:00 to 17:00 EST*
-New York volume overlaps with the second half of the London session. This overlap (08:00 to 11:00 EST) is the most liquid and volatile time of the day.
-- **The Result:** NY typically distributes the positions accumulated in Asia and manipulated in London. If London set the high of the day, NY will continue the trend downward. Occasionally, NY will generate its own reversal if major news (like CPI or NFP) is released at 08:30 EST.
+<CompareTable
+  title="Session hours (open hours of the centre, in UTC)"
+  headers={['Centre', 'Local hours', 'UTC (US on EST, UK on GMT)', 'UTC (US on EDT, UK on BST)']}
+  rows={[
+    ['Tokyo', '09:00–18:00 JST (no DST)', '00:00–09:00', '00:00–09:00'],
+    ['London', '08:00–16:30 London time', '08:00–16:30', '07:00–15:30'],
+    ['New York', '08:00–17:00 New York time', '13:00–22:00', '12:00–21:00'],
+  ]}
+/>
+
+For the **KB's Asia range** on gold we use the fixed block **00:00–07:00 UTC**. It needs no DST adjustment and ends before the London open in both seasons. Other traders use 20:00–00:00 New York time (ICT's) or the Tokyo session itself; the point is to pick one and keep it.
+
+<Callout type="note" title="The daily roll">
+Spot gold and FX CFDs roll the trading day at 17:00 New York time: 22:00 UTC in winter, 21:00 UTC in summer. Spreads and swaps are unusual around the roll. This is also the boundary the KB uses for "previous day high/low" (see [PDH/PDL](/key-levels/pdh-pdl-pwh-pwl)).
+</Callout>
 
 {/* 4. Visuals */}
-## Interactive: The Killzone Clock
+## Interactive: the killzone clock
 
-Use the interactive timeline below to visualize how the sessions overlap and where the highly volatile Killzones are located. Notice that Killzones are just the *opening window* of the broader session.
+Switch between the US/UK winter and summer clocks and watch the killzones move in UTC. They are anchored to the New York clock, not to UTC.
 
 <KillzoneClock />
 
+### The ICT killzones in UTC
+
+<CompareTable
+  title="Commonly quoted ICT killzones (sources differ by about an hour at the edges)"
+  headers={['Window', 'New York clock', 'UTC (US on EST)', 'UTC (US on EDT)']}
+  rows={[
+    ['Asian range', '20:00–00:00', '01:00–05:00', '00:00–04:00'],
+    ['London open killzone', '02:00–05:00', '07:00–10:00', '06:00–09:00'],
+    ['New York open killzone', '07:00–10:00', '12:00–15:00', '11:00–14:00'],
+    ['London close killzone', '10:00–12:00', '15:00–17:00', '14:00–16:00'],
+  ]}
+/>
+
 {/* 5. How to see it on a chart */}
-## Trading the Killzones
+## Using sessions on a gold chart
 
-A "Killzone" is not a strategy; it is a time filter. You should only be looking for your A-grade setups (like an OB or FVG mitigation) *during* a Killzone window.
-
-Here are the standard Killzones (All times in EST - New York Local Time):
-
-1. **Asian Killzone (20:00 - 00:00 EST):**
-   - Best for AUD, NZD, and JPY pairs. 
-   - Expect tight, consolidating ranges. If a setup occurs here, target smaller profits, as macro daily trends rarely originate here.
-
-2. **London Open Killzone (02:00 - 05:00 EST):**
-   - Best for EUR and GBP pairs.
-   - Look for the Judas Swing. Wait for the Asian High or Asian Low to be swept, then look for a reversal pattern (CHoCH) to catch the true daily trend. The high or low of the entire day is often formed between 02:00 and 04:00 EST.
-
-3. **New York AM Killzone (07:00 - 10:00 EST):**
-   - Best for USD pairs, Indices (SPX, NAS100), and Commodities (Gold, Oil).
-   - Highly explosive due to the 08:30 EST macro news embargoes. Often provides an Optimal Trade Entry (OTE) pullback to continue the trend established by London.
-
-4. **London Close Killzone (10:00 - 12:00 EST):**
-   - The final burst of volume as European traders close their books for the day. Often results in a retracement against the daily trend.
+1. **Set the chart to UTC** (or note your broker's server offset). Mark the 00:00–07:00 UTC Asia high and low with two horizontal lines.
+2. **Decide which window you will trade.** Pick one killzone to specialise in. You do not need all of them.
+3. **Note the scheduled events** for the day (US data, FOMC, LBMA auctions in UTC). A killzone with a major release inside it behaves differently from a quiet one.
+4. **Look for the reaction, not the clock.** At the London open, ask whether price sweeps the Asia high/low and closes back inside (a [sweep](/smc/liquidity-sweep)), or closes beyond it and holds (a [BOS](/price-action/bos) or an accepted break).
+5. **Take only confirmed reactions.** Being inside a killzone does not make a setup. Apply your normal entry, stop and target rules.
 
 {/* 6. Worked Examples */}
 ## Worked Examples
 
-### Example 1: The London Manipulation (Idealized)
+### Example 1: Asia range raided at the London open (idealised, XAU/USD)
 
-**Scenario:** GBP/USD consolidates tightly during the Asian session, establishing a high at 1.2550 and a low at 1.2500.
-1. The macro daily trend is bearish.
-2. At 02:30 EST (inside the London Killzone), price suddenly rockets upward to 1.2560.
-3. Retail breakout traders buy this "strong momentum."
-4. This is the Judas Swing. The algorithms are sweeping the Buy-Side Liquidity above the Asian High to establish short positions at a premium.
-5. At 03:15 EST, price violently rejects, breaks structure downward, and bleeds for the next 6 hours, dropping to 1.2400.
+*Illustrative numbers, not a recorded trade.* The Asia range (00:00–07:00 UTC) is 2648.00–2656.00 (80 pips, 8.00). The H4 trend is up and price has pulled back to a discount.
 
-**Walkthrough:**
-If you were trading this at 01:00 EST, you would have been chopped up. By waiting for the London Killzone, you allowed the manipulation to play out. The sweep of the Asian High during the Killzone was the trigger to enter short.
+1. At 07:20 UTC (US on EDT, UK on BST: inside the London killzone) price drops through the Asia low to 2646.50, 15 pips (1.50) beyond it.
+2. The M15 candle closes back at 2649.20, inside the range. That is a sweep of the Asia low, not a break.
+3. You do not buy the close. You wait for an M5 structure shift up and a retest of the resulting zone, then enter on a confirmed M5 reaction. The stop goes beyond the sweep low (2646.50) plus an ATR buffer.
+4. The first target is the Asia high 2656.00; the second is the previous day's high.
 
-### Example 2: The Dead Zone Trap (Grounded)
+**Why this one is clean:** the sweep closed back inside, the HTF bias agreed, and there was a defined target. Remove any one of these and the trade is weaker.
 
-**Scenario:** EUR/USD is trending beautifully all morning.
-1. You finish your lunch and sit down at your charts at 13:00 EST (1:00 PM).
-2. You see a perfect 5-Minute Fair Value Gap forming. You place a buy limit order.
-3. Your order triggers. Price moves into profit by 3 pips, then drops into drawdown by 4 pips. 
-4. It does this for the next three hours. 
-5. The spread widens at 17:00 EST, stopping you out.
+### Example 2: The template fails (counter-example)
 
-**Walkthrough:**
-13:00 to 17:00 EST is the "Dead Zone." London has gone home, and New York algorithms have finished their daily distribution. There is zero institutional volume to push your trade to target. The setup was perfect, but the timing invalidated it.
+Same Asia range. At 07:20 UTC price drops through the Asia low to 2646.50, but the M15 candle **closes at 2646.80**, below the range, and the next two candles close lower still. London is *accepting* outside the range. That is a BOS/trend move, not a sweep, and buying it as a "Judas swing" is the classic error. The AMD template does not say which of the two you are in; only the closes do.
 
 {/* 7. Trap Callout */}
-<Callout type="trap" title="The Daylight Savings Trap">
-  Killzones are fundamentally tied to the local time of the human bankers and exchange opening bells in London and New York. Therefore, when Daylight Savings Time shifts (which happens on different weeks in the US vs Europe), the EST time of the Killzones will temporarily shift. Always ensure you are tracking the actual local opening bells of those markets.
+<Callout type="trap" title="Two traps: the clock and the story">
+  (1) **The Daylight Saving trap.** Killzones are tied to the New York clock, so their UTC time moves with US DST, and the US and UK change on different dates. If your platform runs on a fixed server offset, recompute the windows twice a year. (2) **The story trap.** "Banks accumulate in Asia and manipulate London" is a narrative. If you trade it as certainty you will take every London spike as a fake-out, including the ones that are the real trend.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
-## Modern Framework Translations
+## Related frameworks
 
-- **SMC / ICT:** The concept of Killzones and the AMD cycle was heavily popularized by Inner Circle Trader (ICT). It forms the absolute bedrock of his time-based trading models.
-- **Classic TA:** Classic day trading literature often refers to the "Morning Session" (9:30 AM to 11:30 AM EST) and the "Afternoon Session" (1:30 PM to 3:30 PM EST) in equities, which perfectly mirrors the concept of NY volume windows, though it ignores the global Forex cycle.
-- **Wyckoff:** The AMD cycle (Asia = Accumulation, London = Manipulation, NY = Distribution) is a fractal, intraday manifestation of the macro Wyckoff Market Cycle.
+- **ICT / SMC:** killzones and the AMD model are ICT's. See [Judas Swing](/ict/judas-swing) and [Session High/Low](/key-levels/session-high-low).
+- **Classic market microstructure:** the intraday U-shape of volatility and volume is documented independently of ICT (Andersen & Bollerslev, 1997).
+- **Wyckoff:** the accumulation → markup → distribution → markdown cycle is the older, larger-scale version of the AMD idea. See [Wyckoff](/wyckoff/phases-and-events).
+- **Glossary:** [Killzone, Judas swing, AMD](/together/glossary).
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
 
-**Q: Do I have to wake up at 2:00 AM EST to trade London?**
-A: No! You only need to pick *one* Killzone to specialize in. If you live in the Americas, trade the NY Killzone (07:00-10:00 EST). If you live in Europe, trade the London Killzone. Do not destroy your sleep schedule trying to trade them all.
+**Q: Do I have to trade the London killzone?**
+A: No. Pick one window that suits your timezone and specialise. If you are in Asia or Australia, the London open may fall in your evening; if you are in the Americas, the New York open may be your morning.
 
-**Q: What about Crypto? It's 24/7.**
-A: While Crypto is theoretically 24/7, Bitcoin and Ethereum have become heavily institutionalized. They now adhere very closely to the New York AM Killzone (specifically the 09:30 EST equities open), as this is when the Bitcoin ETFs and institutional desks are most active.
+**Q: Is the Asian session useless on gold?**
+A: It is usually quieter, with smaller ranges, but gold does move on Asian physical demand and on overnight news. The KB uses the Asia range mainly as a reference for what London does next.
 
-**Q: Can I leave a trade open through the 17:00 EST daily close?**
-A: You can, but beware: at 17:00 EST, broker liquidity drops to near zero as servers reset for the new daily candle. Spreads can widen massively, often triggering stop losses that are 10-20 pips away.
+**Q: Can I hold a trade through the daily roll (22:00 / 21:00 UTC)?**
+A: You can, but spreads on CFDs are often wider around the roll and swap is charged or credited. Check your broker's rollover spread before holding a tight stop through it.
+
+**Q: Does the 08:30 New York data release matter?**
+A: Yes for gold: that is when many US releases (CPI, jobs) land, and gold can move sharply within minutes. See [Trading Around News](/gold-context/trading-around-news).
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Time is the dominant variable. A perfect setup outside of a Killzone is a low-probability trade.",
-  "Killzones are 2-3 hour windows of extreme algorithmic volatility at the start of major sessions.",
-  "The Asian Session accumulates liquidity. London manipulates it. New York distributes it.",
-  "The London Killzone (02:00 - 05:00 EST) frequently creates the high or low of the day.",
-  "The New York Killzone (07:00 - 10:00 EST) is the most volatile due to overlapping London volume and US macro news releases."
+  "Intraday activity clusters around the London and New York opens and scheduled releases. That is documented in FX microstructure research.",
+  "ICT killzones are quoted on the **New York clock**. In UTC they shift by an hour with US daylight saving.",
+  "AMD (Accumulation–Manipulation–Distribution) and 'banks accumulate in Asia' are ICT's model, not established fact. Use the shape, not the story.",
+  "A killzone is a filter. A setup still needs a confirmed reaction: a sweep closing back inside, or an accepted break.",
+  "Always state session times in UTC with DST noted. The KB's Asia range is 00:00–07:00 UTC."
 ]} />
 
 ---
-*References:*
-Algorithmic time-based volatility models. The AMD (Accumulation, Manipulation, Distribution) cycle and Killzone terminology popularized by Inner Circle Trader.
+*References:* Andersen, T. & Bollerslev, T. (1997). Intraday periodicity and volatility persistence in financial markets. *Journal of Empirical Finance*, 4. Dacorogna, M. et al. (2001). *An Introduction to High-Frequency Finance*. LBMA Gold Price: auctions at 10:30 and 15:00 London time, administered by ICE Benchmark Administration (lbma.org.uk). Killzone windows: ICT teaching material as repeated by public indicator documentation; sources differ on the edges.
