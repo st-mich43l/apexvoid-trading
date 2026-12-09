@@ -10,8 +10,25 @@ interface AnnotatedChartProps {
   showSweep?: boolean;
   keyLevelLabel?: string;
   keyLevelY?: number;
+  /** Fallback (schematic) mode only: false mirrors the illustration into a downtrend. Default true. */
+  isBull?: boolean;
+  /** Fallback (schematic) mode only: caption shown under the illustration. */
+  description?: string;
   chartData?: ChartData;
 }
+
+/** Schematic candle strip for fallback mode: [x, wickHigh, wickLow, bodyTop, bodyBottom, up]. SVG y grows downward. */
+const SCHEMATIC: [number, number, number, number, number, boolean][] = [
+  [60, 60, 130, 70, 120, false],
+  [110, 110, 210, 120, 180, false],
+  [160, 100, 195, 110, 185, true],
+  [210, 40, 120, 50, 110, true],
+  [260, 55, 140, 65, 130, false],
+  [310, 25, 110, 35, 100, true],
+  [360, 15, 80, 22, 70, true],
+];
+/** y' = FLIP - y mirrors the 15..210 strip about its centre (112.5). */
+const FLIP = 225;
 
 export function AnnotatedChart({
   title,
@@ -23,6 +40,8 @@ export function AnnotatedChart({
   showSweep = false,
   keyLevelLabel,
   keyLevelY,
+  isBull = true,
+  description,
   chartData,
 }: AnnotatedChartProps) {
   
@@ -298,40 +317,34 @@ export function AnnotatedChart({
           </defs>
           <rect width="100%" height="100%" fill="url(#chart-grid-fallback)" rx="4" />
 
-          <line x1="60" y1="60" x2="60" y2="130" stroke="var(--color-bear)" strokeWidth="2" />
-          <rect x="50" y="70" width="20" height="50" fill="var(--color-bear)" rx="2" />
-
-          <line x1="110" y1="110" x2="110" y2="210" stroke="var(--color-bear)" strokeWidth="2" />
-          <rect x="100" y="120" width="20" height="60" fill="var(--color-bear)" rx="2" />
-
-          <line x1="160" y1="100" x2="160" y2="195" stroke="var(--color-bull)" strokeWidth="2" />
-          <rect x="150" y="110" width="20" height="75" fill="var(--color-bull)" rx="2" />
-
-          <line x1="210" y1="40" x2="210" y2="120" stroke="var(--color-bull)" strokeWidth="2" />
-          <rect x="200" y="50" width="20" height="60" fill="var(--color-bull)" rx="2" />
-
-          <line x1="260" y1="55" x2="260" y2="140" stroke="var(--color-bear)" strokeWidth="2" />
-          <rect x="250" y="65" width="20" height="65" fill="var(--color-bear)" rx="2" />
-
-          <line x1="310" y1="25" x2="310" y2="110" stroke="var(--color-bull)" strokeWidth="2" />
-          <rect x="300" y="35" width="20" height="65" fill="var(--color-bull)" rx="2" />
-
-          <line x1="360" y1="15" x2="360" y2="80" stroke="var(--color-bull)" strokeWidth="2" />
-          <rect x="350" y="22" width="20" height="48" fill="var(--color-bull)" rx="2" />
+          {SCHEMATIC.map(([cx, hi, lo, bt, bb, up], i) => {
+            // Mirror vertically for the bearish variant; direction (and therefore colour) flips with it.
+            const f = (v: number) => (isBull ? v : FLIP - v);
+            const bullish = isBull ? up : !up;
+            const col = bullish ? 'var(--color-bull)' : 'var(--color-bear)';
+            const top = Math.min(f(bt), f(bb));
+            const h = Math.abs(f(bt) - f(bb));
+            return (
+              <g key={i}>
+                <line x1={cx} y1={f(hi)} x2={cx} y2={f(lo)} stroke={col} strokeWidth="2" />
+                <rect x={cx - 10} y={top} width="20" height={h} fill={col} rx="2" />
+              </g>
+            );
+          })}
 
           {showSwingHL && (
             <>
-              <circle cx="110" cy="210" r="4" fill="var(--color-bear)" />
-              <text x="110" y="230" fill="var(--color-text)" fontSize="11" textAnchor="middle" fontFamily="var(--font-mono)">Swing Low</text>
-              <circle cx="210" cy="40" r="4" fill="var(--color-bull)" />
-              <text x="210" y="30" fill="var(--color-text)" fontSize="11" textAnchor="middle" fontFamily="var(--font-mono)">Swing High</text>
+              <circle cx="110" cy={isBull ? 210 : FLIP - 210} r="4" fill="var(--color-bear)" />
+              <text x="110" y={isBull ? 230 : FLIP - 210 - 14} fill="var(--color-text)" fontSize="11" textAnchor="middle" fontFamily="var(--font-mono)">{isBull ? 'Swing Low' : 'Swing High'}</text>
+              <circle cx="210" cy={isBull ? 40 : FLIP - 40} r="4" fill="var(--color-bull)" />
+              <text x="210" y={isBull ? 30 : FLIP - 40 + 20} fill="var(--color-text)" fontSize="11" textAnchor="middle" fontFamily="var(--font-mono)">{isBull ? 'Swing High' : 'Swing Low'}</text>
             </>
           )}
 
           {showSweep && (
             <>
-              <path d="M 90 210 C 100 230, 120 230, 130 210" fill="none" stroke="var(--color-warn)" strokeWidth="2" markerEnd="url(#arrowhead-fallback)" />
-              <text x="110" y="250" fill="var(--color-warn)" fontSize="11" textAnchor="middle" fontFamily="var(--font-mono)">Liquidity Sweep</text>
+              <path d={isBull ? 'M 90 210 C 100 230, 120 230, 130 210' : `M 90 ${FLIP - 210} C 100 ${FLIP - 230}, 120 ${FLIP - 230}, 130 ${FLIP - 210}`} fill="none" stroke="var(--color-warn)" strokeWidth="2" markerEnd="url(#arrowhead-fallback)" />
+              <text x="110" y={isBull ? 250 : FLIP - 250} fill="var(--color-warn)" fontSize="11" textAnchor="middle" fontFamily="var(--font-mono)">Liquidity Sweep</text>
             </>
           )}
 
@@ -374,6 +387,9 @@ export function AnnotatedChart({
           <text x="510" y="310" fill="var(--color-text-muted)" fontSize="8" textAnchor="end" fontFamily="var(--font-mono)" opacity="0.4">educational illustration</text>
         </svg>
       </div>
+      {description && (
+        <p className="px-4 pb-4 m-0 text-sm text-text-muted leading-relaxed">{description}</p>
+      )}
     </div>
   );
 }

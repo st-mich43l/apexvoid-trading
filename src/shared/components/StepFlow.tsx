@@ -1,13 +1,22 @@
 import type { ReactNode } from 'react';
+import { InlineText } from './InlineText';
 
 interface StepFlowProps {
-  children: ReactNode;
+  /** Shorthand: one entry per step. Strings support **bold**, *italic* and `code`. */
+  steps?: ReactNode[];
+  /** Also accepted: explicit <Step> children. */
+  children?: ReactNode;
 }
 
-export function StepFlow({ children }: StepFlowProps) {
+export function StepFlow({ steps, children }: StepFlowProps) {
   return (
     <div className="bg-bg-elevated border border-border rounded-lg p-6 mb-6">
       <ol className="list-none p-0 m-0 relative before:content-[''] before:absolute before:top-0 before:bottom-0 before:left-[14px] before:w-0.5 before:bg-border [counter-reset:steps]">
+        {steps?.map((s, i) => (
+          <Step key={i}>
+            <InlineText>{s}</InlineText>
+          </Step>
+        ))}
         {children}
       </ol>
     </div>
