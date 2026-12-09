@@ -14,7 +14,7 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 Mặc dù hỗ trợ và kháng cự truyền thống thường được vẽ dưới dạng các đường đơn lẻ trên biểu đồ, nhưng thị trường hiếm khi tôn trọng một mức giá chính xác đến từng xu. Một cách tiếp cận mạnh mẽ hơn là xem những khu vực này như những **vùng** Cung (Supply) và Cầu (Demand).
 
 <ConceptCard title="Tại sao lại là Vùng (Zones)?">
-Việc mua và bán của các tổ chức không được thực hiện tại một mức giá duy nhất. Các lệnh lớn được khớp trong một phạm vi giá để giảm thiểu sự trượt giá (slippage). Các vùng cung và cầu đại diện cho dấu chân này của hoạt động tổ chức.
+Lệnh lớn thường không được khớp tại một mức giá duy nhất; chúng được chia ra trong một phạm vi giá để hạn chế trượt giá (slippage). Lý thuyết cung/cầu đọc phần cơ sở đứng trước một nhịp mạnh là dấu vết của những lệnh như vậy. Đó là một lời giải thích, không phải quan sát: biểu đồ chỉ cho thấy cơ sở và nhịp rời vùng, không cho thấy ai đã giao dịch. Vàng giao ngay không có sổ lệnh tập trung, nên không có cách nào xác nhận điều này.
 </ConceptCard>
 
 ## Nhận diện các Vùng
@@ -31,13 +31,13 @@ Có một số phương pháp để vẽ các vùng, nhưng phổ biến nhất 
 2.  **Đường Viễn biên (Distal Line):** Điểm cực trị tuyệt đối (râu nến cao/thấp) của vùng tích lũy hoặc nến cơ sở.
 
 <Callout type="warn">
-Sự chính xác ít quan trọng hơn việc xác định đúng khu vực cấu trúc. Vùng đại diện cho một khu vực mà thanh khoản của tổ chức có khả năng đang được đặt ở đó. Nếu giá chỉ quét qua vùng (wick) một chút trước khi đảo chiều, đó là một đợt quét thanh khoản (liquidity sweep), chứ không phải là sự vô hiệu hóa của vùng đó.
+Một vùng là một dải giá, không phải một đường. Theo quy ước KB (xem [bảng thuật ngữ](/together/glossary)), vùng chạy từ cạnh gần (proximal, cạnh thân nến hướng về phía giá) đến cạnh xa (distal, râu nến xa nhất). Râu nến vượt qua cạnh xa nhưng đóng cửa ngược vào trong vùng thì chưa vô hiệu hóa vùng. Một nến **đóng cửa** vượt qua cạnh xa thì có: vùng đã hết hiệu lực.
 </Callout>
 
 <KeyTakeaways 
   items={[
     "Thị trường di chuyển theo các vùng, không phải các đường chính xác.",
-    "Các vùng cung và cầu được tạo ra bởi việc mua hoặc bán tích cực của các tổ chức.",
+    "Vùng cung/cầu là phần cơ sở đứng trước một nhịp rời vùng mạnh; lời giải thích 'lệnh chưa khớp' là một lý thuyết, không phải điều biểu đồ cho thấy.",
     "Vẽ các vùng sử dụng nến cơ sở/tích lũy ngay trước một đợt mở rộng mạnh mẽ (impulsive expansion)."
   ]}
 />

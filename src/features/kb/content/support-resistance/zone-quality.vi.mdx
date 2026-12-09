@@ -10,15 +10,15 @@ import { LevelStrengthRater } from '../../components/LevelStrengthRater';
 
 # Đánh giá Chất lượng Vùng
 
-Không phải tất cả các vùng cung và cầu đều được tạo ra như nhau. Việc thực hiện giao dịch tại mọi vùng hình thành trên biểu đồ sẽ dẫn đến tỷ lệ thắng thấp. Các nhà giao dịch phải đánh giá chất lượng của một vùng trước khi thực hiện giao dịch dựa trên nó.
+Không phải tất cả các vùng cung và cầu đều được tạo ra như nhau. Đánh dấu mọi vùng hình thành trên biểu đồ sẽ cho quá nhiều ứng viên. KB chấm điểm một vùng trước khi giao dịch; các yếu tố dưới đây là quy tắc kinh nghiệm từ lý thuyết cung/cầu, không phải thống kê đã đo.
 
 ## Các Yếu tố Chính quyết định Sức mạnh Vùng
 
-1.  **Sức mạnh của Nhịp Di chuyển (Sự mất cân bằng - Imbalance):** Giá đã rời khỏi vùng đó mạnh mẽ đến mức nào? Một nhịp di chuyển lớn, gần như thẳng đứng cho thấy sự khẩn cấp tột độ của tổ chức và để lại các lệnh chưa được khớp. Những nhịp di chuyển chậm chạp rời khỏi vùng có xác suất thấp hơn.
+1.  **Sức mạnh của Nhịp Di chuyển (Sự mất cân bằng - Imbalance):** Giá đã rời khỏi vùng đó mạnh mẽ đến mức nào? Một nhịp rời vùng lớn, gần như thẳng đứng (xem [Displacement](/price-action/displacement-imbalance): tối thiểu 1,5×ATR(14)) được lý thuyết cung/cầu diễn giải là lệnh chưa khớp còn lại. Đó là một lời giải thích, không phải điều biểu đồ chứng minh. Nhịp rời vùng chậm chạp là bằng chứng yếu hơn.
 2.  **Phá vỡ Cấu trúc (BOS / CHoCH):** Nhịp di chuyển xuất phát từ vùng đó có phá vỡ một mức cấu trúc quan trọng nào không? Một vùng gây ra sự phá vỡ cấu trúc lớn mạnh hơn đáng kể so với một vùng chỉ tạo ra một swing nhỏ.
-3.  **Độ tươi mới (Freshness):** Đây có phải là lần đầu tiên giá quay trở lại vùng này không? Lần chạm (test) đầu tiên của một vùng cung/cầu luôn có xác suất cao nhất. Các lần chạm tiếp theo sẽ tiêu thụ thanh khoản (liquidity) đang chờ, làm cho vùng yếu đi theo thời gian.
-4.  **Thời gian tại Cơ sở (Time at Base):** Giá đã tích lũy trong bao lâu trước khi xảy ra nhịp mở rộng (impulsive move)? Quá trình tích lũy ngắn (1-3 nến) thường chỉ ra sự thực thi lệnh quyết liệt, thiếu kiên nhẫn của tổ chức, tạo ra một vùng mạnh. Sự tích lũy dài, lộn xộn thường kém tin cậy hơn.
-5.  **Dàn xếp Thanh khoản (Liquidity Engineering):** Có thanh khoản rõ ràng (như mô hình hai đáy hoặc một đường xu hướng - trendline) nằm ngay *trước* vùng đó không? Nếu có, giá có khả năng cao sẽ quét qua (sweep) vùng thanh khoản đó và chạm vào vùng của bạn.
+3.  **Độ tươi mới (Freshness):** Đây có phải là lần đầu tiên giá quay trở lại vùng này không? KB ưu tiên lần quay lại đầu tiên. Lý thuyết cho rằng các lần chạm sau tiêu thụ lệnh đang chờ và làm vùng yếu đi; điều này được dạy rộng rãi nhưng ở đây chưa được kiểm chứng.
+4.  **Thời gian tại Cơ sở (Time at Base):** Giá đã tích lũy trong bao lâu trước khi xảy ra nhịp mở rộng (impulsive move)? Phần cơ sở ngắn (một đến vài nến) cho vùng hẹp hơn, nên stop hẹp hơn. Cơ sở dài, lộn xộn cho vùng rộng và mơ hồ. KB coi đây là ưu tiên thực dụng, không phải thống kê.
+5.  **Dàn xếp Thanh khoản (Liquidity Engineering):** Có thanh khoản rõ ràng (như các đáy bằng nhau hoặc một đường xu hướng - trendline) nằm ngay *trước* vùng đó không? Nếu có, giá có thể quét (sweep) nó trên đường vào vùng của bạn. Điều này có thể có lợi hoặc bất lợi: vùng nằm sau thanh khoản rõ ràng dễ được chạm tới hơn, nhưng một cú quét mà đóng cửa xuyên qua cạnh xa (distal) của vùng thì vùng đó coi như đã hết.
 
 <Callout type="tip">
 Luôn căn chỉnh các vùng của bạn với xu hướng trên khung thời gian lớn hơn. Việc thực hiện một giao dịch tại vùng cung khung 5 phút trong một xu hướng tăng khung ngày là công thức dẫn đến việc bị dính stop loss.

@@ -22,7 +22,7 @@ This strategy fails miserably in choppy or ranging environments. If you are buyi
 ### 1. The Setup
 - Identify a clear, undeniable trend (price is respecting moving averages, creating clean structure).
 - Wait for a retracement into a high-value area (e.g., previous resistance turned support, 20 EMA, or a VWAP band).
-- Observe a decrease in volume during the pullback, indicating a lack of counter-trend conviction.
+- Optionally note shrinking candles (and tick volume) during the pullback, which is weak evidence of limited counter-trend pressure. Volume on spot gold is a proxy; do not rely on it.
 
 ### 2. Entry Trigger
 Do not place limit orders blindly at support. Wait for a reaction. Enter when price prints a reversal candlestick (like a hammer or engulfing bar) at the support level, signaling buyers are stepping back in.
@@ -32,10 +32,10 @@ Do not place limit orders blindly at support. Wait for a reaction. Enter when pr
 - **Trade Management:** Scale out 50% at the previous swing high (the most logical area for price to stall). Trail the remaining stop behind new swing lows to capture an extended run.
 
 <StrategyPicker 
-  scenario="The asset has been making higher highs all morning. It suddenly drops 2% on very light volume and touches the 20 EMA, printing a bullish pin bar. What is the appropriate strategy?"
+  scenario="The asset has been making higher highs all morning. It suddenly drops 2% in small, overlapping candles and touches the 20 EMA, printing a bullish pin bar. What is the appropriate strategy?"
   options={[
     { id: 'a', text: 'Mean-Reversion Fade', isCorrect: false, feedback: 'Incorrect. Fading a strong trend is dangerous.' },
-    { id: 'b', text: 'Trend-Following Pullback', isCorrect: true, feedback: 'Correct! The asset is trending, pulling back on low volume to a dynamic support, and showing a reversal trigger.' },
+    { id: 'b', text: 'Trend-Following Pullback', isCorrect: true, feedback: 'Correct! The asset is trending, pulling back in small candles to a dynamic support, and showing a reversal trigger.' },
     { id: 'c', text: 'The Wait Protocol', isCorrect: false, feedback: 'Incorrect. The conditions for a high-probability trend continuation are met.' }
   ]}
 />

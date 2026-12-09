@@ -31,13 +31,13 @@ Không phải tất cả tin tức đều được tạo ra như nhau. Vàng ch�
 ## Hành động Giá trước Tin tức
 
 Thị trường thường thể hiện các hành vi cụ thể dẫn đến các sự kiện Cấp 1 lớn:
-- **Tích lũy (Consolidation)**: Giá nén lại thành một phạm vi hẹp khi các tổ chức giữ vốn đứng ngoài, chờ đợi sự rõ ràng.
+- **Tích lũy (Consolidation)**: Giá thường nén lại thành một phạm vi hẹp khi mức độ tham gia giảm trước giờ công bố.
 - **Xây dựng Thanh khoản**: Các đường xu hướng và các mức cản rõ ràng được thiết lập, tích lũy stop loss ngay trên và dưới hành động giá hiện tại.
 
 <AnnotatedChart chartData={chartRegistry.ECON} />
 
 <Callout type="warn">
-  Cây nến 1 phút ban đầu của một đợt phát hành tin tức lớn hiếm khi là xu hướng thực sự. Nó thường là một đợt quét thanh khoản (liquidity grab) để khớp các lệnh của tổ chức trước khi thị trường di chuyển đến đích dự kiến của nó.
+  Cây nến 1 phút ban đầu của một đợt công bố tin lớn thường bị đảo ngược. Spread rộng nhất và trượt giá cao nhất vào lúc đó, nên một lệnh stop có thể khớp rất xa giá đặt. Hãy chờ một nến M5 hoặc M15 đã đóng cửa rồi mới đánh giá hướng.
 </Callout>
 
 <KeyTakeaways 

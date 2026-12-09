@@ -31,7 +31,7 @@ Tại sao một vùng liquidity lại là một mục tiêu tốt hơn một t�
 
 Bởi vì khi lệnh chốt lời của bạn (là một lệnh sell nếu bạn đang long) được kích hoạt tại vùng BSL, nó sẽ khớp hoàn hảo với làn sóng các lệnh buy (lệnh stop của vị thế short) đang được kích hoạt trong vùng đó.
 
-Nếu bạn nhắm mục tiêu vào các mức tùy ý ở giữa một phạm vi (range), không có gì đảm bảo rằng có đủ khối lượng tồn tại ở đó để khớp lệnh của bạn trước khi giá đảo chiều đi ngược lại bạn. Việc nhắm mục tiêu vào liquidity đảm bảo rằng điểm thoát lệnh của bạn phù hợp với cơ chế phân phối khối lượng tự nhiên của thị trường.
+Nếu bạn nhắm mục tiêu vào các mức tùy ý ở giữa một phạm vi (range), một lệnh giới hạn ở đó có thể không khớp trước khi giá đảo chiều. Một swing high hoặc low gần đó là mục tiêu rõ ràng và khách quan hơn một bội số R tùy ý, và người ta giả định có lệnh chờ ở đó; đây là kinh nghiệm, không phải sự đảm bảo.
 
 <Callout type="tip" title="Nhắm mục tiêu Internal vs External">
 Nếu thị trường vừa quét một vùng External liquidity chính (ví dụ: Daily Low), lực hút liquidity ngay lập tức thường là Internal (ví dụ: một FVG chưa được giảm thiểu bên trong range). Một khi internal liquidity được cân bằng lại, lực hút sẽ chuyển sang vùng External đối lập (ví dụ: Daily High).
@@ -41,6 +41,6 @@ Nếu thị trường vừa quét một vùng External liquidity chính (ví d�
     "Các vùng liquidity là mục tiêu chốt lời có xác suất cao nhất.",
     "'Draw on Liquidity' là lực hút từ tính về phía vùng thanh khoản tiếp theo.",
     "Khi long, nhắm mục tiêu vào BSL rõ ràng. Khi short, nhắm mục tiêu vào SSL rõ ràng.",
-    "Nhắm mục tiêu vào liquidity giúp các điểm thoát lệnh của bạn phù hợp với phân phối khối lượng của thị trường."
+    "Một swing high hoặc low gần đó là mục tiêu khách quan; giá không phải lúc nào cũng chạm tới."
   ]} 
 />
