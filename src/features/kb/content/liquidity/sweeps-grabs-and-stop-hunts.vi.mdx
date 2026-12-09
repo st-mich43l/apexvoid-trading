@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Sweeps, Grabs & Stop Hunts', 
-  description: 'Cách smart money thiết kế các cú phá vỡ giả để tiếp cận liquidity trước khi đảo chiều.' 
+  description: 'Sweep, grab và stop hunt: một mô hình quan sát được (râu vượt qua mức và đóng cửa trở lại trong biên độ) và tuyên bố của framework rằng nó được dàn dựng.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -9,20 +9,26 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
 import { SweepSpotter } from '../../components/SweepSpotter';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Sweeps, Grabs và Stop Hunts
 
-Một cú **liquidity sweep** (cũng được biết đến như liquidity grab hoặc stop hunt) xảy ra khi giá cố ý vượt qua một mức cấu trúc chính (như swing high hoặc low) để kích hoạt các lệnh chờ, sau đó ngay lập tức đảo chiều hướng đi.
+Một cú **liquidity sweep** (còn gọi là liquidity grab hoặc stop hunt) là giá vượt qua một mức quan trọng (như swing high hoặc low), kích hoạt các lệnh chờ ở đó, rồi đóng cửa trở lại trong biên độ. KB dùng ba tên cho cùng một mô hình quan sát được; "stop hunt" còn ngụ ý ý định, là một tuyên bố chứ không phải điều biểu đồ cho thấy.
 
-Đây là cơ chế chính xác mà qua đó smart money khớp các lệnh khổng lồ của họ với liquidity của các nhà giao dịch nhỏ lẻ. Nó là mô hình đảo chiều có xác suất cao nhất trong giao dịch hiện đại.
+ICT/SMC giải thích mô hình này là một người chơi lớn ghép khối lượng của mình với thanh khoản bán lẻ. Đó là lời kể của mô hình. Về độ tin cậy của sweep như một tín hiệu đảo chiều, KB không có con số đo lường cho XAU/USD; nhiều cú sweep được theo sau bởi một BOS dựa trên giá đóng cửa thay vì đảo chiều. Xem [Liquidity Sweep](/smc/liquidity-sweep) để phân biệt.
+
+<FrameworkClaim
+  observable="Một cái râu vượt qua mức hiển nhiên rồi đóng cửa trở lại bên trong là quan sát được, và các stop quả thật nằm ngoài các mức hiển nhiên."
+  claim="Một người chơi lớn cố ý đẩy giá xuyên qua mức để hấp thụ các lệnh bị kích hoạt (nên gọi là 'hunt'). Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
 
 ## Cấu trúc của một cú Sweep
 
 Một cú liquidity sweep thực sự được đặc trưng bởi **sự từ chối (rejection)**.
 
-Khi giá chạm vào một vùng Buy-side Liquidity (BSL) phía trên đỉnh swing high, nó kích hoạt một lượng lớn các lệnh buy tràn vào. Smart money ngay lập tức hấp thụ tất cả các lệnh buy này bằng cách bán cho họ.
+Khi giá chạm vào một vùng Buy-side Liquidity (BSL) phía trên swing high, nó kích hoạt một dòng lệnh mua. Theo lời kể của ICT, một người bán lớn hấp thụ chúng bằng cách bán vào (tuyên bố của framework). 
 
-Bởi vì smart money đang bán ra khối lượng lớn, động lực tăng giá ngay lập tức bị đè bẹp. Cây nến sẽ đẩy lên trên đỉnh đó, nhưng vào thời điểm nến đóng cửa, áp lực bán nặng nề buộc giá đóng cửa quay trở lại bên trong vùng phạm vi (range) đó.
+Dù nguyên nhân là gì, kết quả quan sát được là cây nến vượt lên trên đỉnh nhưng đóng cửa trở lại dưới mức, tức là một sự từ chối cú phá.
 
 **Đặc điểm nhận dạng trực quan của một cú sweep là một bóng nến dài đâm xuyên qua mức cấu trúc, với thân nến đóng cửa ngược lại vào bên trong vùng giá.**
 
@@ -32,16 +38,16 @@ Bởi vì smart money đang bán ra khối lượng lớn, động lực tăng g
 
 Nếu bạn đã nghiên cứu lý thuyết Wyckoff cổ điển, liquidity sweep không phải là một khái niệm mới. Một cú sweep Sell-side Liquidity (SSL) ở dưới cùng của một vùng đi ngang (trading range) chính xác là những gì Richard Wyckoff gọi là **Spring** (hoặc Shakeout) gần một thế kỷ trước.
 
-Một cú sweep Buy-side Liquidity (BSL) ở trên cùng của vùng đi ngang là những gì Wyckoff gọi là **Upthrust** (UT) hoặc Upthrust After Distribution (UTAD). Thuật ngữ thay đổi, nhưng cơ chế thị trường cơ bản—quét các lệnh stop để khớp khối lượng lớn của tổ chức trước khi đẩy giá lên (markup) hoặc đạp giá xuống (markdown)—vẫn hoàn toàn giống nhau.
+Một cú sweep Buy-side Liquidity (BSL) ở trên cùng của một biên độ giống với cái mà Wyckoff gọi là **Upthrust** (UT) hoặc Upthrust After Distribution (UTAD). Thuật ngữ khác nhau, và các mô hình của Wyckoff được định nghĩa trong một cấu trúc biên độ và giai đoạn cụ thể, nên hãy coi sự tương đương là một phép so sánh, không phải sự đồng nhất.
 
 <Callout type="note" title="Khung thời gian rất quan trọng">
 Một cú sweep trên biểu đồ 15 phút sẽ trông giống như một bóng nến dài. Tuy nhiên, nếu bạn phóng to vào biểu đồ 1 phút, cú sweep đó có thể trông giống như một xu hướng với nhiều thân nến đóng phía trên mức cấu trúc trước khi đảo chiều. Luôn xác nhận các cú sweep trên khung thời gian mà bạn đã xác định vùng liquidity.
 </Callout>
 
 <KeyTakeaways items={[
-    "Một cú sweep là một động thái có chủ ý nhằm kích hoạt các lệnh chờ và hấp thụ liquidity.",
-    "Đặc điểm nhận dạng của một cú sweep là một bóng nến dài từ chối một mức giá quan trọng.",
-    "Một cú sweep của SSL là thuật ngữ hiện đại cho Wyckoff Spring.",
-    "Một cú sweep của BSL là thuật ngữ hiện đại cho Wyckoff Upthrust."
+        "Sweep là một cái râu vượt qua mức với giá đóng cửa quay lại trong biên độ; stop hunt thêm một tuyên bố về ý định (tuyên bố của framework).",
+        "Đặc điểm nhận dạng của sweep là một cái râu bị từ chối ở mức quan trọng với giá đóng cửa quay lại bên trong.",
+        "Một cú sweep của SSL giống với Wyckoff Spring (phép so sánh, không phải sự đồng nhất).",
+        "Một cú sweep của BSL giống với Wyckoff Upthrust (phép so sánh, không phải sự đồng nhất)."
   ]} 
 />

@@ -1,6 +1,6 @@
 export const frontmatter = {
   title: 'PD Arrays (Premium & Discount Arrays)',
-  description: 'Hệ thống phân cấp cấu trúc giá của tổ chức. Hiểu ma trận cụ thể của hỗ trợ và kháng cự mà dòng tiền thông minh (smart money) sử dụng để định hình giao dịch.'
+  description: 'Danh sách xếp hạng các vùng giá của ICT (breaker, FVG, order block, rejection block, đỉnh/đáy cũ), cách KB dùng nó như danh sách kiểm tra trong một biên độ premium/discount, và phần nào là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -8,21 +8,21 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 
 {/* 1. Hook */}
-Khi một nhà giao dịch bán lẻ nhìn vào biểu đồ, họ thấy một mạng lưới hỗn loạn của các đường xu hướng chéo, đường trung bình động và các vùng hỗ trợ ngang được vẽ tùy ý. Khi một nhà giao dịch thuật toán nhìn vào biểu đồ, họ thấy một ma trận phân cấp nghiêm ngặt của các dấu chân giá rất cụ thể. Họ không đoán xem giá có thể đảo chiều ở đâu; họ tìm kiếm PD Array logic tiếp theo trong chuỗi.
+Một biểu đồ bán lẻ có thể giống một mạng lưới trendline, đường trung bình và vùng. ICT đề xuất một danh sách kiểm tra gọn hơn: một danh sách ngắn các cấu trúc giá cụ thể, sắp xếp theo việc chúng nằm ở nửa premium hay discount của dealing range. Thay vì đoán giá có thể đảo chiều ở đâu, bạn tìm cấu trúc kế tiếp trong danh sách.
 
 {/* 2. Definition */}
-Một **PD Array (Premium/Discount Array)** là một hệ thống phân cấp có cấu trúc của các dấu chân giá tổ chức. Một array chỉ đơn giản là một danh sách các cấu trúc kỹ thuật cụ thể, được sắp xếp từ độ nhạy thời gian cao nhất đến thấp nhất.
+Một **PD Array (Premium/Discount Array)** là tên ICT gọi một danh sách các cấu trúc cụ thể (vùng và mức) mà trader quét để tìm điểm vào và mục tiêu. Trang này dùng nó như danh sách kiểm tra, không phải một phát biểu về ai đang giao dịch.
 - **Premium Arrays:** Các cấu trúc nằm phía trên đường Cân bằng (Equilibrium - 50%), được sử dụng để thiết lập các lệnh bán khống (short).
 - **Discount Arrays:** Các cấu trúc nằm phía dưới đường Cân bằng (Equilibrium - 50%), được sử dụng để thiết lập các lệnh mua (long).
 
 {/* 3. Deep Explanation */}
 ## Hệ Thống Phân Cấp Của Các Arrays
 
-Các thuật toán phân phối giá một cách có hệ thống, di chuyển từ array này sang array khác. Phương pháp ICT xác định một hệ thống phân cấp nghiêm ngặt của các array này, mà bạn quét từ mức giá hiện tại của thị trường ra ngoài.
+ICT dạy rằng giá được "chuyển từ array này sang array khác" như do một thuật toán (tuyên bố của framework). Các danh sách ICT đã công bố hơi khác nhau về thứ tự; KB dùng danh sách dưới đây làm thứ tự quét từ giá hiện tại ra ngoài, không phải một hệ thống phân cấp đã được chứng minh.
 
 Dưới đây là hệ thống phân cấp tiêu chuẩn (di chuyển từ giá hiện tại ra các thái cực của nhịp swing):
 
-1. **Mitigation Block / Breaker Block:** Array gần nhất. Đây là các Order Block thất bại mà giá đã phá vỡ qua. Một khi bị phá vỡ, chúng hoạt động như mức hỗ trợ/kháng cự ngay lập tức (tương tự như hỗ trợ chuyển thành kháng cự cổ điển).
+1. **Breaker Block:** Array gần nhất. Một Order Block thất bại (giá đóng cửa xuyên qua cạnh xa) mà sự thất bại đi kèm sự chuyển cấu trúc. Sau đó nó được kỳ vọng đóng vai trò hỗ trợ/kháng cự từ phía bên kia (tương tự hỗ trợ-thành-kháng-cự cổ điển). ICT cũng dùng "mitigation block" cho một ý tưởng liên quan; KB không dùng (xem bảng thuật ngữ).
 2. **Fair Value Gap (FVG):** Array phổ biến nhất. Sự mất cân bằng 3 nến bị bỏ lại do sự dịch chuyển (displacement) nhanh.
 3. **Order Block (OB):** Cây nến đối lập cuối cùng trước sự dịch chuyển. Thường được tìm thấy giới hạn ở thái cực của một FVG.
 4. **Rejection Block:** Một râu nến dài ở thái cực của một swing, nơi giá từ từ chối mạnh mẽ.
@@ -34,7 +34,7 @@ Khi giá ở vùng [Discount](/smc/premium-discount-eq) và bạn muốn mua, b�
 - Có Bullish FVG không?
 - Có Bullish Order Block ở dưới cùng của FVG không?
 
-Nếu nhiều arrays xếp thẳng hàng ở cùng một mức giá bên trong vùng Discount, bạn đã tìm thấy một Điểm Cần Quan Tâm (POI) có xác suất cực kỳ cao.
+Nếu nhiều array xếp thẳng hàng ở cùng một mức giá trong vùng Discount, bạn có nhiều lý do độc lập hơn đứng sau Point of Interest (POI) đó. KB không có dữ liệu đo lường mức cải thiện kết quả.
 
 {/* 4. Visuals */}
 ## Ma Trận
@@ -61,7 +61,7 @@ Giao dịch với PD Arrays là việc đọc câu chuyện về sự phân ph�
 1. **Thiết Lập Phạm Vi (Range):** Xác định Phạm Vi Giao Dịch hiện tại (từ Swing High đến Swing Low của nhịp đẩy).
 2. **Vẽ Đường Cân Bằng (Equilibrium):** Vẽ một đường 50% cắt ngang phạm vi.
 3. **Xác Định Điểm Hút Thanh Khoản (Draw on Liquidity):** Hãy tự hỏi, "Giá đang cố đi về đâu?" Nếu xu hướng vĩ mô là tăng, điểm hút thanh khoản là Old High (Premium Array).
-4. **Tìm Array Vào Lệnh:** Nếu giá cần đạt đến Old High, trước tiên nó sẽ giảm xuống vùng Discount để tích lũy lệnh. Quét vùng Discount. Tìm Bullish FVG hoặc Bullish Order Block rõ ràng nhất.
+4. **Tìm Array Vào Lệnh:** Nếu giá cần chạm Old High, nó có thể trước tiên giảm vào vùng Discount. Quét vùng Discount và tìm Bullish FVG hoặc Bullish Order Block rõ ràng nhất.
 5. **Thực Thi:** Đợi giá giảm xuống Discount Array của bạn, sau đó mua. Nhắm mục tiêu Premium Array (Old High).
 
 {/* 6. Worked Examples */}
@@ -78,9 +78,9 @@ Giao dịch với PD Arrays là việc đọc câu chuyện về sự phân ph�
 6. Giá giảm vào FVG, chạm vào đỉnh của Order Block, và ngay lập tức đảo chiều, tăng vọt lên để quét Old High (mục tiêu Premium).
 
 **Phân Tích:**
-Đây là sự phân phối thuật toán sách giáo khoa. Thuật toán cung cấp một mức Discount, giảm thiểu sự kém hiệu quả (FVG), vốn hóa các lệnh chờ (OB), và sau đó đẩy giá đến thanh khoản bên ngoài (Old High).
+Đây là chuỗi sách giáo khoa (lý tưởng hóa). Giá giảm vào Discount, lấp FVG, phản ứng từ OB rồi tới thanh khoản bên ngoài (Old High). ICT sẽ đọc đó là một thuật toán chuyển giá; điều quan sát được là chuỗi diễn biến và phản ứng đã xác nhận.
 
-### Ví Dụ 2: Cạm Bẫy Premium Array (Thực tế)
+### Ví Dụ 2: Cạm Bẫy Premium Array (Lý tưởng hóa)
 
 **Kịch Bản:** USD/CAD đang trong một xu hướng giảm vĩ mô.
 1. Giá tạo một nhịp đẩy mạnh xuống. Bạn muốn bán khống nó.
@@ -88,20 +88,20 @@ Giao dịch với PD Arrays là việc đọc câu chuyện về sự phân ph�
 3. Tại mức thoái lui 38.2%, bạn thấy một Bearish Order Block.
 4. Bạn quyết định bán khống tại OB.
 5. Giá phản ứng trong một nến 15 phút, sau đó đâm sầm lên mạnh mẽ xuyên qua Order Block của bạn, làm bạn bị Stop Loss.
-6. Nó tiếp tục đi lên mức thoái lui 79%, chạm vào một Bearish Order Block *khác*, và sau đó sụp đổ mang lại một chiến thắng lớn.
+6. Nó tiếp tục lên mức thoái lui 78,6%, chạm một Bearish Order Block *khác*, rồi đảo chiều mạnh.
 
 **Phân Tích:**
-Bạn đã giao dịch đúng array (một Order Block) nhưng trong môi trường sai. OB đầu tiên nằm ở vùng **Discount** so với nhịp swing. Dòng tiền thông minh không bán ở vùng discount. OB đó chỉ là một bẫy Dụ Dỗ (Inducement). Bạn phải đợi giá đạt đến Premium Array trước khi thực hiện bán khống.
+Bạn đã giao dịch đúng loại array (một Order Block) nhưng ở sai nửa biên độ. OB đầu tiên nằm ở **Discount** so với nhịp swing, và theo bộ lọc premium/discount thì lệnh short thuộc về premium. Theo cách đọc của ICT, OB đầu tiên là cái bẫy inducement; điều quan sát được là nó đã thất bại. Hãy chờ giá tới một array Premium rồi mới short.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Cạm Bẫy Chuyện Bé Xé Ra To (Over-Complication)">
-  Ma trận PD Array có nhiều lớp (Mitigation blocks, Rejection blocks, v.v.). Đừng làm bản thân tê liệt khi cố gắng ghi nhớ và gắn nhãn mọi thứ trên biểu đồ. Phần lớn các giao dịch tổ chức có lợi nhuận có thể được thực hiện chỉ bằng **Order Blocks, FVGs và Old Highs/Lows**. Hãy nắm vững ba điều đó trước khi lo lắng về các arrays trừu tượng khác.
+    Danh sách PD Array có nhiều lớp (breaker block, rejection block và hơn thế). Đừng cố gắn nhãn tất cả. Hãy bắt đầu với **Order Block, FVG và Old High/Low**, những thứ có định nghĩa KB mà bạn kiểm tra được, và chỉ thêm cái khác nếu nó cải thiện kết quả của chính bạn.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Giải Thích Theo Khung Lý Thuyết Hiện Đại
 
-- **SMC / ICT:** Cách phân loại cụ thể và quy ước đặt tên này (PD Arrays) được tạo ra bởi Inner Circle Trader (ICT). Nó nhằm mục đích tổ chức các khái niệm hành động giá cổ điển thành một hệ thống phân cấp thuật toán nghiêm ngặt.
+- **SMC / ICT:** Cách phân loại và tên "PD Arrays" đến từ Inner Circle Trader. Nó sắp xếp các khái niệm price action cổ điển thành một danh sách xếp hạng; tuyên bố rằng một thuật toán chuyển giá giữa các array là tuyên bố của framework.
 - **Phân Tích Kỹ Thuật (TA) Cổ Điển:** TA cổ điển sử dụng "Hỗ trợ và Kháng cự". Ma trận PD Array đơn giản là một phiên bản Hỗ trợ và Kháng cự rất cụ thể, được tiêu chuẩn hóa, giúp loại bỏ các đường chéo chủ quan nghiêng về các vùng khách quan, dựa trên dấu chân.
 - **Cung và Cầu (Supply and Demand):** Các nhà giao dịch S&D tìm kiếm các vùng "Rally-Base-Drop". Trong ma trận PD Array, đây chính xác là thế nào là một Bearish Order Block.
 
@@ -119,11 +119,11 @@ Bạn đã giao dịch đúng array (một Order Block) nhưng trong môi trư�
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "PD Array là một cấu trúc giá tổ chức cụ thể (OB, FVG, Old High/Low).",
+    "PD Array là tên ICT gọi một cấu trúc trong danh sách quét (OB, FVG, breaker, đỉnh/đáy cũ).",
   "Hệ thống phân cấp quy định cách giá di chuyển: từ thanh khoản nội bộ (FVGs/OBs) sang thanh khoản bên ngoài (Old Highs/Lows).",
   "Chỉ giao dịch Premium Arrays khi bạn muốn bán khống (short).",
   "Chỉ giao dịch Discount Arrays khi bạn muốn mua (long).",
-  "Nếu nhiều arrays xếp chồng lên nhau trong cùng một vùng (ví dụ: một OB bên trong một FVG bên trong vùng Discount), xác suất của thiết lập tăng lên đáng kể."
+    "Nếu nhiều array xếp chồng trong cùng một vùng (ví dụ OB trong FVG trong Discount), thiết lập có nhiều lý do độc lập hơn; KB không có con số cải thiện đo lường."
 ]} />
 
 ---

@@ -1,28 +1,34 @@
 export const frontmatter = {
   title: 'Liquidity Sweep (Stop Hunt)',
-  description: 'How to spot when smart money is trapping breakout traders and triggering stop losses to fuel their true directional bias.'
+  description: 'What a liquidity sweep is, how the KB tells it from a close-based break of structure, and which parts of the "stop hunt" explanation are framework claims.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
 Every trader has experienced this nightmare: You identify a strong support level. You buy the bounce. You place your stop loss exactly where every textbook tells you to—just below the support line. Price drops, hits your stop loss by two pips, and then immediately rockets to your profit target without you. You didn't get unlucky; you were the victim of a calculated Liquidity Sweep.
 
 {/* 2. Definition */}
-A **Liquidity Sweep** (often called a Stop Hunt) occurs when price aggressively pokes through a major pool of resting liquidity (an old high or low), triggers the orders resting there, and then rapidly reverses back into the range. It is the physical manifestation of institutions harvesting liquidity to execute massive orders.
+A **Liquidity Sweep** (often called a Stop Hunt) occurs when price pokes through a pool of resting orders (an old high or low), triggers the orders there, and then closes back inside the range. The KB definition is purely observable: **a wick beyond the level and a close back inside it**. Whether anyone intended it is a separate, unproven claim.
+
+<FrameworkClaim
+  observable="A wick through an old high or low that closes back inside the range is observable and testable. Stops resting beyond obvious levels are a known feature of markets."
+  claim="That a bank or other large participant deliberately drives price through the level to fill its own orders. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
 
 {/* 3. Deep Explanation */}
 ## The Mechanics of a Sweep
 
 As established in [Buy-Side & Sell-Side Liquidity](/smc/buyside-sellside-liquidity), pools of orders rest above old highs and below old lows. 
 
-When a central bank wants to initiate a massive long position, they must find willing sellers. They do this by driving price *below* a major support level. 
+ICT's account of why it happens: a large buyer needs willing sellers, so price is driven *below* a major support level. This is the model's explanation (a framework claim). The sequence it describes:
 1. **Triggering Stops:** Long traders hiding their stops below support are triggered (sell orders).
 2. **Inducing Breakouts:** Breakout traders see the support breaking and initiate new short positions (sell orders).
-3. **The Trap:** The bank now has an immense pool of sell orders to absorb. They buy heavily against these sellers. Once the bank's long orders are filled, they stop suppressing the price. The selling pressure vanishes, and price violently snaps back above the support level.
+3. **The Trap:** The buyer now has a large pool of sell orders to trade against. Once its buying is done, the pressure stops and price snaps back above the support level. (Framework claim: no public data on spot gold shows who bought or sold.)
 
 The defining characteristic of a sweep is the **failure to close** beyond the level. The price will *wick* through the liquidity pool, but the body of the candle will close back inside the range.
 
@@ -62,9 +68,9 @@ Trading a sweep requires patience and discipline, as you are trading against the
 5. Price immediately collapses, dropping 80 pips to sweep the Asian Low at 140.00.
 
 **Walkthrough:**
-This is the classic "Judas Swing" (false breakout). London volume was used to sweep Asian liquidity to fuel the true move of the day. Waiting for the candle close is what separated the trapped retail trader from the profitable institutional trader.
+This is the classic "Judas Swing" pattern (a false breakout early in the London session; see [Judas Swing](/ict/judas-swing)). ICT's reading is that London volume was used to sweep Asian liquidity. What is observable: the break failed to close, and waiting for the close kept you out of the losing breakout trade.
 
-### Example 2: The Double Bottom Trap (Grounded)
+### Example 2: The Double Bottom Trap (Idealized)
 
 **Scenario:** TSLA forms a Double Bottom at $200. It bounces twice, confirming it as "strong support" for retail traders.
 1. A week later, TSLA approaches $200 again.
@@ -78,7 +84,7 @@ Why did it fail? Because the trader front-ran the close. A sweep is *only* a swe
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Premature Entry Trap">
-  Do not try to guess exactly how far a sweep will go. Institutional algorithms can push price 5 pips past a level, or 50 pips past a level, depending on how deep they need to dig to fill their orders. If you place a blind limit order just beyond an old high, you will often get run over. Always wait for the candle to close back inside the range, or wait for lower timeframe structural confirmation.
+  Do not try to guess how far a sweep will go. Wicks past a level can be small or large; on XAU/USD the distance varies with volatility, so size the buffer from ATR (Average True Range) rather than a fixed number. If you place a blind limit order just beyond an old high, you will often get run over. Wait for the candle to close back inside the range, or for lower-timeframe confirmation.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -102,7 +108,7 @@ A: Not necessarily. A sweep of a minor internal high might just be a pullback in
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "A Liquidity Sweep is an intentional move by smart money to trigger stop losses and trap breakout traders.",
+  "A liquidity sweep is a wick beyond a level with a close back inside it. ICT/SMC says it is an intentional move to trigger stops; that is a framework claim.",
   "Sweeps are characterized by price wicking through a major liquidity pool, but closing back inside the range.",
   "A close beyond the level signals continuation (BOS). A close back inside the level signals reversal (Sweep).",
   "Never front-run a sweep. Always wait for the candle to close or wait for LTF structural confirmation.",

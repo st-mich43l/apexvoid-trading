@@ -1,6 +1,6 @@
 export const frontmatter = {
   title: 'Chỉ Trích & Hạn Chế',
-  description: 'Hiểu nơi Lý Thuyết Dow còn thiếu sót trong kỷ nguyên giao dịch thuật toán hiện đại.'
+  description: 'Lý Thuyết Dow yếu ở đâu: nó trễ, không báo được đỉnh hay đáy, quy tắc xác nhận bằng ngành vận tải đã lỗi thời, và ít giúp được trong biên độ.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -31,7 +31,7 @@ Lý Thuyết Dow đòi hỏi một xu hướng phải được chứng minh dứ
 
 Lý Thuyết Dow cấm rõ ràng việc cố bắt đỉnh hay đáy. Nó giả định xu hướng còn hiệu lực cho tới khi được chứng minh ngược lại. Do đó, một nhà lý thuyết Dow nghiêm ngặt sẽ luôn mua muộn và bán muộn.
 
-Trong giao dịch hiện đại, nơi các thuật toán săn thanh khoản tại các đỉnh và đáy chính xác, các trader bán lẻ mua muộn vào một xu hướng thường chính là thanh khoản mà tổ chức dùng để thoát các vị thế của họ.
+Trong thị trường hiện đại, trader mua muộn vào một xu hướng thường trở thành thanh khoản thoát lệnh cho người mua trước. SMC bổ sung rằng thuật toán săn thanh khoản ở đúng đỉnh và đáy; đó là tuyên bố của framework, nhưng việc vào muộn cho tỷ lệ lợi nhuận/rủi ro kém là một nhận xét chung.
 
 ## 3. Sự Không Còn Liên Quan Của Vận Tải
 
@@ -45,7 +45,7 @@ Do đó, đòi hỏi chỉ số Vận Tải xác nhận chỉ số Công Nghiệ
 
 Lý Thuyết Dow tỏa sáng trong các thị trường có xu hướng nhưng cung cấp rất ít hướng dẫn trong các giai đoạn tích lũy kéo dài. Khi thị trường đi ngang lộn xộn, in các đỉnh bằng nhau và đáy bằng nhau, Lý Thuyết Dow đơn giản nói "chờ".
 
-Dù chờ đợi thì an toàn, các framework hiện đại (như Wyckoff và SMC) cung cấp các bản thiết kế chi tiết về cách giao dịch bên trong các range và cách xác định sự tích lũy của tổ chức *trước khi* cú phá vỡ xảy ra.
+Dù chờ đợi thì an toàn, các framework sau (Wyckoff và SMC) đưa ra các mẫu chi tiết hơn để giao dịch trong biên độ và dự đoán breakout. Mẫu của họ có tốt hơn hay không thì KB chưa kiểm chứng.
 
 <KeyTakeaways items={[
   "Lý Thuyết Dow là một framework trễ; nó xác nhận xu hướng muộn một cách có chủ đích.",

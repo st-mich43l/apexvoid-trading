@@ -1,6 +1,6 @@
 export const frontmatter = {
   title: 'Reading Without Indicators',
-  description: 'The philosophy and practice of naked chart trading. How to merge structure, levels, and momentum to frame context without lagging algorithms.'
+  description: 'The practice of reading a chart without indicators: combining structure, levels and momentum to frame context, and where indicators still fit.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -30,12 +30,12 @@ When you rely on indicators, you are looking in the rearview mirror to drive for
 Pure Price Action focuses on what the market is doing *right now*. It relies on three foundational pillars:
 1. **Market Structure ([BOS](/price-action/bos) & [CHoCH](/price-action/choch)):** Who is in control? Are we breaking highs or breaking lows?
 2. **Key Levels ([PDH/PDL](/key-levels/pdh-pdl-pwh-pwl) & [Round Numbers](/key-levels/round-numbers)):** Where are the massive pools of liquidity resting?
-3. **Momentum ([Displacement](/price-action/displacement-imbalance)):** Is the institutional volume entering the market aggressively or weakly?
+3. **Momentum ([Displacement](/price-action/displacement-imbalance)):** Is price moving with large, fast candles (the KB's ATR-based displacement test) or weakly?
 
 When you combine these three elements, you generate a real-time narrative. You don't need a stochastic oscillator to tell you price is reversing if you watch price sweep a major Daily High, form a massive bearish displacement candle, and break internal structure to the downside. The footprint is right there on the candles.
 
 ### The Role of Moving Averages
-While strict price action purists use zero indicators, many institutional traders make an exception for a single, long-term Moving Average (like the 200 EMA). However, it is not used for crossovers or signals. It is used purely as a dynamic visual aid for the Higher Timeframe macro trend. If price is above the 200 EMA, your bias is long. If it's below, your bias is short. 
+Strict price-action traders use no indicators, and some make an exception for one long-term moving average such as the 200 EMA. It is then used as a visual aid for the higher-timeframe trend, not for crossovers or signals. A common rule is: price above the 200 EMA means a long bias, below means a short bias. Treat that as a simple filter, not a law: on M5 a 200 EMA spans only about 17 hours, and in a range price crosses it constantly.
 
 {/* 4. Visuals */}
 ## The Naked Chart Read
@@ -66,7 +66,7 @@ To transition away from indicator reliance, practice this top-down workflow ever
 {/* 6. Worked Examples */}
 ## Worked Examples
 
-### Example 1: The RSI Divergence Trap (Grounded)
+### Example 1: The RSI Divergence Trap (Idealized)
 
 **Scenario:** Bitcoin is in a parabolic bull run, pushing from $60k to $65k.
 1. A retail trader looks at their 1-Hour RSI. It is reading 85 (extremely "overbought"). 
@@ -97,15 +97,15 @@ You caught the exact top of the daily move. No indicator would have gotten you i
 {/* 8. Modern Restatements / Cross-links */}
 ## Modern Framework Translations
 
-- **SMC/ICT:** The entire Smart Money Concepts framework is built on naked chart reading. It relies exclusively on time, price, structure, and liquidity mapping without algorithmic indicators.
+- **SMC/ICT:** The SMC framework is built on reading the chart without indicators, using time, price, structure and liquidity mapping. Its explanations of why price moves are framework claims; the chart-reading steps themselves are testable.
 - **Price Action (Al Brooks):** The godfather of modern price action, Al Brooks, teaches trading purely based on candle-by-candle analysis, viewing every single bar as either a trend bar or a trading range bar.
-- **Volume Spread Analysis:** While VSA incorporates a volume histogram (which is raw data, not a lagging math formula), it fundamentally relies on reading the relationship between the candle spread (range) and the volume to deduce institutional intent.
+- **Volume Spread Analysis:** VSA uses a volume histogram (raw data, not a derived formula) and reads the relationship between candle spread (range) and volume. On spot gold that volume is tick volume, a proxy, so the reading is weaker than on exchange-traded markets.
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
 
 **Q: Are all indicators useless?**
-A: No. Indicators are very useful for algorithmic, automated trading systems that need mathematical inputs. They are also useful for filtering massive screeners (e.g., "show me all stocks above the 200 MA"). But for discretionary, intraday trade execution, they are inferior to raw price reading.
+A: No. Indicators are useful for automated systems that need numeric inputs and for screening large lists (for example "show me all stocks above the 200-day average"). For discretionary intraday execution many traders prefer reading price directly, but the KB has no measured comparison showing one is better; use whichever you can apply consistently.
 
 **Q: Is Volume considered an indicator?**
 A: No. True exchange volume (like in stocks or futures) is raw market data, just like price and time. It is highly valuable. However, Forex "tick volume" is often considered an unreliable proxy.
@@ -117,7 +117,7 @@ A: Yes. A Fibonacci tool is not a lagging mathematical derivative; it is simply 
 <KeyTakeaways items={[
   "Indicators are lagging mathematical derivatives of price. They tell you what happened, not what is happening.",
   "Naked chart trading relies on three real-time data points: Structure, Key Levels, and Momentum.",
-  "By deleting your indicators, you force yourself to focus on the actual footprints of institutional money.",
+    "Deleting indicators forces you to focus on structure, levels and displacement, the things the KB defines operationally.",
   "Relying on indicators for 'Overbought/Oversold' conditions in a trending market is a recipe for disaster.",
   "A clean chart allows you to execute trades hours before lagging indicators give a crossover signal."
 ]} />

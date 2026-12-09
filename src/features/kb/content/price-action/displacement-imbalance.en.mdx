@@ -1,25 +1,31 @@
 export const frontmatter = {
   title: 'Displacement & Imbalance',
-  description: 'How to spot the undeniable footprint of institutional volume and the resulting inefficiencies (Fair Value Gaps) they leave behind.'
+  description: 'What displacement is (KB convention: at least 1.5 × ATR(14), closing near its extreme, breaking a swing), the Fair Value Gap it often leaves, and which "institutional footprint" claims are framework claims.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { DisplacementSpotter } from '../../components/DisplacementSpotter';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Retail traders move the market in inches; institutions move it in miles. If you want to trade alongside the "Smart Money," you must learn to recognize the exact moment they enter the market with massive volume. That footprint is called Displacement.
+Most price movement is slow and overlapping. Occasionally a candle or short run of candles moves far and fast. ICT calls that Displacement and reads it as large participants entering. The move is observable; who caused it is a claim.
 
 {/* 2. Definition */}
-**Displacement** is a sudden, aggressive move in price characterized by large, wide-range candles that close near their extremes. This violent movement often leaves behind an **Imbalance (Fair Value Gap)**, which acts as a magnetic target for future price action.
+**Displacement** is a sudden, aggressive move in price: a large-range candle (or run of candles) that closes near its extreme and breaks a swing. The KB measures it against recent volatility (at least 1.5 × ATR(14); see the [glossary](/together/glossary)). It often leaves behind an **Imbalance (Fair Value Gap)**, which price often revisits.
+
+<FrameworkClaim
+  observable="A large candle that breaks a swing, and a three-candle gap, are observable. Price often returns to the gap."
+  claim="That the move is the footprint of institutions and that algorithms deliberately drag price back to repair the gap. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
 
 {/* 3. Deep Explanation */}
-## The Mechanics of Institutional Volume
+## What Displacement Looks Like (and the SMC Explanation)
 
-When a massive financial institution needs to buy 100,000 contracts of an asset, they cannot simply click "Market Buy." There is not enough liquidity at the current price to fill that order, so their buy order will eat through the entire order book, rocketing the price upward. 
+Basic microstructure: a very large order that exceeds the liquidity available at the current price pushes price through the order book as it fills. ICT/SMC reads sudden large candles as exactly that. This is a plausible but unproven reading; fast moves also come from news, thin liquidity or stop cascades.
 
-When you see a massive, full-bodied green candle (or a series of them) suddenly appear on a chart, you are witnessing this exact phenomenon. This is **Displacement**. It is the undeniable footprint that smart money has stepped into the market.
+When a large, full-bodied candle (or a series of them) appears, the KB calls it **Displacement** if it meets the convention in the definition above. ICT/SMC says it is the footprint of large participants; that is a framework claim, and the KB uses the move itself, not the story, as the signal.
 
 ### What is an Imbalance (FVG)?
 
@@ -31,14 +37,14 @@ This gap is an **Imbalance**, most commonly known today as a **Fair Value Gap (F
 
 ### Why Price Returns to the FVG
 
-The algorithmic pricing models used by central banks and major institutions are designed to maintain market efficiency. When a massive FVG is left behind, it represents an inefficiency. 
+The standard SMC explanation is that price delivery algorithms keep markets efficient and "repair" gaps. That is ICT's framework claim and it is not demonstrated by public data. What is observable is that price often revisits the gap.
 
-Therefore, algorithms will actively drag price back to that gap to "repair" the inefficiency, allowing traders who missed the initial move to transact at those skipped prices. Once the gap is repaired (mitigated), the original institutional trend resumes.
+Whatever the cause, a revisit gives traders who missed the first move a second chance to enter at the edge of the gap. Once price trades back through the gap and closes beyond its far edge, the FVG is invalid (see the glossary).
 
 {/* 4. Visuals */}
 ## Interactive: Spotting the Footprint
 
-Use the widget below to practice identifying choppy, retail-driven price action versus true institutional displacement.
+Use the widget below to practice telling choppy overlapping price action from displacement.
 
 <DisplacementSpotter />
 
@@ -49,7 +55,7 @@ Notice how the displacement candle completely dwarfs the surrounding price actio
 
 To find highly actionable trade entries, follow this process:
 
-1. **Find the Displacement:** Look for a massive, full-bodied candle that breaks a structural level (a BOS or CHoCH). If the candle is small or has huge wicks, it is not displacement.
+1. **Find the Displacement:** Look for a large candle (or a run of two or three same-direction candles) that meets the KB convention (range of at least 1.5 × ATR(14), closing in the outer quarter of its range) and that breaks a swing with a close. If the candle is small or has long wicks against its direction, it is not displacement. The 1.5 × ATR figure is a working threshold, not a researched constant.
 2. **Isolate the 3-Candle Formation:** Look at the massive candle (Candle 2). Now, look at the candle immediately before it (Candle 1) and immediately after it (Candle 3).
 3. **Draw the Gap:** 
    - *Bullish FVG:* Draw a box from the High of Candle 1 to the Low of Candle 3. 
@@ -71,9 +77,9 @@ To find highly actionable trade entries, follow this process:
 5. The moment it taps the FVG, it aggressively rejects and rockets to 4150.
 
 **Walkthrough:**
-This is the holy grail of Smart Money Concepts. The initial massive candle was the institutions showing their hand (bullish). The slow drift down was the algorithms repairing the inefficiency. The tap of the FVG was the opportunity for smart money to add to their position before sending price higher.
+This is a textbook displacement and FVG sequence (illustrative). The initial large candle broke structure. Price drifted back into the FVG, reacted, and continued. ICT would read the drift as algorithms repairing the gap; the observable part is the return and the reaction.
 
-### Example 2: The Ignored FVG (Grounded)
+### Example 2: The Ignored FVG (Idealized)
 
 <AnnotatedChart 
   title="When Imbalances Fail"
@@ -88,7 +94,7 @@ In this scenario, we see a massive red displacement candle leaving a bearish FVG
 
 Price pulls back into the bearish FVG, but instead of rejecting, it slices straight through it, closing above it. 
 
-Why did it fail? Because the initial red displacement was a trap. It was designed to look like a sell-off to induce retail shorts, building liquidity above. The true intent of the market was bullish. This is why you must never trade an FVG in isolation; it must be backed by HTF context.
+Why did it fail? Because the initial red displacement was followed by a close back above the gap's far edge; the FVG was invalid, and the move was a sweep rather than a trend. The lesson holds regardless of cause: do not trade an FVG in isolation; back it with HTF context.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Naked FVG Trap">
@@ -99,7 +105,7 @@ Why did it fail? Because the initial red displacement was a trap. It was designe
 ## Modern Framework Translations
 
 - **ICT:** "Displacement" and "Fair Value Gap (FVG)" are terms coined and popularized directly by the Inner Circle Trader. They form the absolute core of his methodology.
-- **Volume Spread Analysis (VSA):** VSA traders refer to displacement as an "Ultra-Wide Spread" candle accompanied by high volume, indicating the "Smart Money" has stepped in.
+- **Volume Spread Analysis (VSA):** VSA traders call it an "ultra-wide spread" candle with high volume. On gold the volume is tick volume, a proxy, so the volume part of the VSA reading is weaker than on exchange-traded markets.
 - **Classic TA:** Classic traders often refer to this simply as "Momentum" or an "Impulse Leg," and refer to the FVG as a "Gap" (though traditional gaps refer to weekend closes, the concept of a price vacuum is identical).
 
 {/* 9. FAQ */}
@@ -116,13 +122,13 @@ A: If a candle body closes completely outside the FVG, the setup is invalidated.
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Displacement is a sudden, massive move in price indicating institutional involvement.",
+    "Displacement is a large, fast move (KB: at least 1.5 × ATR(14), closing near its extreme, breaking a swing). ICT reads it as institutional involvement, a framework claim.",
   "An Imbalance (FVG) is a gap left behind by displacement where price was delivered inefficiently.",
-  "Algorithms will naturally draw price back to the FVG to repair the inefficiency.",
+    "Price often returns to the FVG; ICT says algorithms repair the inefficiency (framework claim).",
   "You identify an FVG by looking at the space between the wicks of the candles immediately preceding and following a displacement candle.",
-  "Never trade an FVG in isolation. It must align with HTF structure and context."
+    "Do not trade an FVG in isolation. Align it with HTF structure and context."
 ]} />
 
 ---
 *References:*
-Concepts of market efficiency and order flow imbalances. Terminology heavily popularized by Inner Circle Trader (ICT) and the Smart Money Concepts community.
+Market-efficiency and order-flow-imbalance ideas, popularized by ICT and the SMC community. The 'algorithmic repair' explanation is a framework claim; ATR-based displacement is a KB working threshold.

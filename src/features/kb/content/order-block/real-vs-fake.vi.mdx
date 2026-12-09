@@ -1,40 +1,46 @@
 export const frontmatter = {
   title: 'OB Thực vs OB Giả',
-  description: 'Cách lọc ra các Order Block xác suất thấp và tránh "Cạm bẫy dụ dỗ" (Inducement Trap) khét tiếng do các thuật toán tổ chức giăng ra.'
+  description: 'Cách lọc các Order Block chất lượng thấp và tránh cái bẫy "inducement" (dụ dỗ): một vùng nhỏ mà giá được kỳ vọng sẽ quét qua trên đường tới vùng lớn hơn.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Nếu bạn dành mười phút nhìn vào biểu đồ 15 Phút, bạn sẽ tìm thấy năm mươi cây nến giảm khác nhau xuất hiện trước các nhịp tăng. Nếu bạn dán nhãn cho mỗi cây nến đó là một "Order Block" và cố gắng giao dịch với tất cả chúng, bạn sẽ dần dần làm cạn kiệt tài khoản của mình. Kỹ năng xác định của một nhà giao dịch tổ chức là khả năng lọc bỏ tiếng ồn và xác định ra Order Block xác suất cao, thực sự duy nhất.
+Nếu bạn dành mười phút nhìn vào biểu đồ M15, bạn sẽ thấy hàng chục cây nến giảm đứng trước các nhịp tăng. Nếu gắn nhãn "Order Block" cho tất cả và giao dịch hết, bạn sẽ vào rất nhiều lệnh chất lượng thấp. Kỹ năng ở đây là lọc: tìm vùng đạt quy tắc của KB và nằm đúng nơi cấu trúc lớn hơn chỉ ra.
 
 {/* 2. Definition */}
-Một **Order Block Thực (Real Order Block)** là điểm gốc của sự bảo trợ từ tổ chức. Nó tồn tại ở một thái cực vĩ mô, có sự dịch chuyển (displacement) lớn, và có cấu trúc rõ ràng, chưa bị phá vỡ phía sau nó.
-Một **Order Block Giả (Sự Dụ Dỗ - Inducement)** là một cái bẫy cấu trúc. Nó là một vùng nhỏ được hình thành giữa xu hướng, được thiết kế để trông giống như hỗ trợ/kháng cự, đánh lừa các nhà giao dịch bán lẻ vào lệnh sớm để Stop Loss của họ có thể được sử dụng làm thanh khoản cho chuyển động thực sự.
+Một **Order Block Thực (Real Order Block)** (cách gọi trong KB: OB *chính*) là vùng ở điểm gốc của nhịp đẩy lớn hơn: có displacement, có BOS dựa trên giá đóng cửa, cấu trúc phía sau còn nguyên và chưa bị mitigate.
+Một **Order Block Giả (Inducement - dụ dỗ)** là một vùng nhỏ hình thành giữa nhịp đi, trông như hỗ trợ/kháng cự. ICT dạy rằng đó là nơi dụ các lệnh vào sớm để lấy stop của họ làm thanh khoản cho nhịp lớn hơn. Điều quan sát được: giá thường đi xuyên qua các vùng nhỏ như vậy trước khi tới vùng chính.
 
 {/* 3. Deep Explanation */}
 ## Cạm Bẫy Dụ Dỗ (Inducement Trap)
 
-Các thuật toán tổ chức đòi hỏi thanh khoản để thực thi các lệnh khổng lồ. Chúng tạo ra thanh khoản này thông qua **Sự Dụ Dỗ (Inducement)**.
+ICT dạy rằng người chơi lớn cần thanh khoản để thực thi lệnh lớn, và họ lấy thanh khoản đó qua **inducement** (xem mục inducement trong bảng thuật ngữ). Đây là tuyên bố của framework; điều quan sát được là các vùng nhỏ thường bị quét trước khi giá tới vùng lớn hơn.
 
 Hãy tưởng tượng một kịch bản nơi giá rời khỏi một Bullish Order Block Daily khổng lồ ở $100. Giá tăng lên $110, tích lũy nhẹ (tạo ra một order block 1 Giờ nhỏ ở $105), và sau đó đẩy lên $115.
 
 Xu hướng rõ ràng là tăng, và các nhà giao dịch bán lẻ muốn mua ở nhịp kéo ngược (pullback). Họ sẽ mua ở đâu?
 Họ sẽ nhìn vào điểm dừng chân 1 Giờ rõ ràng ở mức $105 và đánh dấu nó là một Order Block. Họ đặt lệnh mua ở $105 và Stop Loss của họ ở $104.
 
-Đây là cái bẫy. Thuật toán *muốn* những người bán lẻ mua ở $105.
+Đây là cái bẫy theo mô tả của ICT: vùng nhỏ được kỳ vọng sẽ thu hút người mua.
 Khi giá kéo ngược lại, nó chạm $105, nảy lên một chút để mang lại hy vọng cho các nhà giao dịch bán lẻ (thu hút thêm nhiều người mua vào), và sau đó đập mạnh xuống $100.
 
-Chuyện gì vừa xảy ra? Thuật toán đã quét qua các Stop Loss ở mức $104, sử dụng lượng lệnh bán khổng lồ đó để khớp lệnh mua của chính họ một cách hoàn hảo tại Order Block Daily *thực sự* đang chờ ở $100. Khi đã được giảm thiểu (mitigated), giá tăng vọt lên $120.
+Chuyện gì vừa xảy ra, theo cách đọc của ICT: các stop loss ở $104 bị quét và lực bán chúng tạo ra là đối ứng cho lệnh mua tại Order Block Daily *chính* ở $100. Khi giá quay lại đó, nó tăng lên $120. (Giá minh họa, không phải dữ liệu thị trường.)
 Block nhỏ ở mức $105 là một **Order Block Giả**. Nó chỉ đơn thuần là Sự Dụ Dỗ (Inducement).
+
+<FrameworkClaim
+  observable="Các vùng nhỏ hình thành giữa nhịp đi thường bị đi xuyên qua, và một vùng lớn chưa kiểm tra phía dưới hoặc phía trên thường được ghé sau đó. Cả hai đều kiểm tra được trên mẫu của bạn."
+  claim="Một thuật toán hay tổ chức cố tình tạo các vùng nhỏ để dụ lệnh bán lẻ vào và thu hoạch stop của họ. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
 
 ### Cách Xác Định Thái Cực Thực Sự
 
 Quy tắc vàng để tránh Sự Dụ Dỗ là tự hỏi bản thân: **"Liệu có một bể thanh khoản lớn hơn, chưa bị giảm thiểu nào đang nằm ngay bên dưới mức này không?"**
 
-Nếu bạn đang nhìn vào một Bullish OB 15 Phút, và bạn nhận thấy một Bullish OB 4 Giờ khổng lồ, chưa được kiểm tra nằm ngay bên dưới nó 20 pip, OB 15 Phút đó rất đáng ngờ. Rất có khả năng thị trường sẽ sử dụng block 15 Phút làm Sự Dụ Dỗ để lấy nhiên liệu cho cú lặn sâu vào block 4 Giờ.
+Nếu bạn đang nhìn một Bullish OB M15 và một Bullish OB H4 lớn, chưa được kiểm tra nằm cách nó một khoảng ngắn bên dưới, thì block M15 đáng ngờ: vùng H4 là mức quan trọng hơn và giá có thể lao xuống đó trước. Đây là heuristic, không phải quy tắc luôn đúng.
 
 Bạn phải luôn ưu tiên **Extreme OB (OB Cực đoan)**—block nằm ở điểm gốc tuyệt đối của nhịp đẩy vĩ mô.
 
@@ -64,7 +70,7 @@ Trước khi đặt lệnh giới hạn trên một Order Block, hãy chạy qua
 {/* 6. Worked Examples */}
 ## Các Ví Dụ Thực Tế
 
-### Ví Dụ 1: Cú Quét Dụ Dỗ (Thực tế)
+### Ví Dụ 1: Cú Quét Dụ Dỗ (Lý tưởng hóa)
 
 **Kịch Bản:** GBP/USD tăng từ 1.2500 lên 1.2600.
 1. Điểm gốc của động thái này là một OB 4 Giờ khổng lồ ở 1.2500.
@@ -75,7 +81,7 @@ Trước khi đặt lệnh giới hạn trên một Order Block, hãy chạy qua
 6. Ngay khoảnh khắc giá chạm vào OB 4 Giờ ở 1.2500, nó đảo chiều dữ dội và tăng vọt lên 1.2700.
 
 **Phân Tích:**
-Block ở mức 1.2550 là cạm bẫy Dụ Dỗ. Nó tồn tại chỉ để lừa những người mua sớm, thiết lập thanh khoản, và cung cấp nhiên liệu cần thiết cho các thuật toán đẩy giá xuống điểm gốc thực sự ở 1.2500. Nhà giao dịch đã thất bại trong phần "Kiểm Tra Dụ Dỗ" khi phớt lờ OB 4 Giờ khổng lồ, chưa bị giảm thiểu đang nằm chờ bên dưới.
+Block ở mức 1.2550 hoạt động như vùng dụ dỗ. Theo cách đọc của ICT, nó tồn tại để thu hút người mua sớm và cung cấp thanh khoản cho nhịp giảm về điểm gốc chính ở 1.2500. Nhà giao dịch đã thất bại ở "kiểm tra inducement" vì bỏ qua OB H4 chưa mitigate nằm bên dưới.
 
 ### Ví Dụ 2: Thái Cực Thực Sự (Lý tưởng)
 
@@ -88,7 +94,7 @@ Block ở mức 1.2550 là cạm bẫy Dụ Dỗ. Nó tồn tại chỉ để l�
 6. Cuối cùng, giá chạm 1.3500. Bạn vào lệnh bán khống. Giá ngay lập tức sụp đổ 200 pip.
 
 **Phân Tích:**
-Bằng cách kiên nhẫn chờ đợi Extreme OB và phớt lờ các cấu trúc nội bộ nhỏ nhặt, bạn đã tránh được các cạm bẫy và đồng bộ hóa bản thân một cách hoàn hảo với các thuật toán tổ chức.
+Bằng cách chờ OB chính (extreme) và bỏ qua các vùng nội bộ nhỏ, bạn tránh được các cái bẫy và đi cùng xu hướng Daily.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Cạm Bẫy 'Nó Phải Giữ'">
@@ -117,11 +123,11 @@ Bằng cách kiên nhẫn chờ đợi Extreme OB và phớt lờ các cấu tr�
 <KeyTakeaways items={[
   "Không phải mọi cây nến đối lập trước một nhịp tăng đều là Order Block hợp lệ. Hầu hết là nhiễu.",
   "Order Block Giả (Sự Dụ Dỗ) là các vùng nhỏ được tạo ra giữa xu hướng để lừa phe bán lẻ vào lệnh sớm.",
-  "Các tổ chức quét các block Dụ Dỗ để chiếm lấy thanh khoản từ Stop Loss nhằm cung cấp năng lượng cho điểm vào lệnh thực sự của họ.",
+  "ICT dạy rằng các block dụ dỗ bị quét để lấy thanh khoản stop loss; điều quan sát được là các vùng nhỏ thường bị đi xuyên qua trước khi giá tới vùng lớn hơn.",
   "Luôn ưu tiên Extreme OB—block chưa bị giảm thiểu tại điểm gốc tuyệt đối của nhịp đẩy vĩ mô.",
-  "Nếu một OB nhỏ nằm trực tiếp trên/dưới một HTF OB khổng lồ, chưa được kiểm tra, nó gần như chắc chắn là một cái bẫy."
+  "Nếu một OB nhỏ nằm ngay trên/dưới một HTF OB lớn chưa được kiểm tra, hãy coi nó là bẫy có khả năng cao và chờ vùng HTF.",
 ]} />
 
 ---
 *Tham khảo:*
-Các khái niệm về thiết lập thanh khoản và dòng lệnh nâng cao được phổ biến rộng rãi bởi cộng đồng Smart Money Concepts.
+Các khái niệm về inducement và thanh khoản được phổ biến bởi ICT và cộng đồng Smart Money Concepts; các tuyên bố về ý định của tổ chức là tuyên bố của framework, không phải sự thật có tài liệu.

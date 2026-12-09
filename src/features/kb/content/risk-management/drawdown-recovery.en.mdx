@@ -93,7 +93,7 @@ A: This is the Martingale fallacy, and it is how accounts go from -50% to -100%.
 A: By accepting the math before the trade is placed. If you truly accept that you have a 40% win rate, you must mathematically accept that a 5-trade losing streak is a statistical certainty. If you sized your position so that a 5-trade losing streak only costs you 5%, there is no emotional pain.
 
 **Q: What is a "Max Drawdown" (MDD) in backtesting?**
-A: It is the largest peak-to-trough drop your strategy ever experienced in history. If your backtest shows a historical MDD of 20%, you should assume it will hit 30% in live trading (due to slippage and psychology). If you cannot stomach a 30% drop, the strategy is unplayable for you.
+A: It is the largest peak-to-trough drop your strategy ever experienced in history. A backtest's MDD is an optimistic estimate of the future worst case: a longer live history gives more room for a deeper drawdown, and slippage and spreads add to it. Some practitioners plan for a drawdown 1.5 to 2 times the backtest figure. That is a rule of thumb, not a derived number. Decide in advance what drawdown you can tolerate, and size so that a plausible worse case stays inside it.
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[

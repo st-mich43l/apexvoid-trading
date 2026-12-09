@@ -1,40 +1,46 @@
 export const frontmatter = {
   title: 'Real vs Fake OBs',
-  description: 'How to filter out low-probability Order Blocks and avoid the notorious "Inducement Trap" set by institutional algorithms.'
+  description: 'How to filter out low-probability Order Blocks and avoid the "inducement" trap: a minor zone that price is expected to sweep on its way to a larger one.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-If you spend ten minutes looking at a 15-Minute chart, you will find fifty different down-candles preceding up-moves. If you label every single one of them as an "Order Block" and try to trade them all, you will slowly bleed your account to death. The defining skill of an institutional trader is the ability to filter out the noise and identify the one true, high-probability Order Block.
+If you spend ten minutes looking at an M15 chart, you will find dozens of down-candles that preceded up-moves. If you label every one as an "Order Block" and trade them all, you will take many low-quality trades. The skill is filtering: finding the zone that meets the KB rules and sits where the larger structure says it should.
 
 {/* 2. Definition */}
-A **Real Order Block** is the origin point of institutional sponsorship. It exists at a macro extreme, features massive displacement, and has clear, unbroken structure behind it.
-A **Fake Order Block (Inducement)** is a structural trap. It is a minor zone formed mid-trend designed to look like support/resistance, tricking retail traders into entering early so their stop losses can be used as liquidity for the true move.
+A **Real Order Block** (KB wording: a *primary* OB) is the zone at the origin of the larger impulsive leg: it has displacement, a close-based BOS, and unbroken structure behind it, and it has not been mitigated.
+A **Fake Order Block (inducement)** is a minor zone formed mid-move that looks like support/resistance. ICT teaches it is where early entries are lured so their stops can be used as liquidity for the larger move. The observable part: price often trades through such minor zones before reaching the primary one.
 
 {/* 3. Deep Explanation */}
 ## The Inducement Trap
 
-Institutional algorithms require liquidity to execute massive orders. They generate this liquidity through **Inducement**.
+ICT teaches that large participants need liquidity to execute large orders, and that they obtain it through **inducement** (see the glossary entry for inducement). This is a framework claim; what you can observe is that minor zones are often swept before price reaches a larger one.
 
 Imagine a scenario where price leaves a massive Daily Bullish Order Block at $100. Price rallies to $110, consolidates slightly (creating a minor 1-Hour order block at $105), and then pushes to $115.
 
 The trend is clearly up, and retail traders want to buy the pullback. Where will they buy? 
 They will look at that obvious 1-Hour pause at $105 and mark it as an Order Block. They place their buy orders at $105 and their stop losses at $104.
 
-This is the trap. The algorithm *wants* retail to buy at $105. 
+This is the trap, as ICT describes it: the minor zone is expected to attract buyers.
 When price pulls back, it hits $105, bounces slightly to give retail traders hope (drawing even more buyers in), and then violently smashes down to $100. 
 
-What just happened? The algorithm swept the stop losses at $104, using that massive pool of sell orders to perfectly fill their buy orders at the *true* Daily Order Block resting at $100. Once mitigated, price rockets to $120. 
+What just happened, in ICT's reading: the stop losses at $104 were swept and the selling they produced supplied the counterparty for buying at the *primary* Daily Order Block at $100. Once price returned there it rallied to $120. (Illustrative prices, not market data.)
 The minor block at $105 was a **Fake Order Block**. It was merely Inducement.
+
+<FrameworkClaim
+  observable="Minor zones formed mid-move are often traded through, and a larger untested zone below or above is often visited afterwards. Both can be checked on your own sample."
+  claim="That an algorithm or institution deliberately builds minor zones to induce retail entries and harvest their stops. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
 
 ### How to Identify the True Extreme
 
 The golden rule for avoiding Inducement is to ask yourself: **"Is there a larger, unmitigated pool of liquidity resting directly below this level?"**
 
-If you are looking at a 15-Minute Bullish OB, and you notice a massive, untested 4-Hour Bullish OB resting just 20 pips beneath it, that 15-Minute OB is highly suspect. It is incredibly likely that the market will use the 15-Minute block as Inducement to fuel a dive into the 4-Hour block.
+If you are looking at an M15 Bullish OB and a larger, untested H4 Bullish OB sits a short distance beneath it, the M15 block is suspect: the H4 zone is the more important level and price may dive into it first. This is a heuristic, not a rule that always holds.
 
 You must always prioritize the **Extreme OB**—the block resting at the absolute origin of the macro impulsive leg.
 
@@ -64,7 +70,7 @@ Before placing a limit order on an Order Block, run it through this checklist. I
 {/* 6. Worked Examples */}
 ## Worked Examples
 
-### Example 1: The Inducement Sweep (Grounded)
+### Example 1: The Inducement Sweep (Idealized)
 
 **Scenario:** GBP/USD rallies from 1.2500 to 1.2600. 
 1. The origin of the move is a massive 4-Hour OB at 1.2500.
@@ -75,7 +81,7 @@ Before placing a limit order on an Order Block, run it through this checklist. I
 6. The moment price touches the 4-Hour OB at 1.2500, it violently reverses and rallies to 1.2700.
 
 **Walkthrough:**
-The block at 1.2550 was the Inducement trap. It existed solely to trick early buyers, engineer liquidity, and provide the fuel necessary for the algorithms to drive price down to the true origin point at 1.2500. The trader failed the "Inducement Check" by ignoring the massive, unmitigated 4-Hour OB resting below.
+The block at 1.2550 behaved as the inducement zone. In ICT's reading it existed to attract early buyers and supply liquidity for the drop to the primary origin at 1.2500. The trader failed the "inducement check" by ignoring the unmitigated H4 OB resting below.
 
 ### Example 2: The True Extreme (Idealized)
 
@@ -88,7 +94,7 @@ The block at 1.2550 was the Inducement trap. It existed solely to trick early bu
 6. Price finally taps 1.3500. You enter short. Price immediately collapses 200 pips.
 
 **Walkthrough:**
-By having the patience to wait for the Extreme OB and ignoring the minor internal structures, you avoided the traps and aligned yourself perfectly with the institutional algorithms.
+By waiting for the primary (extreme) OB and ignoring the minor internal zones, you avoided the traps and stayed aligned with the Daily trend.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The 'It Must Hold' Trap">
@@ -117,11 +123,11 @@ A: You never know "for sure" until after the fact. You are managing probabilitie
 <KeyTakeaways items={[
   "Not every opposing candle before an up-move is a valid Order Block. Most are noise.",
   "Fake Order Blocks (Inducement) are minor zones created mid-trend to trick retail into entering early.",
-  "Institutions sweep Inducement blocks to grab stop-loss liquidity to fuel their true entry.",
+  "ICT teaches that inducement blocks are swept to grab stop-loss liquidity; the observable fact is that minor zones are often traded through before a larger one is reached.",
   "Always prioritize the Extreme OB—the unmitigated block at the absolute origin of the macro impulsive leg.",
-  "If a minor OB rests directly above a massive, untested HTF OB, it is almost certainly a trap."
+  "If a minor OB rests directly above a large, untested HTF OB, treat it as a likely trap and wait for the HTF zone.",
 ]} />
 
 ---
 *References:*
-Advanced liquidity engineering and order flow concepts popularized heavily by the Smart Money Concepts community.
+Inducement and liquidity concepts popularized by ICT and the Smart Money Concepts community; the claims about institutional intent are framework claims, not documented fact.

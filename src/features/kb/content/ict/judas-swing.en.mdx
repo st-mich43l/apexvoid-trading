@@ -1,33 +1,39 @@
 export const frontmatter = {
   title: 'Judas Swing & Liquidity Run',
-  description: 'The algorithmic false breakout. How to identify and trade the engineered manipulation that traps retail traders at the start of a session.'
+  description: 'The Judas Swing: a false breakout near the open of a session. How to recognize it (a sweep of the Asian range that closes back inside), when it is invalid, and why "engineered" is a framework claim.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-It happens every single morning at 03:00 AM EST, right as London opens. The market, which has been sleeping quietly for hours, suddenly erupts. A massive green candle breaks out of the overnight range. Retail traders across the globe see the breakout, hit the "Buy" button, and high-five each other. Ten minutes later, the market halts, turns around, and violently drops 50 pips, stopping out every single buyer. The market didn't change its mind; it was executing a Judas Swing.
+On some mornings, around the London open (07:00–08:00 UTC depending on DST), a large candle breaks out of the overnight range. Breakout traders buy. Minutes later price turns around, drops tens of pips and closes back inside the range, stopping out the buyers. ICT calls this a Judas Swing. It happens on some days and not on others; no reliable frequency has been published.
 
 {/* 2. Definition */}
-The **Judas Swing** is an engineered, false directional move that occurs at the opening of a specific trading session (most notably the London Open or NY Open). 
-Its sole purpose is to trigger breakout traders and hit the stop losses of existing traders, thereby generating the massive liquidity required for institutions to enter their true, opposite positions. 
+The **Judas Swing** is ICT's name for a false directional move near the open of a session (most often the London or New York open) that breaks the previous range and then reverses. The KB definition is observable: a break of the Asian range (or an earlier session range) that closes back inside it within the same session.
+ICT teaches that the move is engineered to trigger breakout traders and existing stops, creating the liquidity that large participants need to enter the opposite way. That purpose is a framework claim; the break-and-reverse shape is what you can observe and test.
 
 {/* 3. Deep Explanation */}
+<FrameworkClaim
+  observable="A break of the Asian range that closes back inside it is observable, and it happens on some days around the London or New York opens."
+  claim="That the break is engineered by an algorithm or by large participants in order to harvest stops and enter the opposite way. This is ICT's explanation and is not documented in public XAU/USD data."
+/>
+
 ## Anatomy of the Judas Swing
 
-The Judas Swing is the "Manipulation" phase of the AMD cycle (Accumulation, Manipulation, Distribution). It relies entirely on the retail psychology of trading breakouts.
-
+The Judas Swing is the "Manipulation" phase of ICT's AMD model (Accumulation, Manipulation, Distribution). It depends on traders buying breakouts, and it does not appear on every day.
+Here is the sequence of a bearish Judas Swing as ICT describes it (a day that ends lower):
 Here is the mechanical sequence of a Bearish Judas Swing (which results in a massive down day):
 
 1. **The Setup (Asian Range):** The market chops sideways for 6-8 hours. It establishes a clear Asian High and a clear Asian Low. Traders have placed their stop losses just outside this range.
-2. **The Open (London Killzone):** At 02:00 EST, London volume enters the market. The algorithm initiates rapid buying.
+2. **The Open (London Killzone):** London activity enters the market (07:00–10:00 UTC when the US is on EST, 06:00–09:00 UTC on EDT). ICT says an algorithm initiates rapid buying; observable: price rises sharply.
 3. **The Trap (The Judas Swing):** Price spikes aggressively above the Asian High. 
    - Early short sellers are stopped out (creating Buy orders).
    - Retail breakout traders enter long (creating Buy orders).
-4. **The Absorption:** The banks need to sell. They use this massive flood of artificial retail Buy orders as counter-party liquidity to fill their massive Short positions.
-5. **The Reversal:** Once the institutional short orders are filled, the artificial buying stops. The market instantly collapses, trapping the retail longs underwater and initiating the true downtrend of the day.
+4. **The Absorption:** ICT teaches that large sellers use this flood of retail buy orders as counterparty liquidity for their shorts (framework claim).
+5. **The Reversal:** Observable: price falls back inside the range and keeps falling, leaving the breakout longs under water. In ICT's account the large sell orders have then been filled.
 
 ### Why "Judas"?
 It is named the Judas Swing because it betrays the retail trader. It presents a beautiful, convincing breakout, only to immediately stab them in the back.
@@ -50,8 +56,8 @@ It is named the Judas Swing because it betrays the retail trader. It presents a 
 To trade the Judas Swing, you must wait for the trap to be sprung before you enter. You are the hunter waiting for the trap to snap shut on the prey.
 
 1. **Establish Bias:** Determine the Higher Timeframe (Daily/4H) directional bias. If the HTF is Bearish, you are looking for a *bullish* Judas Swing to short into.
-2. **Mark the Asian Range:** Draw horizontal lines at the highest high and lowest low that occurred between 18:00 and 00:00 EST.
-3. **Wait for the Killzone:** Do not do anything until the London Open (02:00 EST) or NY Open (07:00 EST).
+2. **Mark the Asian Range:** Draw horizontal lines at the highest high and lowest low between 00:00 and 07:00 UTC (the KB Asia-range convention; see the [glossary](/together/glossary)).
+3. **Wait for the Killzone:** Do nothing until the London killzone (07:00–10:00 UTC on EST, 06:00–09:00 UTC on EDT) or the New York killzone (12:00–15:00 UTC on EST, 11:00–14:00 UTC on EDT).
 4. **Identify the Swing:** Watch for price to violently spike through the Asian boundary *against* your HTF bias. (e.g., if you want to short, wait for a spike above the Asian High).
 5. **Wait for Rejection:** Do not front-run the swing. Wait for the candle to close. If it closes back inside the Asian range, leaving a massive wick (a [Liquidity Sweep](/smc/liquidity-sweep)), the trap is set.
 6. **Enter on Confirmation:** Drop to a lower timeframe (1M or 5M). Wait for a [CHoCH](/price-action/choch) and an [OTE pullback](/ict/ote) to execute your trade in the direction of the true trend.
@@ -63,30 +69,30 @@ To trade the Judas Swing, you must wait for the trap to be sprung before you ent
 
 **Scenario:** The Daily chart of GBP/USD is in a downtrend.
 1. The Asian session creates a tight 20-pip range. The high is 1.2750.
-2. At 02:30 EST, price explodes to 1.2765. Retail traders start buying heavily.
+2. In the London killzone, price rises to 1.2765. Many traders start buying.
 3. You check your HTF charts. At 1.2765, there is a massive unmitigated 4-Hour Bearish Order Block.
 4. The 15-Minute candle closes at 1.2745, leaving a massive 20-pip wick that pierced the Asian High and tapped the 4-Hour OB.
 5. The Judas Swing is complete. You enter short.
 6. Price collapses through the London session, dropping 100 pips to sweep the Asian Low and continue the macro downtrend.
 
 **Walkthrough:**
-This is the textbook setup. The Judas Swing was not random; it specifically targeted the Asian High liquidity to pull price into a Premium HTF Order Block. Once the algorithm acquired the liquidity and mitigated the OB, it delivered the true trend.
+This is the textbook setup (an idealized example with illustrative prices). In ICT's reading the move targeted the Asian High liquidity and drew price into a Premium HTF Order Block. The observable part: price pierced the Asian High, tapped an HTF zone and closed back inside, and a confirmed reaction followed.
 
-### Example 2: The Double Judas (Grounded)
+### Example 2: The Double Judas (Idealized)
 
 **Scenario:** EUR/USD is ranging on the Daily chart.
 1. London opens and spikes above the Asian High. It rejects, and you enter short.
-2. Price drops 20 pips, but then stalls heading into the NY Open (07:00 EST).
-3. At 08:30 EST, CPI inflation data is released. 
+2. Price drops 20 pips, but then stalls heading into the New York killzone.
+3. At 08:30 New York time (13:30 UTC in winter, 12:30 UTC in summer), CPI inflation data is released.
 4. Price violently spikes down, sweeping the Asian Low, hitting your take-profit (if you were lucky) or instantly reversing.
 5. It then rockets back up, stopping out your breakeven stop, and takes out the London High.
 
 **Walkthrough:**
-When the macro trend is unclear (ranging), both London and NY can perform their own independent Judas Swings on opposite sides of the range. NY will often use high-impact news to sweep the liquidity that London left behind. If you are trading a London Judas Swing, always take partial profits before the NY Open to protect yourself from the "Double Judas."
+When the macro trend is unclear (ranging), London and New York can each produce their own false break on opposite sides of the range. New York often reacts to high-impact news and can sweep the level London left behind. If you are trading a London Judas Swing, consider taking partial profits before the New York open to protect yourself from a "Double Judas" (an informal name for this).
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The False Judas Trap">
-  The Judas Swing only works if it is moving *against* the Higher Timeframe trend. If the Daily chart is massively Bullish, and London opens with a massive green candle breaking the Asian High... that might not be a Judas Swing. It might just be a genuine Break of Structure continuing the uptrend. Never short a strong uptrend just because it broke the Asian High. You need HTF alignment.
+    The Judas Swing is a counter-trend idea: it fits best when the move is *against* the Higher Timeframe trend. If the Daily chart is strongly bullish and London breaks the Asian High with a large green candle, that may be a close-based Break of Structure continuing the uptrend. Do not short a strong uptrend just because it broke the Asian High. Wait for the close back inside and HTF alignment.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -94,29 +100,29 @@ When the macro trend is unclear (ranging), both London and NY can perform their 
 
 - **SMC / ICT:** "Judas Swing" is a proprietary term coined by Inner Circle Trader (ICT). It is the central mechanic of his London Open entry model.
 - **Classic TA:** Classic charting refers to this as a "Bull Trap" or "Bear Trap" occurring at the market open.
-- **Volume Spread Analysis (VSA):** VSA traders look for an "Upthrust" on high volume at resistance. An Upthrust is mechanically identical to a Judas Swing—it shows effort (volume) failing to produce a result (closing above the level), indicating institutional distribution.
+- **Volume Spread Analysis (VSA):** VSA traders look for an "upthrust" on high volume at resistance. It resembles a Judas Swing: effort (volume) fails to produce a result (a close above the level). On gold, volume is tick volume, a proxy; treat it with care.
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
 
 **Q: Does the Judas Swing happen every day?**
-A: No. It happens roughly 60-70% of the time. On days with massive, one-sided momentum (trend days), price will simply open and run in one direction without ever looking back to manipulate the Asian range.
+A: No. No reliable frequency has been published, and many days do not follow it. On days with massive, one-sided momentum (trend days), price will simply open and run in one direction without ever looking back to manipulate the Asian range.
 
 **Q: How big is the Judas Swing usually?**
 A: In Forex (EUR/USD, GBP/USD), the Judas Swing is typically 15 to 30 pips above/below the Asian range. In Gold or Indices, it can be significantly larger due to higher baseline volatility.
 
 **Q: Can the NY session have a Judas Swing?**
-A: Yes! The NY Judas Swing typically occurs at 08:30 EST (due to news) or 09:30 EST (the equities open). It will often sweep the low or high established by the London session before reversing.
+A: Yes. The New York version often appears around 13:30 UTC in winter (12:30 UTC in summer) on high-impact US data, or near the US equity open (14:30 UTC winter / 13:30 UTC summer). It can sweep the low or high that London set before reversing, or just continue.
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "The Judas Swing is an engineered false breakout at the start of a session.",
-  "Its purpose is to trigger retail stop losses and breakout orders to generate liquidity for institutions.",
-  "It is the 'Manipulation' phase of the Accumulation-Manipulation-Distribution (AMD) cycle.",
-  "Never buy the initial breakout of the Asian session. Wait to see if it rejects and closes back inside the range.",
+    "The Judas Swing is a false break of the previous range near a session open that closes back inside; ICT says it is engineered, which is a framework claim.",
+    "ICT says its purpose is to trigger stops and breakout orders to create liquidity for large participants (framework claim).",
+    "It is the 'Manipulation' phase of ICT's AMD model and does not appear every day.",
+    "Do not buy the initial breakout of the Asian range on its own. Wait to see whether it rejects and closes back inside.",
   "The Judas Swing should move opposite to the Higher Timeframe bias (e.g., spike up to trap longs, then dump)."
 ]} />
 
 ---
 *References:*
-Algorithmic manipulation of open prices. Formalized as the "Judas Swing" by Inner Circle Trader.
+Inner Circle Trader (ICT) formalized the term. The claim that opens are manipulated by algorithms is a framework claim, not documented fact; the lineage is Wyckoff's upthrust/spring and the Dow-era false breakout.

@@ -8,18 +8,19 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # The Liquidity Map
 
 Before executing any trade, a professional trader maps the battlefield. **The Liquidity Map** is the process of identifying exactly where large clusters of resting orders (liquidity pools) have accumulated on the chart. 
 
-If you do not know where the liquidity is, you are trading blind, and you are highly likely to place your stop loss exactly where smart money intends to engineer a sweep.
+If you do not know where the obvious liquidity is, your stop is likely to sit in the same place as everyone else's. SMC says that is where a sweep is engineered; whether or not that is true, it is where price often goes.
 
 ## Where Do Pools Form?
 
 Retail trading education has taught millions of traders to place their stop losses in the exact same, predictable locations. These obvious technical levels become massive magnets for price.
 
-1.  **Equal Highs (EQH) & Equal Lows (EQL):** The ultimate liquidity pools. Retail sees a "strong double top" or "strong double bottom." Smart money sees a massive, concentrated pool of stop losses just waiting to be triggered.
+1.  **Equal Highs (EQH) & Equal Lows (EQL):** Two or more swing points at nearly the same price. A classic chartist sees a "strong double top or bottom"; SMC sees a concentrated pool of stops just beyond it. Both can be true: stops do rest there.
 2.  **Major Swing Highs and Lows:** The most common location for trailing stop losses and breakout orders.
 3.  **Previous Daily High / Low (PDH / PDL):** Critical structural levels that intraday and swing traders use as reference points.
 4.  **Session Extremes:** The highs and lows of the Asian, London, and New York sessions.
@@ -28,20 +29,25 @@ Retail trading education has taught millions of traders to place their stop loss
 
 <AnnotatedChart chartData={chartRegistry.LIQMAP} />
 
-## The Engineering of Liquidity
+<FrameworkClaim
+  observable="Equal highs/lows and obvious levels attract clustered stops, and price often travels to them. You can map them before the session and note what happened."
+  claim="That the market is deliberately built to create these pools and harvest them. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
 
-Liquidity isn't just randomly placed; it is often deliberately **engineered**. The market will create an obvious resistance level, bounce off it several times to convince retail traders that the level is "strong," and induce them to enter short positions with stops just above. 
+## The "Engineering" Claim
 
-Once enough stops have clustered above the resistance, the market will aggressively spike through the level, triggering all the buy-stops (providing the sell liquidity smart money needs to go short), and then reverse.
+SMC teaches that liquidity is often deliberately **engineered**: the market builds an obvious resistance, bounces off it several times so traders call it "strong" and short with stops just above. This is a framework claim. What you can observe is only that obvious levels attract clustered stops.
+
+Once enough stops sit above the resistance, price may spike through, trigger the buy stops, and reverse, or it may close above and continue (a BOS). Which one happens is decided by the close, not by the story.
 
 <Callout type="warn" title="The Retail Trap">
-If a support or resistance level looks perfectly clean and obvious to everyone on Twitter and Reddit, it is highly likely being engineered as a liquidity pool to be swept.
+If a level looks perfectly clean and obvious to everyone, treat it as a likely stop cluster: do not put your own stop on it, and wait for the sweep-or-BOS outcome before acting.
 </Callout>
 
 <KeyTakeaways items={[
     "Mapping liquidity is a mandatory pre-trade routine.",
     "Equal highs/lows are the most potent liquidity pools.",
     "Previous day and session extremes attract massive liquidity.",
-    "If a level looks 'too perfect', it is likely engineered liquidity."
+        "If a level looks 'too perfect', many stops probably sit beyond it; wait for the close to tell you whether it is swept or broken."
   ]} 
 />

@@ -1,18 +1,19 @@
 export const frontmatter = {
   title: 'Round Numbers (Psychological Levels)',
-  description: 'How human psychology and institutional option barriers create massive supply and demand at whole numbers.'
+  description: 'Why traders watch whole numbers (1.1000 in FX, 2,700.00 on XAU/USD), what is documented about order clustering there, and which option-barrier and algorithm explanations are contested or framework claims.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
 Human beings are wired to seek simplicity. When an amateur trader places a limit order on EUR/USD, they don't place it at 1.09873; they place it at 1.1000. This psychological quirk creates massive walls of capital that dictate where trends die and reverse.
 
 {/* 2. Definition */}
-**Round Numbers** (also known as Psychological Levels, Big Figures, or Whole Numbers) are price levels ending in multiple zeros (e.g., 1.1000 in Forex, or $4,000 on the S&P 500). They act as natural support and resistance because they are universally identifiable and heavily traded by both retail and institutional participants.
+**Round Numbers** (also called Psychological Levels, Big Figures or Whole Numbers) are prices ending in several zeros (for example 1.1000 in FX, or 2,700.00 on XAU/USD). Traders watch them because they are easy for everyone to see and many orders are placed at or near them.
 
 {/* 3. Deep Explanation */}
 ## The Psychology of Big Figures
@@ -25,33 +26,38 @@ In trading, this manifests in order flow:
 
 This concentration of orders creates intense volatility around these levels.
 
-### The Institutional Mechanism (Option Barriers)
+<FrameworkClaim
+  observable="Orders cluster at round numbers; Osler (2003, Journal of Finance) found take-profit and stop-loss orders clustered at round numbers in one dealer's FX order data. Price often reacts there."
+  claim="That banks defend option barriers there, or that algorithms deliberately sweep these levels. The first is market lore with thin public data; the second is ICT's IPDA explanation. Neither is documented for spot gold."
+/>
 
-It is a misconception that round numbers only work because "dumb retail money" trades them. Institutions are actually the primary defenders of round numbers, particularly in the FX and Options markets.
+### Option Barriers (Contested)
 
-Major banks write (sell) massive exotic option contracts (like barrier options) that expire worthless if the underlying asset breaches a specific price level. These barriers are almost exclusively placed at major Big Figures (e.g., 1.1000, 1.2000). 
+A commonly cited explanation is that dealers who have sold barrier options defend the strike or barrier level. This is market lore in FX. It is plausible, but public data on barrier positions is thin, and the KB treats it as contested rather than established.
 
-If price approaches 1.1000, the bank that wrote the option stands to lose millions if the level breaks. To defend their position, the bank will aggressively sell the asset just *before* it hits 1.1000, creating massive institutional resistance. This is why you often see price approach a major round number, stall out 5-10 pips away, and violently reverse.
+The mechanism, as described: a barrier option expires worthless if price crosses a set level, and such barriers are often set at round numbers. A dealer who stands to lose if the level breaks may trade to defend it.
+
+If that mechanism applies, price may stall just before the number and reverse. Equally, it may not. Do not assume the stall distance; it varies, and for XAU/USD there is no KB-measured figure. (Option barriers are far better documented in FX than in spot gold.)
 
 ### The Hierarchy of Round Numbers
 
-Not all round numbers are created equal. They follow a strict hierarchy of importance:
-1. **The Double Century (000):** The most powerful. Examples: 1.1000, $5,000. These are macro inflection points.
-2. **The Mid-Figure (50):** The secondary level. Examples: 1.0550, $4,050. These often act as intermediate support/resistance within a daily range.
-3. **The Quarter-Figures (25 / 75):** Minor psychological levels. Useful for scalping, but rarely turn a macro trend. 
+A common trader convention ranks round numbers by how many zeros they end in. This is a convention, not a measured result; the KB has no tested data on how much more often the larger figures hold.
+1. **The Whole Figure (000):** Examples: 1.1000 in FX, 2,700.00 on XAU/USD. The most widely watched level.
+2. **The Mid-Figure (50):** Examples: 1.0550, 2,650.00 on XAU/USD. Often used as an intermediate reference within a daily range.
+3. **The Quarter-Figures (25 / 75):** Minor psychological levels, sometimes used for scalping targets. No evidence that they turn a larger trend.
 
 {/* 4. Visuals */}
 ## The Barrier Effect
 
 <AnnotatedChart 
-  title="The 1.1000 Institutional Barrier"
+    title="The 1.1000 Round Number"
   isBull={false}
   keyLevelY={20}
   keyLevelLabel="1.1000 (Big Figure)"
   showSwingHL={true}
 />
 
-*Notice how price repeatedly spikes into the zone just below 1.1000 but fails to close above it. The long upper wicks indicate aggressive institutional selling (defense) ahead of the barrier.*
+*Notice how price repeatedly spikes into the zone just below 1.1000 but fails to close above it. The long upper wicks are rejections; the barrier-defence explanation is one candidate cause, and it is not proven from the chart.*
 
 {/* 5. How to see it on a chart */}
 ## How to Trade Round Numbers (Step-by-Step)
@@ -63,7 +69,7 @@ Trading round numbers blindly is dangerous. You must use them as *confluence* ar
 3. **Wait for the Approach:** Watch how price behaves as it gets within 10-20 pips/points of the big figure. Does momentum accelerate (a potential breakout) or decelerate (a potential rejection)?
 4. **The Sweep or The Squeeze:** 
    - *The Sweep:* Price spikes through the round number by 10-15 pips, triggers retail stop-losses, and immediately rejects back below/above it. This is a high-probability reversal setup.
-   - *The Squeeze:* Price consolidates extremely tightly just *under* resistance (e.g., at 1.0990) refusing to drop. This implies buyers are absorbing the institutional defense. A violent breakout is imminent.
+      - *The Squeeze:* Price consolidates tightly just *under* resistance (e.g., at 1.0990) and refuses to drop. Some traders read this as buyers absorbing selling; an upside break is more likely to follow only if a close-based break confirms it.
 5. **Execution:** Enter the market only after the rejection is confirmed by a candle close, or the breakout is confirmed by a clean close above the level.
 
 {/* 6. Worked Examples */}
@@ -71,17 +77,17 @@ Trading round numbers blindly is dangerous. You must use them as *confluence* ar
 
 Let's look at the two most common ways round numbers dictate price action.
 
-### Example 1: The Figure Sweep (Grounded)
+### Example 1: The Figure Sweep (Idealized)
 
 **Scenario:** USD/JPY is in a downtrend and approaches the massive 150.00 level. 
 1. The media is hyping up 150.00 as a "historic floor." Retail traders place thousands of buy limit orders exactly at 150.00, with stops at 149.80.
 2. Price drops to 150.10, stalls, and then violently drops to 149.75.
 3. The retail stops are triggered. The media claims the floor is broken.
-4. Immediately, massive institutional buy volume steps in. The 4-Hour candle closes at 150.30, leaving a massive 55-pip rejection wick below the figure. 
+4. Buyers step in. The 4-hour candle closes at 150.30, leaving a long rejection wick below the figure (illustrative numbers, not market data).
 5. Price rallies 300 pips over the next week.
 
 **Walkthrough:** 
-The 150.00 level was too obvious. The institutions knew the retail liquidity rested just below it. By driving price through the psychological floor, they acquired the liquidity necessary to reverse the macro trend. You never place a limit order exactly *on* the figure; you wait for the sweep and buy the rejection.
+The 150.00 level was obvious, and retail stops rested just below it. In ICT's reading, large participants drove price through the level to acquire that liquidity. What is observable is the sweep and the close back above. You do not place a limit order exactly *on* the figure; wait for the sweep and a confirmed rejection.
 
 ### Example 2: The Vacuum Effect (Idealized)
 
@@ -91,17 +97,17 @@ The 150.00 level was too obvious. The institutions knew the retail liquidity res
 3. Price rockets in a straight line for 50 pips, hitting 1.3000 in minutes, where it immediately stops and pulls back.
 
 **Walkthrough:**
-This is known as the "Vacuum Effect" or magnetic draw. When price clears minor resistance and a major Big Figure is near, it acts like a magnet. Large algorithms recognize the lack of resistance and aggressively buy to push price into the liquidity pool resting at the round number. Traders use this to hold winning positions longer, knowing 1.3000 is the ultimate draw on liquidity.
+This is called the "vacuum effect" or magnetic draw: after price clears minor resistance and a round number is near, price tends to move toward it. The tendency is plausible because orders cluster there, and it is untested in the KB. Traders use it to hold winners toward the next round number while still managing the stop.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Limit Order Trap">
-  The absolute worst way to trade a round number is to place a blind limit order exactly at the level (e.g., a Buy Limit at 1.1000). Institutional algorithms are specifically programmed to sweep these exact levels by 10-20 pips to trigger stops before reversing. If you must use a limit order, place it slightly past the level (e.g., 1.0985) to catch the sweep, or wait for confirmation.
+  The worst way to trade a round number is a blind limit order exactly at the level (for example a Buy Limit at 1.1000). Price often wicks a little beyond such levels before reacting. ICT/SMC says algorithms do this deliberately (a framework claim). A safer plan: wait for the sweep or the close-based break and the retest, and place the stop beyond the structure plus an ATR-based buffer; do not use a fixed 10-20 pip rule.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Modern Framework Translations
 
-- **ICT:** Round numbers are referred to as "Institutional Pricing." ICT teaches that algorithmic price delivery specifically targets these levels (00, 20, 50, 80) as part of the Interbank Price Delivery Algorithm (IPDA).
+- **ICT:** Round numbers are called "institutional price levels" (the 00, 20, 50 and 80 levels). ICT teaches that an algorithm (the Interbank Price Delivery Algorithm, IPDA) targets these levels; that is a framework claim.
 - **Order Flow:** Heatmap software (like Bookmap) visually confirms this phenomenon. You will routinely see massive, bright red bands of resting limit orders clustered precisely on the "00" levels.
 - **Price Action:** Classic support and resistance theory often uses round numbers as the backbone for drawing horizontal zones, acknowledging the psychological impact of whole numbers on crowd behavior.
 
@@ -119,9 +125,9 @@ A: If a massive level (like EUR/USD 1.1000) is broken and price *accepts* tradin
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Human psychology and institutional option barriers create massive liquidity pools at round numbers.",
+    "People trade whole numbers, so orders cluster there (documented in FX order-flow research; the exact effect on XAU/USD is untested in the KB).",
   "The most important levels are the '00' (Big Figures) and the '50' (Mid-Figures).",
-  "Institutions actively defend these levels or manipulate price through them to trigger retail stops.",
+    "Whether institutions defend these levels via option barriers is contested; whether they manipulate price through them is a framework claim.",
   "Never place blind limit orders exactly on a round number. Wait for the sweep or the confirmation of a breakout.",
   "When no other structural resistance exists, round numbers act as a magnetic draw on price."
 ]} />

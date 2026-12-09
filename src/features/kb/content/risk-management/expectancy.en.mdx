@@ -93,7 +93,7 @@ This trader wins constantly. They feel amazing 70% of the time. But mathematical
 ## Frequently Asked Questions
 
 **Q: How many trades do I need to calculate my true Expectancy?**
-A: A minimum of 30-50 trades executing the exact same setup. Anything less is statistically insignificant noise. 100 trades is the gold standard for proving an edge.
+A: There is no magic number. The uncertainty of your average R shrinks with the square root of the number of trades: the standard error is the per-trade standard deviation divided by √n. With a standard deviation of about 1.5R, 100 trades leave a standard error of roughly 0.15R, so even 100 trades cannot prove a small edge. Fewer than about 30 trades of the *same* setup is mostly noise. Treat expectancy as an estimate with a range, not a fact.
 
 **Q: My average loss is exactly -1.0R. Why would it ever be different?**
 A: If you always respect your stop loss, your average loss should be very close to -1.0R. However, slippage (during news events) might cause a loss of -1.1R. Conversely, if you actively manage trades and cut a loser early when structure breaks before your stop is hit, your average loss might be -0.6R, which vastly improves your expectancy.

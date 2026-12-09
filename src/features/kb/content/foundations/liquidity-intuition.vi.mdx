@@ -7,37 +7,43 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Trader bán lẻ tư duy theo "hỗ trợ và kháng cự". Thuật toán tổ chức tư duy theo "thanh khoản". Nếu bạn không hiểu thanh khoản nằm ở đâu, bạn sẽ liên tục thấy mình bị kẹt ở phía sai của thị trường.
+Nhiều trader bán lẻ tư duy theo "hỗ trợ và kháng cự". Trader SMC tư duy theo "thanh khoản": nơi các lệnh chờ tập trung. Nếu bạn không biết các stop hiển nhiên nằm ở đâu, stop của bạn nhiều khả năng nằm cùng chỗ với stop của mọi người.
 
 {/* 2. Definition */}
-**Thanh khoản (Liquidity)** đề cập tới sự sẵn có của các lệnh chờ (stop-loss, buy stop và sell stop) trên thị trường. Giá bị hút về các vùng thanh khoản cao như nam châm để tạo điều kiện cho việc thực thi lệnh khối lượng lớn của tổ chức.
+**Thanh khoản (Liquidity)** ở đây là mức sẵn có của các lệnh chờ (stop-loss, buy stop và sell stop). Giá thường đi tới các cụm đó. SMC giải thích rằng người chơi lớn cần chúng để khớp lệnh lớn; lời giải thích đó là tuyên bố của framework, được đánh dấu bên dưới.
+
+<FrameworkClaim
+  observable="Các lệnh chờ tập trung ở các mức hiển nhiên, giá thường đi tới đó, và một lệnh rất lớn gây trượt giá."
+  claim="Các tổ chức lớn cố ý đẩy giá vào các cụm đó để khớp khối lượng của mình. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
 
 {/* 3. Deep Explanation */}
 ## Cơ Chế Khớp Lệnh
 
 Để hiểu thanh khoản, bạn phải hiểu một quy luật cơ bản của giao dịch: cho mỗi người mua, phải có một người bán.
 
-Nếu một trader bán lẻ muốn mua 1 lot EUR/USD, họ nhấn "Mua" và được khớp ngay lập tức vì thị trường có thanh khoản cao. Tuy nhiên, nếu một ngân hàng lớn cần mua 10,000 lot EUR/USD, họ không thể chỉ nhấn "Mua" ở giá thị trường hiện tại. Làm vậy sẽ ngay lập tức hấp thụ toàn bộ các lệnh chờ bán trên sổ lệnh, khiến giá vọt lên (trượt giá). Ngân hàng sẽ kết thúc bằng việc mua ở các mức giá ngày càng tệ hơn.
+Nếu một trader bán lẻ mua 1 lot XAU/USD, lệnh được khớp gần như tức thì. Một lệnh rất lớn thì khác: nếu nó nuốt hết các chào bán tại giá hiện tại, giá sẽ bị đẩy lên khi lệnh khớp (trượt giá). Đó là vi cấu trúc thị trường tiêu chuẩn. (Vàng giao ngay giao dịch phi tập trung nên không có một sổ lệnh duy nhất; hình dung dưới đây là sự đơn giản hóa.)
 
-Để thực thi một lệnh mua khổng lồ mà không gây trượt giá lớn, tổ chức phải tìm một lượng khổng lồ các lệnh *bán*. Các lượng khổng lồ lệnh bán nằm ở đâu?
+Tuyên bố của ICT/SMC là để tránh điều đó, người mua lớn phải tìm một lượng lớn lệnh *bán*. Chúng nằm ở đâu?
 
 Bên dưới các mức hỗ trợ lớn.
 
 Khi trader bán lẻ mua tại một mức hỗ trợ, họ đặt stop-loss (một lệnh bán-để-đóng) ngay dưới nó. Ngoài ra, các trader breakout đặt lệnh sell-stop dưới hỗ trợ, hy vọng short cú phá vỡ xuống. Do đó, vùng ngay dưới một mức hỗ trợ lớn là một pool khổng lồ của *thanh khoản bán*.
 
-Nếu một tổ chức muốn mua 10,000 lot, họ sẽ cố ý đẩy giá xuống qua mức hỗ trợ để kích hoạt tất cả các lệnh bán bán lẻ đó. Tổ chức sau đó mua 10,000 lot đó từ các trader bán lẻ đang hoảng loạn với giá chiết khấu. Một khi lệnh của họ được khớp, họ ngừng đè giá, và thị trường đảo chiều dữ dội đi lên. Đây được gọi là "cú quét thanh khoản" (liquidity sweep) hay một "cuộc săn stop" (stop hunt).
+Theo lời kể của ICT, người mua lớn đẩy giá xuống qua mức hỗ trợ để kích hoạt các lệnh bán bán lẻ đó, mua từ họ với giá chiết khấu, rồi ngừng ép giá và thị trường tăng. SMC gọi đó là "liquidity sweep" (lời giải thích của framework). Điều quan sát được: giá phá mức, kích hoạt các stop, rồi quay lại.
 
 ## Vẽ Bản Đồ Thanh Khoản
 
 Các pool thanh khoản hình thành ở bất cứ nơi nào trader bán lẻ được dạy đặt stop:
 1. **Đỉnh Cũ và Đáy Cũ:** Các pool thanh khoản rõ ràng nhất. Trên đỉnh ngày trước (PDH), dưới đáy ngày trước (PDL), và tại các điểm swing lớn.
-2. **Đỉnh Bằng Nhau (EQH) / Đáy Bằng Nhau (EQL):** Khi giá bật hoàn hảo khỏi một mức nhiều lần, trader bán lẻ coi nó là "hỗ trợ mạnh". Thực tế, nó chỉ đang xây dựng một pool thanh khoản khổng lồ bên dưới, biến nó thành mục tiêu hàng đầu để tổ chức quét.
+2. **Đỉnh Bằng Nhau (EQH) / Đáy Bằng Nhau (EQL):** Khi giá bật khỏi một mức nhiều lần, nhiều người gọi đó là "hỗ trợ mạnh". SMC chỉ ra rằng đó cũng là một cụm stop ngay phía ngoài, và vì vậy là nơi dễ xảy ra sweep. Cả hai cách nhìn đều mô tả những đặc điểm có thật của cùng một mức.
 3. **Đường Xu Hướng:** Trader bán lẻ đặt stop rải dưới một đường xu hướng tăng. Khi đường xu hướng gãy, một chuỗi thác các stop-loss được kích hoạt, cấp nhiên liệu cho thanh khoản.
 
 {/* 4. Visuals */}
-## Sự Thiết Kế Của Thanh Khoản
+## Tuyên Bố "Dàn Dựng" (Tuyên Bố Của Framework)
 
 <AnnotatedChart 
   title="Đáy Bằng Nhau: Pool Thanh Khoản"
@@ -46,7 +52,7 @@ Các pool thanh khoản hình thành ở bất cứ nơi nào trader bán lẻ �
   keyLevelLabel="Hỗ Trợ Bán Lẻ (Đáy Bằng Nhau)"
 />
 
-*Chú ý cách mức "hỗ trợ mạnh" thất bại đúng lúc nhiều người tham gia nhất tin tưởng nó. Cú quét dưới mức đó khớp các lệnh mua của tổ chức trước khi cú đi thật bắt đầu.*
+*Chú ý mức "hỗ trợ mạnh" thất bại đúng lúc nhiều người tin nó nhất. Theo cách đọc của SMC, cú sweep dưới mức đó khớp các lệnh mua lớn trước khi nhịp thật bắt đầu; điều quan sát được chỉ là cú sweep và sự đảo chiều.*
 
 {/* 5. How to see it on a chart */}
 ## Cách Theo Dõi Thanh Khoản (Từng Bước)
@@ -54,21 +60,21 @@ Các pool thanh khoản hình thành ở bất cứ nơi nào trader bán lẻ �
 1. **Định Vị Các Lệnh Chờ:** Phóng to ra và tự hỏi, "Nếu tôi là một trader bán lẻ đang long hoặc short nặng ngay lúc này, stop loss của tôi ở đâu?"
 2. **Đánh Dấu Các Pool:** Vẽ các đường ngang tại các swing high và swing low lớn trước đó. Chú ý đặc biệt tới các mức "sạch" như Đỉnh/Đáy Bằng Nhau.
 3. **Chờ Cuộc Đột Kích:** Đừng giao dịch *tại* pool thanh khoản. Chờ giá đẩy xuyên qua nó.
-4. **Quan Sát Phản Ứng:** Khi giá đẩy xuyên qua pool thanh khoản, nó có tiếp tục (một cú phá vỡ thật), hay nó dữ dội từ chối trở lại vào range (một cú quét)? Nếu nó quét và đóng trở lại bên trong, thanh khoản đã bị thiết kế và hấp thụ. Một cú đảo chiều là rất khả dĩ.
+4. **Quan Sát Phản Ứng:** Khi giá đẩy qua cụm lệnh, nó tiếp tục (BOS dựa trên giá đóng cửa) hay bị từ chối quay lại biên độ (sweep, đóng cửa trở lại bên trong)? Sweep là lý do để tìm thiết lập đảo chiều, không phải bảo đảm; KB không có tỷ lệ thành công đo lường.
 
 {/* 6. Worked Examples */}
 ## Ví Dụ Thực Hành
 
-### Ví Dụ 1: Bẫy Thanh Khoản Đường Xu Hướng (Thực Tế)
+### Ví Dụ 1: Bẫy Thanh Khoản Đường Xu Hướng (Lý Tưởng Hóa)
 
 **Kịch bản:** US30 đang leo đều đặn, bật hoàn hảo khỏi một đường xu hướng tăng ba lần trong hai ngày.
 1. Trader bán lẻ nhận diện "xu hướng mạnh" và bắt đầu mua lần chạm thứ tư, đặt stop ngay dưới đường xu hướng.
 2. Ở lần chạm thứ tư, giá dữ dội sụp qua đường xu hướng, giảm 150 điểm trong 10 phút.
-3. Toàn bộ các stop-loss bán lẻ (lệnh bán) bị kích hoạt. Tổ chức bước vào mua dòng chảy khổng lồ các lệnh bán này.
+3. Các stop-loss (lệnh bán) bên dưới đường xu hướng bị kích hoạt. Theo cách đọc của SMC, người mua lớn bước vào hấp thụ lực bán đó.
 4. Giá ngay lập tức đảo chiều, in một nến bullish engulfing khổng lồ, và tăng vọt 300 điểm, để lại các trader bán lẻ bị quét.
 
 **Diễn giải:**
-Đường xu hướng không phải là "hỗ trợ"; nó là thanh khoản được thiết kế. Tổ chức cần thanh khoản để tích lũy một vị thế long khổng lồ, nên họ dụ cú gãy đường xu hướng để kích hoạt sự hoảng loạn bán lẻ. Nhận diện nơi các stop nằm cho phép các trader tinh ý chờ cú quét và mua cú đảo chiều cùng với tổ chức.
+Đường xu hướng không phải là "hỗ trợ"; theo cách đọc của SMC nó là một cụm stop. Các con số ở trên chỉ để minh họa, không phải dữ liệu thị trường. Bài học quan sát được: stop nằm dưới đường xu hướng, cú phá thất bại, và trader chờ sweep cùng đảo chiều đã xác nhận thì tránh bị quét stop.
 
 ### Ví Dụ 2: Cú Quét Đỉnh Đôi (Lý Tưởng)
 
@@ -76,15 +82,15 @@ Các pool thanh khoản hình thành ở bất cứ nơi nào trader bán lẻ �
 1. Bán lẻ thấy một "Đỉnh Đôi" và short, đặt stop tại $101.
 2. Giá tiến tới $100 lần thứ ba. Nó vọt qua, chạm $101.50.
 3. Các lệnh short bán lẻ bị quét (điều này thực thi như một lệnh *mua*). Trader breakout long (thực thi các lệnh *mua*).
-4. Pool khổng lồ các lệnh mua này cung cấp chính xác thanh khoản cần thiết để tổ chức thực thi các lệnh *bán* khổng lồ của họ.
+4. Cụm lệnh mua này, theo cách đọc của SMC, là đối ứng cho các lệnh *bán* lớn.
 5. Giá sụp về $90.
 
 **Diễn giải:**
-Các Đỉnh Bằng Nhau tạo ra một pool Thanh Khoản Phía Mua (BSL) không thể cưỡng lại. Tổ chức dùng các buy stop bán lẻ làm đối tác cho các vị thế short của họ. Nếu bạn nhận ra điều này, bạn không short mù mức $100; bạn chờ cú quét $101.50 và short cú từ chối.
+Các Đỉnh Bằng Nhau tạo ra một cụm Buy-Side Liquidity (BSL). Theo cách đọc của SMC, người chơi lớn dùng các buy stop bán lẻ làm đối ứng cho lệnh short của họ. Trên thực tế: đừng short mức $100 một cách mù quáng; hãy chờ cú sweep $101,50 và một sự từ chối đã xác nhận. (Giá minh họa lý tưởng hóa.)
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Bẫy 'Hỗ Trợ Mạnh'">
-  Càng nhiều lần một mức bị test và "giữ vững", nó thực ra càng yếu đi. Sách bán lẻ dạy rằng một mức chạm 4 lần là "rất mạnh". Logic tổ chức quyết định rằng một mức chạm 4 lần có một pool thanh khoản mênh mông, không thể cưỡng lại nằm ngay bên kia nó. Hãy kỳ vọng nó bị quét.
+  Sách bán lẻ dạy rằng một mức được chạm bốn lần là "rất mạnh". SMC nói ngược lại: càng giữ được nhiều lần, cụm stop phía ngoài càng lớn nên hãy chờ một cú sweep. Điều này còn tranh cãi và KB không có dữ liệu đo lường. Quy ước của KB: đừng coi các lần chạm lặp lại là bằng chứng của sức mạnh, và chờ kết quả phá-hay-sweep trước khi hành động.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -104,13 +110,13 @@ Các Đỉnh Bằng Nhau tạo ra một pool Thanh Khoản Phía Mua (BSL) khôn
 Đáp: Bạn không bao giờ biết chắc cho tới khi nến đóng. Một cú phá vỡ sẽ đẩy xuyên qua mức đó trên khối lượng cao và *duy trì* mức giá đó, in cấu trúc liên tục theo hướng đó. Một cú quét sẽ xuyên qua mức đó rồi ngay lập tức từ chối dữ dội, đóng trở lại bên trong range, thường để lại một râu dài.
 
 **Hỏi: Tôi có nên giao dịch breakout gì không?**
-Đáp: Giao dịch breakout chuyên nghiệp rất khó vì bạn liên tục chiến đấu với các cú quét thanh khoản. Các cú phá vỡ xác suất cao nhất xảy ra khi giá *đã* quét thanh khoản ở phía đối diện của range để cấp nhiên liệu cho cú phá vỡ.
+Đáp: Giao dịch breakout khó một phần vì breakout thường thất bại. SMC nói các breakout tốt hơn đi sau một cú sweep thanh khoản ở phía đối diện của biên độ; đó là tuyên bố, không phải kết quả KB đã kiểm chứng. Hãy dùng cú phá dựa trên giá đóng cửa cộng retest (xem [Breakout & Retest](/strategies/breakout-retest)).
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Tổ chức không thể vào các vị thế khổng lồ mà không có đối tác khổng lồ. Họ dùng stop-loss bán lẻ cho thanh khoản này.",
+    "Lệnh lớn gây trượt giá. ICT/SMC tuyên bố người chơi lớn điều hướng giá vào các cụm stop để tránh nó; tuyên bố đó không có trong dữ liệu công khai về XAU/USD.",
   "Thanh khoản nằm nơi trader bán lẻ đặt stop: trên các đỉnh cũ, dưới các đáy cũ, và phía sau các đường xu hướng.",
-  "Đỉnh Bằng Nhau (EQH) và Đáy Bằng Nhau (EQL) không phải là hỗ trợ/kháng cự mạnh; chúng là các pool thanh khoản được thiết kế đang chờ bị quét.",
+    "Đỉnh Bằng Nhau (EQH) và Đáy Bằng Nhau (EQL) là các cụm stop hiển nhiên; cú sweep có xảy ra hay không do giá đóng cửa quyết định, không phải câu chuyện.",
   "Chờ giá đột kích các pool thanh khoản trước khi vào lệnh. Giao dịch phản ứng, không phải sự dự đoán.",
   "Hiểu thanh khoản chuyển tư duy của bạn từ 'Hỗ trợ ở đâu?' sang 'Các trader bị kẹt ở đâu?'"
 ]} />

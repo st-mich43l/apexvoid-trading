@@ -8,7 +8,7 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { OBWalkthrough } from '../../components/OBWalkthrough';
 
 {/* 1. Hook */}
-Finding a massive down-candle on a Daily chart is easy. The hard part is figuring out how to trade it. If you place your stop loss below a Daily Order Block, you might be risking 150 pips—a margin call waiting to happen. The secret to institutional trading isn't just finding the zone; it's refining that massive zone down to a hyper-specific trigger point.
+Finding a large down-candle on a Daily chart is easy. The hard part is turning it into a trade with a stop you can afford. A stop beyond the distal edge of a Daily OB can be far wider than the KB's intraday stop range (50–70 pips; 1 pip = $0.10 on XAU/USD). Refining the zone on a lower timeframe is one way to get a tighter, structure-based stop. If the stop is still too wide for the target, reject the trade; do not compress the stop.
 
 {/* 2. Definition */}
 **Refining an Order Block** is the process of taking a Higher Timeframe (HTF) Order Block (e.g., Daily or 4-Hour) and dropping to a Lower Timeframe (LTF) (e.g., 1-Hour or 15-Minute) to find the specific nested Order Block *inside* the HTF zone that initiated the move.
@@ -67,7 +67,7 @@ Use the interactive walkthrough below to see how a massive Daily Order Block is 
 **Walkthrough:**
 If you had traded the 4-Hour box, your stop would be 50 pips. A 100-pip move would yield a 2R (1:2) trade. By refining to the 15-Minute box, your stop was 10 pips. That same 100-pip move yielded a massive 10R (1:10) trade. Refinement is the key to asymmetric returns.
 
-### Example 2: The Over-Refinement Miss (Grounded)
+### Example 2: The Over-Refinement Miss (Idealized)
 
 **Scenario:** GBP/JPY prints a Daily Demand block.
 1. You drop to the 1-Hour chart to refine it. You find a nice 1-Hour OB.
@@ -77,7 +77,7 @@ If you had traded the 4-Hour box, your stop would be 50 pips. A 100-pip move wou
 5. Your order was never filled.
 
 **Walkthrough:**
-This is the primary danger of refinement. The deeper you refine, the higher the probability that price will not reach your level before reversing. Institutional algorithms often only need to tap the beginning of a macro liquidity pool (the HTF block) to fill their orders. You must balance the desire for a tight stop loss with the reality of order fills.
+This is the primary danger of refinement. The deeper you refine, the higher the chance that price reverses before reaching your level. ICT teaches that large orders may only need the start of the HTF zone to fill; that is a framework claim, and what you observe is only that price often turns at the edge of the zone. Balance the wish for a tight stop against the chance of missing the fill.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Over-Refinement Trap">
@@ -100,7 +100,7 @@ A: Not necessarily. If a 4-Hour OB is already small enough to provide an accepta
 A: This is very common. The safest approach is to target the "Extreme" block—the one resting at the absolute bottom (for longs) or top (for shorts) of the HTF zone. Alternatively, you can split your risk, placing half a position at the first block and half at the extreme block.
 
 **Q: Can I use the 50% mark of the OB instead of refining?**
-A: Yes! Many institutional traders simply draw the HTF box, find the exact middle (the 50% Equilibrium level, also called Consequent Encroachment), and place their limit order there. This is a mathematical way to refine the entry without dropping timeframes.
+A: Yes. Many traders draw the HTF box, find the middle (the 50% level, which ICT calls Consequent Encroachment) and place a limit order there. It is a mechanical way to refine the entry without dropping timeframes. Note that a stop beyond the distal edge is still far from a 50% entry, so check that the reward-to-risk still works.
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[

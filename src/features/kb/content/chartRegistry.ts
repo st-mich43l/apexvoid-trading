@@ -353,7 +353,7 @@ const CH: ChartData[] = [
  },
  {
   id:"SR", title:"Support / Resistance Flip", sub:"classical · role reversal",
-  def:"Price remembers levels. A level tested repeatedly is significant; when it finally breaks, it flips role — old resistance becomes support (and vice versa). This is the classical, pre-SMC framing of what order blocks and flip zones formalise.",
+  def:"Price remembers levels. A level tested repeatedly is significant; when it finally breaks, it flips role — old resistance becomes support (and vice versa). This is the classical, pre-SMC framing of what order blocks and flip zones formalize.",
   read:[
     "Mark the level the market keeps <b>rejecting</b> — here resistance is tested twice.",
     "A <b>decisive break and close</b> beyond it changes the level's meaning.",

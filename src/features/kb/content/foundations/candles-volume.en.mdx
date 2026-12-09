@@ -12,7 +12,7 @@ import { CompareTable } from '../../../../shared/components/CompareTable';
 Every candlestick tells a story of a battle between buyers and sellers over a specific period of time. If you can read the candle, you can read the battle. 
 
 {/* 2. Definition */}
-**Candlesticks** are visual representations of price movement over a defined timeframe, displaying the Open, High, Low, and Close (OHLC). **Volume** represents the total amount of the asset traded during that same period.
+**Candlesticks** are visual representations of price movement over a defined timeframe, displaying the Open, High, Low, and Close (OHLC). **Volume** represents the amount traded during that period. On spot gold and FX there is no central tape, so the volume bars on your chart are **tick volume** (the number of price updates your broker received), a proxy that correlates only loosely with traded size. See the [glossary](/together/glossary).
 
 {/* 3. Deep Explanation */}
 ## Anatomy of a Candlestick
@@ -38,9 +38,9 @@ The size of the body relative to the wicks tells you who is in control:
 
 ## The Role of Volume
 
-Volume measures effort. Price measures result. If price pushes up strongly (a large bullish candle) on very high volume, the move is validated by massive participation. It is a genuine move.
+Volume is read as effort; price is the result. If price rises strongly (a large bullish candle) on high volume, the move had broad participation. On gold, "high volume" means high tick volume, which is a proxy, so the reading is weaker than on exchange-traded markets.
 
-If price pushes up strongly, but on extremely *low* volume, it is highly suspicious. It implies a lack of resistance rather than strong buying pressure. In institutional trading, anomalies between price spread (the size of the candle) and volume are the primary indicators of accumulation or distribution (a concept pioneered by Richard Wyckoff).
+If price pushes up strongly on very *low* volume, be suspicious: it may reflect a lack of resistance rather than strong buying. Wyckoff and Volume Spread Analysis (VSA) treat anomalies between the candle's spread and volume as clues to accumulation or distribution; the reading is a heuristic, not a measured rule.
 
 {/* 4. Visuals */}
 ## Candle Types Comparison
@@ -48,7 +48,7 @@ If price pushes up strongly, but on extremely *low* volume, it is highly suspici
 <CompareTable 
   headers={["Candle Type", "Visual Profile", "Psychology / Meaning"]}
   rows={[
-    ["Momentum (Marubozu)", "Large body, zero/tiny wicks", "Absolute dominance. Strong institutional participation in one direction."],
+    ["Momentum (Marubozu)", "Large body, zero/tiny wicks", "Strong one-sided pressure during that candle."],
     ["Rejection (Pin Bar / Hammer)", "Small body, one very long wick", "A liquidity sweep. Price probed a level and was aggressively rejected by the opposing side."],
     ["Indecision (Doji)", "Tiny body, equal upper/lower wicks", "Equilibrium. Buyers and sellers fought to a standstill. Trend may pause or reverse."],
     ["Inside Bar", "Entirely contained within previous candle's range", "Consolidation and volatility contraction. The market is winding up for a breakout."]
@@ -75,11 +75,11 @@ A single candlestick in isolation means nothing. A "bullish rejection" candle in
 {/* 6. Worked Examples */}
 ## Worked Examples
 
-### Example 1: The Liquidity Sweep (Grounded)
+### Example 1: The Liquidity Sweep (Idealized)
 
 **Scenario:** Gold (XAUUSD) is dropping towards yesterday's daily low (PDL).
 1. As price hits the PDL, it accelerates downward, printing what looks like a massive bearish 15M candle breaking through support. Retail breakout traders rush in to sell.
-2. In the final 3 minutes of the 15M period, massive buy volume steps in. 
+2. In the final 3 minutes of the 15M period, tick volume picks up sharply and buyers step in.
 3. The candle closes back above the PDL, leaving a long lower wick and a small bullish body. 
 
 **Walkthrough:** 
@@ -89,14 +89,14 @@ This is a classic trap. The long lower wick proves that the move below the PDL w
 
 **Scenario:** AAPL is consolidating below $150 resistance.
 1. Price pushes into $150 and prints three small Doji (indecision) candles right below the level. Volume is extremely low.
-2. Suddenly, a massive 5M candle prints, closing at $152 with zero upper wick. Volume is 3x higher than average.
+2. Suddenly, a large 5M candle prints, closing at $152 with no upper wick. Tick volume is well above its recent average (illustrative).
 
 **Walkthrough:**
-The tight consolidation (Dojis) on low volume showed a lack of selling pressure at resistance. The massive body breakout candle on high volume confirmed institutional sponsorship. This is not a fakeout; the sheer size of the body and the volume validate the move. 
+The tight consolidation (Dojis) on low volume showed a lack of selling pressure at resistance. The large body breakout candle on higher volume supports the move, but it does not prove anything on its own: confirm with a close-based break and a retest.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Formative Candle Trap">
-  The number one mistake new traders make is acting on a candle before it closes. Institutional algorithms are designed to create extreme visual pressure mid-candle to induce emotional retail trading. A candle is just a ghost until the timer hits 00:00 and the close is printed. Wait for the close.
+    The most common mistake new traders make is acting on a candle before it closes. A forming candle can look like a breakout and then close back inside (that is how a sweep looks mid-candle). Wait for the close; ICT/SMC says algorithms create this on purpose, which is a framework claim, but the advice holds either way.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -110,7 +110,7 @@ The tight consolidation (Dojis) on low volume showed a lack of selling pressure 
 ## Frequently Asked Questions
 
 **Q: Do I need volume indicators to trade Forex?**
-A: Forex is decentralized, so there is no central volume data. "Tick volume" provided by brokers is a proxy for activity, but it is not true traded volume. In Forex, price action (the size of the candles and speed of delivery) is your primary indicator of institutional involvement. In centralized markets like Stocks or Futures, real volume is crucial.
+A: Spot FX and gold are decentralized, so there is no central volume data. "Tick volume" from your broker is a proxy for activity, not traded volume. In these markets, price action (candle size and speed) is your primary evidence, and volume is a secondary one. In centralized markets like stocks or exchange futures (for example COMEX gold futures), real volume is more useful.
 
 **Q: Why do some platforms color candles based on previous close?**
 A: Traditional Japanese charting colors candles based on Open vs Close of the *current* candle. Some modern charting platforms (like Heikin Ashi) use complex averages, while others color based on whether the close is higher than the *previous* candle's close. Stick to standard OHLC coloring (Open vs Close of the current period) for pure price action analysis.
@@ -122,9 +122,9 @@ A: No. A single candle pattern only matters if it occurs at a highly significant
 <KeyTakeaways items={[
   "Candlesticks map the Open, High, Low, and Close of a specific time period.",
   "Large bodies indicate momentum and control. Long wicks indicate rejection and liquidity sweeps.",
-  "Never act on a forming candle; institutional algorithms manipulate mid-candle price action to induce emotional errors. Wait for the close.",
+    "Do not act on a forming candle: it can reverse before it closes. Wait for the close.",
   "Candle shapes are meaningless in isolation; they only provide an edge when reacting to Higher Timeframe Key Levels.",
-  "Volume validates price. A massive price move on low volume is suspicious, while high volume confirms institutional participation."
+    "Volume supports price, but on spot gold it is tick volume, a proxy. A large move on low tick volume deserves caution."
 ]} />
 
 ---

@@ -1,33 +1,39 @@
 export const frontmatter = {
   title: 'Judas Swing & Chạy Điểm Thanh Khoản (Liquidity Run)',
-  description: 'Sự phá vỡ giả (false breakout) của thuật toán. Cách xác định và giao dịch với sự thao túng được dàn dựng nhằm bẫy các nhà giao dịch bán lẻ vào đầu phiên.'
+  description: 'Judas Swing: một cú phá vỡ giả gần giờ mở phiên. Cách nhận biết (quét biên độ Á rồi đóng cửa trở lại bên trong), khi nào nó mất hiệu lực, và vì sao "bị dàn dựng" là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Điều này xảy ra vào mỗi sáng lúc 03:00 AM EST, ngay khi phiên London mở cửa. Thị trường, sau khi ngủ yên suốt nhiều giờ, đột nhiên bùng nổ. Một cây nến xanh khổng lồ phá vỡ khỏi phạm vi qua đêm. Các nhà giao dịch bán lẻ trên toàn cầu nhìn thấy sự phá vỡ, nhấn nút "Mua" (Buy), và ăn mừng cùng nhau. Mười phút sau, thị trường dừng lại, quay đầu và giảm mạnh 50 pip, quét Stop Loss của tất cả người mua. Thị trường không thay đổi ý định; nó đang thực hiện một Judas Swing.
+Vào một số buổi sáng, quanh giờ mở London (07:00–08:00 UTC tùy DST), một cây nến lớn phá ra khỏi biên độ qua đêm. Các trader breakout mua. Vài phút sau giá quay đầu, giảm hàng chục pip và đóng cửa trở lại trong biên độ, quét stop của người mua. ICT gọi đó là Judas Swing. Nó xảy ra vào một số ngày và không vào những ngày khác; chưa có tần suất đáng tin cậy nào được công bố.
 
 {/* 2. Definition */}
-**Judas Swing** là một sự di chuyển có định hướng giả được dàn dựng xảy ra vào thời điểm mở cửa của một phiên giao dịch cụ thể (đáng chú ý nhất là London Open hoặc NY Open).
-Mục đích duy nhất của nó là kích hoạt các nhà giao dịch đánh theo phá vỡ (breakout) và quét Stop Loss của các nhà giao dịch hiện tại, từ đó tạo ra thanh khoản (Liquidity) khổng lồ cần thiết để các tổ chức vào các vị thế thực sự, ngược chiều của họ.
+**Judas Swing** là tên ICT gọi một nhịp đi sai hướng gần giờ mở một phiên (thường là giờ mở London hoặc New York) phá biên độ trước đó rồi đảo chiều. Định nghĩa của KB là quan sát được: một cú phá biên độ Á (hoặc biên độ phiên trước) đóng cửa trở lại bên trong nó trong cùng phiên.
+ICT dạy rằng nhịp đi này được dàn dựng để kích hoạt trader breakout và các stop hiện có, tạo thanh khoản người chơi lớn cần để vào lệnh theo hướng ngược lại. Mục đích đó là tuyên bố của framework; hình dạng phá-rồi-đảo chiều mới là điều bạn quan sát và kiểm tra được.
 
 {/* 3. Deep Explanation */}
+<FrameworkClaim
+  observable="Một cú phá biên độ Á đóng cửa trở lại bên trong là quan sát được, và nó xảy ra vào một số ngày quanh giờ mở London hoặc New York."
+  claim="Cú phá bị dàn dựng bởi một thuật toán hoặc người chơi lớn để thu hoạch stop và vào lệnh ngược lại. Đây là lời giải thích của ICT và không có trong dữ liệu công khai về XAU/USD."
+/>
+
 ## Cấu Phẫu Của Judas Swing
 
-Judas Swing là giai đoạn "Thao túng" (Manipulation) của chu kỳ AMD (Accumulation - Tích lũy, Manipulation - Thao túng, Distribution - Phân phối). Nó hoàn toàn dựa vào tâm lý của các nhà giao dịch bán lẻ khi giao dịch breakout.
+Judas Swing là giai đoạn "Thao túng" (Manipulation) của mô hình AMD của ICT (Accumulation, Manipulation, Distribution). Nó dựa vào việc trader mua breakout, và không xuất hiện mỗi ngày.
 
-Dưới đây là trình tự cơ học của một Bearish Judas Swing (dẫn đến một ngày giảm giá mạnh):
+Dưới đây là trình tự của một Bearish Judas Swing theo mô tả của ICT (một ngày kết thúc thấp hơn):
 
 1. **Thiết Lập (Phiên Á - Asian Range):** Thị trường đi ngang trong 6-8 giờ. Nó thiết lập một Đỉnh Phiên Á (Asian High) rõ ràng và một Đáy Phiên Á (Asian Low) rõ ràng. Các nhà giao dịch đã đặt Stop Loss của họ ngay bên ngoài phạm vi này.
-2. **Mở Cửa (London Killzone):** Lúc 02:00 EST, khối lượng giao dịch London bước vào thị trường. Thuật toán bắt đầu mua vào nhanh chóng.
+2. **Mở Cửa (London Killzone):** Hoạt động London vào thị trường (07:00–10:00 UTC khi Mỹ dùng EST, 06:00–09:00 UTC khi dùng EDT). ICT nói một thuật toán khởi động lực mua nhanh; quan sát được: giá tăng mạnh.
 3. **Cạm Bẫy (Judas Swing):** Giá tăng vọt một cách quyết liệt vượt qua Đỉnh Phiên Á.
    - Những người bán khống sớm bị quét Stop Loss (tạo ra lệnh Mua).
    - Các nhà giao dịch breakout bán lẻ vào lệnh mua (tạo ra lệnh Mua).
-4. **Sự Hấp Thụ (Absorption):** Các ngân hàng cần bán. Họ sử dụng làn sóng lệnh Mua nhân tạo khổng lồ này của phe bán lẻ làm thanh khoản đối ứng để khớp các vị thế Bán khống (Short) khổng lồ của họ.
-5. **Sự Đảo Chiều (Reversal):** Ngay khi các lệnh bán khống của tổ chức được khớp, việc mua nhân tạo dừng lại. Thị trường ngay lập tức sụp đổ, bẫy các lệnh mua bán lẻ dưới nước và bắt đầu xu hướng giảm thực sự của ngày.
+4. **Sự Hấp Thụ (Absorption):** ICT dạy rằng người bán lớn dùng dòng lệnh mua bán lẻ này làm thanh khoản đối ứng cho lệnh short của họ (tuyên bố của framework).
+5. **Sự Đảo Chiều (Reversal):** Quan sát được: giá rơi trở lại trong biên độ và tiếp tục giảm, để lại các lệnh mua breakout thua lỗ. Theo lời kể của ICT, các lệnh bán lớn lúc đó đã khớp.
 
 ### Tại Sao Gọi Là "Judas"?
 Nó được đặt tên là Judas Swing vì nó phản bội nhà giao dịch bán lẻ. Nó thể hiện một sự phá vỡ đẹp đẽ, đầy thuyết phục, chỉ để ngay lập tức đâm sau lưng họ.
@@ -50,8 +56,8 @@ Nó được đặt tên là Judas Swing vì nó phản bội nhà giao dịch b
 Để giao dịch Judas Swing, bạn phải đợi bẫy sập trước khi vào lệnh. Bạn là thợ săn chờ đợi bẫy sập kẹp chặt con mồi.
 
 1. **Thiết Lập Định Kiến (Bias):** Xác định định kiến định hướng Khung thời gian lớn (Daily/4H). Nếu HTF là Giảm (Bearish), bạn đang tìm kiếm một Judas Swing *tăng giá* để bán khống vào.
-2. **Đánh Dấu Phạm Vi Phiên Á:** Vẽ các đường ngang tại đỉnh cao nhất và đáy thấp nhất xảy ra giữa 18:00 và 00:00 EST.
-3. **Chờ Killzone:** Không làm gì cả cho đến London Open (02:00 EST) hoặc NY Open (07:00 EST).
+2. **Đánh Dấu Phạm Vi Phiên Á:** Vẽ các đường ngang tại đỉnh cao nhất và đáy thấp nhất trong khoảng 00:00 đến 07:00 UTC (quy ước biên độ Á của KB; xem [bảng thuật ngữ](/together/glossary)).
+3. **Chờ Killzone:** Không làm gì cho đến killzone London (07:00–10:00 UTC khi EST, 06:00–09:00 UTC khi EDT) hoặc killzone New York (12:00–15:00 UTC khi EST, 11:00–14:00 UTC khi EDT).
 4. **Xác Định Swing:** Theo dõi giá tăng vọt xuyên qua ranh giới Phiên Á *ngược lại* với định kiến HTF của bạn. (ví dụ: nếu bạn muốn bán khống, hãy đợi một cú tăng vọt vượt qua Đỉnh Phiên Á).
 5. **Chờ Sự Từ Chối (Rejection):** Không đi trước swing. Chờ nến đóng cửa. Nếu nó đóng cửa quay trở lại bên trong phạm vi Phiên Á, để lại một râu nến khổng lồ (một [Quét Liquidity](/smc/liquidity-sweep)), cạm bẫy đã được giăng sẵn.
 6. **Vào Lệnh Khi Có Xác Nhận:** Chuyển xuống khung thời gian nhỏ hơn (1M hoặc 5M). Chờ một [CHoCH](/price-action/choch) và một [cú hồi OTE](/ict/ote) để thực hiện giao dịch của bạn theo hướng của xu hướng thực sự.
@@ -63,30 +69,30 @@ Nó được đặt tên là Judas Swing vì nó phản bội nhà giao dịch b
 
 **Kịch Bản:** Biểu đồ Daily của GBP/USD đang trong xu hướng giảm.
 1. Phiên Á tạo ra một phạm vi 20-pip hẹp. Đỉnh là 1.2750.
-2. Lúc 02:30 EST, giá bùng nổ lên 1.2765. Các nhà giao dịch bán lẻ bắt đầu mua mạnh.
+2. Trong killzone London, giá tăng lên 1.2765. Nhiều trader bắt đầu mua.
 3. Bạn kiểm tra biểu đồ HTF của mình. Tại 1.2765, có một Bearish Order Block 4 Giờ chưa bị giảm thiểu (unmitigated).
 4. Nến 15 Phút đóng cửa ở 1.2745, để lại một râu nến dài 20-pip đâm thủng Đỉnh Phiên Á và chạm vào OB 4 Giờ.
 5. Judas Swing đã hoàn tất. Bạn vào lệnh bán khống.
 6. Giá sụp đổ xuyên suốt phiên London, giảm 100 pip để quét Đáy Phiên Á và tiếp tục xu hướng giảm vĩ mô.
 
 **Phân Tích:**
-Đây là thiết lập sách giáo khoa. Judas Swing không ngẫu nhiên; nó đặc biệt nhắm mục tiêu thanh khoản Đỉnh Phiên Á để kéo giá vào một HTF Order Block vùng Premium. Một khi thuật toán có được thanh khoản và giảm thiểu OB, nó đã mang lại xu hướng thực sự.
+Đây là thiết lập sách giáo khoa (ví dụ lý tưởng hóa với giá minh họa). Theo cách đọc của ICT, nhịp đi nhắm vào thanh khoản Đỉnh Á và kéo giá vào một Order Block Premium khung lớn. Điều quan sát được: giá chọc qua Đỉnh Á, chạm một vùng HTF và đóng cửa trở lại bên trong, rồi có phản ứng đã xác nhận.
 
-### Ví Dụ 2: Judas Kép (Thực tế)
+### Ví Dụ 2: Judas Kép (Lý tưởng hóa)
 
 **Kịch Bản:** EUR/USD đang đi ngang trên biểu đồ Daily.
 1. London mở cửa và tăng vọt vượt qua Đỉnh Phiên Á. Nó từ chối, và bạn vào lệnh bán khống.
-2. Giá giảm 20 pip, nhưng sau đó chững lại trước khi vào NY Open (07:00 EST).
-3. Lúc 08:30 EST, dữ liệu lạm phát CPI được công bố.
+2. Giá giảm 20 pip, nhưng sau đó chững lại khi tiến vào killzone New York.
+3. Lúc 08:30 giờ New York (13:30 UTC mùa đông, 12:30 UTC mùa hè), dữ liệu lạm phát CPI được công bố.
 4. Giá giảm mạnh, quét Đáy Phiên Á, chạm điểm chốt lời của bạn (nếu bạn may mắn) hoặc ngay lập tức đảo chiều.
 5. Sau đó, nó vọt lên lại, quét điểm hòa vốn của bạn, và quét luôn Đỉnh London.
 
 **Phân Tích:**
-Khi xu hướng vĩ mô không rõ ràng (đi ngang), cả London và NY đều có thể thực hiện Judas Swing độc lập của riêng chúng ở hai phía đối diện của phạm vi. NY thường sẽ sử dụng tin tức có tác động mạnh để quét thanh khoản mà London để lại. Nếu bạn đang giao dịch London Judas Swing, luôn chốt lời một phần trước NY Open để bảo vệ bản thân khỏi "Judas Kép".
+Khi xu hướng vĩ mô không rõ ràng (đi ngang), London và New York có thể mỗi bên tạo cú phá giả riêng ở hai phía của biên độ. New York thường phản ứng với tin tác động mạnh và có thể quét mức London để lại. Nếu bạn đang giao dịch Judas Swing London, hãy cân nhắc chốt lời một phần trước giờ mở New York để tránh "Double Judas" (tên gọi không chính thức).
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Cạm Bẫy Judas Giả">
-  Judas Swing chỉ hoạt động nếu nó di chuyển *ngược* với xu hướng Khung thời gian lớn (HTF). Nếu biểu đồ Daily đang tăng mạnh (Bullish), và London mở cửa với một cây nến xanh khổng lồ phá vỡ Đỉnh Phiên Á... đó có thể không phải là một Judas Swing. Nó có thể chỉ là một sự Phá vỡ Cấu trúc (BOS) thực sự tiếp tục xu hướng tăng. Không bao giờ bán khống một xu hướng tăng mạnh chỉ vì nó phá vỡ Đỉnh Phiên Á. Bạn cần sự đồng thuận HTF.
+    Judas Swing là ý tưởng ngược xu hướng: nó phù hợp nhất khi nhịp đi *ngược* với xu hướng Khung Thời Gian Lớn. Nếu biểu đồ Daily tăng mạnh và London phá Đỉnh Á bằng một nến xanh lớn, đó có thể là một Break of Structure dựa trên giá đóng cửa tiếp tục xu hướng tăng. Đừng short một xu hướng tăng mạnh chỉ vì nó phá Đỉnh Á. Hãy chờ đóng cửa trở lại bên trong và sự đồng thuận HTF.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -94,29 +100,29 @@ Khi xu hướng vĩ mô không rõ ràng (đi ngang), cả London và NY đều 
 
 - **SMC / ICT:** "Judas Swing" là một thuật ngữ độc quyền được đặt ra bởi Inner Circle Trader (ICT). Nó là cơ chế cốt lõi của mô hình điểm vào lệnh London Open của ông.
 - **Phân Tích Kỹ Thuật (TA) Cổ Điển:** Phân tích biểu đồ cổ điển gọi đây là "Bull Trap" (Bẫy Tăng) hoặc "Bear Trap" (Bẫy Giảm) xảy ra lúc thị trường mở cửa.
-- **Phân Tích Khối Lượng và Biến Động (VSA):** Các nhà giao dịch VSA tìm kiếm một "Upthrust" với khối lượng cao tại vùng kháng cự. Một Upthrust về mặt cơ học giống hệt với Judas Swing—nó cho thấy nỗ lực (khối lượng) không mang lại kết quả (đóng cửa trên vùng kháng cự), biểu thị sự phân phối của tổ chức.
+- **Phân Tích Khối Lượng và Biên Độ (VSA):** Trader VSA tìm "upthrust" trên khối lượng cao ở kháng cự. Nó giống Judas Swing: nỗ lực (khối lượng) không tạo ra kết quả (đóng cửa trên mức). Trên vàng khối lượng là tick volume, một chỉ số thay thế; hãy dùng thận trọng.
 
 {/* 9. FAQ */}
 ## Câu Hỏi Thường Gặp (FAQ)
 
 **H: Judas Swing có xảy ra mỗi ngày không?**
-Đ: Không. Nó xảy ra khoảng 60-70% thời gian. Vào những ngày có động lượng lớn, một chiều (những ngày có xu hướng), giá sẽ chỉ mở cửa và chạy về một hướng mà không bao giờ quay lại thao túng phạm vi Phiên Á.
+Đ: Không. Chưa có tần suất đáng tin cậy nào được công bố, và nhiều ngày không theo mô hình này. Vào những ngày có động lượng lớn, một chiều (những ngày có xu hướng), giá sẽ chỉ mở cửa và chạy về một hướng mà không bao giờ quay lại thao túng phạm vi Phiên Á.
 
 **H: Judas Swing thường lớn như thế nào?**
 Đ: Trong Forex (EUR/USD, GBP/USD), Judas Swing thường là 15 đến 30 pip phía trên/dưới phạm vi Phiên Á. Đối với Vàng hoặc Chỉ số, nó có thể lớn hơn đáng kể do mức biến động cơ bản cao hơn.
 
 **H: Phiên NY có thể có Judas Swing không?**
-Đ: Có! NY Judas Swing thường xảy ra lúc 08:30 EST (do tin tức) hoặc 09:30 EST (thị trường chứng khoán mở cửa). Nó thường sẽ quét đáy hoặc đỉnh được thiết lập bởi phiên London trước khi đảo chiều.
+Đ: Có. Phiên bản New York thường xuất hiện quanh 13:30 UTC mùa đông (12:30 UTC mùa hè) khi có dữ liệu Mỹ tác động mạnh, hoặc gần giờ mở cửa chứng khoán Mỹ (14:30 UTC mùa đông / 13:30 UTC mùa hè). Nó có thể quét đỉnh hoặc đáy London đã tạo rồi đảo chiều, hoặc chỉ tiếp tục.
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Judas Swing là một sự phá vỡ giả được dàn dựng vào đầu một phiên giao dịch.",
-  "Mục đích của nó là kích hoạt Stop Loss của người bán lẻ và các lệnh phá vỡ để tạo thanh khoản cho các tổ chức.",
-  "Đó là giai đoạn 'Thao túng' của chu kỳ Tích lũy-Thao túng-Phân phối (AMD).",
-  "Đừng bao giờ mua khi mới phá vỡ phạm vi Phiên Á. Hãy đợi xem liệu nó có bị từ chối và đóng cửa lại bên trong phạm vi hay không.",
+    "Judas Swing là cú phá giả của biên độ trước gần giờ mở phiên và đóng cửa trở lại bên trong; ICT nói nó bị dàn dựng, đó là tuyên bố của framework.",
+    "ICT nói mục đích của nó là kích hoạt stop và lệnh breakout để tạo thanh khoản cho người chơi lớn (tuyên bố của framework).",
+    "Nó là giai đoạn 'Thao túng' của mô hình AMD của ICT và không xuất hiện mỗi ngày.",
+    "Đừng mua cú phá vỡ ban đầu của biên độ Á một mình. Hãy chờ xem nó có bị từ chối và đóng cửa trở lại bên trong không.",
   "Judas Swing nên di chuyển ngược với định kiến Khung thời gian lớn (ví dụ: tăng mạnh để bẫy phe mua, sau đó giảm)."
 ]} />
 
 ---
 *Tham khảo:*
-Sự thao túng thuật toán đối với giá mở cửa. Được định nghĩa là "Judas Swing" bởi Inner Circle Trader.
+Inner Circle Trader (ICT) chính thức hóa thuật ngữ. Tuyên bố rằng giá mở cửa bị thao túng bởi thuật toán là tuyên bố của framework, không phải sự thật có tài liệu; nguồn gốc là upthrust/spring của Wyckoff và cú phá vỡ giả thời Dow.

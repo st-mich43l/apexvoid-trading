@@ -12,7 +12,7 @@ import { CompareTable } from '../../../../shared/components/CompareTable';
 Mỗi cây nến kể một câu chuyện về trận chiến giữa người mua và người bán trong một khoảng thời gian cụ thể. Nếu bạn đọc được cây nến, bạn đọc được trận chiến.
 
 {/* 2. Definition */}
-**Nến (Candlesticks)** là biểu diễn trực quan của chuyển động giá qua một khung thời gian xác định, hiển thị Giá Mở, Cao, Thấp và Đóng (OHLC). **Khối lượng (Volume)** đại diện cho tổng lượng tài sản được giao dịch trong cùng khoảng thời gian đó.
+**Nến (Candlesticks)** là biểu diễn trực quan của chuyển động giá trong một khung thời gian xác định, hiển thị Open, High, Low, Close (OHLC). **Khối lượng (Volume)** là lượng giao dịch trong giai đoạn đó. Trên vàng giao ngay và FX không có tape trung tâm, nên cột khối lượng trên biểu đồ của bạn là **tick volume** (số lần cập nhật giá mà broker nhận được), một chỉ số thay thế chỉ tương quan lỏng lẻo với khối lượng giao dịch thật. Xem [bảng thuật ngữ](/together/glossary).
 
 {/* 3. Deep Explanation */}
 ## Giải Phẫu Một Cây Nến
@@ -38,9 +38,9 @@ Kích thước của thân so với râu cho bạn biết ai đang kiểm soát:
 
 ## Vai Trò Của Khối Lượng
 
-Khối lượng đo lường nỗ lực. Giá đo lường kết quả. Nếu giá đẩy lên mạnh (một nến bullish lớn) với khối lượng rất cao, cú đi được xác nhận bởi sự tham gia lớn. Đó là một cú đi thật.
+Khối lượng được đọc như nỗ lực; giá là kết quả. Nếu giá tăng mạnh (một nến tăng lớn) trên khối lượng cao, nhịp đi có sự tham gia rộng. Trên vàng, "khối lượng cao" nghĩa là tick volume cao, vốn là chỉ số thay thế, nên cách đọc yếu hơn trên thị trường niêm yết.
 
-Nếu giá đẩy lên mạnh, nhưng với khối lượng cực *thấp*, nó rất đáng ngờ. Nó ngụ ý sự thiếu kháng cự hơn là áp lực mua mạnh. Trong giao dịch tổ chức, các bất thường giữa biên độ giá (kích thước cây nến) và khối lượng là chỉ báo chính của tích lũy hoặc phân phối (một khái niệm được tiên phong bởi Richard Wyckoff).
+Nếu giá tăng mạnh trên khối lượng rất *thấp*, hãy nghi ngờ: có thể đó là thiếu kháng cự chứ không phải lực mua mạnh. Wyckoff và Volume Spread Analysis (VSA) coi các bất thường giữa biên độ nến và khối lượng là manh mối của tích lũy hoặc phân phối; đó là heuristic, không phải quy tắc đã đo lường.
 
 {/* 4. Visuals */}
 ## So Sánh Các Loại Nến
@@ -48,7 +48,7 @@ Nếu giá đẩy lên mạnh, nhưng với khối lượng cực *thấp*, nó 
 <CompareTable 
   headers={["Loại Nến", "Hình Dạng Trực Quan", "Tâm Lý / Ý Nghĩa"]}
   rows={[
-    ["Momentum (Marubozu)", "Thân lớn, không râu/râu nhỏ", "Thống trị tuyệt đối. Tổ chức tham gia mạnh theo một hướng."],
+    ["Momentum (Marubozu)", "Thân lớn, không có hoặc có rất ít râu", "Áp lực một chiều mạnh trong cây nến đó."],
     ["Từ Chối (Pin Bar / Hammer)", "Thân nhỏ, một râu rất dài", "Một cú quét thanh khoản. Giá thăm dò một mức và bị phía đối lập từ chối quyết liệt."],
     ["Do Dự (Doji)", "Thân bé xíu, râu trên/dưới bằng nhau", "Cân bằng. Người mua và người bán giằng co bế tắc. Xu hướng có thể tạm dừng hoặc đảo chiều."],
     ["Inside Bar", "Nằm hoàn toàn trong biên độ nến trước", "Tích lũy và co biến động. Thị trường đang nén lại chuẩn bị một cú phá."]
@@ -75,11 +75,11 @@ Một cây nến đơn lẻ tách biệt chẳng có ý nghĩa gì. Một cây n
 {/* 6. Worked Examples */}
 ## Ví Dụ Thực Hành
 
-### Ví Dụ 1: Cú Quét Thanh Khoản (Thực Tế)
+### Ví Dụ 1: Cú Quét Thanh Khoản (Lý tưởng hóa)
 
 **Kịch bản:** Vàng (XAUUSD) đang giảm về đáy ngày hôm qua (PDL).
 1. Khi giá chạm PDL, nó tăng tốc đi xuống, in ra cái trông như một nến bearish 15M khổng lồ phá qua hỗ trợ. Các trader breakout bán lẻ ào vào bán.
-2. Trong 3 phút cuối của giai đoạn 15M, khối lượng mua khổng lồ bước vào.
+2. Trong 3 phút cuối của giai đoạn 15M, tick volume tăng vọt và người mua bước vào.
 3. Cây nến đóng trở lại trên PDL, để lại một râu dưới dài và một thân bullish nhỏ.
 
 **Diễn giải:**
@@ -89,14 +89,14 @@ Một cây nến đơn lẻ tách biệt chẳng có ý nghĩa gì. Một cây n
 
 **Kịch bản:** AAPL đang tích lũy dưới kháng cự $150.
 1. Giá đẩy vào $150 và in ba nến Doji (do dự) nhỏ ngay dưới mức đó. Khối lượng cực thấp.
-2. Đột nhiên, một nến 5M khổng lồ in ra, đóng ở $152 không có râu trên. Khối lượng gấp 3 lần trung bình.
+2. Đột nhiên, một nến 5M lớn xuất hiện, đóng cửa ở $152 không có râu trên. Tick volume cao hơn rõ rệt mức trung bình gần đây (minh họa).
 
 **Diễn giải:**
-Cú tích lũy chặt (các Doji) trên khối lượng thấp cho thấy sự thiếu áp lực bán tại kháng cự. Nến phá vỡ thân lớn trên khối lượng cao xác nhận sự tài trợ của tổ chức. Đây không phải là một cú giả; chính kích thước thân nến và khối lượng xác nhận cú đi.
+Cú tích lũy chặt (các Doji) trên khối lượng thấp cho thấy thiếu lực bán ở kháng cự. Nến thân lớn phá vỡ trên khối lượng cao hơn ủng hộ nhịp đi, nhưng tự nó không chứng minh gì: hãy xác nhận bằng một cú phá dựa trên giá đóng cửa và một retest.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Bẫy Nến Đang Hình Thành">
-  Lỗi số một mà trader mới mắc phải là hành động trên một cây nến trước khi nó đóng. Các thuật toán tổ chức được thiết kế để tạo áp lực thị giác cực độ giữa nến nhằm dụ giao dịch cảm xúc của bán lẻ. Một cây nến chỉ là một bóng ma cho tới khi đồng hồ chạm 00:00 và giá đóng được in ra. Hãy chờ đóng nến.
+    Lỗi phổ biến nhất của trader mới là hành động trên một cây nến trước khi nó đóng. Một cây nến đang hình thành có thể trông như breakout rồi đóng cửa trở lại bên trong (đó là cách một cú sweep trông giữa chừng). Hãy chờ giá đóng cửa; ICT/SMC nói thuật toán cố ý tạo ra điều này, đó là tuyên bố của framework, nhưng lời khuyên đúng trong cả hai trường hợp.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -110,7 +110,7 @@ Cú tích lũy chặt (các Doji) trên khối lượng thấp cho thấy sự t
 ## Câu Hỏi Thường Gặp
 
 **Hỏi: Tôi có cần chỉ báo khối lượng để giao dịch Forex không?**
-Đáp: Forex là phi tập trung, nên không có dữ liệu khối lượng trung tâm. "Tick volume" do sàn cung cấp là một đại lượng thay thế cho hoạt động, nhưng nó không phải là khối lượng giao dịch thật. Trong Forex, hành động giá (kích thước nến và tốc độ phân phối) là chỉ báo chính về sự tham gia của tổ chức. Trong các thị trường tập trung như Cổ Phiếu hay Futures, khối lượng thật rất quan trọng.
+Đáp: FX và vàng giao ngay là phi tập trung, nên không có dữ liệu khối lượng trung tâm. "Tick volume" từ broker là chỉ số thay thế cho hoạt động, không phải khối lượng giao dịch. Trong các thị trường này, price action (kích thước nến và tốc độ) là bằng chứng chính, còn khối lượng là bằng chứng phụ. Ở thị trường tập trung như cổ phiếu hoặc futures niêm yết (ví dụ futures vàng COMEX), khối lượng thật hữu ích hơn.
 
 **Hỏi: Vì sao một số nền tảng tô màu nến dựa trên giá đóng trước đó?**
 Đáp: Biểu đồ Nhật Bản truyền thống tô màu nến dựa trên Mở so với Đóng của nến *hiện tại*. Một số nền tảng biểu đồ hiện đại (như Heikin Ashi) dùng các trung bình phức tạp, trong khi số khác tô màu dựa trên việc giá đóng có cao hơn giá đóng của nến *trước* hay không. Hãy giữ cách tô màu OHLC tiêu chuẩn (Mở so với Đóng của giai đoạn hiện tại) để phân tích hành động giá thuần túy.
@@ -122,9 +122,9 @@ Cú tích lũy chặt (các Doji) trên khối lượng thấp cho thấy sự t
 <KeyTakeaways items={[
   "Nến ánh xạ Giá Mở, Cao, Thấp và Đóng của một giai đoạn thời gian cụ thể.",
   "Thân lớn cho thấy momentum và sự kiểm soát. Râu dài cho thấy từ chối và các cú quét thanh khoản.",
-  "Đừng bao giờ hành động trên một nến đang hình thành; thuật toán tổ chức thao túng hành động giá giữa nến để dụ lỗi cảm xúc. Hãy chờ đóng nến.",
+    "Đừng hành động trên nến đang hình thành: nó có thể đảo chiều trước khi đóng. Hãy chờ giá đóng cửa.",
   "Hình dạng nến vô nghĩa khi tách biệt; chúng chỉ mang lại lợi thế khi phản ứng với các Mức Chính Khung Lớn Hơn.",
-  "Khối lượng xác nhận giá. Một cú đi giá khổng lồ trên khối lượng thấp là đáng ngờ, trong khi khối lượng cao xác nhận sự tham gia của tổ chức."
+    "Khối lượng hỗ trợ giá, nhưng trên vàng giao ngay đó là tick volume, một chỉ số thay thế. Một nhịp lớn trên tick volume thấp cần thận trọng."
 ]} />
 
 ---

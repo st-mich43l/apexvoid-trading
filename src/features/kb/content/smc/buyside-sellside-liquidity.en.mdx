@@ -1,19 +1,25 @@
 export const frontmatter = {
   title: 'Buy-Side & Sell-Side Liquidity',
-  description: 'The fuel of the market. Understanding where resting orders pool and why smart money is magnetically drawn to them.'
+  description: 'Where resting orders tend to pool (above old highs, below old lows), why price often travels to them, and which parts of the usual SMC explanation are framework claims.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Imagine you want to buy 10,000 shares of a stock, but there are only 500 shares available for sale at the current price. If you hit "Buy Market," you will instantly consume those 500 shares, and your remaining 9,500 buy orders will chew through the order book, forcing you to buy at worse and worse prices. This is slippage. To avoid this, massive institutions do not buy where price is; they buy where the liquidity is.
+Imagine you want to buy 10,000 shares of a stock, but only 500 are offered at the current price. A market order would eat those 500 and then fill the rest at worse and worse prices. That is slippage. ICT/SMC teaches that large participants therefore try to trade where there is liquidity rather than where price is. That claim is a model; the slippage mechanism itself is ordinary market microstructure. (Spot gold is traded over the counter, so the one-order-book picture is a simplification.)
 
 {/* 2. Definition */}
 **Liquidity** simply refers to resting orders—specifically, stop-loss orders and breakout entry orders waiting to be triggered.
 - **Buy-Side Liquidity (BSL):** Pools of Buy Stop orders resting *above* resistance levels or old highs.
 - **Sell-Side Liquidity (SSL):** Pools of Sell Stop orders resting *below* support levels or old lows.
+
+<FrameworkClaim
+  observable="Old highs and lows often attract price, and resting stops are triggered when they are taken. You can mark these levels and count what happened next."
+  claim="A large participant deliberately pushes price to those stops in order to fill its own orders. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
 
 {/* 3. Deep Explanation */}
 ## The Magnetism of Liquidity
@@ -23,11 +29,11 @@ If a trader is short, their stop loss is a Buy Stop resting above the high. If a
 
 This means that directly above any major Swing High, there is a massive cluster of guaranteed Buy orders. This is **Buy-Side Liquidity (BSL)**.
 
-If a massive institution needs to *sell* a massive amount of asset without slipping the price down, they need willing buyers to take the other side of their trade. Where are the most willing buyers? Resting directly above the old highs. Therefore, the institution will deliberately engineer price upward to trigger those Buy Stops, providing the perfect counter-party liquidity for their massive short position.
+ICT teaches the mirror case for selling: a large seller needs willing buyers, and the most willing buyers are the ones whose Buy Stops rest above old highs, so price is pushed up to trigger them and give the seller a counterparty. This is a framework claim. What you can observe is that price often travels to old highs and that stops resting there are triggered when it does.
 
-### The Institutional Paradigm Shift
+### Two Readings of a Break Above an Old High
 - Retail views a resistance level breaking as a sign of strength (a breakout).
-- Institutions view a resistance level breaking as an unlocking of liquidity—the perfect opportunity to sell into strength.
+- ICT/SMC reads it as a release of liquidity, where a large seller may sell into the strength (a framework claim).
 
 This is why the market is drawn to old highs and old lows like a magnet. The market is an incredibly efficient machine designed to seek out and consume liquidity to facilitate large transactions.
 
@@ -41,7 +47,7 @@ This is why the market is drawn to old highs and old lows like a magnet. The mar
   keyLevelY={40}
 />
 
-*Notice how price naturally gravitates toward the old high. To the untrained eye, this looks like a breakout. To an order flow trader, this is price seeking Buy-Side Liquidity to facilitate institutional selling.*
+*Notice how price gravitates toward the old high. A classic reading sees a breakout. The SMC reading is that price is seeking Buy-Side Liquidity. Only what happens after the high is taken (a close-based BOS or a rejection) tells you which reading fits.*
 
 {/* 5. How to see it on a chart */}
 ## Identifying High-Probability Liquidity Pools
@@ -63,13 +69,13 @@ Not all highs and lows contain equal amounts of liquidity. The more obvious the 
 2. The second tap occurs on Wednesday. Retail traders short the "strong resistance" at $2,000 and place their stops at $2,005.
 3. On Thursday, Non-Farm Payroll (NFP) data is released.
 4. Price instantly spikes to $2,008, triggering every single stop loss above the Equal Highs.
-5. This massive pool of Buy-Side Liquidity (triggered buy stops) allows banks to execute massive sell orders.
+5. The triggered buy stops are, in ICT's reading, the liquidity a large seller can sell into.
 6. Price immediately collapses back down to $1,970, leaving retail breakout traders trapped and retail short sellers stopped out.
 
 **Walkthrough:**
-The Double Top was not resistance; it was bait. It was engineered to accumulate retail stops so that institutions could use that liquidity to enter their true short positions at a premium price.
+The Double Top was not resistance; it was bait. In ICT's reading it accumulated retail stops so that larger participants could use that liquidity to sell at a premium. The observable part: stops rested above the equal highs, price took them and then reversed.
 
-### Example 2: The Trendline Liquidity Trap (Grounded)
+### Example 2: The Trendline Liquidity Trap (Idealized)
 
 **Scenario:** AAPL has been riding a perfect 45-degree ascending trendline for a week. 
 1. Every time price touches the trendline, it bounces. 
@@ -78,11 +84,11 @@ The Double Top was not resistance; it was bait. It was engineered to accumulate 
 4. On Tuesday, price drops through the trendline. Instead of bouncing, it violently cascades downward, taking out four days' worth of swing lows in a single hour.
 
 **Walkthrough:**
-Trendlines are liquidity pools in motion. Because every bounce encourages traders to move their stops up to the newest low, a massive cascade of Sell-Side Liquidity builds up. When smart money is ready to buy heavily, they will smash price through the trendline, triggering a domino effect of sell-stops, allowing them to accumulate long positions effortlessly.
+Trendlines are liquidity pools in motion, in SMC's reading. Every bounce encourages traders to move their stops to the newest low, so Sell-Side Liquidity builds beneath the line. If price breaks the line, those sell stops are triggered. Whether that is deliberate is a framework claim; that the stops exist is not in dispute.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Breakout Trap">
-  The defining characteristic of retail trading is buying breakouts and selling breakdowns. When you buy a breakout above an old high, you are providing the exact Buy-Side Liquidity that smart money is looking to sell into. Stop trading breakouts. Start viewing old highs as targets to take profit, not triggers to enter new positions.
+  Many retail traders buy breakouts and sell breakdowns. SMC teaches that these entries supply the liquidity large players sell into. This is contested: breakout strategies have documented results in some markets (see the breakout-retest lesson). A practical KB convention: treat old highs as places to consider taking profit, and require a close-based break and a retest before entering a breakout.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -99,7 +105,7 @@ Trendlines are liquidity pools in motion. Because every bounce encourages trader
 A: Context is everything. In a macro uptrend, Sell-Side Liquidity is swept to fuel moves higher, while Buy-Side Liquidity is targeted for profit taking. You must align your liquidity targets with the Higher Timeframe bias.
 
 **Q: What happens after the liquidity is swept?**
-A: Usually, one of two things: A reversal (as smart money enters their true position), or a retracement. We cover the specific mechanics of this in the next section: [Liquidity Sweeps](/smc/liquidity-sweep).
+A: Usually one of two things: a reversal (the sweep rejected) or a continuation (price holds beyond the level, a close-based BOS). SMC teaches the reversal reading when large participants are involved; that is a framework claim. Decide by the close, as in [Liquidity Sweeps](/smc/liquidity-sweep).
 
 **Q: Are trendlines useless then?**
 A: Not at all. Trendlines are highly useful for *identifying* where retail liquidity is pooling. You can use them as a roadmap for where price is likely to be drawn to when the trend eventually reverses.
@@ -108,11 +114,11 @@ A: Not at all. Trendlines are highly useful for *identifying* where retail liqui
 <KeyTakeaways items={[
   "Liquidity refers to resting orders, primarily stop losses and breakout entries.",
   "Buy-Side Liquidity (BSL) rests above old highs; Sell-Side Liquidity (SSL) rests below old lows.",
-  "Institutions cannot execute massive orders at market price without slippage; they must drive price into liquidity pools to fill their orders.",
+  "ICT teaches that large orders cannot be executed at market without slippage, so price is driven into liquidity pools; this is a framework claim.",
   "Equal Highs, Equal Lows, and Trendlines are the most obvious and targeted pools of liquidity.",
-  "Stop buying breakouts. You are providing the liquidity that smart money is selling into."
+  "A break of an old high is not a signal by itself. Ask whether it is a sweep (reverses) or a close-based BOS (holds), and wait for that answer."
 ]} />
 
 ---
 *References:*
-Smart Money Concepts (SMC) foundation logic. Order flow analysis of limit order books.
+Smart Money Concepts (SMC) foundation logic, popularized by ICT. Order-book slippage is standard market microstructure; the claim that large participants steer price to resting stops is a framework claim.

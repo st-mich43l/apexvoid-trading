@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - `KeyTakeaways` rendered empty on 154 lesson usages (`items=`, `points=`, `takeaways=`) because the component only read `children`. It now declares `items: ReactNode[]` (children still accepted) and every usage is migrated to `items=`.
 - `CompareTable` (28 usages with `headers`/`rows`/`leftItems`/`rightItems`) and `StepFlow` (`steps=`) rendered nothing for the same reason; both now declare those props. `AnnotatedChart` now honours `isBull` and `description`.
-- Invalid `Callout` types (`info`, `warning`, `danger`, `important`) normalised to the declared set.
+- Invalid `Callout` types (`info`, `warning`, `danger`, `important`) normalized to the declared set.
 - `KillzoneClock` showed bare-EST times and drew the London killzone at a negative offset. It now shows UTC with a US/UK daylight-saving toggle.
 - `GoldVsDXY` presented a hand-drawn schematic as "historical" data; it is now labelled as an illustration.
 - `OTECalculator` uses 61.8 / 70.5 / 78.6 (was rounded 62 / 79) and shows prices in 2 decimals for gold.

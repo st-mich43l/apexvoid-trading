@@ -318,7 +318,7 @@ export function AnnotatedChart({
           <rect width="100%" height="100%" fill="url(#chart-grid-fallback)" rx="4" />
 
           {SCHEMATIC.map(([cx, hi, lo, bt, bb, up], i) => {
-            // Mirror vertically for the bearish variant; direction (and therefore colour) flips with it.
+            // Mirror vertically for the bearish variant; direction (and therefore color) flips with it.
             const f = (v: number) => (isBull ? v : FLIP - v);
             const bullish = isBull ? up : !up;
             const col = bullish ? 'var(--color-bull)' : 'var(--color-bear)';

@@ -1,18 +1,19 @@
 export const frontmatter = {
   title: 'Số Tròn (Các Mức Tâm Lý)',
-  description: 'Cách tâm lý con người và các rào cản quyền chọn (options) của tổ chức tạo ra cung và cầu khổng lồ tại các số chẵn.'
+  description: 'Vì sao nhà giao dịch theo dõi các số tròn (1.1000 trong FX, 2,700.00 trên XAU/USD), điều gì đã được ghi nhận về việc lệnh tập trung ở đó, và phần nào của giải thích rào cản quyền chọn và thuật toán là còn tranh cãi hoặc là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
 Con người được lập trình để tìm kiếm sự đơn giản. Khi một nhà giao dịch nghiệp dư đặt một lệnh giới hạn (limit order) trên EUR/USD, họ không đặt nó ở mức 1.09873; họ đặt ở 1.1000. Đặc thù tâm lý này tạo ra những bức tường vốn khổng lồ quyết định nơi các xu hướng chết đi và đảo chiều.
 
 {/* 2. Definition */}
-**Số Tròn (Round Numbers)** (còn được gọi là Mức Tâm lý, Big Figures, hoặc Số Chẵn) là các mức giá kết thúc bằng nhiều số không (ví dụ: 1.1000 trong Forex, hoặc $4,000 trên S&P 500). Chúng hoạt động như các ngưỡng hỗ trợ và kháng cự tự nhiên vì chúng có thể được nhận diện rộng rãi và được giao dịch mạnh mẽ bởi cả những người tham gia thị trường bán lẻ và tổ chức.
+**Số Tròn (Round Numbers)** (còn gọi là Mức Tâm Lý, Big Figure hay Whole Number) là các mức giá kết thúc bằng nhiều số không (ví dụ 1.1000 trong FX, hoặc 2,700.00 trên XAU/USD). Nhà giao dịch theo dõi chúng vì ai cũng dễ nhìn thấy và nhiều lệnh được đặt tại hoặc gần đó.
 
 {/* 3. Deep Explanation */}
 ## Tâm Lý Học Của Big Figures
@@ -25,33 +26,38 @@ Trong giao dịch, điều này biểu hiện ở dòng lệnh (order flow):
 
 Sự tập trung các lệnh này tạo ra sự biến động dữ dội xung quanh các mức này.
 
-### Cơ Chế Tổ Chức (Rào Cản Quyền Chọn - Option Barriers)
+<FrameworkClaim
+  observable="Lệnh tập trung ở các số tròn; Osler (2003, Journal of Finance) thấy lệnh chốt lời và cắt lỗ tập trung ở số tròn trong dữ liệu FX của một dealer. Giá thường phản ứng ở đó."
+  claim="Các ngân hàng bảo vệ rào cản quyền chọn ở đó, hoặc thuật toán cố ý quét các mức này. Cái đầu là lời đồn thị trường với dữ liệu công khai mỏng; cái sau là giải thích IPDA của ICT. Cả hai đều không được ghi nhận cho vàng giao ngay."
+/>
 
-Có một quan niệm sai lầm rằng các số tròn chỉ hoạt động vì "dòng tiền bán lẻ ngu ngốc" (dumb retail money) giao dịch chúng. Trên thực tế, các tổ chức mới là những người bảo vệ chính của các số tròn, đặc biệt là trong thị trường FX và Quyền chọn (Options).
+### Rào Cản Quyền Chọn (Còn Tranh Cãi)
 
-Các ngân hàng lớn viết (bán) các hợp đồng quyền chọn ngoại lai khổng lồ (như quyền chọn rào cản - barrier options) sẽ hết hạn vô giá trị nếu tài sản cơ sở phá vỡ một mức giá cụ thể. Các rào cản này hầu như chỉ được đặt ở các Big Figures chính (ví dụ: 1.1000, 1.2000).
+Một lời giải thích thường được nhắc là các dealer đã bán quyền chọn rào cản sẽ bảo vệ mức strike hay rào cản đó. Đây là lời đồn thị trường trong FX. Nó hợp lý, nhưng dữ liệu công khai về vị thế rào cản rất ít, và KB coi nó là còn tranh cãi chứ không phải đã xác lập.
 
-Nếu giá tiếp cận 1.1000, ngân hàng đã viết quyền chọn có nguy cơ mất hàng triệu đô la nếu mức này bị phá vỡ. Để bảo vệ vị thế của mình, ngân hàng sẽ tích cực bán tài sản đó ngay *trước khi* nó chạm 1.1000, tạo ra kháng cự tổ chức khổng lồ. Đây là lý do tại sao bạn thường thấy giá tiếp cận một số tròn lớn, chững lại cách đó 5-10 pip, và đảo chiều dữ dội.
+Cơ chế được mô tả: quyền chọn rào cản hết giá trị nếu giá vượt một mức đặt trước, và các rào cản này thường đặt ở số tròn. Một dealer sẽ thua lỗ nếu mức bị phá có thể giao dịch để bảo vệ nó.
+
+Nếu cơ chế đó áp dụng, giá có thể chững lại ngay trước con số rồi đảo chiều. Cũng có thể không. Đừng giả định khoảng cách chững lại; nó thay đổi, và với XAU/USD KB không có con số đo lường. (Rào cản quyền chọn được ghi nhận tốt hơn nhiều trong FX so với vàng giao ngay.)
 
 ### Hệ Thống Phân Cấp Các Số Tròn
 
-Không phải tất cả các số tròn đều được tạo ra như nhau. Chúng tuân theo một hệ thống phân cấp tầm quan trọng nghiêm ngặt:
-1. **Double Century (000):** Mạnh mẽ nhất. Ví dụ: 1.1000, $5,000. Đây là những điểm uốn vĩ mô.
-2. **Mid-Figure (50):** Mức thứ cấp. Ví dụ: 1.0550, $4,050. Những mức này thường đóng vai trò là hỗ trợ/kháng cự trung gian trong phạm vi hàng ngày.
-3. **Quarter-Figures (25 / 75):** Các mức tâm lý phụ. Hữu ích cho giao dịch lướt sóng (scalping), nhưng hiếm khi đảo ngược xu hướng vĩ mô.
+Một quy ước phổ biến xếp hạng số tròn theo số chữ số 0 ở cuối. Đây là quy ước, không phải kết quả đo lường; KB không có dữ liệu kiểm chứng về việc các con số lớn hơn giữ nhiều hơn bao nhiêu.
+1. **Whole Figure (000):** Ví dụ: 1.1000 trong FX, 2,700.00 trên XAU/USD. Mức được theo dõi rộng rãi nhất.
+2. **Mid-Figure (50):** Ví dụ: 1.0550, 2,650.00 trên XAU/USD. Thường được dùng làm tham chiếu trung gian trong biên độ ngày.
+3. **Quarter-Figures (25 / 75):** Các mức tâm lý nhỏ, đôi khi dùng làm mục tiêu scalp. Không có bằng chứng chúng đảo chiều một xu hướng lớn hơn.
 
 {/* 4. Visuals */}
 ## Hiệu Ứng Rào Cản
 
 <AnnotatedChart 
-  title="The 1.1000 Institutional Barrier"
+    title="The 1.1000 Round Number"
   isBull={false}
   keyLevelY={20}
   keyLevelLabel="1.1000 (Big Figure)"
   showSwingHL={true}
 />
 
-*Chú ý cách giá liên tục bật lên vùng ngay dưới 1.1000 nhưng không thể đóng cửa trên mức đó. Các râu nến trên dài cho thấy lực bán tích cực của tổ chức (sự bảo vệ) phía trước rào cản.*
+*Chú ý giá liên tục bật lên vùng ngay dưới 1.1000 nhưng không đóng cửa được phía trên. Các cái râu trên dài là sự từ chối; giải thích bảo vệ rào cản là một nguyên nhân ứng viên, và không được chứng minh từ biểu đồ.*
 
 {/* 5. How to see it on a chart */}
 ## Cách Giao Dịch Số Tròn (Từng bước)
@@ -63,7 +69,7 @@ Giao dịch mù quáng tại các số tròn là nguy hiểm. Bạn phải sử 
 3. **Theo Dõi Khi Giá Tiếp Cận:** Theo dõi cách giá cư xử khi nó nằm trong khoảng 10-20 pip/điểm của số tròn lớn. Động lượng có tăng tốc (một cú breakout tiềm năng) hay chậm lại (một sự từ chối tiềm năng)?
 4. **Cú Quét (Sweep) hoặc Sự Ép Giá (Squeeze):**
    - *Cú Quét:* Giá đâm thủng số tròn từ 10-15 pip, kích hoạt Stop Loss bán lẻ, và ngay lập tức từ chối quay trở lại dưới/trên mức đó. Đây là một thiết lập đảo chiều xác suất cao.
-   - *Sự Ép Giá:* Giá tích lũy cực kỳ chặt chẽ ngay *dưới* mức kháng cự (ví dụ: ở 1.0990) và từ chối giảm. Điều này ngụ ý người mua đang hấp thụ sự bảo vệ của tổ chức. Một cú breakout dữ dội sắp xảy ra.
+      - *Sự Ép Giá:* Giá tích lũy chặt ngay *dưới* kháng cự (ví dụ ở 1.0990) và không chịu giảm. Một số người đọc đó là người mua đang hấp thụ lực bán; một cú phá lên chỉ có khả năng theo sau nếu một cú phá dựa trên giá đóng cửa xác nhận.
 5. **Thực Thi:** Chỉ vào thị trường sau khi sự từ chối được xác nhận bằng một nến đóng cửa, hoặc sự phá vỡ được xác nhận bằng một nến đóng cửa rõ ràng phía trên mức đó.
 
 {/* 6. Worked Examples */}
@@ -71,17 +77,17 @@ Giao dịch mù quáng tại các số tròn là nguy hiểm. Bạn phải sử 
 
 Hãy xem xét hai cách phổ biến nhất mà các số tròn quyết định hành động giá.
 
-### Ví Dụ 1: Quét Số Tròn (Thực tế)
+### Ví Dụ 1: Quét Số Tròn (Lý tưởng hóa)
 
 **Kịch Bản:** USD/JPY đang trong một xu hướng giảm và tiếp cận mức 150.00 khổng lồ.
 1. Truyền thông đang thổi phồng 150.00 là một "sàn lịch sử". Các nhà giao dịch bán lẻ đặt hàng ngàn lệnh mua giới hạn (buy limit) chính xác tại 150.00, với Stop Loss ở 149.80.
 2. Giá giảm xuống 150.10, chững lại, và sau đó đâm sầm xuống 149.75.
 3. Stop Loss bán lẻ bị kích hoạt. Truyền thông tuyên bố sàn hỗ trợ đã bị phá vỡ.
-4. Ngay lập tức, khối lượng mua khổng lồ của tổ chức bước vào. Nến 4 Giờ đóng cửa ở 150.30, để lại một râu nến từ chối dài 55 pip phía dưới số tròn.
+4. Người mua bước vào. Nến 4 giờ đóng cửa ở 150.30, để lại một cái râu từ chối dài dưới con số (số liệu minh họa, không phải dữ liệu thị trường).
 5. Giá tăng vọt 300 pip trong tuần tiếp theo.
 
 **Phân Tích:**
-Mức 150.00 là quá rõ ràng. Các tổ chức biết rằng thanh khoản bán lẻ nằm ngay bên dưới nó. Bằng cách đẩy giá qua sàn tâm lý, họ có được thanh khoản cần thiết để đảo ngược xu hướng vĩ mô. Bạn không bao giờ đặt lệnh limit chính xác *tại* số tròn; bạn đợi cú quét và mua sự từ chối.
+Mức 150.00 quá rõ ràng, và các stop bán lẻ nằm ngay dưới nó. Theo cách đọc của ICT, người chơi lớn đẩy giá xuyên qua mức để lấy thanh khoản đó. Điều quan sát được là cú sweep và việc đóng cửa trở lại phía trên. Bạn không đặt lệnh giới hạn ngay *trên* con số; hãy chờ sweep và sự từ chối đã xác nhận.
 
 ### Ví Dụ 2: Hiệu Ứng Máy Hút Bụi (Lý tưởng)
 
@@ -91,17 +97,17 @@ Mức 150.00 là quá rõ ràng. Các tổ chức biết rằng thanh khoản b�
 3. Giá bay vút theo một đường thẳng lên 50 pip, chạm 1.3000 trong vài phút, nơi nó ngay lập tức dừng lại và kéo ngược (pullback).
 
 **Phân Tích:**
-Đây được gọi là "Hiệu ứng Máy Hút Bụi" (Vacuum Effect) hay lực hút từ tính. Khi giá vượt qua một kháng cự nhỏ và có một Big Figure lớn gần đó, nó hoạt động như một nam châm. Các thuật toán lớn nhận ra sự thiếu hụt kháng cự và tích cực mua để đẩy giá vào bể thanh khoản nằm ở số tròn. Các nhà giao dịch sử dụng điều này để giữ các vị thế đang có lãi lâu hơn, biết rằng 1.3000 là mục tiêu hút thanh khoản (Draw on Liquidity) cuối cùng.
+Đây gọi là "hiệu ứng chân không" hay lực hút từ tính: sau khi giá vượt kháng cự nhỏ và một số tròn ở gần, giá có xu hướng di chuyển về phía nó. Xu hướng này hợp lý vì lệnh tập trung ở đó, và KB chưa kiểm chứng. Nhà giao dịch dùng nó để giữ lệnh lời lâu hơn tới số tròn kế tiếp trong khi vẫn quản lý stop.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Cạm Bẫy Lệnh Giới Hạn (Limit Order)">
-  Cách tồi tệ nhất tuyệt đối để giao dịch một số tròn là đặt một lệnh giới hạn mù quáng chính xác tại mức đó (ví dụ: Buy Limit ở 1.1000). Các thuật toán tổ chức được lập trình cụ thể để quét các mức chính xác này 10-20 pip để kích hoạt Stop Loss trước khi đảo chiều. Nếu bạn phải sử dụng lệnh limit, hãy đặt nó vượt qua mức đó một chút (ví dụ: 1.0985) để bắt được cú quét, hoặc đợi sự xác nhận.
+  Cách tệ nhất để giao dịch số tròn là lệnh giới hạn mù ngay tại mức (ví dụ Buy Limit ở 1.1000). Giá thường chọc ra ngoài các mức như vậy một chút rồi mới phản ứng. ICT/SMC nói các thuật toán cố ý làm vậy (tuyên bố của framework). Kế hoạch an toàn hơn: chờ sweep hoặc cú phá dựa trên giá đóng cửa cùng retest, và đặt stop sau cấu trúc cộng đệm theo ATR; đừng dùng quy tắc cố định 10-20 pip.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Giải Thích Theo Khung Lý Thuyết Hiện Đại
 
-- **ICT:** Số tròn được gọi là "Định Giá Tổ Chức" (Institutional Pricing). ICT dạy rằng sự phân phối giá thuật toán đặc biệt nhắm vào các mức này (00, 20, 50, 80) như một phần của Thuật Toán Phân Phối Giá Liên Ngân Hàng (IPDA).
+- **ICT:** Số tròn được gọi là "mức giá tổ chức" (các mức 00, 20, 50 và 80). ICT dạy rằng một thuật toán (Interbank Price Delivery Algorithm, IPDA) nhắm vào các mức này; đó là tuyên bố của framework.
 - **Order Flow (Dòng Lệnh):** Phần mềm bản đồ nhiệt (Heatmap, như Bookmap) xác nhận trực quan hiện tượng này. Bạn sẽ thường xuyên thấy các dải lệnh limit đang chờ màu đỏ rực, khổng lồ tụ tập chính xác tại các mức "00".
 - **Hành Động Giá (Price Action):** Lý thuyết hỗ trợ và kháng cự cổ điển thường sử dụng các số tròn làm xương sống để vẽ các vùng ngang, thừa nhận tác động tâm lý của các số chẵn đối với hành vi đám đông.
 
@@ -119,9 +125,9 @@ Mức 150.00 là quá rõ ràng. Các tổ chức biết rằng thanh khoản b�
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Tâm lý con người và các rào cản quyền chọn tổ chức tạo ra các bể thanh khoản khổng lồ tại các số tròn.",
+    "Mọi người giao dịch số tròn nên lệnh tập trung ở đó (có ghi nhận trong nghiên cứu dòng lệnh FX; tác động chính xác trên XAU/USD chưa được KB kiểm chứng).",
   "Các mức quan trọng nhất là các mức '00' (Big Figures) và '50' (Mid-Figures).",
-  "Các tổ chức tích cực bảo vệ các mức này hoặc thao túng giá xuyên qua chúng để kích hoạt Stop Loss bán lẻ.",
+    "Việc tổ chức bảo vệ các mức này qua rào cản quyền chọn là còn tranh cãi; việc họ thao túng giá qua chúng là tuyên bố của framework.",
   "Không bao giờ đặt lệnh giới hạn mù quáng chính xác trên một số tròn. Chờ cú quét hoặc sự xác nhận phá vỡ.",
   "Khi không tồn tại kháng cự cấu trúc nào khác, các số tròn hoạt động như một lực hút từ tính đối với giá."
 ]} />

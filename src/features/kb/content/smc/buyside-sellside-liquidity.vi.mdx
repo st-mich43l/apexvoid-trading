@@ -1,19 +1,25 @@
 export const frontmatter = {
   title: 'Buy-Side & Sell-Side Liquidity',
-  description: 'Nguồn nhiên liệu của thị trường. Hiểu rõ nơi các lệnh chờ được tập trung và tại sao smart money bị thu hút bởi chúng như nam châm.'
+  description: 'Nơi các lệnh chờ thường tập trung (trên đỉnh cũ, dưới đáy cũ), vì sao giá hay đi tới đó, và phần nào trong lời giải thích SMC thông thường chỉ là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Hãy tưởng tượng bạn muốn mua 10,000 cổ phiếu của một mã chứng khoán, nhưng chỉ có 500 cổ phiếu đang được bán ở mức giá hiện tại. Nếu bạn nhấn "Mua giá thị trường" (Buy Market), bạn sẽ ngay lập tức khớp 500 cổ phiếu đó, và 9,500 lệnh mua còn lại của bạn sẽ quét qua order book, buộc bạn phải mua ở mức giá ngày càng tệ hơn. Đây là hiện tượng trượt giá (slippage). Để tránh điều này, các tổ chức lớn (institutions) không mua ở nơi giá đang ở hiện tại; họ mua ở nơi có Liquidity.
+Hãy tưởng tượng bạn muốn mua 10.000 cổ phiếu nhưng tại giá hiện tại chỉ có 500 cổ phiếu được chào bán. Lệnh thị trường sẽ nuốt hết 500 cổ phiếu đó rồi khớp phần còn lại ở những mức giá ngày càng xấu hơn. Đó là trượt giá (slippage). ICT/SMC dạy rằng vì vậy người chơi lớn cố gắng giao dịch ở nơi có thanh khoản thay vì nơi giá đang đứng. Tuyên bố đó là một mô hình; còn cơ chế trượt giá là vi cấu trúc thị trường thông thường. (Vàng giao ngay giao dịch phi tập trung, nên hình dung một sổ lệnh duy nhất chỉ là sự đơn giản hóa.)
 
 {/* 2. Definition */}
 **Liquidity** (Thanh khoản) đơn giản là đề cập đến các lệnh chờ (resting orders)—cụ thể là các lệnh Stop Loss và các lệnh chờ vào lệnh khi giá phá vỡ (breakout entry orders) đang đợi được kích hoạt.
 - **Buy-Side Liquidity (BSL):** Các vùng tập trung lệnh Buy Stop nằm *phía trên* các mức kháng cự (resistance) hoặc đỉnh cũ (old highs).
 - **Sell-Side Liquidity (SSL):** Các vùng tập trung lệnh Sell Stop nằm *phía dưới* các mức hỗ trợ (support) hoặc đáy cũ (old lows).
+
+<FrameworkClaim
+  observable="Đỉnh và đáy cũ thường thu hút giá, và các stop chờ sẵn bị kích hoạt khi chúng bị lấy. Bạn có thể đánh dấu các mức này và đếm diễn biến sau đó."
+  claim="Một người chơi lớn cố ý đẩy giá tới các stop đó để khớp lệnh của mình. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
 
 {/* 3. Deep Explanation */}
 ## Lực Hút Của Liquidity
@@ -23,11 +29,11 @@ Nếu một trader đang short, Stop Loss của họ là một lệnh Buy Stop n
 
 Điều này có nghĩa là ngay phía trên bất kỳ Swing High quan trọng nào cũng có một cụm lớn các lệnh Buy được đảm bảo. Đây chính là **Buy-Side Liquidity (BSL)**.
 
-Nếu một tổ chức khổng lồ cần *bán* một lượng lớn tài sản mà không làm giá trượt xuống, họ cần những người mua sẵn lòng khớp phía bên kia của giao dịch. Vậy những người mua sẵn lòng nhất đang ở đâu? Đang nằm chờ ngay phía trên các đỉnh cũ. Do đó, tổ chức sẽ cố tình điều khiển giá tăng lên để kích hoạt các lệnh Buy Stops đó, cung cấp thanh khoản đối ứng hoàn hảo cho vị thế short khổng lồ của họ.
+ICT dạy trường hợp ngược lại cho lệnh bán: một người bán lớn cần người mua sẵn sàng, và những người mua sẵn sàng nhất là những người có Buy Stop nằm trên đỉnh cũ, nên giá bị đẩy lên để kích hoạt chúng và cho người bán một đối ứng. Đây là tuyên bố của framework. Điều quan sát được là giá thường đi tới đỉnh cũ và các stop nằm đó bị kích hoạt khi giá tới.
 
-### Sự Thay Đổi Tư Duy Của Các Tổ Chức
+### Hai Cách Đọc Khi Giá Phá Lên Trên Đỉnh Cũ
 - Retail traders coi việc phá vỡ một mức kháng cự là dấu hiệu của sức mạnh (một cú breakout).
-- Các tổ chức (Institutions) coi mức kháng cự bị phá vỡ như một sự mở khóa thanh khoản (unlocking liquidity)—cơ hội hoàn hảo để bán vào khi thị trường mạnh.
+- ICT/SMC đọc đó là sự giải phóng thanh khoản, nơi người bán lớn có thể bán vào đà tăng (tuyên bố của framework).
 
 Đây là lý do tại sao thị trường bị hút về các đỉnh cũ và đáy cũ giống như một thỏi nam châm. Thị trường là một cỗ máy cực kỳ hiệu quả, được thiết kế để tìm kiếm và tiêu thụ Liquidity nhằm tạo điều kiện cho các giao dịch lớn.
 
@@ -41,7 +47,7 @@ Nếu một tổ chức khổng lồ cần *bán* một lượng lớn tài sả
   keyLevelY={40}
 />
 
-*Chú ý cách giá tự nhiên di chuyển về phía đỉnh cũ. Đối với con mắt thiếu kinh nghiệm, đây có vẻ như một cú breakout. Nhưng với một order flow trader, đây là việc giá tìm kiếm Buy-Side Liquidity để tạo điều kiện cho các tổ chức bán ra.*
+*Chú ý giá bị hút về phía đỉnh cũ. Cách đọc cổ điển thấy một cú breakout. Cách đọc SMC là giá đang tìm Buy-Side Liquidity. Chỉ diễn biến sau khi đỉnh bị lấy (BOS dựa trên giá đóng cửa hoặc một cú từ chối) mới cho biết cách đọc nào khớp.*
 
 {/* 5. How to see it on a chart */}
 ## Nhận Diện Các Vùng Liquidity Có Xác Suất Cao
@@ -63,13 +69,13 @@ Không phải tất cả các đỉnh và đáy đều chứa lượng Liquidity
 2. Lần chạm thứ hai xảy ra vào Thứ Tư. Các retail traders bán khống tại "kháng cự mạnh" $2,000 và đặt Stop Loss của họ ở $2,005.
 3. Vào Thứ Năm, bản tin Non-Farm Payroll (NFP) được công bố.
 4. Giá lập tức giật mạnh lên $2,008, kích hoạt mọi lệnh Stop Loss phía trên Equal Highs.
-5. Vùng Buy-Side Liquidity khổng lồ này (các lệnh Buy Stop được kích hoạt) cho phép các ngân hàng thực hiện các lệnh bán (sell) lớn.
+5. Các buy stop bị kích hoạt là, theo cách đọc của ICT, thanh khoản mà người bán lớn có thể bán vào.
 6. Giá ngay lập tức sụp đổ trở lại mức $1,970, khiến các retail breakout traders bị mắc kẹt và các retail short sellers bị quét Stop Loss.
 
 **Phân Tích:**
-Mô hình Hai Đỉnh (Double Top) không phải là kháng cự; nó là mồi nhử. Nó được thiết lập để tích lũy các lệnh Stop Loss của retail traders, sao cho các tổ chức có thể sử dụng số Liquidity đó để vào các vị thế short thực sự của họ ở mức giá tốt (premium price).
+Mô hình Hai Đỉnh không phải là kháng cự; nó là mồi nhử, theo cách đọc của ICT: nó gom stop bán lẻ để người chơi lớn dùng thanh khoản đó bán ở mức premium. Điều quan sát được: stop nằm trên các đỉnh bằng nhau, giá lấy chúng rồi đảo chiều.
 
-### Ví Dụ 2: Bẫy Thanh Khoản Trendline (Thực Tế)
+### Ví Dụ 2: Bẫy Thanh Khoản Trendline (Lý tưởng hóa)
 
 **Kịch Bản:** Cổ phiếu AAPL đã di chuyển theo một đường trendline tăng hoàn hảo góc 45 độ trong vòng một tuần. 
 1. Mỗi khi giá chạm vào trendline, nó lại bật lên. 
@@ -78,11 +84,11 @@ Mô hình Hai Đỉnh (Double Top) không phải là kháng cự; nó là mồi 
 4. Vào Thứ Ba, giá rơi thủng trendline. Thay vì bật lên, nó giảm mạnh theo dạng thác nước, quét sạch các swing lows của bốn ngày chỉ trong vòng một giờ.
 
 **Phân Tích:**
-Các đường Trendline chính là các vùng Liquidity đang chuyển động. Bởi vì mỗi cú nảy lên đều khuyến khích các traders dời Stop Loss của họ lên dưới đáy mới, một lượng Sell-Side Liquidity khổng lồ theo dạng thác đổ (cascade) được tích lũy. Khi smart money sẵn sàng mua mạnh, họ sẽ đạp giá phá vỡ trendline, kích hoạt hiệu ứng domino của các lệnh Sell Stop, cho phép họ tích lũy các vị thế long một cách dễ dàng.
+Theo cách đọc của SMC, trendline là các vùng thanh khoản đang chuyển động. Mỗi lần giá bật, nhiều người dời stop lên đáy mới nhất, nên Sell-Side Liquidity tích tụ bên dưới đường. Nếu giá phá đường, các sell stop đó bị kích hoạt. Việc đó có chủ ý hay không là tuyên bố của framework; việc các stop tồn tại thì không bị tranh cãi.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Bẫy Breakout">
-  Đặc điểm nổi bật của retail trading là mua khi breakout và bán khi breakdown. Khi bạn mua một cú breakout phía trên đỉnh cũ, bạn đang cung cấp chính xác lượng Buy-Side Liquidity mà smart money đang tìm kiếm để bán vào. Hãy ngừng giao dịch các cú breakout. Bắt đầu xem các đỉnh cũ như những mục tiêu để chốt lời (take profit), chứ không phải là điểm kích hoạt để vào các vị thế mới.
+  Nhiều nhà giao dịch bán lẻ mua breakout và bán breakdown. SMC dạy rằng các lệnh vào này cung cấp thanh khoản để người chơi lớn bán vào. Điều này còn tranh cãi: chiến lược breakout có kết quả được ghi nhận ở một số thị trường (xem bài breakout-retest). Quy ước thực dụng của KB: coi đỉnh cũ là nơi cân nhắc chốt lời, và đòi hỏi một cú phá dựa trên giá đóng cửa cùng một lần retest trước khi vào lệnh breakout.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -99,7 +105,7 @@ Các đường Trendline chính là các vùng Liquidity đang chuyển động.
 Đ: Bối cảnh (Context) là tất cả. Trong một xu hướng tăng dài hạn (macro uptrend), Sell-Side Liquidity bị quét để lấy nhiên liệu cho các đợt tăng cao hơn, trong khi Buy-Side Liquidity được nhắm mục tiêu để chốt lời. Bạn phải căn chỉnh các mục tiêu Liquidity của mình với bias của Khung Thời Gian Lớn (Higher Timeframe).
 
 **H: Điều gì xảy ra sau khi Liquidity bị quét?**
-Đ: Thông thường, một trong hai điều sau xảy ra: Đảo chiều (khi smart money vào vị thế thực sự của họ), hoặc thoái lui (retracement). Chúng tôi sẽ trình bày cụ thể cơ chế này trong phần tiếp theo: [Liquidity Sweeps](/smc/liquidity-sweep).
+Đ: Thường là một trong hai: đảo chiều (cú quét bị từ chối) hoặc tiếp diễn (giá giữ được phía ngoài mức, tức BOS dựa trên giá đóng cửa). SMC dạy cách đọc đảo chiều khi có người chơi lớn tham gia; đó là tuyên bố của framework. Hãy quyết định theo giá đóng cửa, như trong bài [Liquidity Sweeps](/smc/liquidity-sweep).
 
 **H: Vậy các trendline hoàn toàn vô dụng sao?**
 Đ: Hoàn toàn không. Các trendline rất hữu ích để *xác định* nơi mà retail Liquidity đang tập trung. Bạn có thể sử dụng chúng như một bản đồ chỉ đường cho việc giá có khả năng bị hút về đâu khi xu hướng cuối cùng đảo chiều.
@@ -108,11 +114,11 @@ Các đường Trendline chính là các vùng Liquidity đang chuyển động.
 <KeyTakeaways items={[
   "Liquidity đề cập đến các lệnh chờ, chủ yếu là các lệnh Stop Loss và các lệnh breakout entry.",
   "Buy-Side Liquidity (BSL) nằm phía trên các đỉnh cũ; Sell-Side Liquidity (SSL) nằm phía dưới các đáy cũ.",
-  "Các tổ chức (Institutions) không thể khớp các lệnh khổng lồ ở giá thị trường mà không bị trượt giá; họ phải đẩy giá vào các vùng Liquidity để khớp lệnh.",
+  "ICT dạy rằng lệnh lớn không thể khớp ở giá thị trường mà không trượt giá, nên giá bị đẩy vào các vùng thanh khoản; đây là tuyên bố của framework.",
   "Equal Highs, Equal Lows, và Trendlines là những vùng Liquidity dễ thấy và bị nhắm mục tiêu nhiều nhất.",
-  "Ngừng mua các cú breakout. Bạn đang cung cấp Liquidity mà smart money đang muốn bán vào."
+  "Một cú phá đỉnh cũ tự nó không phải tín hiệu. Hãy hỏi đó là sweep (đảo chiều) hay BOS dựa trên giá đóng cửa (giữ được), và chờ câu trả lời."
 ]} />
 
 ---
 *Tham khảo:*
-Logic nền tảng của Smart Money Concepts (SMC). Phân tích order flow của order books.
+Logic nền tảng của Smart Money Concepts (SMC), được ICT phổ biến. Trượt giá trong sổ lệnh là vi cấu trúc thị trường tiêu chuẩn; việc người chơi lớn điều hướng giá tới các stop đang chờ là tuyên bố của framework.

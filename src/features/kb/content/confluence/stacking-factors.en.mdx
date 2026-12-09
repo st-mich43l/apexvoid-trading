@@ -1,6 +1,6 @@
 export const frontmatter = {
   title: 'Stacking Factors: Time, Price & Structure',
-  description: 'How to build an airtight trade thesis by combining the three pillars of algorithmic delivery.'
+  description: 'How to build a trade thesis by stacking independent reasons across three groups: Time (when), Price (where) and Structure (what price does when it gets there).'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -10,32 +10,32 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 # Stacking Factors: Time, Price & Structure
 
 <ConceptCard title="The Holy Trinity of Trading" icon="🏛️">
-Every high-probability trade setup rests on three pillars: **Time** (when you trade), **Price** (where you trade), and **Structure** (what price does when it gets there). If any of these pillars are missing, the trade's probability decreases significantly.
+A useful way to check a setup is to ask for reasons in three groups: **Time** (when you trade), **Price** (where you trade) and **Structure** (what price does when it gets there). If one group is missing, the setup has fewer independent reasons behind it. This is a checklist, not a measured probability: the KB has no data on how much each group improves results.
 </ConceptCard>
 
 When discussing confluence, traders often mistakenly stack elements from only one category (e.g., stacking multiple price levels like Fibonacci, Support, and Pivot Points). True confluence requires stacking across the three fundamental pillars of the market.
 
 ## Pillar 1: Time (The When)
 
-In algorithmic trading, time is often more important than price. The market does not move uniformly throughout the 24-hour cycle. Volatility and liquidity injections are heavily concentrated in specific windows.
+Volatility and liquidity are not spread evenly over the 24-hour cycle: they concentrate in specific windows (see the [killzones lesson](/ict/killzones-sessions), which gives the UTC table and the research behind it). ICT/SMC adds that algorithms operate on a schedule of such windows; that is a framework claim.
 
 **Key Time Factors to Stack:**
 - **Killzones:** Are we in the London Open, New York AM, or New York PM session?
-- **Macro Windows:** Are we in a specific 20-minute algorithmic macro (e.g., 9:50 - 10:10 AM)?
-- **Time of Day/Week:** Are we trading on a Wednesday (historically the high/low of the week for many pairs) during the highest volume hours?
+- **Macro Windows:** ICT teaches short windows (for example 20 minutes starting at 09:50 New York time). These come from ICT's own teaching and are a framework claim; treat them as optional and test them on your own data.
+- **Time of Day/Week:** Is it a high-activity hour? Some traders note that the high or low of the week often forms midweek; the KB has no measured figure for that, so treat it as an idea to test.
 
 <Callout type="warn" title="The Dead Zone Trap">
-A perfect Order Block formation on the 5-minute chart at 1:00 PM EST (during the lunchtime lull) has an extremely high failure rate compared to that same formation occurring at 9:30 AM EST. Price structures without volume backing them are traps.
+A textbook Order Block formation on M5 around 18:00 UTC (the quiet period after the New York morning) is less likely to attract follow-through than the same formation inside a killzone, because activity is lower. That is a reasoned expectation, not a measured failure rate. On gold, volume is tick volume, a proxy.
 </Callout>
 
 ## Pillar 2: Price (The Where)
 
-Price dictates the exact level where you expect institutional algorithms to reprice the asset. We are looking for areas of extreme inefficiency or high liquidity concentration.
+Price dictates the exact level where you expect a reaction. ICT/SMC phrases this as institutional algorithms repricing the asset (a framework claim). We are looking for areas of inefficiency (FVGs) or concentrated liquidity (obvious highs and lows).
 
 **Key Price Factors to Stack:**
 - **Draw on Liquidity (DOL):** Is price magnetically drawn to a specific level (e.g., Previous Daily High)?
 - **Fair Value Gaps (FVG):** Are there untouched inefficiencies in the market?
-- **Order Blocks (OB):** Is there an institutional footprint left behind from a previous liquidity sweep?
+- **Order Blocks (OB):** Is there a zone that meets the KB definition (last opposite candle before a displacement that breaks structure, unmitigated)?
 - **Premium/Discount:** Are we buying below the 50% equilibrium of the dealing range?
 
 ## Pillar 3: Structure (The What)
@@ -52,19 +52,19 @@ Structure is the final confirmation. You have the right time, you are at the rig
 
 Let's look at an example of stacking these three pillars to create an airtight trade thesis.
 
-1. **(Time) London Killzone:** At 3:15 AM EST, volume enters the market.
+1. **(Time) London Killzone:** At 08:15 UTC (winter; 07:15 UTC in summer), activity picks up.
 2. **(Price) Key Level:** Price trades down into a 4H Bullish Order Block that sits in deep Discount.
 3. **(Structure) Sweep & Shift:** Price sweeps the Asian Session Lows (liquidity grab), violently displaces upward creating a 5-minute CHoCH, and leaves a fresh FVG.
 
-In this scenario, you aren't just buying because "support held." You are buying because institutional volume (Time) entered at a historically significant discount (Price) to trap early sellers and shift momentum (Structure). 
+In this scenario you are not buying only because "support held." You have a time reason (London killzone), a price reason (a deep discount at an unmitigated HTF zone) and a structural reason (sweep, close-based CHoCH and displacement). Each is observable. ICT would add that large participants were involved; the KB does not need that claim. (Illustrative example.)
 
 <Callout type="tip" title="The Wait Protocol">
-Never anticipate the third pillar. Many traders identify Time and Price perfectly, but enter *before* the Structural shift occurs. Waiting for the CHoCH and Displacement is your insurance policy.
+Never anticipate the third group. Many traders identify Time and Price correctly but enter *before* the structural shift occurs. Waiting for the close-based CHoCH and displacement is your insurance policy against that.
 </Callout>
 
 <KeyTakeaways items={[
   "True confluence stacks factors across Time, Price, and Structure.",
-  "Time dictates volume and algorithmic participation.",
+    "Time: activity is concentrated in specific windows, in UTC.",
   "Price dictates the zones of inefficiency and liquidity.",
-  "Structure provides the final confirmation that smart money has stepped in."
+    "Structure provides the confirmation: a close-based shift after a sweep, with displacement."
 ]} />

@@ -1,35 +1,41 @@
 export const frontmatter = {
   title: 'Premium, Discount & Equilibrium',
-  description: 'The institutional pricing model. How to use Fibonacci retracements to ensure you are always buying wholesale and selling retail.'
+  description: 'How to split a dealing range at 50% (equilibrium), what premium and discount mean, and which parts of the "institutions buy wholesale" explanation are framework claims.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { PremiumDiscountSlider } from '../../components/PremiumDiscountSlider';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-If you went to buy a car that usually costs $50,000, and the dealer told you they had marked the price up to $75,000 due to "high demand," you would walk away. You refuse to buy at a premium. Yet, in the financial markets, retail traders do exactly this every single day. They chase massive green candles, buying assets at wildly inflated prices, only to watch in horror as the market immediately retraces. Smart money never chases. They only buy in a Discount, and they only sell in a Premium.
+If a car that normally costs $50,000 were marked up to $75,000, you would walk away. In markets, many traders do the equivalent: they chase large green candles and buy near the top of a leg, then watch price retrace. ICT/SMC proposes a simple filter: prefer to buy in the cheaper half of a range and sell in the expensive half.
 
 {/* 2. Definition */}
 The **Premium/Discount Array** is a conceptual framework for evaluating the "expensiveness" of an asset relative to its recent trading range (swing leg).
 - **Equilibrium (EQ):** The exact 50% midpoint of the swing leg. It is fair value.
-- **Premium:** Any price above the 50% Equilibrium line. This is where smart money looks to *sell* (or short).
-- **Discount:** Any price below the 50% Equilibrium line. This is where smart money looks to *buy* (or long).
+- **Premium:** Any price above the 50% Equilibrium line. ICT teaches this is where to look to *sell* (or short).
+- **Discount:** Any price below the 50% Equilibrium line. ICT teaches this is where to look to *buy* (or long).
+
+<FrameworkClaim
+  observable="A range has a midpoint; price is either above it or below it. You can test whether entries below EQ outperform entries above it on your own sample."
+  claim="That large institutions only buy in discount and sell in premium. This is ICT's model and is not documented in public XAU/USD data."
+/>
 
 {/* 3. Deep Explanation */}
-## The Institutional Pricing Model
+## The ICT/SMC Pricing Model (a Framework Claim)
 
-Institutions operate like wholesalers. They accumulate inventory (buy) when it is cheap (Discount) and distribute inventory (sell) when it is expensive (Premium).
+ICT teaches that large participants operate like wholesalers: they buy when price is cheap (Discount) and sell when it is expensive (Premium). The claim about who does what is a model; the filter itself (do not buy at the top of a range) is a common-sense rule you can test.
 
 When a market makes a massive, impulsive move upward, it establishes a new Swing High and a new Swing Low. This entire leg represents the new pricing paradigm. 
-If an institution wants to add to their long position, they will not buy near the Swing High. They will withdraw their buying pressure, allowing price to fall. Once price crosses below the 50% Equilibrium line, the asset is officially "on sale." They will then look for institutional footprints (like [Order Blocks](/order-block/what-is-ob) or [FVGs](/smc/fvg)) resting in the Discount zone to execute their buy orders.
+In ICT's account, a large buyer would not add near the Swing High. It would wait for price to fall below the 50% Equilibrium line, then look for [Order Blocks](/order-block/what-is-ob) or [FVGs](/smc/fvg) in the Discount zone. As a practical matter this means: below EQ, look for long setups; above EQ, look for shorts.
 
 ### Optimal Trade Entry (OTE)
-While anywhere below 50% is technically a Discount, institutional algorithms frequently target a specific, deeper retracement band known as **Optimal Trade Entry (OTE)**. 
-Using a Fibonacci Retracement tool drawn from the Swing Low to the Swing High, the OTE is defined as the zone between the **62% and 79%** retracement levels (often with the 70.5% level acting as the sweet spot). 
+While anywhere below 50% is technically a Discount, ICT singles out a deeper retracement band called **Optimal Trade Entry (OTE)**.
+Drawn from the Swing Low to the Swing High, the OTE is the zone between the **61.8% and 78.6%** retracement levels, with 70.5% as ICT's midpoint (see [OTE](/ict/ote)).
 
-If you can find an Order Block perfectly nested inside the OTE band, you have found one of the highest-probability setups in trading.
+A zone nested inside the OTE band has two reasons behind it, which is better than one. That is not the same as a high-probability setup: the KB has no measured results for it.
 
 {/* 4. Visuals */}
 ## Interactive: The PD Array
@@ -45,7 +51,7 @@ Use the interactive widget below to overlay a Premium/Discount array onto an imp
 2. **Anchor the Tool:** Use your charting platform's Fibonacci Retracement tool.
    - For an Uptrend (looking to buy): Draw from the absolute bottom wick of the Swing Low up to the absolute top wick of the Swing High.
    - For a Downtrend (looking to sell): Draw from the absolute top wick of the Swing High down to the absolute bottom wick of the Swing Low.
-3. **Set the Levels:** Configure your Fibonacci tool to only show the following levels: 0%, 50% (EQ), 62%, 70.5%, 79%, and 100%.
+3. **Set the Levels:** Configure your Fibonacci tool to show these levels: 0%, 50% (EQ), 61.8%, 70.5%, 78.6%, and 100%.
 4. **Filter Your Setups:** Look at your HTF points of interest (Order Blocks, FVGs). 
    - If you want to buy, and your Order Block is sitting at the 30% retracement level (Premium), *ignore it*. It is a trap.
    - Only execute buy orders at POIs that exist *below* the 50% line.
@@ -62,13 +68,13 @@ Use the interactive widget below to overlay a Premium/Discount array onto an imp
    - OB #1 is at 0.6570. (This is in Premium).
    - OB #2 is at 0.6530. (This is in Discount, specifically inside the 62-79% OTE band).
 4. Retail traders buy the pullback at OB #1. Price bounces for ten minutes, then smashes through it, stopping them out.
-5. Price drops into OB #2 at 0.6530. The institutional algorithms trigger. 
+5. Price drops into OB #2 at 0.6530 and reacts (a confirmed reaction on M5/M15).
 6. Price violently reverses and rockets to new highs at 0.6650.
 
 **Walkthrough:**
-By applying the Premium/Discount matrix, you successfully filtered out a Fake Order Block (Inducement). OB #1 was simply bait to generate liquidity to fuel the move down into the true Discount zone where the institutions actually wanted to buy.
+By applying the Premium/Discount filter, you avoided a weak zone (OB #1, in premium). In ICT's reading OB #1 was bait for liquidity; the observable part is that price traded through it and reached the discount zone. (Idealized example.)
 
-### Example 2: The Shallow Retracement FOMO (Grounded)
+### Example 2: The Shallow Retracement FOMO (Idealized)
 
 **Scenario:** SPX rockets upward on strong earnings news.
 1. You anchor your Fib and wait for a pullback into Discount (below 50%).
@@ -82,14 +88,14 @@ The market will test your patience. Sometimes, in incredibly strong trends, pric
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Fibonacci Magic Trap">
-  The 62% and 79% Fibonacci lines are not magic. The market does not reverse *because* of the Fibonacci numbers. The market reverses because there is a resting pool of liquidity (an Order Block or FVG) located in a wholesale pricing zone. The Fib tool is just a visual ruler to help you identify where "cheap" and "expensive" are. Never trade a Fib level blindly if there is no structural POI aligning with it.
+  The 61.8% and 78.6% Fibonacci lines are not magic. The market does not reverse *because* of the Fibonacci numbers. A reaction needs a reason such as an Order Block or FVG in the zone, plus a confirmed reaction. The Fib tool is only a ruler. Never trade a Fib level blindly if no structural level aligns with it.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Modern Framework Translations
 
 - **SMC / ICT:** This entire framework was formalized by ICT as the "Premium/Discount Array." The OTE (Optimal Trade Entry) pattern is one of his foundational teachings.
-- **Classic TA:** Classic charting relies heavily on Fibonacci retracements (38.2%, 50%, 61.8%). However, classic TA often advocates buying the shallow 38.2% retracements in strong trends, which directly contradicts institutional pricing logic.
+- **Classic TA:** Classic charting relies heavily on Fibonacci retracements (38.2%, 50%, 61.8%) and often accepts shallow 38.2% pullbacks in strong trends. This differs from the OTE convention; neither is backed by KB-tested statistics.
 - **Value Investing:** In traditional finance, this is simply the concept of "Margin of Safety." You do not buy an asset when it is overvalued (Premium); you wait for a market correction to buy it at intrinsic value or lower (Discount).
 
 {/* 9. FAQ */}
@@ -106,13 +112,13 @@ A: If it drops to 100%, it has swept the Swing Low. This could be a [Liquidity S
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Institutions buy wholesale (Discount) and sell retail (Premium).",
+  "ICT teaches that large participants buy in Discount and sell in Premium (a framework claim); the filter itself is testable.",
   "Equilibrium (50%) is the dividing line. Never buy above 50%; never sell below 50%.",
-  "The Optimal Trade Entry (OTE) is a specific, deep retracement band between 62% and 79%.",
+  "The Optimal Trade Entry (OTE) is the 61.8%-78.6% retracement band (70.5% midpoint) used by ICT.",
   "Use the PD array to filter out Fake Order Blocks. If a Bullish OB sits in Premium, ignore it.",
   "Fibonacci lines are not magic support levels. They must align with actual structural elements like Order Blocks or FVGs."
 ]} />
 
 ---
 *References:*
-Institutional pricing models and algorithmic matrix logic. Formalized as OTE by Inner Circle Trader.
+Premium/discount and OTE were formalized by Inner Circle Trader (ICT). The 'institutional pricing' explanation is a framework claim; the Fibonacci ratios come from the Fibonacci sequence (78.6 is the square root of 0.618).

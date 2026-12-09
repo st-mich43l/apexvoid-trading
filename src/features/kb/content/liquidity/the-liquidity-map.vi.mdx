@@ -8,18 +8,19 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Bản đồ Liquidity (The Liquidity Map)
 
 Trước khi thực hiện bất kỳ giao dịch nào, một nhà giao dịch chuyên nghiệp phải vẽ ra chiến trường. **The Liquidity Map** (Bản đồ Liquidity) là quá trình xác định chính xác nơi các cụm lệnh chờ lớn (các vùng liquidity) đã tích lũy trên biểu đồ.
 
-Nếu bạn không biết liquidity ở đâu, bạn đang giao dịch một cách mù quáng, và bạn rất có khả năng đặt Stop Loss của mình vào chính xác nơi smart money dự định tạo ra một cú sweep (quét thanh khoản).
+Nếu bạn không biết liquidity hiển nhiên nằm ở đâu, stop của bạn nhiều khả năng nằm cùng chỗ với stop của mọi người. SMC nói đó là nơi một cú sweep được dàn dựng; dù đúng hay không, đó là nơi giá thường đi tới.
 
 ## Các vùng Liquidity hình thành ở đâu?
 
 Giáo dục giao dịch cho các nhà giao dịch nhỏ lẻ đã dạy hàng triệu người đặt Stop Loss của họ ở những vị trí hoàn toàn giống nhau, có thể dự đoán được. Những mức kỹ thuật rõ ràng này trở thành những thỏi nam châm khổng lồ thu hút giá.
 
-1.  **Equal Highs (EQH) & Equal Lows (EQL) (Các đỉnh / đáy bằng nhau):** Vùng liquidity tối thượng. Các nhà giao dịch nhỏ lẻ nhìn thấy "mô hình hai đỉnh mạnh" hoặc "mô hình hai đáy mạnh". Smart money nhìn thấy một vùng lệnh stop loss khổng lồ, tập trung chỉ chờ được kích hoạt.
+1.  **Equal Highs (EQH) & Equal Lows (EQL) (Các đỉnh / đáy bằng nhau):** Hai hoặc nhiều swing point ở mức giá gần như nhau. Nhà chartist cổ điển thấy "hai đỉnh/đáy mạnh"; SMC thấy một cụm stop tập trung ngay phía ngoài. Cả hai đều có thể đúng: stop quả thật nằm ở đó.
 2.  **Các Swing Highs và Lows chính:** Vị trí phổ biến nhất cho trailing stop loss và các lệnh đột phá (breakout).
 3.  **Đỉnh / Đáy của ngày hôm trước (PDH / PDL):** Các mức cấu trúc quan trọng mà các nhà giao dịch trong ngày và swing trader sử dụng làm điểm tham chiếu.
 4.  **Các mức cực trị của Phiên giao dịch:** Mức cao nhất và thấp nhất của các phiên Á, Âu (London) và Mỹ (New York).
@@ -28,20 +29,25 @@ Giáo dục giao dịch cho các nhà giao dịch nhỏ lẻ đã dạy hàng tr
 
 <AnnotatedChart chartData={chartRegistry.LIQMAP} />
 
-## Sự thiết kế của Liquidity (Engineering of Liquidity)
+<FrameworkClaim
+  observable="Equal highs/lows và các mức hiển nhiên thu hút các stop tập trung, và giá thường đi tới đó. Bạn có thể vạch chúng trước phiên và ghi lại diễn biến."
+  claim="Thị trường được cố ý xây dựng để tạo các cụm này rồi thu hoạch chúng. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
 
-Liquidity không chỉ được đặt ngẫu nhiên; nó thường được **thiết kế** có chủ ý. Thị trường sẽ tạo ra một mức kháng cự rõ ràng, bật lại từ đó vài lần để thuyết phục các nhà giao dịch nhỏ lẻ rằng mức đó "mạnh", và dụ dỗ họ vào các vị thế short với stop loss ngay phía trên.
+## Tuyên Bố "Dàn Dựng" (Engineering)
 
-Khi có đủ lệnh stop tích lũy phía trên mức kháng cự, thị trường sẽ đâm thủng mức đó một cách mạnh mẽ, kích hoạt tất cả các lệnh buy-stop (cung cấp thanh khoản bán mà smart money cần để short), và sau đó đảo chiều.
+SMC dạy rằng liquidity thường bị **dàn dựng** có chủ ý: thị trường tạo một kháng cự hiển nhiên, bật khỏi nó vài lần để mọi người gọi nó là "mạnh" rồi short với stop ngay phía trên. Đây là tuyên bố của framework. Điều quan sát được chỉ là các mức hiển nhiên thu hút các stop tập trung.
+
+Khi đủ stop nằm phía trên kháng cự, giá có thể xuyên qua, kích hoạt các buy stop rồi đảo chiều, hoặc đóng cửa phía trên và tiếp tục (một BOS). Điều nào xảy ra do giá đóng cửa quyết định, không phải do câu chuyện.
 
 <Callout type="warn" title="Cái bẫy nhỏ lẻ (Retail Trap)">
-Nếu một mức hỗ trợ hoặc kháng cự trông hoàn toàn sạch đẹp và rõ ràng đối với mọi người trên Twitter và Reddit, rất có khả năng nó đang được thiết kế như một vùng liquidity để bị quét.
+Nếu một mức trông hoàn toàn sạch và hiển nhiên với mọi người, hãy coi nó là cụm stop có khả năng: đừng đặt stop của bạn lên đó, và chờ kết quả sweep-hay-BOS trước khi hành động.
 </Callout>
 
 <KeyTakeaways items={[
     "Lập bản đồ liquidity là một thói quen bắt buộc trước khi giao dịch.",
     "Equal highs/lows là những vùng liquidity mạnh mẽ nhất.",
     "Các mức cực trị của ngày trước đó và của các phiên giao dịch thu hút liquidity khổng lồ.",
-    "Nếu một mức giá trông 'quá hoàn hảo', rất có thể đó là liquidity được thiết kế."
+        "Nếu một mức giá trông 'quá hoàn hảo', nhiều khả năng có stop nằm phía ngoài; hãy chờ giá đóng cửa cho biết nó bị quét hay bị phá."
   ]} 
 />

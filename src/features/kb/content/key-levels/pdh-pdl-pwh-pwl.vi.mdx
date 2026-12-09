@@ -1,23 +1,29 @@
 export const frontmatter = {
   title: 'PDH/PDL & PWH/PWL',
-  description: 'Ý nghĩa tổ chức của Đỉnh/Đáy Ngày Trước và Tuần Trước như những mục tiêu thanh khoản chính.'
+  description: 'Đỉnh/đáy ngày trước và tuần trước: KB định nghĩa "ngày" thế nào (mốc 17:00 New York), vì sao giá thường tới các mức này, và phần nào của tuyên bố "cuộc đột kích của tổ chức" chỉ là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { LevelPlotter } from '../../components/LevelPlotter';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
 Nếu bạn nạp một biểu đồ trần và chỉ vẽ hai đường—đỉnh của hôm qua và đáy của hôm qua—bạn sẽ sở hữu một lợi thế vượt trội hơn 90% các hệ thống giao dịch bán lẻ dựa trên chỉ báo.
 
 {/* 2. Definition */}
-**PDH** (Previous Daily High - Đỉnh Ngày Trước) và **PDL** (Previous Daily Low - Đáy Ngày Trước) là các điểm giá cực trị được ghi nhận trong ngày giao dịch trước. **PWH** và **PWL** là các cực trị của tuần giao dịch trước. Các mức này đóng vai trò nam châm khổng lồ cho thanh khoản tổ chức.
+**PDH** (Previous Daily High - Đỉnh Ngày Trước) và **PDL** (Previous Daily Low - Đáy Ngày Trước) là các mức giá cực trị của ngày giao dịch trước. **PWH** và **PWL** là các cực trị của tuần giao dịch trước. Chúng được theo dõi rộng rãi, và giá thường giao dịch tới đó. Quy ước KB: ngày giao dịch chạy từ 17:00 đến 17:00 giờ New York (22:00 UTC khi Mỹ dùng EST, 21:00 UTC khi dùng EDT), mốc chốt thường dùng của FX và vàng; nhiều nền tảng dùng mốc giờ máy chủ khác, hãy kiểm tra của bạn.
+
+<FrameworkClaim
+  observable="PDH, PDL, PWH và PWL là các mức khách quan được theo dõi rộng rãi. Giá thường giao dịch tới đó, và stop cùng lệnh breakout tập trung phía ngoài chúng."
+  claim="Các ngân hàng hay thuật toán cố ý đẩy giá qua chúng để khớp lệnh của mình. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
 
 {/* 3. Deep Explanation */}
 ## Vì Sao Các Cực Trị Trước Đó Quan Trọng?
 
-Trong module [Trực Giác Về Thanh Khoản](/foundations/liquidity-intuition), ta đã thiết lập rằng tổ chức cần các pool lệnh đối tác khổng lồ (thanh khoản) để vào hoặc ra các vị thế lớn mà không chịu trượt giá.
+Trong bài [Trực Giác Về Thanh Khoản](/foundations/liquidity-intuition), chúng ta thấy lệnh lớn cần đối ứng để khớp mà không trượt giá, và SMC tuyên bố người chơi lớn điều hướng giá tới các stop đang chờ. Các tuyên bố đó được nêu ở đó; trang này chỉ dùng phần quan sát được.
 
 Các pool thanh khoản lớn nhất, rõ ràng nhất trên bất kỳ biểu đồ nào nằm ngay trên Đỉnh Ngày Trước (PDH) và ngay dưới Đáy Ngày Trước (PDL).
 Vì sao? Vì đó là nơi mọi trader trong ngày và swing ngắn hạn đặt stop-loss của họ.
@@ -26,11 +32,11 @@ Vì sao? Vì đó là nơi mọi trader trong ngày và swing ngắn hạn đặ
 
 Điều này tạo một cụm khổng lồ các lệnh bán dưới PDL, và một cụm khổng lồ các lệnh mua trên PDH.
 
-### Cuộc Đột Kích Của Tổ Chức (Cú Quét)
+### "Cuộc Đột Kích" (Quét PDL hoặc PDH)
 
-Khi thị trường mở cửa ngày hôm sau, thuật toán tổ chức vẽ bản đồ các pool thanh khoản này. Nếu một ngân hàng cần tích lũy một vị thế long khổng lồ hôm nay, cách hiệu quả nhất để được khớp là đẩy giá *xuống* qua PDL.
+ICT/SMC mô tả như sau: sang ngày hôm sau, các thuật toán lập bản đồ các cụm lệnh này, và một người mua lớn muốn tích lũy đẩy giá *xuống* qua PDL để được khớp (tuyên bố của framework). Điều bạn quan sát và kiểm tra được là chính cú quét: một cái râu vượt qua PDL rồi đóng cửa trở lại phía trên.
 
-Hành động này kích hoạt tất cả các lệnh bán bán lẻ đang chờ (stop và short breakout). Ngân hàng hấp thụ toàn bộ áp lực bán này, khớp các lệnh mua của họ với giá chiết khấu. Một khi các lệnh được khớp, áp lực bán nhân tạo ngừng lại, và cú đi định hướng thật bắt đầu đi lên. PDL đã bị quét.
+Theo cách kể đó, các lệnh bán bán lẻ bị kích hoạt được người mua hấp thụ, lực bán chấm dứt và nhịp đi thật sự bắt đầu lên. Quan sát được: PDL bị quét và giá đảo chiều. Có ai cố ý hay không thì không thể thấy trên biểu đồ.
 
 ### Cú Phá Vỡ Thật (Displacement)
 
@@ -41,16 +47,16 @@ Tuy nhiên, về mặt thống kê, một cú quét và đảo chiều phổ bi�
 {/* 4. Visuals */}
 ## Tương Tác: Vẽ Biên Độ Ngày
 
-Dùng Level Plotter bên dưới để hình dung biên độ giữa PDH (Đỉnh) và PDL (Đáy). Một khi được thiết lập, bạn có thể thấy cách giá chia thành các vùng Premium và Discount quyết định ý định của tổ chức.
+Dùng Level Plotter bên dưới để xem biên độ giữa PDH và PDL. Chia nó ở mức 50% cho một nửa premium và một nửa discount (xem [Premium & Discount](/smc/premium-discount-eq)); ICT dạy rằng cách chia này dẫn dắt ý định của người chơi lớn, đó là tuyên bố của framework.
 
 <LevelPlotter />
 
-Chú ý cách tổ chức ưa đột kích PDH (Premium) trước khi bán tháo, hoặc đột kích PDL (Discount) trước khi mua.
+Chú ý rằng giá thường vươn tới PDH (premium) trước khi giảm, hoặc tới PDL (discount) trước khi tăng. Đây là xu hướng để kiểm tra trên mẫu của bạn, không phải quy tắc.
 
 {/* 5. How to see it on a chart */}
 ## Cách Giao Dịch PDH/PDL (Từng Bước)
 
-1. **Đánh Dấu Các Mức Lúc Nửa Đêm:** Trước khi phiên giao dịch của bạn bắt đầu, mở một biểu đồ Ngày. Vẽ một đường ngang tại râu cao cực trị và râu thấp cực trị của nến ngày *trước* đã hoàn thành.
+1. **Đánh Dấu Các Mức Tại Mốc Chốt:** Trước phiên của bạn, mở biểu đồ Daily đặt theo mốc 17:00 New York. Vẽ đường ngang tại đỉnh và đáy của cây nến ngày *trước đó* đã hoàn tất.
 2. **Xác Định Thiên Hướng:** Nhìn vào cấu trúc thị trường HTF. Ta đang trong một xu hướng tăng vĩ mô? Nếu có, mục tiêu chính của bạn là chờ giá giảm và đột kích PDL, để bạn có thể mua cú đảo chiều.
 3. **Chờ Cuộc Đột Kích:** Hạ xuống một khung thời gian nhỏ hơn (ví dụ 5 Phút hoặc 15 Phút). Kiên nhẫn chờ giá tiến tới và xuyên qua đường PDL của bạn. Đừng vào lệnh trước.
 4. **Tìm Cú Từ Chối:** Quan sát giá đóng của nến. Nếu một nến 5M đẩy xuống dưới PDL nhưng từ chối dữ dội, để lại một râu dưới dài và đóng trở lại trên PDL, cú quét thanh khoản được xác nhận.
@@ -59,7 +65,7 @@ Chú ý cách tổ chức ưa đột kích PDH (Premium) trước khi bán tháo
 {/* 6. Worked Examples */}
 ## Ví Dụ Thực Hành
 
-### Ví Dụ 1: Cú Săn Stop PDL (Thực Tế)
+### Ví Dụ 1: Cú Quét PDL (Lý Tưởng Hóa)
 
 <AnnotatedChart 
   title="Cuộc Đột Kích Thanh Khoản PDL"
@@ -72,7 +78,7 @@ Chú ý cách tổ chức ưa đột kích PDH (Premium) trước khi bán tháo
 **Diễn giải:**
 Thị trường mở cửa và ngay lập tức bắt đầu trôi xuống thấp hơn. Bán lẻ thấy một "xu hướng giảm" đang hình thành. Giá tiến tới đường xanh (PDL). Các trader breakout bán lẻ đặt lệnh short dưới đường. Giá xuyên qua đường, kích hoạt các lệnh short và quét các người mua sớm.
 
-Tuy nhiên, chú ý cú từ chối tức thời, dữ dội. Nến đóng trở lại trên PDL như một pin bar bullish mạnh. Tổ chức đã thiết kế thanh khoản họ cần. Trong 4 giờ tiếp theo, giá tăng vọt lên, cuối cùng nhắm PDH. Nếu bạn nhận ra cú quét, bạn đã mua chính xác đáy của ngày.
+Tuy nhiên, chú ý sự từ chối nhanh. Cây nến đóng cửa trở lại trên PDL như một pin bar tăng. Theo cách đọc của ICT, thanh khoản đã được lấy. Trong bốn giờ tiếp theo giá tăng về phía PDH (ví dụ minh họa). Nếu bạn nhận ra cú quét và chờ phản ứng đã xác nhận, bạn có thể vào lệnh với stop sau đáy cú quét cộng đệm theo ATR; không có kết quả nào được đảm bảo.
 
 ### Ví Dụ 2: Tiếp Diễn Xu Hướng PWH (Lý Tưởng)
 
@@ -83,11 +89,11 @@ Tuy nhiên, chú ý cú từ chối tức thời, dữ dội. Nến đóng trở
 4. Cú phá PWH kích hoạt các buy stop khổng lồ. Thay vì từ chối, các nến momentum lớn (Displacement) tiếp tục in, đóng xa trên PWH.
 
 **Diễn giải:**
-Vì xu hướng vĩ mô cực kỳ bullish, PWH không chỉ là một pool thanh khoản cho một cú đảo chiều; nó là kích hoạt cho một cú giãn nở biến động. Sự thiếu một râu từ chối tại PWH xác nhận rằng tổ chức đang tài trợ giá cao hơn. PWH chuyển từ một mục tiêu thành một sàn hỗ trợ cho phần còn lại của tuần.
+Vì xu hướng vĩ mô là bullish, PWH không chỉ là cụm thanh khoản cho một cú đảo chiều; nó kích hoạt một đợt mở rộng biến động. Việc không có cái râu từ chối ở PWH (một cú phá dựa trên giá đóng cửa) gợi ý người mua giữ quyền kiểm soát. PWH khi đó có thể đóng vai trò hỗ trợ trong phần còn lại của tuần; đó là khả năng, không phải quy tắc.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Bẫy Phá Vỡ Sớm">
-  Một cái bẫy bán lẻ phổ biến là mua đúng khoảnh khắc giá cắt PDH. Thuật toán tổ chức biết trader bán lẻ dùng cảnh báo và lệnh thị trường tự động kích hoạt ngay khi một mức bị phá. 80% thời gian, cú phá 10-pip ban đầu của một PDH là một cú phá vỡ giả (một Judas Swing) được thiết kế để bẫy những người mua đó. Luôn chờ một nến đóng hoặc một cú retest thứ hai trước khi cam kết vào một cú phá vỡ.
+  Một cái bẫy bán lẻ phổ biến là mua đúng khoảnh khắc giá cắt PDH. Nhiều cảnh báo và lệnh stop tập trung tại các mức dễ thấy, nên cú đẩy đầu tiên qua PDH thường là điểm vào kém. Một số cú phá đó thất bại và đảo chiều (một [sweep](/smc/liquidity-sweep)); số khác chạy tiếp. Không nguồn nào định lượng tần suất của mỗi trường hợp, nên hãy đo trên mẫu của chính bạn. Quy tắc thực hành là chờ một **nến đóng cửa** vượt mức và lý tưởng là một cú retest trước khi cam kết vào một cú phá vỡ.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -101,18 +107,18 @@ Vì xu hướng vĩ mô cực kỳ bullish, PWH không chỉ là một pool than
 ## Câu Hỏi Thường Gặp
 
 **Hỏi: Tôi nên dùng múi giờ nào để định nghĩa nến Ngày?**
-Đáp: Với Forex và Crypto, tiêu chuẩn được chấp nhận phổ quát là nửa đêm New York (EST/EDT). Các algo tổ chức reset và tính biên độ ngày dựa trên giờ đóng New York (5:00 PM EST) và giờ mở nửa đêm.
+Đáp: Với FX và vàng, tiêu chuẩn phổ biến là mốc chốt 17:00 New York (22:00 UTC mùa đông, 21:00 UTC mùa hè), không phải nửa đêm. Nhiều nền tảng mặc định dùng giờ máy chủ của broker (thường GMT+2/+3), khác với mốc này. Hãy kiểm tra mốc chốt của biểu đồ và giữ nhất quán trong mọi phân tích.
 
 **Hỏi: Tôi dùng râu hay thân để đánh dấu PDH/PDL?**
 Đáp: Tuyệt đối dùng râu. Râu cực trị là nơi các lệnh stop-loss vật lý thực sự được đặt. Thân cho bạn biết giai đoạn đóng ở đâu, nhưng râu cho bạn biết thanh khoản nằm ở đâu.
 
 **Hỏi: Nếu giá quét PDL, có đảm bảo nó sẽ nhắm PDH không?**
-Đáp: Không gì được đảm bảo. Tuy nhiên, nếu xu hướng HTF là bullish và PDL bị quét dữ dội với displacement mạnh, PDH trở thành draw on liquidity thống kê xác suất cao nhất cho phiên đó. Nếu biên độ ngày rất lớn, nhắm Equilibrium (mốc 50%) của ngày trước là một điểm chốt lời đầu tiên an toàn hơn.
+Đáp: Không gì được đảm bảo. Nếu xu hướng HTF là bullish và PDL bị quét rồi giá displace lên, PDH trở thành mục tiêu tự nhiên để cân nhắc; KB không có xác suất đo lường. Nếu biên độ ngày rất lớn, mức 50% của ngày trước là chốt lời đầu tiên thận trọng hơn.
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Đỉnh Ngày Trước (PDH) và Đáy (PDL) là các pool thanh khoản chờ lớn nhất trên một biểu đồ trong ngày.",
-  "Tổ chức thường đẩy giá qua các mức này cụ thể để kích hoạt stop-loss bán lẻ (một Cú Quét Thanh Khoản).",
+    "Đỉnh Ngày Trước (PDH) và Đáy (PDL) là các mức được theo dõi rộng rãi; stop và lệnh chờ tập trung phía ngoài chúng.",
+    "ICT/SMC nói người chơi lớn cố ý đẩy giá qua các mức này để kích hoạt stop (tuyên bố của framework); bản thân cú quét thì quan sát được.",
   "Chờ một nến đóng trở lại bên trong biên độ sau khi xuyên qua PDH/PDL để xác nhận một cú quét và đảo chiều.",
   "Nếu xu hướng vĩ mô mạnh, một cú phá PDH/PDL không có từ chối báo hiệu một cú giãn nở biến động (phá vỡ thật).",
   "Đừng bao giờ mù quáng mua hoặc bán đúng lúc mức bị cắt; bạn sẽ trở thành nạn nhân của Judas Swing."

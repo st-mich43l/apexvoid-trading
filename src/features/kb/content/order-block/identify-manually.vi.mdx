@@ -8,7 +8,7 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { OBWalkthrough } from '../../components/OBWalkthrough';
 
 {/* 1. Hook */}
-Việc tìm thấy một cây nến giảm khổng lồ trên biểu đồ Daily là rất dễ. Phần khó là làm thế nào để giao dịch nó. Nếu bạn đặt Stop Loss bên dưới một Order Block Daily, bạn có thể đang rủi ro 150 pip—một cuộc gọi ký quỹ (margin call) đang chực chờ xảy ra. Bí mật của giao dịch tổ chức không chỉ là tìm ra vùng giá; đó là tinh chỉnh vùng giá khổng lồ đó xuống thành một điểm kích hoạt cực kỳ chính xác.
+Tìm một cây nến giảm lớn trên biểu đồ Daily thì dễ. Phần khó là biến nó thành lệnh có stop bạn chịu được. Stop ngoài cạnh xa của một OB Daily có thể rộng hơn nhiều so với khoảng stop intraday của KB (50–70 pip; 1 pip = $0,10 trên XAU/USD). Tinh chỉnh vùng ở khung thấp hơn là một cách có stop chặt hơn dựa trên cấu trúc. Nếu stop vẫn quá rộng so với mục tiêu, hãy loại lệnh; đừng nén stop.
 
 {/* 2. Definition */}
 **Tinh Chỉnh Order Block (Refining an Order Block)** là quá trình lấy một Order Block ở Khung Thời Gian Lớn (HTF) (ví dụ: Daily hoặc 4 Giờ) và chuyển xuống Khung Thời Gian Nhỏ (LTF) (ví dụ: 1 Giờ hoặc 15 Phút) để tìm ra một Order Block lồng nhau cụ thể *bên trong* vùng HTF đã khởi xướng động thái di chuyển.
@@ -67,7 +67,7 @@ Sử dụng hướng dẫn tương tác bên dưới để xem cách một Order
 **Phân Tích:**
 Nếu bạn giao dịch với hộp 4 Giờ, Stop Loss của bạn sẽ là 50 pip. Một nhịp chạy 100 pip sẽ mang lại một giao dịch 2R (1:2). Bằng cách tinh chỉnh xuống hộp 15 Phút, Stop Loss của bạn là 10 pip. Cùng một nhịp chạy 100 pip đó đã mang lại một giao dịch 10R (1:10) khổng lồ. Tinh chỉnh là chìa khóa cho lợi nhuận phi đối xứng.
 
-### Ví Dụ 2: Việc Tinh Chỉnh Quá Mức Gây Trượt Lệnh (Thực tế)
+### Ví Dụ 2: Việc Tinh Chỉnh Quá Mức Gây Trượt Lệnh (Lý tưởng hóa)
 
 **Kịch Bản:** GBP/JPY in một khối Cầu (Demand block) Daily.
 1. Bạn chuyển xuống biểu đồ 1 Giờ để tinh chỉnh nó. Bạn tìm thấy một OB 1 Giờ đẹp.
@@ -77,7 +77,7 @@ Nếu bạn giao dịch với hộp 4 Giờ, Stop Loss của bạn sẽ là 50 p
 5. Lệnh của bạn không bao giờ được khớp.
 
 **Phân Tích:**
-Đây là mối nguy hiểm chính của việc tinh chỉnh. Tinh chỉnh càng sâu, xác suất giá sẽ không chạm tới mức của bạn trước khi đảo chiều càng cao. Các thuật toán tổ chức thường chỉ cần chạm nhẹ vào phần đầu của một bể thanh khoản vĩ mô (block HTF) để khớp lệnh của họ. Bạn phải cân bằng giữa mong muốn có một Stop Loss chặt chẽ với thực tế về khả năng khớp lệnh.
+Đây là mối nguy hiểm chính của việc tinh chỉnh. Tinh chỉnh càng sâu, khả năng giá đảo chiều trước khi tới mức của bạn càng cao. ICT dạy rằng lệnh lớn có thể chỉ cần phần đầu của vùng HTF để khớp; đó là tuyên bố của framework, còn điều quan sát được chỉ là giá thường quay đầu ở mép vùng. Hãy cân bằng giữa mong muốn stop chặt và nguy cơ không được khớp.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Cạm Bẫy Tinh Chỉnh Quá Mức">
@@ -100,7 +100,7 @@ Nếu bạn giao dịch với hộp 4 Giờ, Stop Loss của bạn sẽ là 50 p
 Đ: Điều này rất phổ biến. Cách tiếp cận an toàn nhất là nhắm vào khối "Extreme" (Cực đoan)—khối nằm ở dưới cùng tuyệt đối (cho lệnh Mua) hoặc trên cùng tuyệt đối (cho lệnh Bán) của vùng HTF. Hoặc, bạn có thể chia rủi ro của mình, đặt một nửa vị thế ở block đầu tiên và một nửa ở block Extreme.
 
 **H: Tôi có thể sử dụng mốc 50% của OB thay vì tinh chỉnh không?**
-Đ: Có! Nhiều nhà giao dịch tổ chức chỉ cần vẽ hộp HTF, tìm ra điểm chính giữa chính xác (mức Cân Bằng 50%, còn được gọi là Consequent Encroachment), và đặt lệnh giới hạn của họ ở đó. Đây là một cách toán học để tinh chỉnh điểm vào lệnh mà không cần chuyển xuống các khung thời gian thấp hơn.
+Đ: Có. Nhiều nhà giao dịch vẽ hộp HTF, tìm điểm giữa (mức 50%, ICT gọi là Consequent Encroachment) và đặt lệnh giới hạn ở đó. Đây là cách cơ học để tinh chỉnh điểm vào mà không cần hạ khung. Lưu ý stop ngoài cạnh xa vẫn xa so với điểm vào 50%, nên hãy kiểm tra tỷ lệ lợi nhuận/rủi ro còn hợp lý.
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[

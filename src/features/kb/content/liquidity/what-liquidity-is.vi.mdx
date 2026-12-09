@@ -9,6 +9,7 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
 import { LiquidityMapper } from '../../components/LiquidityMapper';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Liquidity là gì
 
@@ -16,15 +17,20 @@ Trong giao dịch, **Liquidity** (thanh khoản) đề cập đến sự sẵn c
 
 Hiểu về liquidity có lẽ là kỹ năng quan trọng nhất trong việc đọc biểu đồ. Luận điểm cốt lõi là: **tìm và hiểu nơi liquidity tập trung, hoặc chính bạn sẽ trở thành liquidity.**
 
+<FrameworkClaim
+  observable="Các lệnh chờ tập trung ở các mức hiển nhiên, và giá thường giao dịch tới đó. Một lệnh lớn gây ra trượt giá."
+  claim="Các tổ chức lớn cố ý đẩy giá vào các cụm đó để khớp khối lượng của mình. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
+
 ## Động cơ của sự di chuyển giá
 
-Thị trường tài chính đòi hỏi một đối tác cho mỗi giao dịch. Để một tổ chức lớn (hoặc "smart money") mua 10.000 hợp đồng mà không gây ra trượt giá (slippage) lớn và làm hỏng mức giá vào lệnh trung bình của họ, họ phải tìm 10.000 hợp đồng sẵn sàng bán tại đúng thời điểm đó.
+Mỗi giao dịch cần một đối tác. Một lệnh lớn, ví dụ 10.000 hợp đồng, không thể khớp ở một mức giá mà không trượt giá nếu không có đủ lệnh đối ứng tại thời điểm đó. Đó là vi cấu trúc thị trường thông thường. ICT/SMC xây thêm một tuyên bố lên trên nó, được đánh dấu bên dưới.
 
-Họ tìm thấy một lượng lớn các lệnh bán tập trung ở đâu?
-Họ tìm thấy chúng ở nơi các nhà giao dịch nhỏ lẻ (retail traders) đặt Stop Loss của họ (là các lệnh bán thị trường khi được kích hoạt) và ở nơi các nhà giao dịch breakout đặt các lệnh sell stop của họ (để vào lệnh short khi giá phá vỡ xuống).
+Một người mua lớn có thể tìm cụm lệnh bán tập trung ở đâu? Câu trả lời của ICT/SMC:
+ở nơi các nhà giao dịch bán lẻ đặt stop loss (trở thành lệnh bán thị trường khi bị kích hoạt) và nơi các nhà giao dịch breakout đặt sell stop (để vào lệnh short khi giá phá xuống).
 
 <Callout type="note" title="Lực hấp dẫn">
-Giá bị thu hút vào các vùng liquidity như một thỏi nam châm. Thị trường di chuyển từ một vùng liquidity này sang vùng liquidity khác vì các tổ chức lớn *phải* đẩy giá vào các vùng này để tạo ra khối lượng cần thiết nhằm khớp các vị thế khổng lồ của họ.
+Giá thường đi tới các cụm lệnh chờ hiển nhiên, như thể bị hút vào. SMC giải thích bằng việc người chơi lớn *phải* đẩy giá vào các cụm này để khớp khối lượng của mình. Lời giải thích đó là tuyên bố của framework; còn xu hướng này bạn có thể kiểm tra trên biểu đồ của mình.
 </Callout>
 
 ## Internal vs. External Liquidity
@@ -38,7 +44,7 @@ Liquidity có thể được phân loại rộng rãi thành hai loại:
 
 <KeyTakeaways items={[
     "Liquidity bằng với các lệnh chờ tập trung (Stop Loss và lệnh chờ vào lệnh).",
-    "Các tổ chức lớn cần những vùng này để vào/ra các vị thế khổng lồ mà không bị trượt giá.",
+        "Trượt giá là có thật; tuyên bố rằng các tổ chức lớn điều hướng giá vào các cụm này để tránh nó là tuyên bố của framework.",
     "Giá tự nhiên bị thu hút về phía các vùng liquidity này.",
     "External liquidity nằm ngoài các phạm vi; internal liquidity nằm bên trong các phạm vi."
   ]} 

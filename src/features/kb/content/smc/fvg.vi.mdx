@@ -1,20 +1,26 @@
 export const frontmatter = {
   title: 'Fair Value Gap (FVG)',
-  description: 'Xác định sự mất cân bằng trong việc phân phối giá và tại sao các khoảng trống có xu hướng được lấp đầy khi thị trường tìm kiếm sự hiệu quả.'
+  description: 'Fair Value Gap là gì (quy ước KB: râu-tới-râu), khi nào mất hiệu lực, và phần nào của lời giải thích "giá phải lấp khoảng trống" chỉ là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { FVGFiller } from '../../components/FVGFiller';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Thông thường, các thị trường tài chính di chuyển một cách trôi chảy, với việc người mua và người bán trao đổi tài sản ở mọi mức giá. Nhưng đôi khi, một lượng lớn khối lượng giao dịch từ các tổ chức đổ vào thị trường cùng một lúc. Giá tăng vọt (hoặc lao dốc) quá nhanh đến mức phe đối diện của thị trường hoàn toàn bị áp đảo. Điều này để lại một "khoảng trống" (gap) trong hành động giá, nơi không có giao dịch nào diễn ra. Thị trường rất ghét những khoảng trống này, và hầu như luôn quay trở lại để lấp đầy chúng.
+Phần lớn thời gian, râu của các cây nến liền kề chồng lên nhau. Thỉnh thoảng một cây nến di chuyển nhanh đến mức các nến hai bên không chạm nhau, để lại một khoảng trống trong biên độ đã giao dịch. Nhà giao dịch đánh dấu khoảng trống đó là Fair Value Gap (FVG, còn gọi là imbalance) và xem giá có quay lại không. Giá thường quay lại nhưng không phải luôn luôn, và KB không có tỷ lệ lấp đo lường cho XAU/USD.
 
 {/* 2. Definition */}
 Một **Fair Value Gap (FVG)**, còn được gọi là Sự mất cân bằng (Imbalance) hoặc Sự kém hiệu quả (Inefficiency), là một mô hình giá gồm ba cây nến cho thấy một vùng trống Liquidity. 
 - **Bullish FVG (FVG Tăng giá):** Xảy ra trong một đợt tăng giá mạnh. Đó là khoảng trống giữa Đỉnh (High) của Cây nến 1 và Đáy (Low) của Cây nến 3.
 - **Bearish FVG (FVG Giảm giá):** Xảy ra trong một đợt giảm giá mạnh. Đó là khoảng trống giữa Đáy (Low) của Cây nến 1 và Đỉnh (High) của Cây nến 3.
+
+<FrameworkClaim
+  observable="Khoảng trống ba nến là quan sát được. Giá thường giao dịch trở lại vào đó, và bạn có thể đo tần suất trên mẫu của mình."
+  claim="Thị trường 'phải' quay lại lấp vì một thuật toán tìm kiếm sự hiệu quả, và mức 50% được các tổ chức sử dụng. Đây là lời giải thích của ICT, không phải sự thật có tài liệu."
+/>
 
 {/* 3. Deep Explanation */}
 ## Cấu trúc của Sự mất cân bằng
@@ -25,13 +31,13 @@ Một FVG xảy ra khi cây nến ở giữa (Cây nến 2) lớn và mạnh m�
 
 Hãy tưởng tượng một Bullish FVG:
 1. **Cây nến 1:** Đóng cửa. Râu nến trên của nó chạm mức $100.
-2. **Cây nến 2 (Sự dịch chuyển - Displacement):** Lực mua khổng lồ từ các tổ chức xuất hiện. Giá tăng vọt từ $100 thẳng lên $110. 
+2. **Cây nến 2 (Sự dịch chuyển - Displacement):** Một nhịp di chuyển dữ dội. Giá vọt từ $100 thẳng lên $110. ICT dạy đây là lực mua của người chơi lớn; điều quan sát được chỉ là tốc độ và khoảng trống.
 3. **Cây nến 3:** Mở cửa ở $110, giảm xuống $108, và sau đó tiếp tục tăng.
 
 Lưu ý khoảng trống giữa $100 (Đỉnh của Cây nến 1) và $108 (Đáy của Cây nến 3). Trong khoảng giá $8 đó, giá di chuyển nhanh đến mức *chỉ có* người mua tham gia. Hoàn toàn không có giao dịch hai chiều. Đây là một sự phân phối giá kém hiệu quả. 
 
 ### Tại sao Thị trường lấp đầy Khoảng trống
-Các thuật toán của thị trường được thiết kế để cung cấp mức giá công bằng cho cả người mua và người bán. Khi một FVG bị bỏ lại, thuật toán xem nó như một công việc chưa hoàn thành. Cuối cùng, giá sẽ bị hút ngược trở lại vào vùng $100-$108 đó để tạo cơ hội cho người bán tham gia. Sự quay trở lại FVG này được gọi là **Lấp đầy (Fill)** hoặc **Giảm nhẹ (Mitigation)**.
+ICT dạy rằng thuật toán phân phối giá của thị trường coi khoảng trống là việc chưa hoàn tất và quay lại để cho phía bên kia cơ hội giao dịch (tuyên bố của framework; không có dữ liệu công khai nào về vàng giao ngay xác nhận một thuật toán như vậy). Điều quan sát được là giá thường giao dịch trở lại vào vùng $100-$108. Việc quay lại này là một **Fill** (cách gọi của KB: *mitigation*; xem bảng thuật ngữ).
 
 {/* 4. Visuals */}
 ## Tương tác: Lấp đầy & Mitigation FVG
@@ -51,7 +57,7 @@ Các FVG cực kỳ linh hoạt. Chúng có thể được sử dụng làm tín
 4. **Điểm vào lệnh (Entry):** Bạn có thể đặt một lệnh limit (giới hạn) ở điểm bắt đầu của FVG, hoặc đợi giá đi vào FVG và in ra một mô hình đảo chiều ở khung thời gian nhỏ hơn trước khi vào lệnh.
 5. **Stop Loss (Cắt lỗ):** Đặt Stop Loss của bạn hoàn toàn nằm ngoài đầu đối diện của FVG. Nếu giá đóng cửa xuyên qua toàn bộ FVG, thiết lập giao dịch sẽ bị vô hiệu hóa.
 
-**Consequent Encroachment (CE):** Đây là điểm giữa chính xác 50% của FVG. Nhiều thuật toán tổ chức sử dụng CE làm điểm vào lệnh chính xác của họ. Nếu giá giảm xuống dưới mốc 50% của một Bullish FVG và đóng cửa ở đó, đó là một dấu hiệu của sự suy yếu.
+**Consequent Encroachment (CE):** điểm giữa 50% chính xác của FVG (thuật ngữ của ICT). Một số nhà giao dịch dùng nó làm điểm vào hoặc thước đo độ sâu của lần lấp. Một lần đóng cửa vượt qua CE tự nó không làm vùng mất hiệu lực: theo quy ước KB, FVG mất hiệu lực khi một nến đóng cửa vượt qua cạnh xa. Hãy coi đó là cảnh báo, không phải quy tắc.
 
 {/* 6. Worked Examples */}
 ## Các Ví dụ Thực tế
@@ -66,9 +72,9 @@ Các FVG cực kỳ linh hoạt. Chúng có thể được sử dụng làm tín
 5. Xu hướng tăng tiếp tục, phá vỡ các mức đỉnh mới.
 
 **Phân tích:**
-Đây là thiết lập tiếp diễn xu hướng tiêu chuẩn. FVG hoạt động như một thỏi nam châm, hút giá quay trở lại để tái cân bằng sổ lệnh. Khi sự hiệu quả được khôi phục tại mốc 50%, lực mua thuật toán vĩ mô lại tiếp tục.
+Đây là thiết lập tiếp diễn xu hướng tiêu chuẩn, ở đây là ví dụ lý tưởng hóa. Giá quay lại mức 50% rồi tiếp tục. Theo cách đọc của ICT khoảng trống là một cục nam châm; điều quan sát được là vùng giữ được với phản ứng đã xác nhận.
 
-### Ví dụ 2: Bẫy Đảo chiều (Thực tế)
+### Ví dụ 2: Bẫy Đảo chiều (Lý tưởng hóa)
 
 **Kịch bản:** Bitcoin (BTC) để lại một Bullish FVG khổng lồ trên biểu đồ 4 Giờ ở mức $60,000.
 1. Bạn đặt một lệnh buy limit (mua giới hạn) ở mức $60,000, kỳ vọng một sự bật lên.
@@ -102,17 +108,17 @@ Tại sao nó thất bại? Bởi vì động lượng vĩ mô đã thay đổi.
 Đáp: Có! Đây là một thiết lập tối thượng. Khi một sự dịch chuyển khổng lồ để lại một FVG *và* một Order Block chưa được giảm nhẹ (unmitigated) ngay phía sau nó, vùng chồng chéo là một Điểm Quan Tâm (POI - Point of Interest) có xác suất cực kỳ cao.
 
 **Hỏi: Điều gì xảy ra nếu giá dùng râu nến quét hoàn toàn qua FVG nhưng lại đóng cửa bên trong nó?**
-Đáp: Nếu nó chỉ là một râu nến, FVG vẫn hợp lệ. Thuật toán đơn giản là đã vươn xuống sâu hơn một chút để tìm kiếm Liquidity. Miễn là thân nến không đóng cửa bên ngoài FVG, vùng này vẫn giữ nguyên giá trị.
+Đáp: Nếu chỉ là râu nến, vùng vẫn hợp lệ; KB coi râu nến đi vào khoảng trống là lấp một phần. Vùng chỉ mất hiệu lực khi một nến đóng cửa vượt qua cạnh xa (khi đó nó có thể trở thành iFVG; xem bảng thuật ngữ).
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
   "Một FVG là một mô hình 3 cây nến cho thấy một khoảng trống nơi chỉ có một phe của thị trường tham gia.",
-  "Thị trường tự nhiên tìm kiếm sự hiệu quả và thường sẽ quay trở lại để lấp đầy những khoảng trống này.",
+  "Giá thường quay lại lấp khoảng trống (ICT giải thích đó là thị trường tìm kiếm sự hiệu quả; lời giải thích này là tuyên bố của framework, và KB không có tỷ lệ lấp đo lường).",
   "Các FVG phải được tạo ra bởi một sự dịch chuyển mạnh mẽ. Bỏ qua những khoảng trống nhỏ trong các thị trường đi ngang, giật cục.",
-  "Điểm giữa 50% của FVG (Consequent Encroachment) là một mức cực kỳ nhạy cảm.",
+  "Điểm giữa 50% của FVG (Consequent Encroachment) là mức một số nhà giao dịch theo dõi; nó không phải quy tắc hiệu lực. FVG mất hiệu lực khi đóng cửa vượt qua cạnh xa.",
   "Nếu giá hung hãn đóng cửa xuyên qua hoàn toàn một FVG, nó sẽ đảo cực (Inversion FVG), chuyển từ hỗ trợ thành kháng cự (hoặc ngược lại)."
 ]} />
 
 ---
 *Tài liệu tham khảo:*
-Các khái niệm về Sự kém hiệu quả (Inefficiency) và mất cân bằng (imbalance) từ các mô hình phân phối giá theo thuật toán. Thuật ngữ được phổ biến bởi Inner Circle Trader (ICT).
+Các khái niệm imbalance được Inner Circle Trader (ICT) phổ biến. Ý tưởng giá phải quay lại lấp khoảng trống, và lời giải thích 'phân phối giá bằng thuật toán', là tuyên bố của framework; thống kê lấp khoảng trống trong tài liệu học thuật và thực hành khác nhau theo thị trường và KB chưa kiểm chứng cho XAU/USD.

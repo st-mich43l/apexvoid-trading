@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Spring và Upthrust', 
-  description: 'Thành thạo các cú quét thanh khoản và cơ chế của các bẫy smart money.' 
+  description: 'Spring và Upthrust của Wyckoff: một cú phá mép biên độ thất bại và quay lại bên trong, quan hệ với liquidity sweep hiện đại, và vì sao lời giải thích "smart money" là một công cụ giảng dạy.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -9,27 +9,27 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 
 # Spring và Upthrust (Các cú quét thanh khoản)
 
-Trong phương pháp Wyckoff, **Spring** (trong tích lũy) và **Upthrust** (trong phân phối) là những sự kiện quan trọng nhất. Chúng đại diện cho thao túng cuối cùng của Composite Operator trước khi xu hướng thực sự bắt đầu.
+Trong phương pháp Wyckoff, **Spring** (trong tích lũy) và **Upthrust** (trong phân phối) là các sự kiện then chốt: một cú phá ngắn mép của biên độ giao dịch, thất bại và quay lại bên trong. Wyckoff dạy học trò hình dung một tác nhân duy nhất, "Composite Operator", như công cụ tư duy để đọc tape. Đó là một heuristic, không phải sự thật quan sát được.
 
-Trong thuật ngữ giao dịch hiện đại, những sự kiện này thường được gọi là **quét thanh khoản (liquidity sweeps)** hoặc **săn dừng lỗ (stop hunts)**.
+Các trader SMC hiện đại gọi các sự kiện này là **liquidity sweep** (hoặc, thêm một tuyên bố về ý định, **stop hunt**). Hình dạng tương tự; các sự kiện của Wyckoff được định nghĩa trong cấu trúc biên độ và giai đoạn, nên sự tương đương là phép so sánh, không phải sự đồng nhất.
 
 ## Cơ chế của Cái Bẫy
 
-Thị trường cần thanh khoản (liquidity) để di chuyển. Các tổ chức lớn không thể vào các vị thế khổng lồ mà không có các bên đối tác (counter-parties). Nếu một tổ chức muốn mua một lượng tài sản khổng lồ, họ cần một lượng lớn các lệnh bán.
+Thị trường cần đối ứng để di chuyển. Giảng dạy của Wyckoff, và sau đó SMC, nói rằng người mua lớn cần nhiều lệnh bán và có được chúng bằng cách đẩy giá xuống dưới một mức hỗ trợ lớn. Đây là lời giải thích của mô hình (tuyên bố của framework).
 
-Làm thế nào để họ tạo ra những lệnh bán đó? Bằng cách đẩy giá xuống dưới một mức hỗ trợ chính.
+Theo cách kể này, trader lấy những lệnh bán đó bằng cách nào? Bằng cách đẩy giá xuống dưới một mức hỗ trợ lớn:
 
 ### Cú Spring (Bẫy Tăng giá)
 Khi giá phá vỡ xuống dưới mức hỗ trợ đã được thiết lập của một phạm vi tích lũy (đáy của SC và ST):
 1.  **Người bán Breakout:** Các nhà giao dịch nhỏ lẻ giao dịch phá vỡ nhìn thấy hỗ trợ bị thủng và short thị trường (tạo ra các lệnh bán).
 2.  **Stop Loss:** Những nhà giao dịch đã long có Stop Loss được đặt ngay dưới hỗ trợ. Một lệnh Stop Loss trên một vị thế long là một lệnh bán.
-3.  **Cú Quét (The Sweep):** Smart money hấp thụ toàn bộ lượng thanh khoản bán được dàn xếp này để xây dựng các vị thế long của họ, khiến giá đảo chiều dữ dội lên trở lại vào trong phạm vi.
+3.  **Cú Quét (The Sweep):** Theo cách kể của Wyckoff, Composite Operator hấp thụ lực bán này để xây vị thế mua, và giá đảo ngược trở lại vào biên độ. Quan sát được: giá quay lại bên trong biên độ.
 
 ### Cú Upthrust (Bẫy Giảm giá)
 Khi giá phá vỡ lên trên mức kháng cự đã được thiết lập của một phạm vi phân phối:
 1.  **Người mua Breakout:** Các nhà giao dịch nhỏ lẻ nhìn thấy sự phá vỡ tăng giá và mua vào thị trường.
 2.  **Stop Loss:** Những nhà giao dịch đang short có Stop Loss được đặt ngay trên kháng cự. Một lệnh Stop Loss trên một vị thế short là một lệnh mua.
-3.  **Cú Quét:** Smart money bán lượng cổ phần cuối cùng của họ vào bể thanh khoản mua được dàn xếp khổng lồ này, khiến giá sụp đổ trở lại vào trong phạm vi.
+3.  **Cú Quét:** Theo cách kể của Wyckoff, Composite Operator bán nốt lượng nắm giữ vào lực mua này, và giá rơi trở lại vào biên độ. Quan sát được: giá quay lại bên trong biên độ.
 
 <Callout type="warn">
 Một cú Spring hoặc Upthrust thực sự nên được theo sau bởi sự từ chối (rejection) ngay lập tức. Nếu giá vẫn lơ lửng bên ngoài phạm vi và thiết lập sự chấp nhận (acceptance) với khối lượng lớn, thì đó là một sự phá vỡ thực sự (genuine breakout), không phải là một cú quét.
@@ -37,7 +37,7 @@ Một cú Spring hoặc Upthrust thực sự nên được theo sau bởi sự t
 
 ## Giao dịch Cú Quét
 
-Nhiều nhà giao dịch chuyên nghiệp chỉ giao dịch theo các biến thể của Spring và Upthrust. Thiết lập (setup) này mang tính logic rất cao:
+Nhiều trader giao dịch các biến thể của Spring và Upthrust. Thiết lập dễ phát biểu (không phải lợi thế đã được chứng minh):
 1.  Xác định phạm vi giao dịch.
 2.  Chờ giá đâm xuyên qua vùng cực hạn (extreme) của phạm vi.
 3.  Chờ giá đóng cửa trở lại vào bên trong phạm vi.
@@ -46,7 +46,7 @@ Nhiều nhà giao dịch chuyên nghiệp chỉ giao dịch theo các biến th�
 <KeyTakeaways 
   items={[
     "Spring và Upthrust là các cú quét thanh khoản được thiết kế để bẫy các nhà giao dịch nhỏ lẻ.",
-    "Smart money sử dụng các cú quét này để khớp các lệnh khổng lồ của họ mà không bị trượt giá (slippage).",
-    "Sự từ chối nhanh chóng quay trở lại phạm vi giao dịch xác nhận hành vi thao túng (manipulation)."
+        "Spring hoặc Upthrust là một cú phá mép biên độ thất bại và quay lại bên trong; Wyckoff giải thích qua Composite Operator, một công cụ giảng dạy.",
+        "Một sự từ chối nhanh quay lại biên độ (đóng cửa bên trong) là sự xác nhận; KB không có tỷ lệ thành công đo lường."
   ]}
 />
