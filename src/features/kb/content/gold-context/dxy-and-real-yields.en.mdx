@@ -1,4 +1,4 @@
-export const frontmatter = { title: 'DXY and Real Yields', description: 'Understanding the inverse correlation between Gold, the US Dollar, and Treasury Yields.' };
+export const frontmatter = { title: 'DXY and Real Yields', description: 'How the US dollar index and US real yields relate to gold, why the real-yield link weakened from 2022, and how to use macro context without over-trusting it.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
@@ -7,38 +7,75 @@ import { GoldVsDXY } from '../../components/GoldVsDXY';
 
 # DXY and Real Yields
 
-Gold does not exist in a vacuum. Because XAUUSD is priced in US Dollars, analyzing the broader dollar index (DXY) and the US Treasury market is mandatory for contextualizing gold's price action.
+Gold is quoted in US dollars, so the dollar and US interest rates are natural context for XAU/USD. The textbook story is simple: a stronger dollar and higher real yields are headwinds for gold. This page gives the mechanism, then shows why that story has worked poorly since 2022, so you can use it as context rather than as a trading rule.
+
+*Educational content, not trade advice.*
 
 ## The US Dollar Index (DXY)
 
-The DXY measures the value of the US Dollar relative to a basket of foreign currencies (primarily the Euro, Yen, and Pound). 
+The DXY is a trade-weighted index of the dollar against a fixed basket of six currencies: the euro (about 57.6%), yen (13.6%), pound (11.9%), Canadian dollar (9.1%), Swedish krona (4.2%) and Swiss franc (3.6%) (ICE; weights fixed since the euro's introduction in 1999). It is dominated by EUR/USD, and it ignores currencies such as the yuan.
 
-When the DXY is in a strong uptrend, gold faces structural headwinds. If the dollar is strengthening, it takes fewer dollars to buy an ounce of gold, putting downward pressure on the XAUUSD chart.
+**Mechanism.** Gold is priced in dollars. When the dollar rises against other currencies, gold becomes more expensive for non-USD buyers, which can reduce demand and press the dollar price down. When the dollar falls, the reverse can apply. This is a tendency, not an identity. In a flight to safety, the dollar and gold can rise together.
 
-<ConceptCard title="The Inverse Correlation">
-  While the negative correlation between XAUUSD and DXY is strong, it is not 1-to-1. Sometimes both can rise simultaneously if a global shock causes a flight to safety (investors buying both USD cash and physical Gold).
+<ConceptCard title="Correlation is not constant">
+  The sign and strength of the gold–dollar relationship change across periods. Using a rolling correlation window on your own data, you will see stretches where it is strongly negative and stretches where it is close to zero. Treat "inverse to the DXY" as a default expectation that you check, not as a rule.
 </ConceptCard>
 
-## Interactive Analysis: Gold vs. DXY
+## Interactive analysis: gold vs. DXY (schematic)
+
+The chart below is a **hand-drawn schematic of what an inverse relationship looks like. It is not market data.**
 
 <GoldVsDXY />
 
-## The Role of Real Yields
+## Real yields: the mechanism
 
-Real yields are arguably the most powerful long-term driver of gold prices.
+A **real yield** is a bond yield after inflation. In practice, the market measure is the yield on inflation-protected Treasuries (TIPS; for example the 10-year TIPS yield, FRED series DFII10). The textbook identity is:
 
-*Real Yield = Nominal 10-Year Treasury Yield - Expected Inflation*
+*Real yield ≈ nominal 10-year yield − expected inflation (the "breakeven")*
 
-When real yields are high or rising, holding gold has a high opportunity cost. Capital rotates out of gold ETFs and into bonds. When real yields are negative or falling (inflation outpaces interest rates), gold becomes the preferred store of value.
+Gold pays no interest. When real yields are high, holding gold has a higher opportunity cost, so it should be less attractive. When real yields are low or negative, the opportunity cost is small. For roughly two decades before 2022 this negative relationship was a strong feature of the data.
 
-<Callout type="note">
-  If Gold is failing to break a resistance level while the DXY is breaking support, Gold is exhibiting relative weakness. This divergence often foreshadows a sharp selloff in Gold once the DXY stabilizes.
+### What changed from 2022
+
+- **The relationship weakened sharply.** RBC Wealth Management (analysis citing World Gold Council data; R² measures, not correlation coefficients) reports that real yields explained most of gold's moves from 2005 to 2021, and almost none from 2022 onward. Real yields rose strongly in 2022–2023 while gold held up and later made new highs.
+- **A leading explanation is official-sector buying.** The same analysis cites average central-bank purchases of roughly 470 tonnes a year over 2010–2021 against more than 1,000 tonnes a year in 2022, 2023 and 2024 (WGC data as cited by RBC). Central banks are described as relatively price-insensitive buyers, and some of the buying followed the 2022 freezing of Russian foreign-currency reserves. This is an explanation put forward by analysts, not a settled fact.
+- **Other drivers compete:** ETF flows, geopolitical risk, momentum and speculative positioning.
+
+*Date note: these figures come from analyses covering data through 2024–2025. Check the World Gold Council's* Gold Demand Trends *for current numbers; the regime may change again.*
+
+<CompareTable
+  title="Using the macro link: textbook vs. current caution"
+  headers={['Driver', 'Textbook expectation', 'Caution']}
+  rows={[
+    ['US dollar (DXY)', 'Stronger dollar, weaker gold', 'Weakens in safe-haven episodes; DXY is mostly EUR/USD'],
+    ['Real yields (10Y TIPS)', 'Higher real yield, weaker gold', 'Link weakened from 2022 as official-sector buying grew'],
+    ['Inflation (CPI)', 'Higher inflation, higher gold', 'Depends on policy response; real yields matter more than headline CPI'],
+    ['Risk sentiment', 'Risk-off, stronger gold', 'See Risk On / Risk Off; not reliable intraday'],
+  ]}
+/>
+
+## Relative strength between gold and the dollar
+
+<Callout type="note" title="Divergences are context, not signals">
+  If gold fails to break a resistance level while the DXY is breaking down through support, gold is showing relative weakness. This is a useful thing to *notice*. It does not "foreshadow a sharp selloff": there is no sourced evidence that such divergences reliably lead price, so do not trade them as signals on their own. Use them to question a bias, then let structure and a confirmed reaction decide the trade.
 </Callout>
+
+## How to use this
+
+1. Check the DXY and the 10-year TIPS yield on the **daily** chart for direction. Note whether they agree with your gold bias.
+2. If all agree, your bias has supportive context. If they conflict, reduce your confidence; do not reverse the bias on the macro read alone.
+3. Look at the calendar for scheduled releases that move both (see [The Economic Calendar](/gold-context/the-economic-calendar)).
+4. Execute on structure (see [Timeframes & MTF](/foundations/timeframes-mtf)). Macro context does not give entries or stops.
 
 <KeyTakeaways 
   items={[
-    "XAUUSD generally moves inversely to the DXY.",
-    "Rising real yields create a hostile environment for gold.",
-    "Divergences between DXY price action and Gold price action offer high-probability trading signals."
+    "Gold is priced in dollars, so a stronger dollar tends to press it down. It is a tendency, and it fails in safe-haven episodes.",
+    "The classic real-yield link (higher real yields, weaker gold) was strong before 2022 and has weakened since; central-bank buying is one cited explanation.",
+    "Always date macro-correlation claims. The relationship can change regime, and no number here is a guarantee.",
+    "Divergences between gold and the DXY are context to question a bias, not tradeable signals by themselves.",
+    "Macro gives context for bias; structure and a confirmed reaction give the trade."
   ]}
 />
+
+---
+*References:* ICE, US Dollar Index (DXY) methodology and basket weights. US Treasury / FRED: 10-Year Treasury Inflation-Indexed Security yield (DFII10). RBC Wealth Management, "Gold's regime change?" (data through 2024–2025), citing World Gold Council data. World Gold Council, *Gold Demand Trends*. Erb, C. & Harvey, C. (2013). The golden dilemma. *Financial Analysts Journal*, 69(4).

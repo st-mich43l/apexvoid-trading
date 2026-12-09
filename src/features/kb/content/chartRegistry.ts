@@ -562,14 +562,14 @@ const CH: ChartData[] = [
  },
  {
   id:"GYLD", title:"Gold vs Real Yields (opportunity cost)", sub:"gold · macro drivers",
-  def:"Gold pays no yield, so its biggest structural driver is the real interest rate — the opportunity cost of holding it. Here gold rallies on low real yields, then rolls over as real yields climb (lower panel), even while inflation stays high. The dollar and safe-haven demand layer on top.",
+  def:"IDEALISED ILLUSTRATION, not market data. Gold pays no yield, so the real interest rate is a classic driver of its price (the opportunity cost of holding it). Here gold rallies on low real yields, then rolls over as real yields climb (lower panel). Since 2022 this link has been much weaker in real data: central-bank buying and geopolitical demand have overridden it.",
   read:[
     "Gold rode a <b>weak-dollar / low-yield</b> backdrop higher — the classic tailwind.",
     "Watch the lower panel: <b>real yields turn up</b>. Every percent of real yield is opportunity cost for a non-yielding asset.",
     "As yields climb the <b>bid for gold fades</b> — price stalls at the highs even with inflation still elevated.",
     "The rollover comes not from the chart pattern alone but from the <b>macro tide</b> turning against it."
   ],
-  trap:"\"Inflation is high, so gold must go up\" is false. If the central bank hikes faster than inflation, <b>real yields rise and gold sells off</b> regardless of the headline CPI print.",
+  trap:"Do not assume the textbook relationship always holds. \"Inflation is high, so gold must go up\" is not reliable, and neither is \"real yields are rising, so gold must fall\": from 2022, gold rose through rising real yields. Treat it as one driver among several.",
   pMin:2310,pMax:2358,
   osc:[0.6,0.7,0.8,0.9,1.1,1.3,1.6,1.9,2.1,2.3,2.5,2.7], oscMin:0, oscMax:3, oscLabel:"Real yield %",
   c:[[2312,2318,2311,2317],[2317,2325,2316,2324],[2324,2333,2323,2332],[2332,2341,2331,2340],[2340,2348,2339,2347],[2347,2353,2346,2352],[2352,2355,2348,2349],[2349,2350,2342,2343],[2343,2344,2334,2335],[2335,2336,2327,2328],[2328,2329,2320,2321],[2321,2323,2316,2318]],

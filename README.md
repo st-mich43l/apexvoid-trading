@@ -11,8 +11,9 @@ The frontend application for the ApexVoid Trading ecosystem. Today this reposito
 houses the **Trading Knowledge Base (KB)** — a documentation site covering
 foundations, Dow Theory, Wyckoff, market structure, price action, order blocks,
 SMC, ICT, momentum/EMAs, volatility, key levels, confluence, strategies and risk
-management. Each lesson is authored in **MDX** and can embed interactive React
-widgets (charts, simulators, quizzes).
+management. Each lesson is authored in **MDX** (English and Vietnamese: `*.en.mdx`
+and `*.vi.mdx`) and can embed interactive React widgets (simulators, calculators,
+quizzes) and data-driven SVG charts.
 
 The `src/features/*` layout is deliberately feature-based so the app can grow
 beyond the KB without reshuffling existing code.
@@ -49,27 +50,32 @@ generic building blocks in `src/shared/`.
 
 ```text
 apexvoid-trading/
-├── public/                 # favicon.svg, icons.svg
+├── public/                 # favicon.svg, icons.svg, banking-qr.jpg (donate dialog)
 ├── src/
 │   ├── assets/             # hero image, static art
 │   ├── features/
 │   │   └── kb/             # the Knowledge Base feature
-│   │       ├── components/ # ~35 interactive widgets (charts, sims, quizzes, calculators)
-│   │       ├── content/    # MDX lessons grouped by topic
-│   │       │               #   nav.ts (sidebar tree) + chartRegistry.ts (widget registry)
-│   │       └── layouts/     # AppShell, MdxLayout, Sidebar, SearchDialog
+│   │       ├── components/ # 36 files: 32 interactive widgets embedded in lessons, plus
+│   │       │               #   helpers (ChartCanvas, Quiz, PageNavigation) and MarketCycleChart,
+│   │       │               #   which is not currently used by any lesson
+│   │       ├── content/    # MDX lessons grouped by topic (<topic>/<slug>.{en,vi}.mdx)
+│   │       │               #   nav.ts       sidebar tree + search index (EN/VI labels)
+│   │       │               #   chartRegistry.ts  candle/annotation data for <AnnotatedChart>
+│   │       └── layouts/    # AppShell, MdxLayout, Sidebar, SearchDialog, DonateDialog
 │   ├── shared/
-│   │   ├── components/     # Callout, ConceptCard, CompareTable, StepFlow, KeyTakeaways…
-│   │   ├── lib/            # generic utilities
-│   │   └── types/          # mdx.d.ts and shared types
-│   ├── App.tsx             # root app + routing
+│   │   ├── components/     # Callout, ConceptCard, CompareTable, StepFlow, KeyTakeaways,
+│   │   │                   #   AnnotatedChart, Term, InlineText
+│   │   ├── contexts/       # LanguageContext (EN/VI)
+│   │   └── types/          # mdx.d.ts
+│   ├── App.tsx             # root app + routing (one route per lesson)
 │   ├── main.tsx            # entry point
 │   └── index.css           # Tailwind entry
+├── CHANGELOG.md            # Keep a Changelog
 ├── Dockerfile              # node:22 build → nginx:alpine runtime
 ├── nginx.conf              # SPA fallback, gzip, asset caching, /_health
 ├── docker-compose.yml      # joins the external `routing` network, expose 80
 ├── routing-snippet.md      # ingress integration guide (mach1el/routing)
-├── content-standards.md    # authoring guide for MDX lessons
+├── content-standards.md    # authoring standard for MDX lessons
 └── vite.config.ts
 ```
 
@@ -78,9 +84,25 @@ apexvoid-trading/
 `src/features/kb/content/` groups lessons by framework:
 
 `start-here` · `foundations` · `dow-theory` · `wyckoff` · `price-action` ·
-`support-resistance` · `key-levels` · `order-block` · `smc` · `ict` ·
+`support-resistance` · `key-levels` · `liquidity` · `order-block` · `smc` · `ict` ·
 `momentum` · `volatility` · `divergence` · `confluence` · `strategies` ·
-`risk-management` · `gold-context` · `together`
+`scalping-masterclass` · `risk-management` · `gold-context` · `together`
+
+### Shared component props
+
+MDX is not type-checked by `tsc`, so a prop a component does not declare is silently
+ignored. Use the declared API:
+
+| Component | Props |
+|-----------|-------|
+| `KeyTakeaways` | `items: ReactNode[]` (or children) |
+| `CompareTable` | `headers` + `rows`, or `leftHeader`/`rightHeader` + `leftItems`/`rightItems`, or a markdown table as children; optional `title` |
+| `StepFlow` | `steps: ReactNode[]` (or `<Step>` children) |
+| `Callout` | `type: 'tip' \| 'warn' \| 'trap' \| 'note'`, optional `title` |
+| `ConceptCard` | `title`, optional `icon` |
+| `AnnotatedChart` | `chartData={chartRegistry.ID}`; schematic fallback: `title`, `isBull`, `description`, `showSwingHL`/`showBOS`/`showSweep`/`showOB`/`showFVG`, `keyLevelY`, `keyLevelLabel` |
+
+String entries in `items`, `rows` and `steps` support `**bold**`, `*italic*` and `` `code` ``.
 
 See [content-standards.md](./content-standards.md) before adding or editing lessons.
 
