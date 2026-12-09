@@ -1,124 +1,204 @@
 export const frontmatter = {
   title: 'Glossary of Terms',
-  description: 'A comprehensive dictionary of trading terminology, acronyms, and jargon used throughout this knowledge base.'
+  description: 'The canonical, operational definition of every core term used in this knowledge base, plus the conventions (pips, sessions in UTC, tick volume) that every lesson shares.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Glossary of Terms
 
-<ConceptCard title="The Language of the Markets" icon="📖">
-Trading is full of acronyms and jargon that can overwhelm new traders. Use this glossary as your translation guide when navigating different methodologies.
+<ConceptCard title="One definition per term" icon="📖">
+This page is the single source of truth. Every lesson uses the definition below and links back here. Where reputable sources disagree, the disagreement is stated once, in the entry, and the KB picks **one convention** so that two charts marked by two traders match.
 </ConceptCard>
+
+## How to read this glossary
+
+Each entry says **what qualifies**, **what invalidates it** and **which timeframe it is read on**. Three labels appear in entries:
+
+- **KB convention:** the rule this site uses where sources differ. It is a choice, not a law of markets.
+- **Contested:** serious practitioners disagree. The entry names the alternative.
+- **Framework claim:** an explanation of *why* price does something, taught by ICT or SMC (for example "banks hunt stops"). It is the model's assumption. It is not an established fact, and nothing on this site proves it. The *chart pattern* can be real while the *explanation* stays unproven.
+
+## Conventions used on every page
+
+### Pips and distances (XAU/USD)
+
+**KB convention: on gold (XAU/USD), 1 pip = 0.10 in price.** A move from 2650.00 to 2654.00 is 40 pips. Distances are always written with units, for example "40 pips (4.00)". Brokers differ: some quote a "point" as 0.01. When you use a calculator, check what your broker calls a pip. On EUR/USD the usual convention is 1 pip = 0.0001.
+
+### Time and sessions (always UTC, with DST noted)
+
+Session times are given in **UTC**. New York (EST = UTC−5, EDT = UTC−4) and London (GMT = UTC+0, BST = UTC+1) change clocks on different dates, so a clock-time window moves by one hour in UTC. The US shifts on the second Sunday of March and the first Sunday of November. The UK shifts on the last Sunday of March and the last Sunday of October. For about three weeks in spring and one week in autumn the two are out of step.
+
+<CompareTable
+  title="KB session windows in UTC"
+  headers={['Window', 'New York clock (ICT convention)', 'UTC when US is on EST (winter)', 'UTC when US is on EDT (summer)']}
+  rows={[
+    ['Asian range', '20:00–00:00', '01:00–05:00', '00:00–04:00'],
+    ['London killzone', '02:00–05:00', '07:00–10:00', '06:00–09:00'],
+    ['New York killzone', '07:00–10:00', '12:00–15:00', '11:00–14:00'],
+    ['London close killzone', '10:00–12:00', '15:00–17:00', '14:00–16:00'],
+  ]}
+/>
+
+These are the commonly quoted ICT windows. Sources differ by an hour or so (some stop the New York killzone at 09:00 New York time), so treat the edges as soft. For the KB's own **Asia range** on gold we use the fixed block **00:00–07:00 UTC**, because it needs no DST adjustment and ends before the London open in both seasons.
+
+### Volume on spot gold is tick volume
+
+XAU/USD spot and CFD charts have no central exchange tape. The "volume" bars are **tick volume**: the number of price updates your broker received. It is specific to the broker and it correlates only loosely with traded size. Any lesson that uses volume as evidence is using this proxy. Exchange futures volume (COMEX GC) is real traded volume, but it is a different instrument with a different feed.
+
+### Timeframe roles (house method)
+
+HTF (H4 / D1) sets bias. Setups are found on M5, M15 and H1. M1 is for execution only.
 
 ## A
 
-**Algorithmic Trading (Algos)**
-Automated trading systems used by institutions to execute large orders incrementally without disrupting market prices. Often responsible for creating precise structural patterns like FVGs and OTEs.
+**AMD (Accumulation – Manipulation – Distribution)**
+ICT's three-phase model of a session or day: a quiet range, a false move against the eventual direction, then the real move. **Framework claim:** ICT presents it as a recurring, even predictable, cycle. It is a template for reading one common shape of day, not a law, and many days do not fit it. Its lineage is Wyckoff's accumulation/markup and distribution/markdown cycle. See [Judas Swing](/ict/judas-swing) and [Wyckoff](/wyckoff/phases-and-events).
 
-**Asian Session**
-The trading period primarily covering Tokyo and Sydney hours. Often characterized by lower volatility and consolidation, creating a "range" that is frequently swept for liquidity in the subsequent London session.
+**Algorithmic trading (algos)**
+Execution by software that slices large orders over time (for example TWAP and VWAP schedules) to limit market impact. **Framework claim:** ICT teaches that a single "price delivery algorithm" (IPDA) moves price toward liquidity and imbalances. That idea is not demonstrated by public data and not needed to use the chart patterns.
+
+**ATR (Average True Range)**
+J. Welles Wilder's volatility measure (1978). True Range = the largest of (high − low), |high − previous close| and |low − previous close|. ATR(14) is the Wilder-smoothed average of True Range over 14 bars. It measures size, not direction. On XAU, express it in pips (an ATR of 3.50 = 35 pips). See [ATR Explained](/volatility/atr-explained).
 
 ## B
 
 **Bias**
-The trader's directional hypothesis (Bullish or Bearish) derived from Higher Timeframe (HTF) analysis.
+Your directional hypothesis (bullish, bearish or neutral), taken from structure on the HTF. It says which side you may trade. It is not a prediction.
 
 **BOS (Break of Structure)**
-A continuation pattern where price breaks and closes beyond a previous swing high (in an uptrend) or swing low (in a downtrend), confirming the ongoing trend.
+A **candle close** beyond the most recent **major swing** in the direction of the existing trend (above the swing high in an uptrend, below the swing low in a downtrend), read on the structure timeframe. A wick through the level with a close back inside is **not** a BOS: it is a [liquidity sweep](/smc/liquidity-sweep).
+*KB convention:* close-based. *Contested:* some traders accept any wick break. The close-based rule filters spikes, at the cost of confirming later. Each timeframe has its own BOS: an M5 close does not break H1 structure. See [BOS](/price-action/bos).
 
-**BSL (Buy-Side Liquidity)**
-Pools of buy-stop orders resting above previous highs (e.g., PDH, Swing Highs). Institutions trigger these stops to generate the liquidity needed to execute large short positions.
+**BSL / SSL (Buy-Side / Sell-Side Liquidity)**
+BSL = the resting buy orders above an obvious high (buy stops of shorts, buy-breakout orders). SSL = the resting sell orders below an obvious low. **Framework claim:** that large players deliberately target these pools. The existence of stops above obvious highs is ordinary market structure. See [Buy-Side vs Sell-Side](/liquidity/buy-side-vs-sell-side).
 
 ## C
 
 **CHoCH (Change of Character)**
-The first structural signal of a potential trend reversal. Occurs when a minor internal lower high is broken in a downtrend (or higher low in an uptrend), suggesting momentum is shifting.
+The first **candle close** *against* the prevailing trend through the **protected swing**: the swing low that produced the most recent break upward in an uptrend (or the swing high that produced the most recent break downward in a downtrend). It is a warning of a possible reversal, not a confirmed one.
+*KB convention:* CHoCH and **MSS** describe the same event on this site. ICT usage adds that the break should come with displacement. See [CHoCH](/price-action/choch).
 
 **Confluence**
-The alignment of multiple, independent technical factors (Time, Price, and Structure) at a single zone, increasing the probability of a successful trade.
+Two or more **independent** reasons that point to the same price region and direction. Independent means different information: a level, a structure, a time window, a volatility condition. Two labels for the same candle do not count twice (an "OB" and a "supply zone" drawn on the same candle is one factor). See [What is Confluence](/confluence/what-is-confluence).
 
 ## D
 
 **Displacement**
-A violent, high-momentum move in price characterized by large-bodied candles that close near their extremes. Displacement often leaves behind Fair Value Gaps (FVGs) and validates Order Blocks.
+An impulsive move that is large relative to recent volatility. *KB convention:* a candle (or a run of 2–3 same-direction candles) whose range is at least 1.5 × ATR(14) on that timeframe, closing in the outer quarter of its range, and that breaks a swing. It often leaves a Fair Value Gap. The 1.5 × ATR figure is a working threshold chosen for consistency, not a researched constant. ICT describes displacement qualitatively. See [Displacement](/price-action/displacement-imbalance).
 
 **DOL (Draw on Liquidity)**
-The magnetic price level that the market is currently reaching for. Markets always move from internal liquidity (FVGs) to external liquidity (BSL/SSL).
+ICT's name for the pool that price is "reaching for" (the target of the current leg). **Framework claim:** price is drawn to liquidity. In practice it means: name the nearest meaningful target (opposing swing, PDH/PDL, session high/low) before you enter. See [Using Liquidity as a Target](/liquidity/using-liquidity-as-a-target).
 
 **Drawdown (DD)**
-The peak-to-trough decline of a trader's account capital. Minimizing drawdown is mathematically imperative for survival.
+The decline from an account's equity peak to a later trough, as a percentage of the peak.
 
 ## E
 
 **Equilibrium (EQ)**
-The exact 50% midpoint of a defined dealing range. Professional traders prefer to buy below EQ (Discount) and sell above EQ (Premium).
+The 50% midpoint of the current dealing range (see *Premium / Discount*).
+
+**Equal highs / equal lows**
+Two or more swing highs (or lows) within a small tolerance of each other. *KB convention:* within roughly 0.1–0.25 × ATR(14) of the same timeframe. They mark an obvious pool of stops, which is why a sweep of them is common.
 
 **Expectancy**
-The mathematical formula that calculates the average amount a trader can expect to win (or lose) per trade, factoring in both Win Rate and Risk-to-Reward Ratio.
+Average result per trade in R: (win rate × average win) − (loss rate × average loss). See [Expectancy](/risk-management/expectancy).
 
 ## F
 
-**FVG (Fair Value Gap)**
-An inefficiency in price delivery caused by rapid displacement. It appears as a three-candle sequence where the wicks of the first and third candles do not overlap, leaving a "gap" in the body of the second candle.
+**FVG (Fair Value Gap) / Imbalance**
+A three-candle pattern in which the wicks of candle 1 and candle 3 do **not overlap**. Bullish FVG: low of candle 3 > high of candle 1. The zone runs from the high of candle 1 to the low of candle 3. Bearish FVG: high of candle 3 < low of candle 1. The zone runs from the high of candle 3 to the low of candle 1.
+*KB convention:* measured **wick-to-wick**. *Contested:* some traders measure body-to-body, which gives smaller zones. The FVG is **invalidated** (filled and failed) when a candle **closes** beyond its far edge. A wick into it is a partial fill, not a failure. "Imbalance" is used here as a synonym only for this wick-to-wick pattern. See [Fair Value Gap](/smc/fvg).
 
 ## H
 
-**HTF (Higher Timeframe)**
-The chart timeframe used to determine the macro trend and directional bias. (e.g., Daily or 4-Hour chart).
+**HTF / ITF / LTF (Higher / Intermediate / Lower Timeframe)**
+House roles on gold: **HTF** = D1 and H4 (bias). **ITF** = H1 (map). **Setup timeframes** = M5, M15, H1. **LTF** = M1 (execution only). See [Timeframes & MTF](/foundations/timeframes-mtf).
 
 ## I
 
-**Imbalance**
-See *Fair Value Gap (FVG)*. A zone where aggressive buying or selling caused a lack of two-sided trading.
+**iFVG (Inverse Fair Value Gap)**
+An FVG that has been **closed through** (a candle closes beyond its far edge) and therefore loses its original role. The same zone is then expected to act as the *opposite* role when retested from the other side: a failed bullish FVG becomes resistance. See [Fair Value Gap](/smc/fvg).
 
-**ITF (Intermediate Timeframe)**
-The chart timeframe used to locate specific Points of Interest (POIs) aligned with the HTF bias. (e.g., 1-Hour chart).
+**Inducement**
+A minor swing (an obvious small high or low) that sits between price and the real zone of interest. If price trades through it first, it is read as the "bait" taken before the real move. *Contested:* the term is ICT/SMC jargon, and many inducements are just ordinary minor swings. See [Inducement](/liquidity/inducement-and-becoming-liquidity).
+
+## J
+
+**Judas swing**
+ICT's name for a false move shortly after a session open (London or New York), usually through the previous session's extreme, that reverses. **Framework claim:** it is engineered to trap traders. Operationally it is a sweep of the Asia or prior-session extreme soon after the open, closing back inside the range. See [Judas Swing](/ict/judas-swing).
 
 ## K
 
+**Key level**
+A price that many participants can see and have reacted to: PDH/PDL (previous day high/low), PWH/PWL (previous week high/low), the Asia/London/New York session highs and lows, and **round numbers**. *KB convention for the "day":* the daily candle that rolls at 17:00 New York time (22:00 UTC in winter, 21:00 UTC in summer). On XAU round numbers are ranked: $10 handles (minor), $50 handles and $100 handles (major). See [PDH/PDL](/key-levels/pdh-pdl-pwh-pwl), [Round Numbers](/key-levels/round-numbers), [Session High/Low](/key-levels/session-high-low).
+
 **Killzone**
-Specific time windows (usually defined by ICT) characterized by high algorithmic volume and volatility, typically occurring around the opening of major market sessions (London Open, NY Open).
+One of ICT's named time windows (see the UTC table above) in which he teaches that setups are most likely. Gold is typically more active at the London and New York opens, because liquidity and scheduled news cluster there. Being inside a killzone is context, not a signal. See [Killzones](/ict/killzones-sessions).
 
 ## L
 
-**Liquidity Sweep (Stop Hunt)**
-A purposeful move by institutional algorithms to briefly push price beyond a key structural level (triggering retail stop losses) before reversing direction.
+**Liquidity**
+Resting orders that can be traded against: stops, pending orders and standing limit orders around obvious prices. In practice: where an order can be filled without moving price much.
 
-**LTF (Lower Timeframe)**
-The chart timeframe used for precise execution and risk mitigation (e.g., 1-Minute or 5-Minute chart).
+**Liquidity sweep / grab / stop hunt**
+Price trades **through** a pool of liquidity (an equal high/low, swing point or key level) and the candle **closes back inside** the prior range. *KB convention:* "sweep" is the pattern (wick through, close back inside); "grab" is an informal name for a sweep of a minor level; "stop hunt" is the colloquial name and implies intent. **Framework claim:** the intent (that someone deliberately triggers stops). A candle that closes beyond the level and holds is a BOS or an accepted break, not a sweep. See [Liquidity Sweep](/smc/liquidity-sweep) and [Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts).
+
+## M
+
+**Mitigation**
+Price returning into an earlier zone (an OB or FVG). On this site "mitigation" means only that return. (ICT also uses "mitigation block" for a different, failed-OB concept; the KB does not.) See [Mitigation & Retest](/order-block/mitigation-retest).
+
+**MSS (Market Structure Shift)**
+See *CHoCH*.
 
 ## O
 
 **OB (Order Block)**
-The last down-close candle before a bullish displacement (or last up-close candle before a bearish displacement). It represents the footprint of institutional limit orders absorbing retail flow.
+The **last opposite-colour candle before a displacement that breaks structure**. Bullish OB: the last down-close candle before a bullish displacement. Bearish OB: the last up-close candle before a bearish displacement.
+*KB convention for the zone:* **proximal edge** = the body edge facing price (the open of the OB candle), **distal edge** = the far wick extreme. *Contested:* some draw the full high-to-low range, others only the body. The OB is **dead** once a candle **closes** through the distal edge. A candle with no displacement and no structure break is not an OB. **Framework claim:** that the zone holds "institutional" orders. See [What is an OB](/order-block/what-is-ob).
+
+**Breaker**
+An OB that has **failed** (closed through its distal edge) and whose failure came with a structure shift. It is then expected to act in the opposite direction when retested. See [Real vs Fake OBs](/order-block/real-vs-fake).
 
 **OTE (Optimal Trade Entry)**
-A specific Fibonacci retracement zone (typically between the 62% and 79% levels) where price offers a deep, favorable discount before continuing its trend.
+The **61.8%–78.6%** retracement zone of the dealing leg, with **70.5%** as ICT's preferred midpoint. *Fact:* 61.8% is the golden-ratio retracement and 78.6% is its square root (√0.618 ≈ 0.786). *Framework claim:* that 70.5% is where large players re-enter. See [OTE](/ict/ote).
 
 ## P
 
-**PDH / PDL (Previous Daily High / Low)**
-The highest and lowest price points of the preceding day. These are major targets for liquidity sweeps.
+**PD Array**
+ICT's ranked list of zones (OB, FVG, breaker and so on) classed as premium (above EQ) or discount (below EQ). See [PD Arrays](/ict/pd-arrays).
+
+**PDH / PDL / PWH / PWL**
+Previous day high / low, previous week high / low (see *Key level* for the day boundary).
 
 **POI (Point of Interest)**
-A specific price zone on a chart (like an Order Block or FVG) where a trader expects a reaction and waits for lower-timeframe confirmation.
+A zone where you plan to look for a reaction. A POI is not a trade: a **confirmed reaction** is required.
 
-**Premium / Discount**
-Pricing concepts relative to a dealing range's Equilibrium (50%). Premium (above 50%) is where you want to sell/short. Discount (below 50%) is where you want to buy/long.
+**Premium / Discount / Equilibrium**
+Take the **dealing range**: from the swing low to the swing high of the most recent leg that broke structure on the HTF (or the current range on a sideways market). The 50% level is **equilibrium**. Above it is **premium**, below it is **discount**. The idea is to prefer buying in discount and selling in premium. See [Premium & Discount](/smc/premium-discount-eq).
 
 ## R
 
-**R:R (Risk-to-Reward Ratio)**
-The amount of capital risked on a trade compared to the potential profit. A 1:3 R:R means risking $1 to make $3.
-
-**R-Multiple**
-A unit of measurement representing the initial risk taken on a trade. Making "2R" means doubling your initial risked amount.
+**R / R-multiple**
+One R is the amount you risk on a trade. A result of +2R is twice that amount. R:R is the planned reward divided by the planned risk.
 
 ## S
 
-**SMC (Smart Money Concepts)**
-An analytical framework that attempts to track the institutional algorithms ("Smart Money") by focusing on liquidity manipulation, Order Blocks, and inefficiencies.
+**S/R flip (role reversal)**
+A support or resistance that price has **accepted through** (a close beyond it, and then price holds beyond it) and that then acts as the opposite role when retested. Support that breaks becomes resistance, and vice versa. A *flip zone* is the zone version of the same thing at a key level. See [Role Reversal](/support-resistance/role-reversal-flip).
 
-**SSL (Sell-Side Liquidity)**
-Pools of sell-stop orders resting below previous lows. Institutions trigger these stops to generate the liquidity needed to execute large long positions.
+**Supply / demand zone**
+The **base** (one or more candles of consolidation) from which price departed sharply. A demand zone is the base before a sharp rally. A supply zone is the base before a sharp drop. *KB convention:* proximal edge = the body edge facing price, distal edge = the far wick extreme. A zone is **spent** after repeated touches or when a candle closes through the distal edge. An OB is the single-candle case of the same idea. See [Supply & Demand Zones](/support-resistance/supply-and-demand-zones).
+
+**Swing high / swing low**
+A swing high is a candle whose **high** is higher than the highs of the candle before and the candle after (the 3-candle fractal). A swing low is the mirror. It is only confirmed once the next candle has closed. A **major** swing is the one that anchors structure on your structure timeframe (the one that produced the latest BOS or CHoCH). Minor swings are internal noise. See [Swing High/Low](/key-levels/swing-high-low).
+
+## T
+
+**Tick volume**
+See "Volume on spot gold is tick volume" above.
+
+**Trap (bull trap / bear trap)**
+A move that attracts traders into one side and then reverses. A descriptive name for a *failed breakout*, not proof of intent.
