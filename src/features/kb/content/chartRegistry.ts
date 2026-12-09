@@ -80,30 +80,30 @@ const CH: ChartData[] = [
   ]
  },
  {
-  id:"OB", title:"Order Block", sub:"smart money · demand origin",
-  def:"The last opposing (down) candle before a strong bullish displacement that breaks structure. Price often returns to this zone (mitigation) before continuing.",
+  id:"OB", title:"Order Block", sub:"ICT/SMC · demand origin",
+  def:"The last opposing (down) candle before a strong bullish displacement that breaks structure. Price often returns to this zone (mitigation, the KB term for the return only) before continuing — an ICT/SMC expectation, not a rule.",
   read:[
     "Find the <b>displacement</b>: a large bullish candle that breaks structure.",
-    "The <b>last bearish candle before it</b> is the order block. Mark its body as the zone.",
+    "The <b>last bearish candle before it</b> is the order block. Mark the zone from its open (the body edge facing price) down to its far wick.",
     "Wait for price to <b>return and tap the zone</b> — this is mitigation / the retest.",
-    "A bullish reaction from the zone is the entry cue; invalidation is a close below the block."
+    "A bullish reaction from the zone is the entry cue; the zone is dead on a close below its far edge."
   ],
   trap:"Not every down candle is an OB. It only qualifies if the move out of it was a <b>displacement that broke structure</b>.",
   pMin:2297,pMax:2326,
   c:[[2312,2314,2308,2309],[2309,2311,2304,2305],[2305,2306,2300,2301],[2301,2313,2300,2312],[2312,2317,2311,2316],[2316,2318,2313,2314],[2314,2315,2307,2308],[2308,2309,2303,2305],[2305,2312,2304,2311],[2311,2318,2310,2317],[2317,2323,2316,2322]],
   a:[
-    {t:"zone",p1:2306,p2:2301,color:"bull",label:"bullish OB"},
+    {t:"zone",p1:2305,p2:2300,color:"bull",label:"bullish OB"},
     {t:"arrow",i:3,p1:2301,p2:2312,color:"bull",label:"displacement"},
     {t:"swing",i:7,p:2303,dir:"down",label:"mitigation"}
   ]
  },
  {
-  id:"FVG", title:"Fair Value Gap", sub:"smart money · imbalance",
-  def:"A three-candle imbalance: when a middle displacement candle is so strong that candle 1's high and candle 3's low don't overlap, leaving a price gap markets tend to revisit.",
+  id:"FVG", title:"Fair Value Gap", sub:"ICT/SMC · imbalance",
+  def:"A three-candle imbalance: when a middle displacement candle is so strong that candle 1's high and candle 3's low don't overlap. ICT/SMC teaches that price tends to revisit the gap; that is a framework claim, not a measured fact.",
   read:[
     "Identify the <b>3-candle sequence</b> around a strong displacement candle.",
-    "The <b>gap</b> is the space between candle 1's high and candle 3's low — no trading happened there.",
-    "Mark that band as the FVG. Price frequently returns to <b>fill</b> part or all of it.",
+    "The <b>gap</b> is the space between candle 1's high and candle 3's low — the two outer candles' wicks do not overlap there (candle 2 traded through it in one move).",
+    "Mark that band as the FVG. Price sometimes returns to <b>fill</b> part or all of it; the zone is dead on a close beyond its far edge.",
     "A reaction from the fill can offer continuation in the displacement's direction."
   ],
   trap:"An FVG is a <b>zone, not a line</b>. Partial fills are common — don't expect the exact edge to hold to the pip.",
@@ -116,15 +116,15 @@ const CH: ChartData[] = [
   ]
  },
  {
-  id:"SWEEP", title:"Liquidity Sweep", sub:"smart money · stop hunt",
-  def:"Price spikes just beyond a cluster of resting stops (e.g. equal highs), triggers them, then reverses — liquidity is taken before the real move.",
+  id:"SWEEP", title:"Liquidity Sweep", sub:"ICT/SMC · liquidity sweep",
+  def:"A candle wicks beyond a level where stops are assumed to rest (e.g. equal highs) and closes back inside. ICT/SMC reads this as liquidity being taken before a reversal; the wick-and-close-back itself is what you can see on the chart.",
   read:[
-    "Spot the <b>equal highs</b>: two or more highs resting at the same level = pooled stop orders above.",
+    "Spot the <b>equal highs</b>: two or more highs at about the same level. ICT/SMC assumes stop orders pool above them.",
     "A candle <b>wicks above</b> that level, then <b>closes back below</b> — the sweep.",
-    "That failure to hold is the tell: buyers who broke out are trapped.",
-    "Reversal down often follows; the sweep high becomes resistance."
+    "That failure to hold is the tell: the break did not get accepted, so breakout buyers may be trapped.",
+    "A reversal down can follow, and the sweep high becomes the invalidation level for a short; it does not always follow."
   ],
-  trap:"A close that <b>holds above</b> the highs is a breakout, not a sweep. The reversal back below is what defines it.",
+  trap:"A close that <b>holds above</b> the highs is a breakout, not a sweep. The close back inside is what defines it.",
   pMin:2299,pMax:2329,
   c:[[2310,2316,2309,2315],[2315,2320,2314,2319],[2319,2320,2313,2314],[2314,2316,2311,2312],[2312,2320,2311,2319],[2320,2326,2319,2319],[2319,2320,2312,2313],[2313,2314,2306,2307],[2307,2308,2301,2302]],
   a:[
@@ -134,28 +134,28 @@ const CH: ChartData[] = [
   ]
  },
  {
-  id:"PD", title:"Premium / Discount / OTE", sub:"smart money · pricing",
-  def:"Split a leg in half at equilibrium (EQ). Above EQ is premium (favour selling); below is discount (favour buying). The 62–79% retrace is the Optimal Trade Entry band.",
+  id:"PD", title:"Premium / Discount / OTE", sub:"ICT/SMC · pricing",
+  def:"Split a leg in half at equilibrium (EQ). Above EQ is premium (favor selling); below is discount (favor buying). The 61.8–78.6% retrace is the Optimal Trade Entry (OTE) band, an ICT convention.",
   read:[
     "Anchor the <b>swing low → swing high</b> of the impulse leg.",
     "<b>EQ = 50%</b>. Upper half is premium, lower half is discount.",
-    "For longs, wait for price to retrace into <b>discount</b>, ideally the <b>OTE (62–79%)</b> band.",
-    "Entering in discount buys at a better price than chasing in premium — the core of the idea."
+    "For longs, wait for price to retrace into <b>discount</b>, ideally the <b>OTE (61.8–78.6%)</b> band.",
+    "Entering in discount buys at a better price than chasing in premium — the core of the idea. It improves the price, not the odds by itself."
   ],
-  trap:"Buying in <b>premium</b> (upper half) is the classic mistake — you're paying up right where smart money looks to sell.",
+  trap:"Buying in <b>premium</b> (upper half) with no other reason pays up; ICT teaches that this is where sellers are favored. Treat that as a framework claim.",
   pMin:2297,pMax:2344,
   c:[[2301,2303,2300,2302],[2302,2309,2301,2308],[2308,2318,2307,2317],[2317,2330,2316,2329],[2329,2340,2328,2339],[2339,2340,2333,2334],[2334,2335,2326,2327],[2327,2328,2318,2319],[2319,2320,2310,2312],[2312,2320,2309,2319],[2319,2329,2318,2328],[2328,2338,2327,2337]],
   a:[
     {t:"zone",p1:2340,p2:2320,color:"bear",label:"premium (sell)"},
     {t:"zone",p1:2320,p2:2300,color:"bull",label:"discount (buy)"},
-    {t:"zone",p1:2315,p2:2308,color:"accent2",label:"OTE 62–79%"},
+    {t:"zone",p1:2315,p2:2308,color:"accent2",label:"OTE 61.8–78.6%"},
     {t:"level",p:2320,dash:1,color:"muted",label:"EQ 50%"},
     {t:"swing",i:8,p:2310,dir:"down",label:"entry"}
   ]
  },
  {
   id:"PB", title:"Trend-Following Pullback", sub:"strategy · Trend Pullback", group:"Trading strategies · the playbook",
-  def:"Buy in the direction of the established trend after a controlled pullback into support — not by chasing the first spike. The strongest long-run evidence base of the common retail strategies.",
+  def:"Buy in the direction of the established trend after a controlled pullback into support — not by chasing the first spike. Trend-following has academic support on futures and FX over long samples, but results are regime-dependent and costs matter; the KB makes no performance claim.",
   read:[
     "Confirm an <b>uptrend</b> (HH/HL structure, or a rising 20/50 EMA stack).",
     "Wait for a <b>pullback into support</b> — a demand zone, prior level, or the MA band.",
@@ -210,7 +210,7 @@ const CH: ChartData[] = [
  },
  {
   id:"MR", title:"Mean Reversion", sub:"strategy · Snap-Back / Fade",
-  def:"Fade a stretch to a range extreme back toward the mean. Strong only in clearly range-bound conditions — it degrades fast in trends, so it ranks below the trend strategies for general use.",
+  def:"Fade a stretch to a range extreme back toward the mean. Strong only in clearly range-bound conditions — it degrades fast in trends.",
   read:[
     "Require a <b>range</b> first: a defined high, low, and a middle (mean / EQ).",
     "Wait for price to <b>overextend to an extreme</b> and show rejection.",
@@ -286,12 +286,12 @@ const CH: ChartData[] = [
   ]
  },
  {
-  id:"WYCK", title:"Wyckoff Accumulation", sub:"structure · smart-money range", group:"Classical structure & confirmation",
-  def:"A bottoming range where large players absorb supply before markup. The sequence — Selling Climax, Automatic Rally, Secondary Test, Spring, Sign of Strength — is the missing link between Dow's accumulation phase and SMC's accumulation language.",
+  id:"WYCK", title:"Wyckoff Accumulation", sub:"structure · Wyckoff range", group:"Classical structure & confirmation",
+  def:"A bottoming range where Wyckoff's model has the Composite Operator (a teaching device, not a real entity) absorbing supply before markup. The sequence — Selling Climax, Automatic Rally, Secondary Test, Spring, Sign of Strength — is the missing link between Dow's accumulation phase and SMC's accumulation language.",
   read:[
     "<b>SC</b> (selling climax) + <b>AR</b> (automatic rally) set the range floor and ceiling after a downtrend.",
     "<b>ST</b> retests the low on lighter selling — supply is drying up.",
-    "The <b>Spring</b> — a false break below support that snaps back — is the highest-odds long trigger (it sweeps stops, then reverses).",
+    "The <b>Spring</b> — a false break below support that snaps back — is Wyckoff's textbook long trigger (a false break that snaps back); the KB gives no win-rate for it.",
     "<b>SOS</b> (sign of strength) confirms demand has won; the higher low after it (LPS) precedes markup."
   ],
   trap:"Not every range is accumulation. Without a Spring + SOS confirming demand, a range can just as easily break down. Wait for the confirmation, don't front-run it.",
@@ -308,7 +308,7 @@ const CH: ChartData[] = [
   ]
  },
  {
-  id:"WYCKD", title:"Wyckoff Distribution", sub:"structure · smart-money range", group:"Classical structure & confirmation",
+  id:"WYCKD", title:"Wyckoff Distribution", sub:"structure · Wyckoff range", group:"Classical structure & confirmation",
   def:"A topping range where large players offload into strength before markdown. The mirror of accumulation — Buying Climax, Automatic Reaction, Secondary Test, Upthrust (UTAD), Sign of Weakness — is the distribution counterpart of Dow's distribution phase and SMC's distribution language.",
   read:[
     "<b>BC</b> (buying climax) + <b>AR</b> (automatic reaction) set the range ceiling and floor after an uptrend.",
@@ -371,15 +371,15 @@ const CH: ChartData[] = [
   ]
  },
  {
-  id:"SD", title:"Supply & Demand Zones", sub:"classical · institutional order flow",
-  def:"A zone is the base (consolidation) a strong move left behind — the footprint of unfilled institutional orders. Unlike a single S/R line, a zone is a price band: when price returns, it reacts to the whole area as remaining orders fill. Demand launches rallies; supply launches drops.",
+  id:"SD", title:"Supply & Demand Zones", sub:"classical · base and departure",
+  def:"A zone is the base (consolidation) a strong move left behind — which supply/demand theory reads as unfilled orders left behind (an explanation, not something the chart proves). Unlike a single S/R line, a zone is a price band: when price returns, the reaction can occur anywhere in it. Demand launches rallies; supply launches drops.",
   read:[
     "<b>Demand</b> = a base that launched a rally (drop-base-rally); <b>supply</b> = a base that launched a drop (rally-base-drop).",
     "Mark the base as a <b>band</b>, not a line — from the body cluster to the wick extreme of the launch.",
-    "The <b>freshest, untested</b> zone is the strongest; each retest consumes the orders resting there.",
+    "The <b>freshest, untested</b> zone is the one the KB prefers; the theory says each retest consumes the orders resting there.",
     "Trade the <b>reaction on the first retest</b>, stop just beyond the far edge — not a naked limit into the zone."
   ],
-  trap:"A zone tapped several times is <b>spent</b>, not stronger. Fresh, untouched bases hold best — the more often price revisits, the weaker the bounce.",
+  trap:"A zone tapped several times is <b>spent</b>, not stronger. The KB prefers fresh, untouched bases; repeated revisits are read as a weakening zone.",
   pMin:2300,pMax:2327,
   c:[[2324,2326,2320,2321],[2321,2322,2313,2314],[2314,2315,2306,2307],[2307,2309,2305,2306],[2306,2308,2304,2307],[2307,2316,2306,2315],[2315,2321,2314,2320],[2320,2323,2319,2321],[2321,2322,2315,2316],[2316,2317,2309,2310],[2310,2311,2306,2308],[2308,2315,2307,2314],[2314,2320,2313,2319]],
   a:[
@@ -525,14 +525,14 @@ const CH: ChartData[] = [
  },
  {
   id:"NEWS", title:"XAU News Spike & DXY Context", sub:"gold · events / intermarket",
-  def:"High-impact USD data (NFP, CPI, FOMC) detonates gold volatility: spreads widen, both sides' stops get hunted, and the first move often fakes out. Gold also tracks the US dollar inversely — DXY up tends to press gold down — so the dollar's reaction frames the trade.",
+  def:"High-impact USD data (NFP, CPI, FOMC) detonates gold volatility: spreads widen, slippage rises, stops on both sides can be triggered, and the first move often reverses. Gold also tracks the US dollar inversely — DXY up tends to press gold down — so the dollar's reaction frames the trade.",
   read:[
     "Before the release, price <b>coils</b> and liquidity thins — do not pre-position blind.",
     "The <b>event candle</b> whipsaws both directions; the first spike frequently reverses.",
     "<b>Stand aside through the release</b> (WAIT). Let the dust settle and structure re-form.",
     "Trade the <b>reaction</b>, cross-checked against DXY: a dollar that keeps falling supports the long."
   ],
-  trap:"Trading the spike itself. The initial burst is a liquidity grab — chasing it is how the event eats retail stops on both sides.",
+  trap:"Trading the spike itself. The initial burst is often reversed — chasing it risks stops being hit on both sides when spreads are widest.",
   pMin:2322,pMax:2356,
   c:[[2338,2340,2336,2339],[2339,2341,2337,2338],[2338,2340,2336,2339],[2339,2341,2337,2340],[2340,2352,2330,2334],[2334,2338,2326,2328],[2328,2331,2325,2330],[2330,2336,2329,2335],[2335,2342,2334,2341],[2341,2347,2340,2346]],
   a:[
@@ -543,12 +543,12 @@ const CH: ChartData[] = [
  },
  {
   id:"ECON", title:"Economic Calendar — trade the deviation", sub:"gold · events / calendar",
-  def:"The calendar matters because data releases inject liquidity and set direction. Markets price the consensus in advance; the move comes from the actual number's deviation from that consensus. Price coils pre-release (institutions sidelined, stops pooling at the range edges), then the surprise drives a directional expansion.",
+  def:"The calendar matters because data releases inject liquidity and set direction. Markets price the consensus in advance; the move comes from the actual number's deviation from that consensus. Price often coils pre-release (participants wait, stops sit beyond the range edges), then the surprise can drive a directional expansion.",
   read:[
-    "Pre-release, price <b>coils</b> into a tight range — consensus is already priced in, capital sidelined.",
-    "Equal highs and lows build <b>liquidity pools</b>: resting stops just above and below the range.",
+    "Pre-release, price <b>coils</b> into a tight range — consensus is already priced in and participation thins.",
+    "Equal highs and lows mark where stops are assumed to rest, just above and below the range.",
     "The move is the <b>deviation</b>: a hawkish beat versus consensus drives gold down (strong data = lower gold).",
-    "The first spike is often a <b>liquidity grab</b> — the real trend is the follow-through, not the 1-minute candle."
+    "The first spike often reverses — wait for the follow-through on a closed M5/M15 candle rather than the 1-minute spike."
   ],
   trap:"Trading the <b>absolute number</b> instead of the deviation. A 'good' figure can still rally gold if the market expected 'great' — direction follows the surprise relative to consensus, not the headline itself.",
   pMin:2312,pMax:2344,
@@ -602,11 +602,11 @@ const CH: ChartData[] = [
 
  {
   id:"LIQMAP", title:"The Liquidity Map", sub:"liquidity · where orders cluster", group:"Liquidity",
-  trap:"Retail traders hide stops above/below obvious levels, which smart money sweeps.",
-  def:"Liquidity pools form where traders place their stop losses and pending orders.",
+  trap:"Stops cluster beyond obvious levels, and price sometimes runs through them before reversing. A level being obvious does not make a sweep likely.",
+  def:"Liquidity pools are the places where stop losses and pending orders are assumed to rest, such as beyond swing highs and lows.",
   read:[
     "Major pools: above <b>swing highs</b> (buy-side), below <b>swing lows</b> (sell-side), and around <b>equal highs/lows</b>.",
-    "Retail traders hide their stops directly above/below obvious levels. Smart money sees this as the liquidity needed to fill large orders."
+    "Traders commonly place stops just beyond obvious levels. ICT/SMC teaches that large participants use that resting liquidity to fill orders; this is a framework claim."
   ],
   pMin:4000,pMax:4100,
   c:[[4050,4060,4045,4055],[4055,4075,4052,4070],[4070,4072,4030,4035],[4035,4045,4032,4040],[4040,4085,4038,4080],[4080,4082,4040,4045],[4045,4055,4043,4050],[4050,4090,4045,4085]],
@@ -618,35 +618,35 @@ const CH: ChartData[] = [
   ]
  },
  {
-  id:"INDUCEMENT", title:"Inducement & Becoming Liquidity", sub:"liquidity · trapping retail", group:"Liquidity",
-  trap:"If a level looks too perfect and obvious, it is likely being engineered as inducement.",
-  def:"Price creates an obvious support level to <b>induce</b> retail traders to go long and place stops just below.",
+  id:"INDUCEMENT", title:"Inducement & Becoming Liquidity", sub:"liquidity · inducement", group:"Liquidity",
+  trap:"An obvious level is not proof of manipulation. Treat inducement as a label for a minor swing that gets taken before the real move, not as a prediction.",
+  def:"ICT calls a minor, obvious swing that gets taken out before the main move <b>inducement</b>: traders buy at it and put stops just below. That intent is a framework claim.",
   read:[
-    "Smart money sweeps those stops to accumulate a long position at a better price before reversing.",
-    "If a level looks 'too perfect' and obvious to everyone, it is likely being engineered as inducement."
+    "Price then sweeps below it and closes back; ICT reads this as stops being taken before a reversal. The chart only shows the sweep and the close back.",
+    "Judge it afterwards by structure: the sweep, the close back inside and a shift that follows. Do not assume it before it happens."
   ],
   pMin:4000,pMax:4120,
   c:[[4100,4105,4060,4065],[4065,4080,4062,4075],[4075,4078,4058,4063],[4063,4072,4061,4070],[4070,4075,4060,4065],[4065,4068,4040,4045],[4045,4110,4042,4105]],
   a:[
-    {t:"level",p:4058,dash:1,color:"muted",label:"Obvious Retail Support (Inducement)"},
-    {t:"zone",i1:2,i2:4,p1:4055,p2:4065,color:"warn",label:"Retail Buys"},
-    {t:"arrow",i:5,p1:4058,p2:4040,color:"bear",label:"Sweep / Stop Hunt"},
-    {t:"arrow",i:6,p1:4045,p2:4100,color:"bull",label:"Real Move Begins"}
+    {t:"level",p:4058,dash:1,color:"muted",label:"Obvious support (inducement)"},
+    {t:"zone",i1:2,i2:4,p1:4055,p2:4065,color:"warn",label:"Buyers at support"},
+    {t:"arrow",i:5,p1:4058,p2:4040,color:"bear",label:"Sweep"},
+    {t:"arrow",i:6,p1:4045,p2:4100,color:"bull",label:"Reversal"}
   ]
  },
  {
   id:"TARGETLIQ", title:"Using Liquidity as a Target", sub:"liquidity · take profit", group:"Liquidity",
-  trap:"Targeting fixed R:R ratios in the middle of a range ignores where the actual volume rests.",
-  def:"The highest probability take-profit is the <b>opposing liquidity pool</b>.",
+  trap:"A fixed R:R target placed mid-range ignores where stops are assumed to rest; compare it with the nearest liquidity pool before you commit.",
+  def:"A practical take-profit is the <b>opposing liquidity pool</b> (the nearest obvious swing high for longs, swing low for shorts). The KB offers this as a target convention, not a measured edge.",
   read:[
     "When long, target buy-side liquidity (BSL); when short, target sell-side liquidity (SSL)."
   ],
-  pMin:1.1000,pMax:1.1200,
-  c:[[1.1050,1.1060,1.1040,1.1045],[1.1045,1.1150,1.1040,1.1140],[1.1140,1.1145,1.1080,1.1090],[1.1090,1.1180,1.1085,1.1170],[1.1170,1.1175,1.1150,1.1160]],
+  pMin:4000,pMax:4200,
+  c:[[4050,4060,4040,4045],[4045,4150,4040,4140],[4140,4145,4080,4090],[4090,4180,4085,4170],[4170,4175,4150,4160]],
   a:[
-    {t:"level",p:1.1180,dash:1,color:"bear",label:"Target: BSL (Swing High)"},
-    {t:"swing",i:1,p:1.1150,dir:"up",label:"Previous High"},
-    {t:"arrow",i:3,p1:1.1090,p2:1.1180,color:"bull",label:"Draw on Liquidity"}
+    {t:"level",p:4180,dash:1,color:"bear",label:"Target: BSL (Swing High)"},
+    {t:"swing",i:1,p:4150,dir:"up",label:"Previous High"},
+    {t:"arrow",i:3,p1:4090,p2:4180,color:"bull",label:"Draw on Liquidity"}
   ]
  }
 
