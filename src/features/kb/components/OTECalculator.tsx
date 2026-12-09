@@ -22,9 +22,9 @@ export const OTECalculator: FC = () => {
   const levels = [
     { pct: 0, label: 'Swing High', value: getLevel(0) },
     { pct: 50, label: 'Equilibrium (EQ)', value: getLevel(50) },
-    { pct: 62, label: 'OTE Start', value: getLevel(62) },
-    { pct: 70.5, label: 'OTE Sweet Spot', value: getLevel(70.5) },
-    { pct: 79, label: 'OTE End', value: getLevel(79) },
+    { pct: 61.8, label: 'OTE Start (golden ratio)', value: getLevel(61.8) },
+    { pct: 70.5, label: 'ICT midpoint (70.5)', value: getLevel(70.5) },
+    { pct: 78.6, label: 'OTE End (√0.618)', value: getLevel(78.6) },
     { pct: 100, label: 'Swing Low', value: getLevel(100) }
   ];
 
@@ -88,7 +88,7 @@ export const OTECalculator: FC = () => {
             const topPos = `${lvl.pct}%`;
             
             // Is it an OTE level?
-            const isOte = [62, 70.5, 79].includes(lvl.pct);
+            const isOte = [61.8, 70.5, 78.6].includes(lvl.pct);
             const isEq = lvl.pct === 50;
             const isExtreme = lvl.pct === 0 || lvl.pct === 100;
 
@@ -112,7 +112,7 @@ export const OTECalculator: FC = () => {
                   </span>
                 </div>
                 <span className={`text-xs font-mono font-bold ${isOte ? 'text-accent' : 'text-text'}`}>
-                  {lvl.value.toFixed(4)}
+                  {lvl.value.toFixed(lvl.value > 100 ? 2 : 4)}
                 </span>
               </div>
             );
@@ -121,7 +121,7 @@ export const OTECalculator: FC = () => {
           {/* Background Shading for OTE Zone */}
           <div 
             className="absolute left-0 right-0 bg-accent/10 border-l-2 border-r-2 border-accent"
-            style={{ top: '62%', height: '17%' }} // 79 - 62 = 17%
+            style={{ top: '61.8%', height: '16.8%' }} // 78.6 - 61.8 = 16.8%
           />
 
           {/* Background Shading for Discount/Premium */}

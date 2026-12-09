@@ -1,6 +1,6 @@
 export const frontmatter = {
-  title: 'Điểm Vào Lệnh Tối Ưu (Optimal Trade Entry - OTE)',
-  description: 'Điểm ngọt ngào (sweet spot) toán học cho các điểm vào lệnh của tổ chức. Cách sử dụng vùng Fibonacci 62-79% để đảm bảo các giao dịch thoái lui (retracement) có xác suất cao nhất.'
+  title: 'Điểm Vào Lệnh Tối Ưu (OTE)',
+  description: 'Vùng thoái lui 61,8%–78,6% của ICT: các con số đến từ đâu, ICT tuyên bố gì về nó, và cách dùng nó như một bộ lọc cùng với cấu trúc.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -9,111 +9,105 @@ import { OTECalculator } from '../../components/OTECalculator';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 
 {/* 1. Hook */}
-Mọi nhà giao dịch đều biết câu ngạn ngữ cổ: "Mua khi giá giảm" (Buy the dip). Nhưng cú giảm nên sâu bao nhiêu? Nếu bạn mua ở một cú hồi cạn 30%, bạn có nguy cơ bị nghiền nát khi thị trường quyết định nó muốn một mức giá tốt hơn. Nếu bạn đợi một cú hồi 99%, bạn sẽ bỏ lỡ 90% các xu hướng. Các tổ chức giải quyết vấn đề này bằng toán học. Họ đã định nghĩa một "điểm ngọt ngào" thuật toán cụ thể, nơi xác suất đảo chiều là cao nhất, và rủi ro là thấp nhất.
+"Mua khi giá điều chỉnh" vẫn để ngỏ câu hỏi quan trọng: điều chỉnh sâu bao nhiêu? Mua ở nhịp hồi nông thì có thể bị quét khi giá quay lại tìm mức tốt hơn. Chờ nhịp thoái lui gần như hoàn toàn thì bạn bỏ lỡ phần lớn các xu hướng. Điểm Vào Lệnh Tối Ưu (Optimal Trade Entry — OTE) là một câu trả lời: một dải độ sâu thoái lui cố định, tại đó lệnh vào ở nhịp hồi có stop chặt theo cấu trúc.
+
+*Nội dung giáo dục, không phải khuyến nghị giao dịch. Không có tỷ lệ thắng nào được nêu cho OTE.*
 
 {/* 2. Definition */}
-**Optimal Trade Entry (OTE)** là một vùng thoái lui cụ thể được tìm thấy giữa các mức Fibonacci **62% và 79%** của một nhịp đẩy (impulsive swing leg).
-- **62%:** Ngưỡng vào lệnh. Ngay khoảnh khắc giá vượt qua đường này, nó đã nằm trong OTE.
-- **70.5%:** "Điểm Ngọt Ngào" (Sweet Spot). Đây chính xác là điểm giữa của dải OTE và đóng vai trò là mục tiêu chính của tổ chức.
-- **79%:** Tuyến phòng thủ cuối cùng. Nếu giá phá vỡ mạnh dưới mức này, thiết lập thường bị vô hiệu.
+**Điểm Vào Lệnh Tối Ưu (OTE)** là vùng thoái lui giữa các mức Fibonacci **61,8% và 78,6%** của một nhịp đẩy (impulsive leg), với **70,5%** là điểm giữa mà ICT ưa chuộng.
+- **61,8%:** nơi dải bắt đầu (mức thoái lui tỷ lệ vàng).
+- **70,5%:** mức vào lệnh ICT ưa chuộng trong dải. Nó là điểm giữa của dải, không phải một tỷ lệ Fibonacci.
+- **78,6%:** nơi dải kết thúc (căn bậc hai của 0,618). Giá có thể đi xuyên qua. Setup mất hiệu lực khi có **nến đóng cửa vượt qua điểm cực trị của swing** (mức 100%), không phải khi chạm 78,6%.
+
+Nhịp bạn đo phải là nhịp đẩy đã phá cấu trúc trên khung tìm setup (M15 hoặc H1, xem [BOS](/price-action/bos)). Nó được đọc sau khi nhịp đã hoàn tất: với lệnh mua, neo từ đáy lên đỉnh của nhịp.
 
 {/* 3. Deep Explanation */}
-## Tại Sao OTE Hoạt Động
+## Vì sao các trader dùng OTE
 
-Như chúng ta đã thảo luận trong mô-đun [Premium/Discount](/smc/premium-discount-eq), các tổ chức từ chối mua ở mức giá Premium (trên 50%). Họ đòi hỏi một mức giá Discount (Chiết khấu).
+**ICT dạy gì.** ICT trình bày 70,5% là mức chính mà các bên lớn vào lại. **Đó là một tuyên bố của framework.** Không có nghiên cứu công khai nào được KB này trích dẫn cho thấy giá đảo chiều ổn định hơn ở 70,5% so với các độ sâu thoái lui lân cận, và tuyên bố đó không cần thiết để dùng dải này.
 
-Tuy nhiên, một sự thoái lui 51% về mặt kỹ thuật là một discount, nhưng không phải là một discount *sâu*. Các thuật toán kiểm soát việc giao giá hiện đại được lập trình để tìm kiếm những bể thanh khoản nội bộ sâu nhất (Order Blocks và FVGs) trước khi tiếp tục xu hướng.
+**Điều hiển nhiên về mặt hình học.** Thoái lui càng sâu, *điểm vào của bạn càng gần điểm cực trị của swing làm lệnh vô hiệu*. Điều đó rút ngắn stop cho một mục tiêu nhất định, cải thiện tỷ lệ lợi nhuận/rủi ro của một lệnh thắng. Cái giá là mặt kia của cùng một đồng xu: càng chờ sâu, giá càng hay quay đầu sớm hơn (ở 38,2% hay 50%) khiến bạn không khớp lệnh, và càng hay xuyên qua cả dải. Không có bữa trưa miễn phí: stop chặt hơn tự nó không nâng tỷ lệ thắng hay kỳ vọng (xem [Expectancy](/risk-management/expectancy)).
 
-Bằng cách chờ đợi dải OTE 62-79%, bạn đang đạt được hai điều về mặt toán học:
-1. **Bạn đang lọc ra Bẫy Bán Lẻ:** Các nhà giao dịch bán lẻ thích mua các cú hồi cạn 38.2% và 50%. Bằng cách chờ đợi OTE, bạn đang để thị trường quét Stop Loss của các nhà giao dịch bán lẻ thiếu kiên nhẫn trước khi bạn vào lệnh.
-2. **Bạn đang tối đa hóa tỷ lệ Risk:Reward:** Bởi vì OTE rất gần với Swing Low (mức vô hiệu hóa 100%), Stop Loss của bạn có thể vô cùng chặt chẽ. Một Stop Loss chặt chẽ có nghĩa là tỷ lệ Risk:Reward của bạn tăng vọt, thường cho phép bạn nắm bắt các giao dịch 1:3, 1:5, hoặc thậm chí 1:10.
+**Nó kết hợp với gì.** OTE là một **bộ lọc vị trí**. Đứng một mình nó chỉ là một đường trên biểu đồ. Nó trở thành setup khi chồng lên cấu trúc thật: một [Order Block](/order-block/what-is-ob), một [Fair Value Gap](/smc/fvg), một [vùng đảo vai trò](/support-resistance/role-reversal-flip), nằm trong nửa **discount** của nhịp đối với lệnh mua (xem [Premium & Discount](/smc/premium-discount-eq)). Và bạn vẫn cần một **phản ứng được xác nhận**.
 
-### Ghi Chú Trung Thực: Nguồn Gốc
-<Callout type="note" title="Nguồn Gốc Của OTE">
-  Mặc dù thuật ngữ "Optimal Trade Entry" do ICT đặt ra, khái niệm này hoàn toàn bắt nguồn từ lý thuyết Fibonacci cổ điển. Mức 61.8% là Tỷ Lệ Vàng, được các nhà giao dịch sử dụng trong gần một thế kỷ. Mức 78.6% là căn bậc hai của Tỷ Lệ Vàng, được Scott Carney phổ biến mạnh mẽ trong Harmonic Trading (các mẫu hình Gartley và Cypher). OTE đơn giản là đóng gói các số liệu thoái lui sâu cổ điển này thành một khuôn khổ tổ chức có tính ứng dụng cao.
+<Callout type="note" title="Nguồn gốc của các con số">
+Mức 61,8% là mức thoái lui tỷ lệ vàng được dùng trong phân tích kỹ thuật khoảng một thế kỷ. Mức 78,6% là căn bậc hai của nó (√0,618 ≈ 0,786); nó nổi bật trong tài liệu về mô hình harmonic (ví dụ *Harmonic Trading* của Carney). Cái tên "Optimal Trade Entry" và điểm giữa 70,5% là của ICT. Những người theo Elliott Wave cũng dùng các mức thoái lui Fibonacci sâu cho sóng hai, dù tỷ lệ họ nêu khác nhau theo từng tác giả. OTE đóng gói lại các tỷ lệ thoái lui sâu tiêu chuẩn dưới một cái nhãn.
 </Callout>
 
 {/* 4. Visuals */}
-## Tương Tác: Máy Tính OTE
+## Tương tác: máy tính OTE
 
-Sử dụng máy tính bên dưới để nhập giá Swing High và Swing Low của bạn. Nó sẽ ngay lập tức tạo ra dải OTE và tính toán các mức giá chính xác mà bạn nên theo dõi cho điểm vào lệnh của mình.
+Nhập một swing high và một swing low. Công cụ sẽ tạo các mức 61,8%, 70,5% và 78,6%. Hãy để ý khoảng cách từ mức đến điểm cực trị của swing thu hẹp lại khi bạn đi sâu hơn.
 
 <OTECalculator />
 
 {/* 5. How to see it on a chart */}
-## Cách Giao Dịch OTE
+## Cách dùng OTE (từng bước, phía mua)
 
-OTE là một khuôn khổ (framework), không phải là một tín hiệu độc lập. Đừng đặt các lệnh giới hạn (limit order) mù quáng tại đường 70.5%. Bạn phải kết hợp OTE với các [PD Arrays](/ict/pd-arrays).
-
-1. **Tìm Nhịp Đẩy (Impulse):** Xác định một sự dịch chuyển mạnh phá vỡ cấu trúc thị trường ([BOS](/price-action/bos)).
-2. **Vẽ Fib:** Neo công cụ Fibonacci của bạn từ Swing Low đến Swing High (đối với một thiết lập Mua).
-3. **Quét Dải OTE:** Nhìn vào bên trong vùng 62-79%. Có Bullish Order Block nào không? Có Fair Value Gap không?
-4. **Kích Hoạt (Trigger):** Đợi giá giảm xuống dải OTE và chạm vào Order Block.
-5. **Điểm Vào Lệnh (Entry):** Vào lệnh khi giá chạm Order Block bên trong OTE, hoặc chuyển xuống khung thời gian nhỏ hơn và chờ [CHoCH](/price-action/choch) bên trong dải OTE để có thêm xác nhận.
-6. **Stop Loss:** Đặt Stop Loss của bạn ngay dưới Swing Low 100%.
-7. **Mục Tiêu (Target):** Chốt lời một phần tại Swing High 0%. Để lại một phần lệnh (runner) cho sự tiếp diễn xa hơn.
+1. **Tìm nhịp đẩy.** Một nhịp displacement đã phá cấu trúc ([BOS](/price-action/bos)), trên M15 hoặc H1.
+2. **Neo công cụ Fibonacci** từ đáy swing (100%) đến đỉnh swing (0%) của nhịp đó.
+3. **Quét dải.** Có OB tăng, FVG hay vùng đảo vai trò nào nằm trong 61,8%–78,6% không? Không có cấu trúc trong dải nghĩa là không có setup.
+4. **Chờ giá chạm tới cấu trúc.** Đừng đặt lệnh limit mù tại 70,5%.
+5. **Chờ một phản ứng được xác nhận:** ví dụ một nến M5 đóng cửa trở lên ra khỏi vùng, hoặc một CHoCH trên M5 trong dải. Chạm đơn thuần không phải tín hiệu.
+6. **Stop:** vượt đáy swing của nhịp, cộng một vùng đệm nhiễu từ ATR (xem [ATR-Based Stops](/volatility/atr-based-stops)). Đáy swing là điểm vô hiệu hóa theo cấu trúc. Nếu stop đó quá rộng để mục tiêu trả được, hãy bỏ lệnh. Không bao giờ siết stop lại.
+7. **Mục tiêu:** trước hết là đỉnh swing (0%), rồi đến vùng thanh khoản hoặc cấu trúc kế tiếp phía trên.
 
 {/* 6. Worked Examples */}
-## Các Ví Dụ Thực Tế
+## Ví dụ minh họa
 
-### Ví Dụ 1: Sự Đồng Bộ Hoàn Hảo (Lý tưởng)
+### Ví dụ 1: Có cấu trúc nằm trong dải (minh họa, mua XAU/USD)
 
-**Kịch Bản:** NAS100 (Nasdaq) phá vỡ mạnh mẽ vào lúc New York Open, để lại một nhịp tăng giá khổng lồ.
-1. Bạn vẽ Fib từ đáy lúc 09:30 AM đến đỉnh lúc 10:15 AM.
-2. Bạn nhìn vào mức OTE 70.5%. Nằm chính xác trên đường đó là một Order Block 5 Phút chưa bị giảm thiểu (unmitigated).
-3. Bạn đặt cảnh báo cho vùng OTE.
-4. Lúc 11:00 AM, giá giảm xuống mức 62%. Nó tiếp tục giảm xuống mức 70.5%, chạm hoàn hảo vào Order Block.
-5. Bạn vào lệnh Mua (Long). Stop Loss của bạn cách đáy (Swing Low) 15 pip. Mục tiêu của bạn là đỉnh (Swing High), cách đó 60 pip.
-6. Giá từ chối mãnh liệt khỏi OTE và chạm mạnh vào mục tiêu của bạn. Bạn vừa đảm bảo một giao dịch Risk:Reward 1:4.
+*Số liệu minh họa, không phải một lệnh đã ghi nhận.* Một nhịp displacement H1 chạy từ 2650,00 lên 2670,00 (200 pip, 20,00) và phá swing high trước đó.
 
-**Phân Tích:**
-Đây là thiết lập "Chén Thánh". Các mức toán học Fib đồng bộ hoàn hảo với Order Block cấu trúc. Bạn đã mua ở giá sỉ (wholesale), bảo vệ rủi ro giảm giá, và để thuật toán làm phần việc nặng nhọc.
+1. Các mức: 61,8% = 2657,64; 70,5% = 2655,90; 78,6% = 2654,28. Dải rộng 33,6 pip (3,36).
+2. Một order block tăng M15 nằm tại 2654,80–2656,60, chồng lên dải.
+3. Giá hồi vào khối. Trên M5, một nến đóng cửa trở lại trên 2656,60 sau khi râu chạm 2655,40.
+4. **Vào lệnh** quanh 2656,60 tại xác nhận M5. **Stop** 2648,50: dưới đáy swing (2650,00) cộng đệm ATR. Đó là 81 pip (8,10) rủi ro.
+5. **Mục tiêu 1** là đỉnh swing 2670,00: cách 134 pip (13,40), khoảng 1,65R. Mục tiêu thứ hai phía trên cần vùng thanh khoản hoặc cấu trúc kế tiếp.
 
-### Ví Dụ 2: Quét Tin Tức (Thực tế)
+**Ví dụ cho thấy gì:** OTE cho vị trí, order block cho cấu trúc, nến M5 cho xác nhận. Tỷ lệ lợi nhuận/rủi ro khoảng 1,7, không phải "1:5 hay 1:10": với vùng đệm đủ lớn để sống sót qua nhiễu, một phần lợi thế của stop chặt bị trả lại.
 
-**Kịch Bản:** EUR/USD đang chờ đợi quyết định lãi suất.
-1. Bạn xác định một thiết lập tăng giá. Bạn có một Order Block nằm bên trong dải OTE.
-2. Quyết định lãi suất được công bố.
-3. Giá đâm sầm xuống mạnh. Nó cắt qua 62%, cắt qua 70.5%, và cắt qua 79%.
-4. Nó tạo râu nến xuống tận 105% (quét qua Swing Low) trước khi ngay lập tức đảo chiều và tăng vọt.
-5. Nếu bạn có một lệnh limit nằm ở 70.5% với một Stop Loss chặt chẽ, bạn đã bị trượt giá (slipped) và bị Stop Loss.
+### Ví dụ 2: Cú spike tin tức xuyên qua dải (phản ví dụ minh họa)
 
-**Phân Tích:**
-OTE không thể bảo vệ bạn khỏi các sự kiện tin tức vĩ mô. Trong lúc tin tức có tác động mạnh, các thuật toán mở rộng Spread và săn lùng các cú [Quét Liquidity](/smc/liquidity-sweep) sâu. Chúng sẽ cố ý đẩy giá vượt qua mức 100% để loại bỏ Stop Loss bán lẻ trước khi đảo chiều. Đừng bao giờ giao dịch OTE một cách mù quáng trong thời gian có tin tức đỏ.
+Cùng nhịp và cùng order block. Một số liệu Mỹ được công bố. Giá rơi xuyên 61,8%, 70,5% và 78,6% trong một nến và râu chạm 2646,00, dưới đáy swing 2650,00, trước khi hồi lại.
+
+- Một lệnh limit chờ tại 70,5% với stop ngay dưới đáy swing đã khớp và bị quét stop; spread CFD cũng giãn rộng quanh các lần công bố, có thể thêm trượt giá.
+- Theo quy tắc KB, cấu trúc của nhịp **không** bị vô hiệu hóa chỉ bởi râu nến. Nó chỉ vô hiệu khi một nến *đóng cửa* dưới 2650,00. Nếu nến hồi phục đóng cửa trở lại trên mức đó, cú đi là một [sweep](/smc/liquidity-sweep) của đáy swing.
+- **Bài học:** đừng để lệnh chờ qua các tin tức mạnh theo lịch (xem [Trading Around News](/gold-context/trading-around-news)). Cú spike có "được dàn dựng" hay không là tuyên bố của framework; tác động của nó lên một stop chặt thì không.
 
 {/* 7. Trap Callout */}
-<Callout type="trap" title="Cạm Bẫy Nhịp Siêu Nhỏ (Micro-Swing)">
-  Một sai lầm phổ biến là vẽ các mức OTE Fibonacci trên những nhịp giá nhỏ xíu, không đáng kể trên biểu đồ 1 Phút trong Phiên Á. OTE chỉ hoạt động khi nó được vẽ trên một nhịp hành động giá đẩy (impulsive) có ý nghĩa đã phá vỡ cấu trúc. Nếu nhịp giá nhỏ và đi ngang, các mức OTE không có ý nghĩa gì. Luôn ưu tiên các OTE được vẽ trên biểu đồ 15 Phút, 1 Giờ hoặc 4 Giờ.
+<Callout type="trap" title="Fibonacci trên một swing vô nghĩa">
+  Vẽ dải trên một nhịp nhỏ, lộn xộn (ví dụ một swing 1 phút trong phiên Á yên tĩnh) cho ra các mức chẳng có gì đứng sau. Nhịp phải là nhịp đẩy đã phá cấu trúc trên M15 hoặc H1. Và đừng coi 70,5% là phép màu: nó không có bằng chứng nào ngoài lời dạy của ICT.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
-## Giải Thích Theo Khung Lý Thuyết Hiện Đại
+## Các framework liên quan
 
-- **SMC / ICT:** OTE là mô hình điểm vào lệnh tiêu biểu cho Inner Circle Trader. Nó là đặc điểm xác định của mô hình Mentorship năm 2022 của ông.
-- **Harmonic Trading:** Các nhà giao dịch Harmonic tìm kiếm các mô hình Gartley, bắt buộc phải có mức thoái lui 61.8%, hoặc mô hình Cypher, sử dụng mức 78.6%. OTE chỉ đơn giản là bao gồm cả hai vào một dải duy nhất.
-- **Lý Thuyết Sóng Elliott:** Sóng 2 của một chuỗi Sóng Elliott thường thoái lui vào vùng 61.8 - 78.6% của Sóng 1 trước khi phóng lên thành Sóng 3 bùng nổ.
+- **ICT / SMC:** OTE là mô hình vào lệnh cốt lõi của ICT (được dạy trong 2022 Mentorship của ông). Xem [PD Arrays](/ict/pd-arrays) và [Premium & Discount](/smc/premium-discount-eq).
+- **Fibonacci cổ điển:** thoái lui 61,8% và 78,6% là công cụ tiêu chuẩn, có từ rất lâu trước ICT.
+- **Giao dịch harmonic:** nhiều mô hình harmonic quy định các điểm thoái lui 61,8% hoặc 78,6% như một phần định nghĩa (Carney).
+- **Bảng thuật ngữ:** [OTE](/together/glossary).
 
 {/* 9. FAQ */}
-## Câu Hỏi Thường Gặp (FAQ)
+## Câu hỏi thường gặp
 
-**H: Tôi nên vào lệnh ở 62%, 70.5%, hay 79%?**
-Đ: Bạn không vào lệnh dựa hoàn toàn vào phần trăm. Bạn vào lệnh dựa trên việc *cấu trúc* nằm ở đâu. Nếu Order Block ở 62%, hãy vào ở đó. Nếu Order Block ở 79%, hãy đợi 79%. Nếu không có cấu trúc nào trong OTE, đừng vào lệnh.
+**H: Tôi nên vào lệnh ở 61,8%, 70,5% hay 78,6%?**
+Đ: Vào lệnh nơi có **cấu trúc**. Nếu OB hoặc FVG nằm ở 61,8% thì đó là vùng của bạn; nếu nó ở 78,6% thì chờ 78,6%. Nếu không có cấu trúc trong dải thì không có lệnh.
 
-**H: Tôi có thể dời Stop Loss (trailing stop) sau các mức OTE không?**
-Đ: Không. Các mức OTE là vùng vào lệnh, không phải là bức tường hỗ trợ. Stop Loss của bạn phải nằm sau Swing Low cấu trúc (mức 100%), bởi vì nếu mức đó bị phá vỡ, cấu trúc thị trường đã chính thức thay đổi.
+**H: Tôi có thể dời stop theo các mức OTE không?**
+Đ: Không. Các mức đó là vùng vào lệnh, không phải bức tường hỗ trợ. Stop thuộc về phía sau điểm cực trị swing của nhịp, vì một nến đóng cửa vượt qua nó làm nhịp vô hiệu.
 
-**H: Nếu giá chỉ thoái lui về 50% rồi bay lên thì sao?**
-Đ: Bạn bỏ lỡ giao dịch. Và điều đó hoàn toàn ổn. Mục tiêu của giao dịch không phải là bắt mọi chuyển động; mục tiêu là bảo vệ vốn và chỉ thực thi khi bạn có một lợi thế thống kê to lớn. Nếu giá không cho bạn OTE, bạn thực thi [Giao Thức CHỜ ĐỢI (WAIT Protocol)](/strategies/the-wait-protocol).
+**H: Nếu giá chỉ thoái lui đến 50% rồi bay thì sao?**
+Đ: Bạn không khớp lệnh và bỏ lỡ lệnh đó. Đó là cái giá của việc chờ OTE, và là lý do phương pháp này có ít setup hơn. Hãy đánh giá nó bằng kỳ vọng trên mẫu của chính bạn, không phải bằng một lệnh.
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "OTE (Optimal Trade Entry) là dải thoái lui từ 62% đến 79% của một nhịp đẩy.",
-  "70.5% được coi là 'Điểm Ngọt Ngào' tối thượng cho các điểm vào lệnh của tổ chức.",
-  "OTE lọc ra các nhà giao dịch bán lẻ thiếu kiên nhẫn mua ở các mức hồi cạn 38.2%.",
-  "Không bao giờ giao dịch OTE một cách mù quáng. Nó phải đồng bộ với một cấu trúc PD Array (như OB hoặc FVG).",
-  "Nếu thị trường không thoái lui đủ sâu để chạm OTE, hãy đứng ngoài. Bỏ lỡ một giao dịch tốt hơn là rủi ro vốn cho một thiết lập có xác suất thấp."
+  "OTE là dải thoái lui **61,8%–78,6%** của một nhịp đẩy. 61,8% là tỷ lệ vàng và 78,6% là căn bậc hai của nó (sự thật). 70,5% là điểm giữa ưa chuộng của ICT (lời dạy của ông).",
+  "Việc giá bị hút về 70,5%, hay các bên lớn vào lại ở đó, là tuyên bố của framework, chưa có bằng chứng công khai.",
+  "Vào sâu hơn rút ngắn stop về điểm cực trị swing, nhưng khớp lệnh ít hơn. Lợi thế về tỷ lệ lợi nhuận/rủi ro bị bù trừ một phần bởi vùng đệm ATR mà stop cần có.",
+  "OTE là bộ lọc vị trí. Nó cần cấu trúc trong dải (OB, FVG, vùng đảo vai trò) và một phản ứng được xác nhận.",
+  "Vô hiệu hóa là nến đóng cửa vượt điểm cực trị swing, không phải chạm 78,6%."
 ]} />
 
 ---
-*Tham khảo:*
-Tỷ lệ thoái lui Fibonacci cổ điển (61.8%, 78.6%). Được hệ thống hóa thành dải OTE bởi Inner Circle Trader.
+*Tài liệu tham khảo:* Các tỷ lệ thoái lui Fibonacci: giáo trình phân tích kỹ thuật tiêu chuẩn (ví dụ Murphy, J. (1999). *Technical Analysis of the Financial Markets*). 78,6% là √0,618 và việc dùng nó trong mô hình harmonic: Carney, S. (2010). *Harmonic Trading, Vol. 1*. Tên OTE, điểm giữa 70,5% và "2022 Mentorship": Inner Circle Trader (ICT), tài liệu tự xuất bản; không qua phản biện.
