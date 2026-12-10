@@ -38,10 +38,10 @@ Giảng dạy ICT/SMC ưu tiên phân kỳ tại các Điểm quan tâm (Points 
 
 <StepFlow steps={[
   "**Điều kiện:** giá ở tại hoặc gần một mức khung lớn bạn đã đánh dấu (swing H1/H4, PDH/PDL, cực trị phiên, hoặc một vùng H1). Giảng dạy ICT/SMC ưu tiên các điểm quan tâm như vậy; KB không có so sánh đã đo.",
-  "**Thiết lập:** phân kỳ thường trên khung vào lệnh (M15) theo các quy tắc vận hành trong [Phân kỳ là gì?](/divergence/what-divergence-is).",
-  "**Trigger:** giá đóng cửa vượt swing đối diện gần nhất: với thiết lập giảm, một nến M15 (hoặc M5) đóng cửa dưới swing low gần nhất; xem [CHoCH](/price-action/choch). Râu không tính.",
-  "**Điểm vào:** lệnh giới hạn ở lần retest vùng tạo bởi cú phá (order block hoặc FVG, với cạnh proximal và distal như trong [Bảng thuật ngữ](/together/glossary)). Nếu giá không retest, không có lệnh; đừng đuổi theo.",
-  "**Stop:** sau cực trị phân kỳ cộng 0,25 đến 0,5 × ATR(14). Nếu stop quá rộng so với mục tiêu gần nhất, bỏ qua; không bao giờ siết ([Stop dựa trên ATR](/volatility/atr-based-stops)).",
+  "**Thiết lập:** phân kỳ thường trên khung vào lệnh (M15) theo các quy tắc vận hành trong [Phân kỳ là gì?](/knowledge-base/divergence/what-divergence-is).",
+  "**Trigger:** giá đóng cửa vượt swing đối diện gần nhất: với thiết lập giảm, một nến M15 (hoặc M5) đóng cửa dưới swing low gần nhất; xem [CHoCH](/knowledge-base/price-action/choch). Râu không tính.",
+  "**Điểm vào:** lệnh giới hạn ở lần retest vùng tạo bởi cú phá (order block hoặc FVG, với cạnh proximal và distal như trong [Bảng thuật ngữ](/knowledge-base/together/glossary)). Nếu giá không retest, không có lệnh; đừng đuổi theo.",
+  "**Stop:** sau cực trị phân kỳ cộng 0,25 đến 0,5 × ATR(14). Nếu stop quá rộng so với mục tiêu gần nhất, bỏ qua; không bao giờ siết ([Stop dựa trên ATR](/knowledge-base/volatility/atr-based-stops)).",
   "**Mục tiêu:** trước hết là swing low gần nhất trên khung vào lệnh, rồi vùng thanh khoản cấu trúc kế tiếp. Chốt một phần và dời stop về hòa vốn sau mục tiêu đầu.",
   "**Vô hiệu hóa:** giá đóng cửa vượt cực trị phân kỳ. Giá đóng cửa quay lại trên mức CHoCH trước khi vào sẽ hủy thiết lập."
 ]} />
@@ -91,8 +91,8 @@ Trả lời mỗi câu bằng có hoặc không. Bất kỳ câu "không" nào n
 4. Có vùng retest xác định với cạnh proximal và distal không?
 5. Stop có nằm sau cực trị phân kỳ cộng đệm ATR không?
 6. Mục tiêu đầu tiên có đạt ít nhất R tối thiểu của tôi từ stop đó không?
-7. Có nằm ngoài cửa sổ ±30 phút quanh bản tin cấp 1 không ([Giao thức chờ đợi](/strategies/the-wait-protocol))?
-8. Rủi ro có cố định theo phần trăm mỗi lệnh của tôi, với số lot tính từ stop không ([Kích thước vị thế](/risk-management/position-sizing))?
+7. Có nằm ngoài cửa sổ ±30 phút quanh bản tin cấp 1 không ([Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol))?
+8. Rủi ro có cố định theo phần trăm mỗi lệnh của tôi, với số lot tính từ stop không ([Kích thước vị thế](/knowledge-base/risk-management/position-sizing))?
 
 ### Thực hành: nhận diện phân kỳ
 
@@ -102,12 +102,12 @@ Dùng thành phần tương tác để luyện nhận diện mẫu hình trướ
 
 ## Bài liên quan
 
-[Phân kỳ là gì?](/divergence/what-divergence-is) · [Thường vs Ẩn](/divergence/regular-vs-hidden) · [CHoCH](/price-action/choch) · [Stop dựa trên ATR](/volatility/atr-based-stops) · [Quy trình HTF/LTF](/together/htf-ltf-workflow)
+[Phân kỳ là gì?](/knowledge-base/divergence/what-divergence-is) · [Thường vs Ẩn](/knowledge-base/divergence/regular-vs-hidden) · [CHoCH](/knowledge-base/price-action/choch) · [Stop dựa trên ATR](/knowledge-base/volatility/atr-based-stops) · [Quy trình HTF/LTF](/knowledge-base/together/htf-ltf-workflow)
 
 ## Câu hỏi thường gặp
 
 **H: Tôi có giao dịch phân kỳ ẩn theo cách tương tự không?**
-Đ: Cấu trúc tương tự nhưng trigger khác: bạn chờ nhịp hồi giữ được và một giá đóng cửa theo hướng xu hướng, rồi dùng cực trị nhịp hồi làm stop. Xem [Thường vs Ẩn](/divergence/regular-vs-hidden).
+Đ: Cấu trúc tương tự nhưng trigger khác: bạn chờ nhịp hồi giữ được và một giá đóng cửa theo hướng xu hướng, rồi dùng cực trị nhịp hồi làm stop. Xem [Thường vs Ẩn](/knowledge-base/divergence/regular-vs-hidden).
 
 **H: Nếu có hai phân kỳ cùng lúc trên M15 và M5 thì sao?**
 Đ: Dùng phân kỳ của khung vào lệnh cho thiết lập. Một tín hiệu khớp ở khung nhỏ hơn có thể giúp trigger, nhưng KB không có bằng chứng rằng chồng nhiều khung thời gian cải thiện kết quả.

@@ -19,16 +19,16 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 - **70,5%:** mức vào lệnh ICT ưa chuộng trong dải. Nó là điểm giữa của dải, không phải một tỷ lệ Fibonacci.
 - **78,6%:** nơi dải kết thúc (căn bậc hai của 0,618). Giá có thể đi xuyên qua. Setup mất hiệu lực khi có **nến đóng cửa vượt qua điểm cực trị của swing** (mức 100%), không phải khi chạm 78,6%.
 
-Nhịp bạn đo phải là nhịp đẩy đã phá cấu trúc trên khung tìm setup (M15 hoặc H1, xem [BOS](/price-action/bos)). Nó được đọc sau khi nhịp đã hoàn tất: với lệnh mua, neo từ đáy lên đỉnh của nhịp.
+Nhịp bạn đo phải là nhịp đẩy đã phá cấu trúc trên khung tìm setup (M15 hoặc H1, xem [BOS](/knowledge-base/price-action/bos)). Nó được đọc sau khi nhịp đã hoàn tất: với lệnh mua, neo từ đáy lên đỉnh của nhịp.
 
 {/* 3. Deep Explanation */}
 ## Vì sao các trader dùng OTE
 
 **ICT dạy gì.** ICT trình bày 70,5% là mức chính mà các bên lớn vào lại. **Đó là một tuyên bố của framework.** Không có nghiên cứu công khai nào được KB này trích dẫn cho thấy giá đảo chiều ổn định hơn ở 70,5% so với các độ sâu thoái lui lân cận, và tuyên bố đó không cần thiết để dùng dải này.
 
-**Điều hiển nhiên về mặt hình học.** Thoái lui càng sâu, *điểm vào của bạn càng gần điểm cực trị của swing làm lệnh vô hiệu*. Điều đó rút ngắn stop cho một mục tiêu nhất định, cải thiện tỷ lệ lợi nhuận/rủi ro của một lệnh thắng. Cái giá là mặt kia của cùng một đồng xu: càng chờ sâu, giá càng hay quay đầu sớm hơn (ở 38,2% hay 50%) khiến bạn không khớp lệnh, và càng hay xuyên qua cả dải. Không có bữa trưa miễn phí: stop chặt hơn tự nó không nâng tỷ lệ thắng hay kỳ vọng (xem [Expectancy](/risk-management/expectancy)).
+**Điều hiển nhiên về mặt hình học.** Thoái lui càng sâu, *điểm vào của bạn càng gần điểm cực trị của swing làm lệnh vô hiệu*. Điều đó rút ngắn stop cho một mục tiêu nhất định, cải thiện tỷ lệ lợi nhuận/rủi ro của một lệnh thắng. Cái giá là mặt kia của cùng một đồng xu: càng chờ sâu, giá càng hay quay đầu sớm hơn (ở 38,2% hay 50%) khiến bạn không khớp lệnh, và càng hay xuyên qua cả dải. Không có bữa trưa miễn phí: stop chặt hơn tự nó không nâng tỷ lệ thắng hay kỳ vọng (xem [Expectancy](/knowledge-base/risk-management/expectancy)).
 
-**Nó kết hợp với gì.** OTE là một **bộ lọc vị trí**. Đứng một mình nó chỉ là một đường trên biểu đồ. Nó trở thành setup khi chồng lên cấu trúc thật: một [Order Block](/order-block/what-is-ob), một [Fair Value Gap](/smc/fvg), một [vùng đảo vai trò](/support-resistance/role-reversal-flip), nằm trong nửa **discount** của nhịp đối với lệnh mua (xem [Premium & Discount](/smc/premium-discount-eq)). Và bạn vẫn cần một **phản ứng được xác nhận**.
+**Nó kết hợp với gì.** OTE là một **bộ lọc vị trí**. Đứng một mình nó chỉ là một đường trên biểu đồ. Nó trở thành setup khi chồng lên cấu trúc thật: một [Order Block](/knowledge-base/order-block/what-is-ob), một [Fair Value Gap](/knowledge-base/smc/fvg), một [vùng đảo vai trò](/knowledge-base/support-resistance/role-reversal-flip), nằm trong nửa **discount** của nhịp đối với lệnh mua (xem [Premium & Discount](/knowledge-base/smc/premium-discount-eq)). Và bạn vẫn cần một **phản ứng được xác nhận**.
 
 <Callout type="note" title="Nguồn gốc của các con số">
 Mức 61,8% là mức thoái lui tỷ lệ vàng được dùng trong phân tích kỹ thuật khoảng một thế kỷ. Mức 78,6% là căn bậc hai của nó (√0,618 ≈ 0,786); nó nổi bật trong tài liệu về mô hình harmonic (ví dụ *Harmonic Trading* của Carney). Cái tên "Optimal Trade Entry" và điểm giữa 70,5% là của ICT. Những người theo Elliott Wave cũng dùng các mức thoái lui Fibonacci sâu cho sóng hai, dù tỷ lệ họ nêu khác nhau theo từng tác giả. OTE đóng gói lại các tỷ lệ thoái lui sâu tiêu chuẩn dưới một cái nhãn.
@@ -44,12 +44,12 @@ Nhập một swing high và một swing low. Công cụ sẽ tạo các mức 61
 {/* 5. How to see it on a chart */}
 ## Cách dùng OTE (từng bước, phía mua)
 
-1. **Tìm nhịp đẩy.** Một nhịp displacement đã phá cấu trúc ([BOS](/price-action/bos)), trên M15 hoặc H1.
+1. **Tìm nhịp đẩy.** Một nhịp displacement đã phá cấu trúc ([BOS](/knowledge-base/price-action/bos)), trên M15 hoặc H1.
 2. **Neo công cụ Fibonacci** từ đáy swing (100%) đến đỉnh swing (0%) của nhịp đó.
 3. **Quét dải.** Có OB tăng, FVG hay vùng đảo vai trò nào nằm trong 61,8%–78,6% không? Không có cấu trúc trong dải nghĩa là không có setup.
 4. **Chờ giá chạm tới cấu trúc.** Đừng đặt lệnh limit mù tại 70,5%.
 5. **Chờ một phản ứng được xác nhận:** ví dụ một nến M5 đóng cửa trở lên ra khỏi vùng, hoặc một CHoCH trên M5 trong dải. Chạm đơn thuần không phải tín hiệu.
-6. **Stop:** vượt đáy swing của nhịp, cộng một vùng đệm nhiễu từ ATR (xem [ATR-Based Stops](/volatility/atr-based-stops)). Đáy swing là điểm vô hiệu hóa theo cấu trúc. Nếu stop đó quá rộng để mục tiêu trả được, hãy bỏ lệnh. Không bao giờ siết stop lại.
+6. **Stop:** vượt đáy swing của nhịp, cộng một vùng đệm nhiễu từ ATR (xem [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)). Đáy swing là điểm vô hiệu hóa theo cấu trúc. Nếu stop đó quá rộng để mục tiêu trả được, hãy bỏ lệnh. Không bao giờ siết stop lại.
 7. **Mục tiêu:** trước hết là đỉnh swing (0%), rồi đến vùng thanh khoản hoặc cấu trúc kế tiếp phía trên.
 
 {/* 6. Worked Examples */}
@@ -72,8 +72,8 @@ Nhập một swing high và một swing low. Công cụ sẽ tạo các mức 61
 Cùng nhịp và cùng order block. Một số liệu Mỹ được công bố. Giá rơi xuyên 61,8%, 70,5% và 78,6% trong một nến và râu chạm 2646,00, dưới đáy swing 2650,00, trước khi hồi lại.
 
 - Một lệnh limit chờ tại 70,5% với stop ngay dưới đáy swing đã khớp và bị quét stop; spread CFD cũng giãn rộng quanh các lần công bố, có thể thêm trượt giá.
-- Theo quy tắc KB, cấu trúc của nhịp **không** bị vô hiệu hóa chỉ bởi râu nến. Nó chỉ vô hiệu khi một nến *đóng cửa* dưới 2650,00. Nếu nến hồi phục đóng cửa trở lại trên mức đó, cú đi là một [sweep](/smc/liquidity-sweep) của đáy swing.
-- **Bài học:** đừng để lệnh chờ qua các tin tức mạnh theo lịch (xem [Trading Around News](/gold-context/trading-around-news)). Cú spike có "được dàn dựng" hay không là tuyên bố của framework; tác động của nó lên một stop chặt thì không.
+- Theo quy tắc KB, cấu trúc của nhịp **không** bị vô hiệu hóa chỉ bởi râu nến. Nó chỉ vô hiệu khi một nến *đóng cửa* dưới 2650,00. Nếu nến hồi phục đóng cửa trở lại trên mức đó, cú đi là một [sweep](/knowledge-base/smc/liquidity-sweep) của đáy swing.
+- **Bài học:** đừng để lệnh chờ qua các tin tức mạnh theo lịch (xem [Trading Around News](/knowledge-base/gold-context/trading-around-news)). Cú spike có "được dàn dựng" hay không là tuyên bố của framework; tác động của nó lên một stop chặt thì không.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Fibonacci trên một swing vô nghĩa">
@@ -83,10 +83,10 @@ Cùng nhịp và cùng order block. Một số liệu Mỹ được công bố. 
 {/* 8. Modern Restatements / Cross-links */}
 ## Các framework liên quan
 
-- **ICT / SMC:** OTE là mô hình vào lệnh cốt lõi của ICT (được dạy trong 2022 Mentorship của ông). Xem [PD Arrays](/ict/pd-arrays) và [Premium & Discount](/smc/premium-discount-eq).
+- **ICT / SMC:** OTE là mô hình vào lệnh cốt lõi của ICT (được dạy trong 2022 Mentorship của ông). Xem [PD Arrays](/knowledge-base/ict/pd-arrays) và [Premium & Discount](/knowledge-base/smc/premium-discount-eq).
 - **Fibonacci cổ điển:** thoái lui 61,8% và 78,6% là công cụ tiêu chuẩn, có từ rất lâu trước ICT.
 - **Giao dịch harmonic:** nhiều mô hình harmonic quy định các điểm thoái lui 61,8% hoặc 78,6% như một phần định nghĩa (Carney).
-- **Bảng thuật ngữ:** [OTE](/together/glossary).
+- **Bảng thuật ngữ:** [OTE](/knowledge-base/together/glossary).
 
 {/* 9. FAQ */}
 ## Câu hỏi thường gặp

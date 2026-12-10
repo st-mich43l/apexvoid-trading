@@ -66,7 +66,7 @@ A criticism is more useful when it has a number. The KB measures lag as the dist
     ['Lags', 'Confirmation arrives after part of the move', 'Measure the lag; use lower timeframes for the trigger; accept fewer, later entries'],
     ['Cannot call tops or bottoms', 'No signal exists before the swing is broken', 'Wait for the close-based CHoCH or use a separate reversal method with its own stop'],
     ['Transports are dated', 'No gold counterpart to the Rail average', 'Not used; DXY and real yields are context only'],
-    ['Silent in ranges', 'Structure rules say "wait"', 'Use range methods only with their own rules ([Mean Reversion](/strategies/mean-reversion))']
+    ['Silent in ranges', 'Structure rules say "wait"', 'Use range methods only with their own rules ([Mean Reversion](/knowledge-base/strategies/mean-reversion))']
   ]}
 />
 
@@ -88,7 +88,7 @@ Price instead makes a new high at 2345.00 and the stop is hit for the planned 60
 
 Price closes an H1 candle at 2308.80 (CHoCH). The next three H1 candles close at 2311.50, 2313.00 and 2316.20, back above the protected 2310.00. The signal failed.
 
-Waiting for a close did not make the signal safe; it only filtered some wicks. That is why every entry still needs a stop beyond structure and a pre-written invalidation ([ATR-Based Stops](/volatility/atr-based-stops)).
+Waiting for a close did not make the signal safe; it only filtered some wicks. That is why every entry still needs a stop beyond structure and a pre-written invalidation ([ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)).
 
 <Callout type="trap" title="Treating late confirmation as safe confirmation">
 A later signal is not a more reliable signal. Waiting removes some false starts but also removes part of the move and does not remove failures. Judge a confirmation rule by its measured lag and its failure rate on your own logged trades, not by how conservative it feels.
@@ -96,7 +96,7 @@ A later signal is not a more reliable signal. Waiting removes some false starts 
 
 ## Related Lessons
 
-[Origins & History](/dow-theory/origins-history) · [The Six Tenets](/dow-theory/the-six-tenets) · [Trend Mechanics](/dow-theory/trend-mechanics) · [Connection to Modern Frameworks](/dow-theory/connection-to-modern-frameworks) · [Wyckoff Phases and Events](/wyckoff/phases-and-events)
+[Origins & History](/knowledge-base/dow-theory/origins-history) · [The Six Tenets](/knowledge-base/dow-theory/the-six-tenets) · [Trend Mechanics](/knowledge-base/dow-theory/trend-mechanics) · [Connection to Modern Frameworks](/knowledge-base/dow-theory/connection-to-modern-frameworks) · [Wyckoff Phases and Events](/knowledge-base/wyckoff/phases-and-events)
 
 ## Frequently Asked Questions
 
@@ -104,7 +104,7 @@ A later signal is not a more reliable signal. Waiting removes some false starts 
 A: It supplies the trend definition and the idea of waiting for a signal that most structure methods reuse. Knowing its limits tells you when it is the wrong tool.
 
 **Q: Does applying it on M15 remove the lag?**
-A: It shortens the lag in time but not in proportion. A lower-timeframe signal is also more often noise. Use a higher timeframe for bias and a lower one for the trigger ([HTF/LTF Workflow](/together/htf-ltf-workflow)).
+A: It shortens the lag in time but not in proportion. A lower-timeframe signal is also more often noise. Use a higher timeframe for bias and a lower one for the trigger ([HTF/LTF Workflow](/knowledge-base/together/htf-ltf-workflow)).
 
 **Q: Is the Transports rule wrong?**
 A: It is contested, not proven wrong. For gold it is simply not applicable.

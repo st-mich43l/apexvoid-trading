@@ -13,19 +13,19 @@ import { CompareTable } from '../../../../shared/components/CompareTable';
 Một xu hướng không được xác định bởi đường trung bình động hay một đường xu hướng được vẽ ở một góc tùy ý. Một xu hướng được định nghĩa bởi một chuỗi cơ học, không bị phá vỡ của các lần phá vỡ cấu trúc. Nếu bạn không thể xác định khách quan một Break of Structure (BOS), bạn không thể xác định khách quan xu hướng.
 
 {/* 2. Definition */}
-Một **Break of Structure (BOS)** xảy ra khi giá đóng cửa thành công vượt qua Đỉnh Đảo chiều (Swing High) chính trước đó (trong một xu hướng tăng) hoặc Đáy Đảo chiều (Swing Low) trước đó (trong một xu hướng giảm), báo hiệu rằng xu hướng hiện tại đang tiếp diễn. *Quy ước KB:* một cú phá chỉ được tính khi **giá đóng cửa** của một nến nằm vượt qua mức, trên khung thời gian bạn đang đọc. Xem định nghĩa chuẩn trong [Bảng thuật ngữ](/together/glossary).
+Một **Break of Structure (BOS)** xảy ra khi giá đóng cửa thành công vượt qua Đỉnh Đảo chiều (Swing High) chính trước đó (trong một xu hướng tăng) hoặc Đáy Đảo chiều (Swing Low) trước đó (trong một xu hướng giảm), báo hiệu rằng xu hướng hiện tại đang tiếp diễn. *Quy ước KB:* một cú phá chỉ được tính khi **giá đóng cửa** của một nến nằm vượt qua mức, trên khung thời gian bạn đang đọc. Xem định nghĩa chuẩn trong [Bảng thuật ngữ](/knowledge-base/together/glossary).
 
 {/* 3. Deep Explanation */}
 ## Cơ chế của Sự Tiếp diễn Xu hướng
 
-Trong [Cấu trúc Thị trường (Market Structure)](/foundations/market-structure), chúng ta đã học được rằng một xu hướng tăng bao gồm các Đỉnh Cao hơn (Higher Highs - HH) và Đáy Cao hơn (Higher Lows - HL). Ngay thời điểm một Higher High mới được xác nhận, một Break of Structure đã xảy ra. 
+Trong [Cấu trúc Thị trường (Market Structure)](/knowledge-base/foundations/market-structure), chúng ta đã học được rằng một xu hướng tăng bao gồm các Đỉnh Cao hơn (Higher Highs - HH) và Đáy Cao hơn (Higher Lows - HL). Ngay thời điểm một Higher High mới được xác nhận, một Break of Structure đã xảy ra.
 
 Một BOS là bản ghi trên biểu đồ rằng người mua vẫn đủ sức đẩy giá qua đỉnh trước đó, nên xu hướng vẫn còn nguyên. (Lời giải thích của SMC/ICT bổ sung rằng các bên lớn đang tài trợ cho nhịp đi này. Đó là cách diễn giải của framework, biểu đồ không chứng minh điều đó.) Ngược lại, trong một xu hướng giảm, một BOS xảy ra khi Swing Low trước đó bị phá vỡ, xác nhận rằng lực cung vẫn chiếm ưu thế.
 
 ### Quy tắc Xác nhận: Giá đóng cửa của Thân nến (Body Close) so với Râu nến (Wick)
 Cuộc tranh luận quan trọng nhất trong giao dịch hành động giá (price action) là *cách* một mức cấu trúc phải bị phá vỡ để được coi là một BOS hợp lệ. Có hai phe: phe chấp nhận bất kỳ cú xuyên bằng râu nào, và phe đòi hỏi một nến **đóng cửa** vượt qua mức. Đây thực sự là điểm còn tranh luận. **KB dùng quy tắc dựa trên giá đóng cửa** vì nó lọc được các cú spike chốc lát, đổi lại xác nhận muộn hơn. Bộ lọc giá đóng cửa là một ý tưởng xác nhận lâu đời trong phân tích kỹ thuật cổ điển (xem Murphy, 1999, về tiêu chí xuyên thủng), nhưng không nguồn nào cho thấy một nhóm trader nào đó "thường" ưa chuộng quy tắc nào, nên hãy coi đây là một quy ước bạn áp dụng nhất quán.
 
-Nếu một cây nến đẩy lên trên một Swing High nhưng chỉ để lại một râu nến (đuôi) phía trên đường đó, và nến **đóng cửa trở lại dưới đường đó**, đây **KHÔNG** phải là một BOS theo quy tắc của KB. Đây là một [Liquidity Sweep (Quét Thanh khoản)](/smc/liquidity-sweep): giá đâm thủng đỉnh, nơi các lệnh buy-stop thường nằm, rồi quay lại. (Có ai *cố ý dàn dựng* điều đó hay không là tuyên bố của framework; bạn chỉ cần giá đóng cửa.) Đây là cùng phép thử được dùng ở trang Liquidity Sweep, nên hai trang không bao giờ mâu thuẫn.
+Nếu một cây nến đẩy lên trên một Swing High nhưng chỉ để lại một râu nến (đuôi) phía trên đường đó, và nến **đóng cửa trở lại dưới đường đó**, đây **KHÔNG** phải là một BOS theo quy tắc của KB. Đây là một [Liquidity Sweep (Quét Thanh khoản)](/knowledge-base/smc/liquidity-sweep): giá đâm thủng đỉnh, nơi các lệnh buy-stop thường nằm, rồi quay lại. (Có ai *cố ý dàn dựng* điều đó hay không là tuyên bố của framework; bạn chỉ cần giá đóng cửa.) Đây là cùng phép thử được dùng ở trang Liquidity Sweep, nên hai trang không bao giờ mâu thuẫn.
 
 Một BOS yêu cầu nến **đóng cửa** vượt qua mức cấu trúc. Giá đóng cửa là mức giá khi khoảng thời gian kết thúc, nên nó là thước đo sự chấp nhận tốt hơn so với đỉnh của một cú spike. Một nến đóng cửa với phần lớn thân nằm vượt mức, sau một biên độ lớn, là cú phá mạnh hơn một nến đóng cửa vượt mức chỉ một pip.
 
@@ -46,17 +46,17 @@ Giống như có các sóng đảo chiều chính (major) và phụ (minor), cũ
 
 Để giữ cho biểu đồ của bạn rõ ràng và khách quan, hãy làm theo quy trình xác định này:
 
-1. **Xác định các Swing Chính:** Sử dụng [Quy tắc 3 Nến](/key-levels/swing-high-low), xác định Swing High và Swing Low hợp lệ gần nhất trên khung thời gian bạn đã chọn.
+1. **Xác định các Swing Chính:** Sử dụng [Quy tắc 3 Nến](/knowledge-base/key-levels/swing-high-low), xác định Swing High và Swing Low hợp lệ gần nhất trên khung thời gian bạn đã chọn.
 2. **Vẽ Rào cản:** Vẽ một tia (đường thẳng) ngang bắt nguồn từ điểm tận cùng của râu nến của Swing High (nếu trong xu hướng tăng) hoặc Swing Low (nếu trong xu hướng giảm).
 3. **Chờ đợi Sự Tương tác:** Theo dõi giá khi nó tiếp cận tia ngang.
-4. **Đánh giá Giá Đóng cửa:** Khi một cây nến tương tác với đường thẳng, hãy chờ cây nến đó đóng cửa. 
+4. **Đánh giá Giá Đóng cửa:** Khi một cây nến tương tác với đường thẳng, hãy chờ cây nến đó đóng cửa.
    - Nếu cây nến chỉ quét râu qua đường thẳng nhưng thân nến đóng cửa bên dưới nó, đừng dán nhãn nó là một BOS. Đánh dấu nó bằng chữ 'X' hoặc một Sweep (Quét).
    - Nếu thân nến đóng cửa rõ ràng qua đường thẳng, hãy dán nhãn nó là **BOS**.
 5. **Thiết lập lại:** Khi một BOS được xác nhận, điểm thấp nhất của đợt pullback dẫn đến BOS đó trở thành Swing Low được bảo vệ (protected Swing Low) mới của bạn. Xu hướng tiếp diễn.
 
 ### Cú BOS đặt stop ở đâu
 
-Swing được bảo vệ cũng chính là **điểm vô hiệu hóa theo cấu trúc**. Sau một BOS tăng, một nến đóng cửa dưới swing low được bảo vệ là một [CHoCH](/price-action/choch), nên lệnh mua tại nhịp hồi là sai ở đó. Vì vậy stop cho lệnh vào ở nhịp hồi đặt **vượt đáy nhịp hồi (và swing được bảo vệ), cộng một vùng đệm nhiễu dựa trên ATR** (xem [ATR-Based Stops](/volatility/atr-based-stops)). Nếu stop đó quá rộng để mục tiêu tiếp theo trả được, hãy bỏ lệnh; đừng siết stop lại.
+Swing được bảo vệ cũng chính là **điểm vô hiệu hóa theo cấu trúc**. Sau một BOS tăng, một nến đóng cửa dưới swing low được bảo vệ là một [CHoCH](/knowledge-base/price-action/choch), nên lệnh mua tại nhịp hồi là sai ở đó. Vì vậy stop cho lệnh vào ở nhịp hồi đặt **vượt đáy nhịp hồi (và swing được bảo vệ), cộng một vùng đệm nhiễu dựa trên ATR** (xem [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)). Nếu stop đó quá rộng để mục tiêu tiếp theo trả được, hãy bỏ lệnh; đừng siết stop lại.
 
 {/* 6. Worked Examples */}
 ## Các Ví dụ Thực tế
@@ -67,8 +67,8 @@ Hãy xem quy tắc dựa trên giá đóng cửa tách một cú phá khỏi m�
 
 **Kịch bản:** XAU/USD đang trong xu hướng tăng trên H1. Swing High chính gần nhất là 2660,00. Swing Low được bảo vệ là 2646,00.
 1. Giá tăng từ 2646,00 về phía 2660,00.
-2. Một nến H1 đẩy lên 2662,50 (vượt đỉnh 25 pip, 2,50). 
-3. Nến đóng cửa tại 2661,40, cao hơn đường 14 pip (1,40). 
+2. Một nến H1 đẩy lên 2662,50 (vượt đỉnh 25 pip, 2,50).
+3. Nến đóng cửa tại 2661,40, cao hơn đường 14 pip (1,40).
 4. Giá đóng cửa nằm vượt mức, trên khung H1 mà chúng ta đang đọc.
 
 **Hướng dẫn:**
@@ -79,7 +79,7 @@ Hãy xem quy tắc dựa trên giá đóng cửa tách một cú phá khỏi m�
 **Kịch bản:** XAU/USD đang trong xu hướng tăng trên H1. Swing High trước đó là 2660,00.
 1. Giá tăng về phía 2660,00.
 2. Một nến xanh lớn đẩy xuyên mức này, chạm 2663,00 (vượt 30 pip, 3,00). Người mua breakout vào lệnh.
-3. Áp lực bán xuất hiện ngay trong cùng giờ. 
+3. Áp lực bán xuất hiện ngay trong cùng giờ.
 4. Nến H1 đóng cửa dạng pin bar giảm tại 2658,40, tức *thấp hơn* đường 16 pip (1,60).
 
 **Hướng dẫn:**
@@ -93,7 +93,7 @@ Những trader mua ngay thời điểm giá vượt qua 2660,00 cho rằng một
 {/* 8. Modern Restatements / Cross-links */}
 ## Bản dịch Khuôn khổ Hiện đại
 
-- **SMC/ICT:** Thuật ngữ BOS được sử dụng phổ biến trong SMC để biểu thị sự tiếp diễn xu hướng. Nó trái ngược trực tiếp với một [CHoCH (Change of Character)](/price-action/choch), biểu thị sự *đảo chiều* xu hướng.
+- **SMC/ICT:** Thuật ngữ BOS được sử dụng phổ biến trong SMC để biểu thị sự tiếp diễn xu hướng. Nó trái ngược trực tiếp với một [CHoCH (Change of Character)](/knowledge-base/price-action/choch), biểu thị sự *đảo chiều* xu hướng.
 - **Lý thuyết Dow:** Charles Dow gọi điều này đơn giản là sự xác nhận của một xu hướng (các đỉnh cao hơn xác nhận các đáy cao hơn). Nguyên lý cốt lõi rằng "một xu hướng được cho là đang có hiệu lực cho đến khi nó đưa ra tín hiệu đảo chiều dứt khoát" hoàn toàn dựa vào sự hình thành BOS liên tiếp.
 - **Giao dịch Breakout Cổ điển:** Các nhà giao dịch truyền thống gọi BOS là "Breakout". Tuy nhiên, các nhà giao dịch theo hành động giá thuần túy phân biệt giữa BOS (về mặt cấu trúc) và Breakout (có thể xảy ra từ các đường xu hướng chéo hoặc các mô hình biểu đồ tùy ý).
 
@@ -104,7 +104,7 @@ Những trader mua ngay thời điểm giá vượt qua 2660,00 cho rằng một
 Đ: Theo quy tắc KB, giá đóng cửa phải nằm vượt đường. Phần thân nằm vượt đường lớn hơn, sau một biên độ rộng (displacement), là cú phá mạnh hơn trong thực tế, nhưng đó là ghi chú về chất lượng, không phải một quy tắc thứ hai.
 
 **H: Nếu cây nến 1 Giờ quét qua đỉnh, nhưng cây nến 15 Phút lại đóng cửa bên trên nó, thì đó có phải là một BOS không?**
-Đ: Điều này hoàn toàn phụ thuộc vào khung thời gian bạn đang phân tích. Nếu bạn đang xác định cấu trúc 1 Giờ, bạn *phải* đợi nến 1 Giờ đóng cửa. Việc đóng cửa của nến 15 Phút không liên quan đến cấu trúc 1 Giờ. Trộn lẫn các khung thời gian giữa chừng trong lúc phân tích là công thức của thảm họa. 
+Đ: Điều này hoàn toàn phụ thuộc vào khung thời gian bạn đang phân tích. Nếu bạn đang xác định cấu trúc 1 Giờ, bạn *phải* đợi nến 1 Giờ đóng cửa. Việc đóng cửa của nến 15 Phút không liên quan đến cấu trúc 1 Giờ. Trộn lẫn các khung thời gian giữa chừng trong lúc phân tích là công thức của thảm họa.
 
 **H: Tôi cần bao nhiêu BOS để xác nhận một xu hướng?**
 Đ: KB coi hai cú phá liên tiếp (chuỗi HH, HL, HH) là mức tối thiểu để gọi một xu hướng là đã được thiết lập trên khung đó. Đó là một quy ước, không phải đảm bảo: xu hướng có thể kết thúc sau bất kỳ số cú phá nào.

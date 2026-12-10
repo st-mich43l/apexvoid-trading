@@ -20,13 +20,13 @@ Top-down analysis means deciding direction on a higher timeframe (HTF), finding 
 
 Open an M5 chart without knowing what H4 and D1 look like and you are reading a few hours of price without its context. Lower timeframes contain more noise, so more of their signals fail. Higher timeframes show the larger structure those moves sit inside.
 
-This page gives the KB's routine for combining the two. It is a **working convention** with rules you can test, not a claim that it outperforms other approaches. See also [Timeframes & Multi-Timeframe Analysis](/foundations/timeframes-mtf).
+This page gives the KB's routine for combining the two. It is a **working convention** with rules you can test, not a claim that it outperforms other approaches. See also [Timeframes & Multi-Timeframe Analysis](/knowledge-base/foundations/timeframes-mtf).
 
 *Educational content, not trade advice.*
 
 ## The timeframe roles
 
-The [glossary](/together/glossary) fixes the roles used throughout the KB: HTF (H4 / D1) sets bias, setups are found on M5, M15 and H1, and M1 is for execution only.
+The [glossary](/knowledge-base/together/glossary) fixes the roles used throughout the KB: HTF (H4 / D1) sets bias, setups are found on M5, M15 and H1, and M1 is for execution only.
 
 <CompareTable
   title="Timeframe roles (house method)"
@@ -53,11 +53,11 @@ Other styles use other triads (a swing trader might use W1, D1 and H4). That is 
 
 <AnnotatedChart chartData={chartRegistry.PD} />
 
-The location step uses the dealing range: [Premium/Discount](/smc/premium-discount-eq). Reactions are defined on the [CHoCH](/price-action/choch) and [Liquidity Sweep](/smc/liquidity-sweep) pages, and the entry on [Scaling Into a Zone](/risk-management/scaling-into-a-zone).
+The location step uses the dealing range: [Premium/Discount](/knowledge-base/smc/premium-discount-eq). Reactions are defined on the [CHoCH](/knowledge-base/price-action/choch) and [Liquidity Sweep](/knowledge-base/smc/liquidity-sweep) pages, and the entry on [Scaling Into a Zone](/knowledge-base/risk-management/scaling-into-a-zone).
 
 ## What a lower timeframe does and does not do
 
-A lower timeframe lets you see the reaction sooner and place the entry more precisely. It does **not** move the level that proves the idea wrong. That level comes from structure on the setup timeframe, and the ATR buffer comes from noise on the entry timeframe. Compressing the stop to a few pips because the M1 chart "shows" a tiny swing is the usual way this workflow goes wrong: see [ATR-Based Stops](/volatility/atr-based-stops). Spread also matters more as the stop shrinks.
+A lower timeframe lets you see the reaction sooner and place the entry more precisely. It does **not** move the level that proves the idea wrong. That level comes from structure on the setup timeframe, and the ATR buffer comes from noise on the entry timeframe. Compressing the stop to a few pips because the M1 chart "shows" a tiny swing is the usual way this workflow goes wrong: see [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops). Spread also matters more as the stop shrinks.
 
 ## Worked example 1: all three layers agree (idealized)
 
@@ -65,7 +65,7 @@ A lower timeframe lets you see the reaction sooner and place the entry more prec
 
 - **Bias.** D1 and H4 are making higher highs and higher lows. The next liquidity is the H4 swing high at **2350.00**.
 - **Location.** The H1 dealing range is 2290.00–2350.00, so the equilibrium is 2320.00. An H1 bullish order block spans **2306.00–2311.00**, inside the discount half. An alert is set.
-- **Reaction.** During the London killzone ([Killzones & Sessions](/ict/killzones-sessions)) price enters the zone, sweeps down to **2304.00** on M5 and closes back above 2306.00. An M5 candle then closes at 2310.40, beyond the last lower high (a CHoCH), leaving a fair value gap of 2307.60–2308.80.
+- **Reaction.** During the London killzone ([Killzones & Sessions](/knowledge-base/ict/killzones-sessions)) price enters the zone, sweeps down to **2304.00** on M5 and closes back above 2306.00. An M5 candle then closes at 2310.40, beyond the last lower high (a CHoCH), leaving a fair value gap of 2307.60–2308.80.
 - **Execution.** Limit entry at the top of the gap, **2308.80**. ATR(14) on M5 is 2.00, so the buffer is 0.5 × 2.00 = 1.00 and the stop is 2304.00 − 1.00 = **2303.00**.
 
 | Item | Value | Arithmetic |
@@ -100,7 +100,7 @@ A: Doing so removes the location step, which is what keeps you from trading the 
 A: Three roles is enough. Each extra chart adds conflicting readings, and none of them changes where the idea is invalidated.
 
 **Q: What if the HTF bias is ranging?**
-A: Then the bias step returns "no directional bias". Either trade the range with a range method, or stay out. See [Mean Reversion](/strategies/mean-reversion) and [The Wait Protocol](/strategies/the-wait-protocol).
+A: Then the bias step returns "no directional bias". Either trade the range with a range method, or stay out. See [Mean Reversion](/knowledge-base/strategies/mean-reversion) and [The Wait Protocol](/knowledge-base/strategies/the-wait-protocol).
 
 **Q: Does top-down analysis guarantee a better reward-to-risk ratio?**
 A: No. It can improve the *location* of the entry, but the stop is still set by structure and noise. Reward-to-risk depends on how far the next structure is, not on the timeframe you press the button on.

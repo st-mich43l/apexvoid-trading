@@ -11,7 +11,7 @@ import { StepFlow } from '../../../../shared/components/StepFlow';
 
 A candle that spans $2 is normal one hour and a shock the next. Before you choose a stop, a target or a lot size, you need to know how big a "normal" move is right now. That number is volatility.
 
-**Volatility** is the size of price movement over a period, regardless of direction. In research it is usually the standard deviation of logarithmic returns. On a chart the working versions are range-based: the high-to-low range of a candle, or the Average True Range ([ATR](/volatility/atr-explained)). The KB uses ATR(14) on the timeframe you trade, quoted in dollars of price (1 pip = $0.10 on XAU/USD).
+**Volatility** is the size of price movement over a period, regardless of direction. In research it is usually the standard deviation of logarithmic returns. On a chart the working versions are range-based: the high-to-low range of a candle, or the Average True Range ([ATR](/knowledge-base/volatility/atr-explained)). The KB uses ATR(14) on the timeframe you trade, quoted in dollars of price (1 pip = $0.10 on XAU/USD).
 
 <ConceptCard title="Historical vs. Implied Volatility">
   **Historical (realized) volatility** measures past price movement over a lookback window. It is what a chart shows and what ATR measures.
@@ -36,9 +36,9 @@ What these findings do *not* give you is direction, or the timing of the next ex
 <StepFlow steps={[
   "**Pick the timeframe you enter on** (M5, M15 or H1) and add ATR(14).",
   "**Read the value in dollars**, then in pips (divide by $0.10). Example: ATR $3.00 = 30 pips.",
-  "**Compare it with its own recent average:** ATR(14) divided by the average of ATR(14) over the last 50 bars. At or above 1.25 is expansion, at or below 0.75 is contraction, in between is normal. These thresholds are a KB working convention, not research ([Volatility Regimes](/volatility/volatility-regimes)).",
+  "**Compare it with its own recent average:** ATR(14) divided by the average of ATR(14) over the last 50 bars. At or above 1.25 is expansion, at or below 0.75 is contraction, in between is normal. These thresholds are a KB working convention, not research ([Volatility Regimes](/knowledge-base/volatility/volatility-regimes)).",
   "**Check the clock in UTC:** Asia (00:00 to 07:00 UTC in the KB), the London open, the New York open, and scheduled releases (08:30 New York is 13:30 UTC in winter, 12:30 UTC in summer).",
-  "**Carry the number forward:** it sets your stop buffer ([ATR-Based Stops](/volatility/atr-based-stops)) and your position size ([Volatility and Position Sizing](/volatility/volatility-and-position-size))."
+  "**Carry the number forward:** it sets your stop buffer ([ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)) and your position size ([Volatility and Position Sizing](/knowledge-base/volatility/volatility-and-position-size))."
 ]} />
 
 <CompareTable
@@ -60,7 +60,7 @@ On M15, ATR(14) is $3.00 (30 pips) and its 50-bar average is $3.10. The ratio is
 
 ### Example 2: expansion around a release
 
-At 13:20 UTC (winter) M5 ATR(14) is $1.20. The release at 13:30 UTC prints a 5-minute candle with a $6.40 range; ATR(14) jumps to about $1.60 (one bar of $6.40 replaces an average bar: (1.20 × 13 + 6.40) / 14 ≈ 1.57). Twenty minutes later it is still elevated, and the ratio to its 50-bar average is above 1.25: expansion. Spreads also widen at such times, which is a second reason the KB keeps trades out of the ±30 minute window ([The Wait Protocol](/strategies/the-wait-protocol)).
+At 13:20 UTC (winter) M5 ATR(14) is $1.20. The release at 13:30 UTC prints a 5-minute candle with a $6.40 range; ATR(14) jumps to about $1.60 (one bar of $6.40 replaces an average bar: (1.20 × 13 + 6.40) / 14 ≈ 1.57). Twenty minutes later it is still elevated, and the ratio to its 50-bar average is above 1.25: expansion. Spreads also widen at such times, which is a second reason the KB keeps trades out of the ±30 minute window ([The Wait Protocol](/knowledge-base/strategies/the-wait-protocol)).
 
 ### Example 3: counter-example, low volatility read as safety
 
@@ -72,7 +72,7 @@ Volatility rises in sell-offs and rallies alike; it says nothing about which way
 
 ## Related lessons
 
-[ATR Explained](/volatility/atr-explained) · [ATR-Based Stops](/volatility/atr-based-stops) · [Volatility Regimes](/volatility/volatility-regimes) · [Volatility and Position Sizing](/volatility/volatility-and-position-size) · [Glossary](/together/glossary)
+[ATR Explained](/knowledge-base/volatility/atr-explained) · [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops) · [Volatility Regimes](/knowledge-base/volatility/volatility-regimes) · [Volatility and Position Sizing](/knowledge-base/volatility/volatility-and-position-size) · [Glossary](/knowledge-base/together/glossary)
 
 ## Frequently asked questions
 
@@ -86,7 +86,7 @@ A: It depends on the strategy. Expansion suits momentum and breakout approaches 
 A: Not directly. Spot gold has no central volume; the volume on most charts is tick volume (count of price updates), which tends to rise when price moves quickly but is not traded size.
 
 **Q: Which ATR period should I use?**
-A: The KB uses 14 because it is the standard default. Shorter periods react faster and are noisier; longer ones lag. See [ATR Explained](/volatility/atr-explained).
+A: The KB uses 14 because it is the standard default. Shorter periods react faster and are noisier; longer ones lag. See [ATR Explained](/knowledge-base/volatility/atr-explained).
 
 <KeyTakeaways items={[
   "Volatility is the size of movement, not its direction; the KB reads it as ATR(14) on the entry timeframe, in dollars and pips.",

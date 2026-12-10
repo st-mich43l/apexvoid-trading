@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+
+const root = resolve(import.meta.dirname, '..');
+const navSource = readFileSync(join(root, 'src/features/kb/content/nav.ts'), 'utf8');
+const routePaths = [...navSource.matchAll(/path: '(\/knowledge-base\/[^']+)'/g)].map((match) => match[1]);
+const mdxFiles = readdirSync(join(root, 'src/features/kb/content'), { recursive: true }).filter((file) => file.endsWith('.mdx'));
+
+test('registered lesson paths are unique and have English and Vietnamese content', () => {
+  assert.ok(routePaths.length > 0);
+  assert.equal(new Set(routePaths).size, routePaths.length);
+  for (const path of routePaths) {
+    const [, category, lesson] = path.match(/^\/knowledge-base\/([^/]+)\/([^/]+)$/) ?? [];
+    assert.ok(category && lesson, `invalid canonical route: ${path}`);
+    for (const language of ['en', 'vi']) {
+      assert.ok(mdxFiles.includes(`${category}/${lesson}.${language}.mdx`), `missing ${language} MDX for ${path}`);
+    }
+  }
+});
+
+test('every internal MDX lesson link points to a registered canonical route', () => {
+  const registered = new Set(routePaths);
+  const references = [];
+  for (const file of mdxFiles) {
+    const text = readFileSync(join(root, 'src/features/kb/content', file), 'utf8');
+    for (const [, target] of text.matchAll(/\]\((\/knowledge-base\/[^)#\s]+)(?:#[^)]*)?\)/g)) references.push({ file, target });
+  }
+  assert.ok(references.length > 0, 'expected internal MDX links');
+  for (const { file, target } of references) assert.ok(registered.has(target), `${file} links to unknown route ${target}`);
+});
+
+test('legacy redirects replace history and preserve query and hash', () => {
+  const app = readFileSync(join(root, 'src/App.tsx'), 'utf8');
+  assert.match(app, /item\.path === `\/knowledge-base\/\$\{category\}\/\$\{lesson\}`/);
+  assert.match(app, /search: location\.search, hash: location\.hash/);
+  assert.match(app, /<Navigate to=\{\{ pathname: match\.path, search: location\.search, hash: location\.hash \}\} replace \/>/);
+});
+
+test('sitemap lists each registered lesson and platform landing route', () => {
+  const xml = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+  const urls = [...xml.matchAll(/<loc>https:\/\/trading\.apexvoid\.net([^<]*)<\/loc>/g)].map((match) => match[1]);
+  for (const path of ['/', '/knowledge-base', '/trading-bot', ...routePaths]) assert.ok(urls.includes(path), `sitemap is missing ${path}`);
+  assert.equal(new Set(urls).size, urls.length, 'sitemap contains duplicate URLs');
+  assert.match(readFileSync(join(root, 'nginx.conf'), 'utf8'), /try_files \$uri \$uri\/ \/index\.html/);
+});
+
+test('theme and language preferences persist across feature routes', () => {
+  assert.match(readFileSync(join(root, 'src/shared/contexts/ThemeContext.tsx'), 'utf8'), /localStorage\.getItem\('avt-theme'\)/);
+  assert.match(readFileSync(join(root, 'src/shared/contexts/LanguageContext.tsx'), 'utf8'), /localStorage\.getItem\('kb-language'\)/);
+});

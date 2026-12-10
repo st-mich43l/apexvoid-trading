@@ -1,9 +1,20 @@
 # Changelog
 
-All notable changes to the Trading Knowledge Base are documented here.
+All notable changes to the ApexVoid Trading platform are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
+
+### Added (AVT-1)
+- Independent public homepage, `/knowledge-base` learning hub and `/trading-bot` technical introduction, each localized in English and Vietnamese.
+- Shared responsive platform navigation, persistent light/dark themes, global metadata updates and a platform footer with repository links and trading risk disclosures.
+- Knowledge paths, curated lessons, topic counts and interactive-tool references derived from the existing KB navigation and component registries.
+- Canonical lesson routes under `/knowledge-base/:category/:lesson`; legacy `/:category/:lesson` URLs replace to canonical locations while preserving search and hash. Existing MDX links now use canonical paths.
+- Public architecture overview based on the bot repository's Go, Python and .NET service boundaries and its Redis, Kafka, PostgreSQL and Telegram integrations.
+
+### Changed
+- Feature routes use distinct platform and Knowledge Base layouts. The Nginx SPA fallback and health check remain unchanged.
+- Release version advanced to 0.1.0.
 
 ### Added
 - `FrameworkClaim` component: a two-part box separating what a chart shows (observable/documented) from the ICT/SMC explanation (framework claim, not established fact). Used on the OB, FVG, sweep, liquidity, Judas swing, PD-array, Wyckoff and Dow pages.

@@ -14,7 +14,7 @@ import { StepFlow } from '../../../../shared/components/StepFlow';
 
 ## Định Nghĩa
 
-- **Lệnh dừng ban đầu:** mức chứng minh ý tưởng giao dịch sai, đặt ngoài cấu trúc cộng vùng đệm ATR (0,25–0,5 × ATR(14) trên khung vào lệnh, quy ước của KB). Xem [Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops).
+- **Lệnh dừng ban đầu:** mức chứng minh ý tưởng giao dịch sai, đặt ngoài cấu trúc cộng vùng đệm ATR (0,25–0,5 × ATR(14) trên khung vào lệnh, quy ước của KB). Xem [Dừng Lỗ Dựa Trên ATR](/knowledge-base/volatility/atr-based-stops).
 - **R:** rủi ro ban đầu. Một lệnh đi thuận một khoảng bằng khoảng cách dừng là +1R.
 - **Hòa vốn (BE):** dời lệnh dừng về giá vào sau khi lệnh đã đi thuận.
 - **Trail:** dời lệnh dừng theo sau cấu trúc mới hình thành khi lệnh tiến triển.
@@ -26,7 +26,7 @@ Lệnh dừng ban đầu đặt ở nơi luận điểm bị chứng minh là sa
 ## Đặt Lệnh Dừng
 
 - **Dừng theo cấu trúc:** ngoài đỉnh hoặc đáy swing đã tạo ra setup. Nếu bị phá, cấu trúc đã gãy.
-- **Dừng theo vùng:** ngoài mép xa của vùng (FVG hoặc order block). Nếu giá đóng cửa xuyên qua mép xa, vùng đã chết ([Thuật Ngữ](/together/glossary)).
+- **Dừng theo vùng:** ngoài mép xa của vùng (FVG hoặc order block). Nếu giá đóng cửa xuyên qua mép xa, vùng đã chết ([Thuật Ngữ](/knowledge-base/together/glossary)).
 
 Cả hai loại đều có vùng đệm ATR để một cái bấc thông thường không quét bạn ra.
 
@@ -87,7 +87,7 @@ Hòa vốn cho cảm giác an toàn, nhưng thường đặt dừng đúng chỗ
 
 ## Bài Liên Quan
 
-[Kích Thước Vị Thế](/risk-management/position-sizing) · [Toán Học Hòa Vốn](/risk-management/breakeven-math) · [Vào Lệnh Từng Phần (Scaling In)](/risk-management/scaling-into-a-zone) · [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist) · [Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops)
+[Kích Thước Vị Thế](/knowledge-base/risk-management/position-sizing) · [Toán Học Hòa Vốn](/knowledge-base/risk-management/breakeven-math) · [Vào Lệnh Từng Phần (Scaling In)](/knowledge-base/risk-management/scaling-into-a-zone) · [Danh Sách Kiểm Tra Rủi Ro](/knowledge-base/risk-management/the-risk-checklist) · [Dừng Lỗ Dựa Trên ATR](/knowledge-base/volatility/atr-based-stops)
 
 ## Câu Hỏi Thường Gặp
 
@@ -95,7 +95,7 @@ Hòa vốn cho cảm giác an toàn, nhưng thường đặt dừng đúng chỗ
 Đ: Không. Nó giảm phương sai và có thể giảm kỳ vọng. Hãy dùng nếu bạn sẽ đóng lệnh thắng quá sớm, và kiểm tra tác động trên các lệnh của chính bạn.
 
 **H: Tôi có thể dời dừng sau tin tức không?**
-Đ: Lệnh dừng không bị nới vì tin tức. Hãy bỏ qua lệnh hoặc đứng ngoài trước một bản tin Tier-1 ([Giao Dịch Quanh Tin Tức](/gold-context/trading-around-news)).
+Đ: Lệnh dừng không bị nới vì tin tức. Hãy bỏ qua lệnh hoặc đứng ngoài trước một bản tin Tier-1 ([Giao Dịch Quanh Tin Tức](/knowledge-base/gold-context/trading-around-news)).
 
 **H: Với lệnh bán, tôi trail ở đâu?**
 Đ: Trên đỉnh thấp hơn mới hình thành, cộng vùng đệm ATR, sau một BOS dựa trên đóng nến theo hướng giảm.

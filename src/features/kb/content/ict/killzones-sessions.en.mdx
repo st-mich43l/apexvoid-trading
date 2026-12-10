@@ -22,7 +22,7 @@ The same setup can behave differently at different times of day. On gold, a pull
 
 **Established (fact).** Intraday activity in foreign-exchange and gold markets is not uniform. Academic work on high-frequency FX data (for example Andersen & Bollerslev, 1997; Dacorogna et al., *An Introduction to High-Frequency Finance*, 2001) finds clear intraday seasonality: volatility and quote activity rise as the main financial centres open and peak where they overlap. For gold, scheduled events add to this: US data releases (08:30 New York time), the **LBMA Gold Price** auctions at **10:30 and 15:00 London time**, and FOMC decisions.
 
-**A framework claim (ICT).** ICT teaches a repeating three-phase day: **Accumulation** in Asia, **Manipulation** (a false move, the [Judas swing](/ict/judas-swing)) at the London open, **Distribution** (the real move) in New York, the AMD model. He explains it as banks accumulating in Asia and then engineering a false move. **This is the model's explanation. It is not demonstrated by public data**, and the "bank intent" is not needed to use the pattern. As a *description* of one common day shape it is useful. As a rule of how every day will unfold it is wrong: many days break the template (see Example 2). The lineage is Wyckoff's accumulation/markup and distribution/markdown cycle (see [Wyckoff](/wyckoff/phases-and-events)) applied to a single day.
+**A framework claim (ICT).** ICT teaches a repeating three-phase day: **Accumulation** in Asia, **Manipulation** (a false move, the [Judas swing](/knowledge-base/ict/judas-swing)) at the London open, **Distribution** (the real move) in New York, the AMD model. He explains it as banks accumulating in Asia and then engineering a false move. **This is the model's explanation. It is not demonstrated by public data**, and the "bank intent" is not needed to use the pattern. As a *description* of one common day shape it is useful. As a rule of how every day will unfold it is wrong: many days break the template (see Example 2). The lineage is Wyckoff's accumulation/markup and distribution/markdown cycle (see [Wyckoff](/knowledge-base/wyckoff/phases-and-events)) applied to a single day.
 
 ### The sessions on gold, in UTC
 
@@ -39,7 +39,7 @@ The same setup can behave differently at different times of day. On gold, a pull
 For the **KB's Asia range** on gold we use the fixed block **00:00–07:00 UTC**. It needs no DST adjustment and ends before the London open in both seasons. Other traders use 20:00–00:00 New York time (ICT's) or the Tokyo session itself; the point is to pick one and keep it.
 
 <Callout type="note" title="The daily roll">
-Spot gold and FX CFDs roll the trading day at 17:00 New York time: 22:00 UTC in winter, 21:00 UTC in summer. Spreads and swaps are unusual around the roll. This is also the boundary the KB uses for "previous day high/low" (see [PDH/PDL](/key-levels/pdh-pdl-pwh-pwl)).
+Spot gold and FX CFDs roll the trading day at 17:00 New York time: 22:00 UTC in winter, 21:00 UTC in summer. Spreads and swaps are unusual around the roll. This is also the boundary the KB uses for "previous day high/low" (see [PDH/PDL](/knowledge-base/key-levels/pdh-pdl-pwh-pwl)).
 </Callout>
 
 {/* 4. Visuals */}
@@ -68,7 +68,7 @@ Switch between the US/UK winter and summer clocks and watch the killzones move i
 1. **Set the chart to UTC** (or note your broker's server offset). Mark the 00:00–07:00 UTC Asia high and low with two horizontal lines.
 2. **Decide which window you will trade.** Pick one killzone to specialise in. You do not need all of them.
 3. **Note the scheduled events** for the day (US data, FOMC, LBMA auctions in UTC). A killzone with a major release inside it behaves differently from a quiet one.
-4. **Look for the reaction, not the clock.** At the London open, ask whether price sweeps the Asia high/low and closes back inside (a [sweep](/smc/liquidity-sweep)), or closes beyond it and holds (a [BOS](/price-action/bos) or an accepted break).
+4. **Look for the reaction, not the clock.** At the London open, ask whether price sweeps the Asia high/low and closes back inside (a [sweep](/knowledge-base/smc/liquidity-sweep)), or closes beyond it and holds (a [BOS](/knowledge-base/price-action/bos) or an accepted break).
 5. **Take only confirmed reactions.** Being inside a killzone does not make a setup. Apply your normal entry, stop and target rules.
 
 {/* 6. Worked Examples */}
@@ -97,10 +97,10 @@ Same Asia range. At 07:20 UTC price drops through the Asia low to 2646.50, but t
 {/* 8. Modern Restatements / Cross-links */}
 ## Related frameworks
 
-- **ICT / SMC:** killzones and the AMD model are ICT's. See [Judas Swing](/ict/judas-swing) and [Session High/Low](/key-levels/session-high-low).
+- **ICT / SMC:** killzones and the AMD model are ICT's. See [Judas Swing](/knowledge-base/ict/judas-swing) and [Session High/Low](/knowledge-base/key-levels/session-high-low).
 - **Classic market microstructure:** the intraday U-shape of volatility and volume is documented independently of ICT (Andersen & Bollerslev, 1997).
-- **Wyckoff:** the accumulation → markup → distribution → markdown cycle is the older, larger-scale version of the AMD idea. See [Wyckoff](/wyckoff/phases-and-events).
-- **Glossary:** [Killzone, Judas swing, AMD](/together/glossary).
+- **Wyckoff:** the accumulation → markup → distribution → markdown cycle is the older, larger-scale version of the AMD idea. See [Wyckoff](/knowledge-base/wyckoff/phases-and-events).
+- **Glossary:** [Killzone, Judas swing, AMD](/knowledge-base/together/glossary).
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
@@ -115,7 +115,7 @@ A: It is usually quieter, with smaller ranges, but gold does move on Asian physi
 A: You can, but spreads on CFDs are often wider around the roll and swap is charged or credited. Check your broker's rollover spread before holding a tight stop through it.
 
 **Q: Does the 08:30 New York data release matter?**
-A: Yes for gold: that is when many US releases (CPI, jobs) land, and gold can move sharply within minutes. See [Trading Around News](/gold-context/trading-around-news).
+A: Yes for gold: that is when many US releases (CPI, jobs) land, and gold can move sharply within minutes. See [Trading Around News](/knowledge-base/gold-context/trading-around-news).
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[

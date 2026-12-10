@@ -32,19 +32,19 @@ The case for the pullback is about **risk, not about edge**: it moves the stop c
 | Volatility | Expanding on the trend leg, contracting on the pullback | Both legs the same size |
 | Gold-specific | Trends driven by a macro move or a London/New York push | The Asia range, or the hour before major data |
 
-If you cannot draw the last three swings without them overlapping, it is not a trend; read [Mean Reversion](/strategies/mean-reversion) or [The Wait Protocol](/strategies/the-wait-protocol) instead.
+If you cannot draw the last three swings without them overlapping, it is not a trend; read [Mean Reversion](/knowledge-base/strategies/mean-reversion) or [The Wait Protocol](/knowledge-base/strategies/the-wait-protocol) instead.
 
 ## 3. Context (HTF)
 
-On H4 or H1 the structure must be a series of higher highs and higher lows, with **no CHoCH against it** (see [CHoCH](/price-action/choch)). The trade should not run straight into a higher-timeframe obstacle: a major swing high, [PDH](/key-levels/pdh-pdl-pwh-pwl) or a round-number handle sitting only a little above the entry cuts the room to the target and is a reason to skip.
+On H4 or H1 the structure must be a series of higher highs and higher lows, with **no CHoCH against it** (see [CHoCH](/knowledge-base/price-action/choch)). The trade should not run straight into a higher-timeframe obstacle: a major swing high, [PDH](/knowledge-base/key-levels/pdh-pdl-pwh-pwl) or a round-number handle sitting only a little above the entry cuts the room to the target and is a reason to skip.
 
 ## 4. Setup
 
 Operational definition (long side; mirror for shorts), read on **M15 or H1**:
 
-1. A leg up that breaks the previous swing high (a [BOS](/price-action/bos)).
+1. A leg up that breaks the previous swing high (a [BOS](/knowledge-base/price-action/bos)).
 2. A retracement that **closes** no lower than the last protected higher low. A close through it is a CHoCH and cancels the setup.
-3. The retracement reaches a **zone of interest**: a prior resistance that is now support, a demand zone, or the [50%-to-78.6% region of the leg](/smc/premium-discount-eq) (in discount). An EMA band can be added as a reference, but it is a lagging line, not a reason by itself.
+3. The retracement reaches a **zone of interest**: a prior resistance that is now support, a demand zone, or the [50%-to-78.6% region of the leg](/knowledge-base/smc/premium-discount-eq) (in discount). An EMA band can be added as a reference, but it is a lagging line, not a reason by itself.
 
 Mark the zone as a band, not a line.
 
@@ -54,11 +54,11 @@ A **bare touch of the zone is not a trigger.** On **M5**, wait for a candle that
 
 ## 6. Entry
 
-Two acceptable entries: a **market order at the close of the trigger candle**, or a limit at the top of the retest after the close. If the zone is wide, you can ladder entries inside it; see [Scaling Into a Zone](/risk-management/scaling-into-a-zone). Total risk is capped across the ladder, not per leg.
+Two acceptable entries: a **market order at the close of the trigger candle**, or a limit at the top of the retest after the close. If the zone is wide, you can ladder entries inside it; see [Scaling Into a Zone](/knowledge-base/risk-management/scaling-into-a-zone). Total risk is capped across the ladder, not per leg.
 
 ## 7. Stop
 
-The **structural invalidation** is a close below the pullback low (the last protected higher low). Place the stop **beyond it plus a noise buffer** sized from ATR (see [ATR-Based Stops](/volatility/atr-based-stops)); the buffer keeps a routine wick from stopping you out for the wrong reason.
+The **structural invalidation** is a close below the pullback low (the last protected higher low). Place the stop **beyond it plus a noise buffer** sized from ATR (see [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)); the buffer keeps a routine wick from stopping you out for the wrong reason.
 
 <Callout type="warn" title="The skip rule">
 If that stop is too wide for the next obstacle to pay your minimum reward (for example 2R), **skip the trade**. Do not move the stop closer to make the numbers work. A stop that is tighter than the structure is not a smaller risk; it is a more probable loss.
@@ -66,16 +66,16 @@ If that stop is too wide for the next obstacle to pay your minimum reward (for e
 
 ## 8. Targets and management
 
-1. **Target 1:** the prior swing high, the nearest opposing liquidity pool (see [Using Liquidity as a Target](/liquidity/using-liquidity-as-a-target)). Close about half there.
+1. **Target 1:** the prior swing high, the nearest opposing liquidity pool (see [Using Liquidity as a Target](/knowledge-base/liquidity/using-liquidity-as-a-target)). Close about half there.
 2. Move the stop to breakeven only **after** Target 1 is hit, not before: moving earlier turns normal pullbacks into scratch trades.
-3. **Runner:** trail beneath each new M15 swing low, or exit on a CHoCH. If a major data release falls inside the next 30 minutes, close or hedge the plan first (see [The Wait Protocol](/strategies/the-wait-protocol)).
+3. **Runner:** trail beneath each new M15 swing low, or exit on a CHoCH. If a major data release falls inside the next 30 minutes, close or hedge the plan first (see [The Wait Protocol](/knowledge-base/strategies/the-wait-protocol)).
 
 ## 9. Invalidation and when not to trade
 
 - A candle closes through the pullback low (the trend structure is gone).
 - A CHoCH prints on the setup timeframe before you enter.
 - Price is within one ATR of a major HTF obstacle in the trade direction.
-- The Asia session, or the 30 minutes either side of major scheduled data (times in UTC; see [Killzones & Sessions](/ict/killzones-sessions)).
+- The Asia session, or the 30 minutes either side of major scheduled data (times in UTC; see [Killzones & Sessions](/knowledge-base/ict/killzones-sessions)).
 - The pullback is as large and fast as the trend leg: that is a reversal attempt, not a pullback.
 
 <CompareTable
@@ -146,10 +146,10 @@ The commonest mistake is entering because price "has pulled back enough" without
 A: No. Structure defines the setup. An EMA can be a reference, but it lags, and price often passes through it. Treat it as a helper for choosing the zone, not as a trigger.
 
 **Q: Is waiting for the pullback better than entering the breakout?**
-A: It trades a better stop for a chance of missing the move: strong trends can run without a pullback. The KB has no sourced win-rate comparison. Judge it on your own sample using [Expectancy](/risk-management/expectancy).
+A: It trades a better stop for a chance of missing the move: strong trends can run without a pullback. The KB has no sourced win-rate comparison. Judge it on your own sample using [Expectancy](/knowledge-base/risk-management/expectancy).
 
 **Q: Where does the zone come from if there are several candidates?**
-A: Use the one with the most independent reasons (see [What is Confluence](/confluence/what-is-confluence)); two labels on the same candle count once.
+A: Use the one with the most independent reasons (see [What is Confluence](/knowledge-base/confluence/what-is-confluence)); two labels on the same candle count once.
 
 **Q: What if the pullback is deep?**
 A: A pullback that stays above the protected low is still a pullback, but a deep one leaves a wider stop. Run the skip rule: if the target no longer pays, stand aside.

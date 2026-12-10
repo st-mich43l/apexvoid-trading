@@ -19,16 +19,16 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 - **70.5%:** ICT's preferred entry level inside the band. It is the middle of the band, not a Fibonacci ratio.
 - **78.6%:** where the band ends (the square root of 0.618). Price may trade through it. The setup is invalidated by a **close beyond the swing extreme** (the 100% level), not by touching 78.6%.
 
-The leg you measure must be the impulsive leg that broke structure on your setup timeframe (M15 or H1, see [BOS](/price-action/bos)). It is read after the leg is complete: the leg is anchored from its low to its high for a long setup.
+The leg you measure must be the impulsive leg that broke structure on your setup timeframe (M15 or H1, see [BOS](/knowledge-base/price-action/bos)). It is read after the leg is complete: the leg is anchored from its low to its high for a long setup.
 
 {/* 3. Deep Explanation */}
 ## Why traders use the OTE
 
 **What ICT teaches.** ICT presents 70.5% as the primary level where large participants re-enter. **That is a framework claim.** No public study cited in this KB shows that price reverses more reliably at 70.5% than at neighbouring retracement depths, and the claim is not needed in order to use the band.
 
-**What is plainly true about the geometry.** The deeper the retracement, the *closer your entry is to the swing extreme that invalidates the trade*. That shortens the stop for a given target, which improves the reward-to-risk of a trade that works. The cost is the other side of the same coin: the deeper you wait, the more often price turns earlier (at 38.2% or 50%) and you are not filled, and the more often price goes through the band entirely. There is no free lunch: a tighter stop does not by itself raise the win rate or the expectancy (see [Expectancy](/risk-management/expectancy)).
+**What is plainly true about the geometry.** The deeper the retracement, the *closer your entry is to the swing extreme that invalidates the trade*. That shortens the stop for a given target, which improves the reward-to-risk of a trade that works. The cost is the other side of the same coin: the deeper you wait, the more often price turns earlier (at 38.2% or 50%) and you are not filled, and the more often price goes through the band entirely. There is no free lunch: a tighter stop does not by itself raise the win rate or the expectancy (see [Expectancy](/knowledge-base/risk-management/expectancy)).
 
-**What it combines with.** The OTE is a **location filter**. Alone it is a line on a chart. It becomes a setup only where it overlaps real structure: an [Order Block](/order-block/what-is-ob), a [Fair Value Gap](/smc/fvg), a [flip zone](/support-resistance/role-reversal-flip), inside the **discount** half of the leg for a long (see [Premium & Discount](/smc/premium-discount-eq)). And you still need a **confirmed reaction**.
+**What it combines with.** The OTE is a **location filter**. Alone it is a line on a chart. It becomes a setup only where it overlaps real structure: an [Order Block](/knowledge-base/order-block/what-is-ob), a [Fair Value Gap](/knowledge-base/smc/fvg), a [flip zone](/knowledge-base/support-resistance/role-reversal-flip), inside the **discount** half of the leg for a long (see [Premium & Discount](/knowledge-base/smc/premium-discount-eq)). And you still need a **confirmed reaction**.
 
 <Callout type="note" title="Lineage of the numbers">
 The 61.8% level is the golden-ratio retracement used in technical analysis for roughly a century. The 78.6% level is its square root (√0.618 ≈ 0.786); it is prominent in harmonic-pattern literature (for example Carney's *Harmonic Trading*). "Optimal Trade Entry" as a name and the 70.5% midpoint are ICT's. Elliott Wave practitioners also use deep Fibonacci retracements for the second wave, though the ratios they quote vary by author. The OTE repackages standard deep-retracement ratios under one label.
@@ -44,12 +44,12 @@ Enter a swing high and a swing low. It generates the 61.8%, 70.5% and 78.6% leve
 {/* 5. How to see it on a chart */}
 ## How to use the OTE (step-by-step, long side)
 
-1. **Find the impulse.** A displacement leg that broke structure ([BOS](/price-action/bos)), on M15 or H1.
+1. **Find the impulse.** A displacement leg that broke structure ([BOS](/knowledge-base/price-action/bos)), on M15 or H1.
 2. **Anchor the Fibonacci tool** from the swing low (100%) to the swing high (0%) of that leg.
 3. **Scan the band.** Is there a bullish OB, an FVG or a flip zone inside 61.8%–78.6%? No structure in the band means no setup.
 4. **Wait for price to reach the structure.** Do not place a blind limit order at 70.5%.
 5. **Wait for a confirmed reaction:** for example an M5 candle that closes back up out of the zone, or a CHoCH on M5 inside the band. A bare touch is not a trigger.
-6. **Stop:** beyond the leg's swing low, plus a noise buffer from ATR (see [ATR-Based Stops](/volatility/atr-based-stops)). The swing low is the structural invalidation. If that stop is too wide for the target to pay, skip the trade. Never tighten it.
+6. **Stop:** beyond the leg's swing low, plus a noise buffer from ATR (see [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)). The swing low is the structural invalidation. If that stop is too wide for the target to pay, skip the trade. Never tighten it.
 7. **Target:** the swing high (0%) first, then the next liquidity or structure beyond it.
 
 {/* 6. Worked Examples */}
@@ -72,8 +72,8 @@ Enter a swing high and a swing low. It generates the 61.8%, 70.5% and 78.6% leve
 Same leg and same order block. A US data release lands. Price drops through 61.8%, 70.5% and 78.6% in one candle and wicks to 2646.00, below the swing low at 2650.00, before recovering.
 
 - A limit order resting at 70.5% with a stop just under the swing low was filled and stopped out; spreads on CFDs also widen around releases, which can add slippage.
-- By the KB rules the leg's structure is **not** invalidated by the wick alone. It is invalidated if a candle *closes* below 2650.00. If the recovery candle closes back above it, the move is a [sweep](/smc/liquidity-sweep) of the swing low.
-- **Lesson:** do not leave resting entries into scheduled high-impact news (see [Trading Around News](/gold-context/trading-around-news)). Whether the spike was "engineered" is a framework claim; its effect on a tight stop is not.
+- By the KB rules the leg's structure is **not** invalidated by the wick alone. It is invalidated if a candle *closes* below 2650.00. If the recovery candle closes back above it, the move is a [sweep](/knowledge-base/smc/liquidity-sweep) of the swing low.
+- **Lesson:** do not leave resting entries into scheduled high-impact news (see [Trading Around News](/knowledge-base/gold-context/trading-around-news)). Whether the spike was "engineered" is a framework claim; its effect on a tight stop is not.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Fibonacci on a meaningless swing">
@@ -83,10 +83,10 @@ Same leg and same order block. A US data release lands. Price drops through 61.8
 {/* 8. Modern Restatements / Cross-links */}
 ## Related frameworks
 
-- **ICT / SMC:** OTE is a core ICT entry model (taught in his 2022 Mentorship). See [PD Arrays](/ict/pd-arrays) and [Premium & Discount](/smc/premium-discount-eq).
+- **ICT / SMC:** OTE is a core ICT entry model (taught in his 2022 Mentorship). See [PD Arrays](/knowledge-base/ict/pd-arrays) and [Premium & Discount](/knowledge-base/smc/premium-discount-eq).
 - **Classical Fibonacci:** 61.8% and 78.6% retracements are standard tools, long predating ICT.
 - **Harmonic trading:** several harmonic patterns specify 61.8% or 78.6% retracement points as part of their definition (Carney).
-- **Glossary:** [OTE](/together/glossary).
+- **Glossary:** [OTE](/knowledge-base/together/glossary).
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions

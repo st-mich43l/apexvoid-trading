@@ -23,7 +23,7 @@ Một cú **Liquidity Sweep** (thường gọi là Stop Hunt) xảy ra khi giá 
 {/* 3. Deep Explanation */}
 ## Cơ Chế Của Một Cú Sweep
 
-Như đã thiết lập trong bài [Buy-Side & Sell-Side Liquidity](/smc/buyside-sellside-liquidity), các bể lệnh (pools of orders) luôn nằm chờ phía trên các đỉnh cũ và phía dưới các đáy cũ.
+Như đã thiết lập trong bài [Buy-Side & Sell-Side Liquidity](/knowledge-base/smc/buyside-sellside-liquidity), các bể lệnh (pools of orders) luôn nằm chờ phía trên các đỉnh cũ và phía dưới các đáy cũ.
 
 Lời giải thích của ICT về lý do nó xảy ra: người mua lớn cần người bán sẵn sàng, nên giá bị đẩy *xuống dưới* một mức hỗ trợ lớn. Đây là lời giải thích của mô hình (tuyên bố của framework). Chuỗi sự kiện nó mô tả:
 1. **Kích Hoạt Stop Loss:** Những người mua (long) giấu lệnh Stop Loss dưới vùng hỗ trợ sẽ bị kích hoạt (trở thành lệnh bán).
@@ -33,7 +33,7 @@ Lời giải thích của ICT về lý do nó xảy ra: người mua lớn cần
 Đặc điểm nhận dạng của một cú Sweep là sự **thất bại trong việc đóng nến** vượt ra ngoài ranh giới đó. Giá sẽ *rút râu (wick)* xuyên qua vùng thanh khoản, nhưng thân nến sẽ đóng lại bên trong vùng giá.
 
 ### Sweep vs. Break of Structure (BOS)
-Việc phân biệt giữa một cú Liquidity Sweep và một cú [Break of Structure (BOS)](/price-action/bos) thực sự là vô cùng quan trọng.
+Việc phân biệt giữa một cú Liquidity Sweep và một cú [Break of Structure (BOS)](/knowledge-base/price-action/bos) thực sự là vô cùng quan trọng.
 - Một cú **BOS** báo hiệu sự tiếp diễn. Nó được xác nhận khi nến *đóng cửa* một cách dứt khoát vượt qua đỉnh/đáy cũ.
 - Một cú **Sweep** báo hiệu sự đảo chiều. Nó được xác nhận khi nến *rút râu* vượt qua đỉnh/đáy cũ nhưng lại *đóng cửa* bên trong vùng giá.
 
@@ -52,7 +52,7 @@ Giao dịch theo một cú Sweep đòi hỏi sự kiên nhẫn và tính kỷ lu
 1. **Xác Định Vùng Thanh Khoản:** Tìm kiếm một vùng Liquidity lớn đang chờ (ví dụ: Đỉnh Của Ngày Hôm Trước - Previous Daily High, Đáy Bằng Nhau - Equal Lows, Đỉnh Phiên Á - Asian Session High). Đánh dấu nó bằng một đường nằm ngang.
 2. **Chờ Đợi Cuộc Càn Quét (The Raid):** Chờ giá đẩy qua vùng đó một cách hung hăng. Đừng vội vào lệnh khi nó vừa phá qua.
 3. **Chờ Đợi Đóng Nến:** Quan sát nến đóng cửa trên khung thời gian bạn chọn (ví dụ: 15 Phút hoặc 1 Giờ). Nếu nó đóng cửa *quay lại bên trong* vùng giá, để lại một cái râu nến xuyên qua mức đó, cú Sweep được xác nhận.
-4. **Vào Lệnh Đảo Chiều:** Bạn có thể vào lệnh thị trường (market) ngay khi nến đóng cửa quay trở lại vào trong, hoặc chuyển xuống khung thời gian nhỏ hơn và chờ một cú [CHoCH](/price-action/choch) để xác nhận sự đảo chiều trước khi vào lệnh.
+4. **Vào Lệnh Đảo Chiều:** Bạn có thể vào lệnh thị trường (market) ngay khi nến đóng cửa quay trở lại vào trong, hoặc chuyển xuống khung thời gian nhỏ hơn và chờ một cú [CHoCH](/knowledge-base/price-action/choch) để xác nhận sự đảo chiều trước khi vào lệnh.
 5. **Mục Tiêu Là Thanh Khoản Bên Trong (Internal Liquidity):** Nếu giá quét Sell-Side Liquidity ở đáy của một vùng giá, hãy nhắm mục tiêu đến Buy-Side Liquidity đang chờ ở đỉnh của vùng giá đó.
 
 {/* 6. Worked Examples */}
@@ -68,7 +68,7 @@ Giao dịch theo một cú Sweep đòi hỏi sự kiên nhẫn và tính kỷ lu
 5. Giá ngay lập tức sụp đổ, giảm 80 pip để quét thanh khoản Đáy Phiên Á tại mức 140.00.
 
 **Giải Thích:**
-Đây là mẫu hình "Judas Swing" kinh điển (cú phá vỡ giả đầu phiên London; xem [Judas Swing](/ict/judas-swing)). Theo cách đọc của ICT, khối lượng London được dùng để quét thanh khoản phiên Á. Điều quan sát được: cú phá không đóng cửa được bên ngoài, và việc chờ giá đóng cửa giúp bạn tránh lệnh breakout thua lỗ.
+Đây là mẫu hình "Judas Swing" kinh điển (cú phá vỡ giả đầu phiên London; xem [Judas Swing](/knowledge-base/ict/judas-swing)). Theo cách đọc của ICT, khối lượng London được dùng để quét thanh khoản phiên Á. Điều quan sát được: cú phá không đóng cửa được bên ngoài, và việc chờ giá đóng cửa giúp bạn tránh lệnh breakout thua lỗ.
 
 ### Ví dụ 2: Cái Bẫy Đáy Đôi (The Double Bottom Trap - Trường Hợp Điển Hình)
 

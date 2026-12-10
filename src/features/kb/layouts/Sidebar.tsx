@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { navigation } from '../content/nav';
-import { useLanguage } from '../../../shared/contexts/LanguageContext';
+import { useLanguage } from '../../../shared/hooks/useLanguage';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -34,9 +34,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     <>
       {/* Mobile overlay */}
       {isOpen && (
-        <div
+        <button
           className="fixed inset-0 bg-black/60 z-40 lg:hidden"
           onClick={onClose}
+          aria-label={lang === 'vi' ? 'Đóng danh mục bài học' : 'Close lesson navigation'}
+          tabIndex={-1}
         />
       )}
 
@@ -48,14 +50,15 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
+        <button onClick={onClose} className="absolute right-3 top-3 z-10 rounded border border-border px-2 py-1 text-sm text-text lg:hidden" aria-label={lang === 'vi' ? 'Đóng danh mục bài học' : 'Close lesson navigation'}>×</button>
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 px-5 py-5 border-b border-border no-underline group" onClick={onClose}>
+        <Link to="/knowledge-base" className="flex items-center gap-3 px-5 py-5 border-b border-border no-underline group" onClick={onClose}>
           <div className="w-8 h-8 rounded-md bg-accent/20 flex items-center justify-center text-accent font-bold font-mono text-sm group-hover:bg-accent/30 transition-colors">
             AV
           </div>
           <div>
             <span className="text-text font-semibold text-sm block leading-tight">ApexVoid</span>
-            <span className="text-text-muted text-xs">Trading Knowledge</span>
+            <span className="text-text-muted text-xs">{lang === 'vi' ? 'Kiến thức giao dịch' : 'Trading Knowledge'}</span>
           </div>
         </Link>
 

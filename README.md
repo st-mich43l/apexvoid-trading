@@ -7,16 +7,14 @@
 ![MDX](https://img.shields.io/badge/MDX-content-%23f9ac00.svg?style=flat-square&logo=mdx&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-behind%20ingress-%230db7ed.svg?style=flat-square&logo=docker&logoColor=white)
 
-The frontend application for the ApexVoid Trading ecosystem. Today this repository
-houses the **Trading Knowledge Base (KB)** — a documentation site covering
+The frontend application for the ApexVoid Trading ecosystem. It provides an independent platform homepage, a **Trading Knowledge Base (KB)**, and a technical introduction to the **ApexVoid Trading Bot**. The KB is a documentation site covering
 foundations, Dow Theory, Wyckoff, market structure, price action, order blocks,
 SMC, ICT, momentum/EMAs, volatility, key levels, confluence, strategies and risk
 management. Each lesson is authored in **MDX** (English and Vietnamese: `*.en.mdx`
 and `*.vi.mdx`) and can embed interactive React widgets (simulators, calculators,
 quizzes) and data-driven SVG charts.
 
-The `src/features/*` layout is deliberately feature-based so the app can grow
-beyond the KB without reshuffling existing code.
+Feature areas live under `src/features/*`; shared language, theme and interface components live under `src/shared/*`.
 
 > ⚠️ **Disclaimer**: Educational material only — not financial advice.
 
@@ -33,6 +31,21 @@ beyond the KB without reshuffling existing code.
 - 🔍 **Fuse.js** for the client-side ⌘K search
 - 🧹 **oxlint** for linting
 
+## Application routes
+
+| Route | Responsibility |
+|---|---|
+| `/` | Platform homepage |
+| `/knowledge-base` | Search, curriculum and learning paths |
+| `/knowledge-base/:category/:lesson` | Canonical bilingual lesson route |
+| `/trading-bot` | Verified public architecture and capability overview |
+
+The Knowledge Base route tree, search index and previous/next navigation use `src/features/kb/content/nav.ts`. Existing `/:category/:lesson` lesson links redirect with history replacement and retain query strings and fragments. The former root introduction lesson now lives at `/knowledge-base/start-here/introduction`, since `/` is the platform homepage. MDX lesson text and widgets remain in the KB feature. `PlatformLayout` owns the public site header/footer; `AppShell` owns the KB sidebar and search. Both share the language and theme contexts.
+
+The Trading Bot page is based on the public `apexvoid-trading-bot` repository documentation. It describes documented service responsibilities and avoids claiming any named strategy is enabled for live execution; deployment configuration controls execution eligibility. The public site does not expose account-specific settings or operational endpoints.
+
+The site remains a client-rendered SPA. Nginx serves `index.html` for unknown paths, so direct route requests and refreshes work; route-specific metadata is updated client-side and is not server-rendered for crawlers.
+
 ## 💻 Local Development
 
 ```bash
@@ -41,6 +54,7 @@ npm run dev       # start Vite dev server
 npm run build     # type-check (tsc -b) + production build to dist/
 npm run preview   # preview the production build
 npm run lint      # oxlint
+npm test           # route/content migration regression checks
 ```
 
 ## 📂 Project Structure
@@ -54,7 +68,9 @@ apexvoid-trading/
 ├── src/
 │   ├── assets/             # hero image, static art
 │   ├── features/
-│   │   └── kb/             # the Knowledge Base feature
+│   │   ├── home/           # platform homepage
+│   │   ├── trading-bot/    # public technical introduction
+│   │   └── kb/             # Knowledge Base feature
 │   │       ├── components/ # 36 files: 32 interactive widgets embedded in lessons, plus
 │   │       │               #   helpers (ChartCanvas, Quiz, PageNavigation) and MarketCycleChart,
 │   │       │               #   which is not currently used by any lesson
@@ -65,9 +81,9 @@ apexvoid-trading/
 │   ├── shared/
 │   │   ├── components/     # Callout, ConceptCard, CompareTable, StepFlow, KeyTakeaways,
 │   │   │                   #   AnnotatedChart, Term, InlineText
-│   │   ├── contexts/       # LanguageContext (EN/VI)
+│   │   ├── contexts/       # LanguageContext (EN/VI), ThemeContext
 │   │   └── types/          # mdx.d.ts
-│   ├── App.tsx             # root app + routing (one route per lesson)
+│   ├── App.tsx             # route composition, layouts and legacy redirects
 │   ├── main.tsx            # entry point
 │   └── index.css           # Tailwind entry
 ├── CHANGELOG.md            # Keep a Changelog

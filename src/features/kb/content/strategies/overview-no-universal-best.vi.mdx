@@ -26,10 +26,10 @@ Bằng chứng mang tính gián tiếp nhưng nhất quán về hình dạng. C�
 
 1. **Có xu hướng.** Ba swing gần nhất tạo đỉnh cao hơn và đáy cao hơn (hoặc ngược lại), không có CHoCH đóng cửa ngược xu hướng. Một nhịp displacement gần đây là bằng chứng hỗ trợ.
 2. **Đi ngang.** Ít nhất hai lần chạm vùng cao và hai lần chạm vùng thấp trong một dải tương tự, giá đóng cửa quay lại bên trong sau các cú thăm dò. Có thể đánh dấu các cạnh và điểm giữa.
-3. **Nhiễu.** Các swing chồng lấn, không theo mẫu nào ở trên. Nến có thể lớn nhưng không tiến triển. Đây là nơi [Giao thức chờ đợi](/strategies/the-wait-protocol) áp dụng.
+3. **Nhiễu.** Các swing chồng lấn, không theo mẫu nào ở trên. Nến có thể lớn nhưng không tiến triển. Đây là nơi [Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol) áp dụng.
 
 <StepFlow steps={[
-  "**Đánh dấu ba swing gần nhất** trên khung thiết lập (xem [Swing High/Low](/key-levels/swing-high-low)).",
+  "**Đánh dấu ba swing gần nhất** trên khung thiết lập (xem [Swing High/Low](/knowledge-base/key-levels/swing-high-low)).",
   "**Chúng có tiến triển mà không chồng lấn không?** Có: có xu hướng. Chuyển sang bối cảnh HTF và kiểm tra CHoCH.",
   "**Chúng có nảy giữa hai cạnh lặp lại không?** Có: đi ngang. Đánh dấu hai cạnh và điểm giữa.",
   "**Không cái nào?** Nhiễu. Đứng ngoài cho đến khi cấu trúc rõ lại.",
@@ -43,31 +43,31 @@ Bằng chứng mang tính gián tiếp nhưng nhất quán về hình dạng. C�
   headers={['Chiến lược', 'Chế độ', 'Tín hiệu (M5, sau khi đóng cửa)', 'Thất bại điển hình']}
   rows={[
     [
-      '[Pullback theo xu hướng](/strategies/trend-following-pullback)',
+      '[Pullback theo xu hướng](/knowledge-base/strategies/trend-following-pullback)',
       'Có xu hướng',
       'Từ chối tại vùng hồi, đóng cửa theo xu hướng',
       'Nhịp hồi là đảo chiều; đóng cửa xuyên swing được bảo vệ'
     ],
     [
-      '[Breakout & Retest](/strategies/breakout-retest)',
+      '[Breakout & Retest](/knowledge-base/strategies/breakout-retest)',
       'Bắt đầu xu hướng hoặc thoát vùng đi ngang',
       'Từ chối ở lần retest của cú phá đã được chấp nhận',
       'Phá giả: đóng cửa quay lại xuyên mức'
     ],
     [
-      '[Tiếp diễn động lượng](/strategies/momentum-continuation)',
+      '[Tiếp diễn động lượng](/knowledge-base/strategies/momentum-continuation)',
       'Có xu hướng, sau displacement',
       'Đóng cửa vượt một lá cờ nông và chặt',
       'Lá cờ sâu hoặc lộn xộn; cú phá không giữ được'
     ],
     [
-      '[Hồi quy về trung bình](/strategies/mean-reversion)',
+      '[Hồi quy về trung bình](/knowledge-base/strategies/mean-reversion)',
       'Đi ngang',
       'Thăm dò vượt cạnh rồi đóng cửa quay lại bên trong',
       'Vùng đi ngang bị phá'
     ],
     [
-      '[Giao thức chờ đợi](/strategies/the-wait-protocol)',
+      '[Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol)',
       'Nhiễu, khung giờ tin tức, ngoài kế hoạch',
       'Không có: quyền phủ quyết các lệnh mới',
       'Áp dụng quá mức và bỏ lỡ các thiết lập hợp lệ'
@@ -99,7 +99,7 @@ Con đường quen thuộc là chọn phương pháp tốt nhất trong vài tu�
 Đ: Dấu hiệu thường gặp: một nhịp displacement ra khỏi vùng đi ngang, một CHoCH ngược xu hướng, hoặc một squeeze về kích thước nến được giải quyết. Mỗi dấu hiệu là lý do để chạy lại phép thử cấu trúc, không phải dự đoán.
 
 **H: Các khái niệm ICT/SMC nằm ở đâu?**
-Đ: Chúng là công cụ dùng bên trong các chiến lược này (liquidity sweep làm tín hiệu, order block và FVG làm vùng). KB coi các lời giải thích về ý đồ của chúng là khẳng định của khung lý thuyết; xem [Bảng thuật ngữ](/together/glossary).
+Đ: Chúng là công cụ dùng bên trong các chiến lược này (liquidity sweep làm tín hiệu, order block và FVG làm vùng). KB coi các lời giải thích về ý đồ của chúng là khẳng định của khung lý thuyết; xem [Bảng thuật ngữ](/knowledge-base/together/glossary).
 
 **H: Các ví dụ có phải lệnh thật không?**
 Đ: Không. Mọi mức giá trên các trang này là minh họa lý tưởng hóa với số học bạn có thể kiểm tra.

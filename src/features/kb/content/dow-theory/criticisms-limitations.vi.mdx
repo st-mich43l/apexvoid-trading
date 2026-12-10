@@ -66,7 +66,7 @@ Một lời chỉ trích hữu ích hơn khi có con số. KB đo độ trễ l�
     ['Trễ', 'Xác nhận đến sau khi một phần nhịp đi đã qua', 'Đo độ trễ; dùng khung nhỏ hơn cho điều kiện kích hoạt; chấp nhận ít điểm vào hơn và muộn hơn'],
     ['Không bắt được đỉnh hoặc đáy', 'Không có tín hiệu trước khi swing bị phá', 'Chờ CHoCH dựa trên đóng nến hoặc dùng một phương pháp đảo chiều riêng với lệnh dừng riêng'],
     ['Vận Tải đã lỗi thời', 'Vàng không có đối ứng của chỉ số Đường Sắt', 'Không dùng; DXY và lợi suất thực chỉ là bối cảnh'],
-    ['Im lặng trong range', 'Quy tắc cấu trúc nói "chờ"', 'Chỉ dùng phương pháp range với quy tắc riêng ([Hoàn Khôi Về Mức Trung Bình](/strategies/mean-reversion))']
+    ['Im lặng trong range', 'Quy tắc cấu trúc nói "chờ"', 'Chỉ dùng phương pháp range với quy tắc riêng ([Hoàn Khôi Về Mức Trung Bình](/knowledge-base/strategies/mean-reversion))']
   ]}
 />
 
@@ -88,7 +88,7 @@ Thay vào đó giá lập đỉnh mới 2345,00 và lệnh dừng bị chạm v�
 
 Giá đóng một nến H1 tại 2308,80 (CHoCH). Ba nến H1 kế tiếp đóng tại 2311,50, 2313,00 và 2316,20, trở lại trên mức được bảo vệ 2310,00. Tín hiệu đã thất bại.
 
-Chờ một nến đóng cửa không làm tín hiệu an toàn; nó chỉ lọc bớt một số bấc nến. Vì vậy mọi lệnh vẫn cần lệnh dừng sau cấu trúc và điều kiện vô hiệu viết sẵn ([Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops)).
+Chờ một nến đóng cửa không làm tín hiệu an toàn; nó chỉ lọc bớt một số bấc nến. Vì vậy mọi lệnh vẫn cần lệnh dừng sau cấu trúc và điều kiện vô hiệu viết sẵn ([Dừng Lỗ Dựa Trên ATR](/knowledge-base/volatility/atr-based-stops)).
 
 <Callout type="trap" title="Coi xác nhận muộn là xác nhận an toàn">
 Một tín hiệu muộn hơn không phải là tín hiệu đáng tin hơn. Chờ đợi loại bỏ một số khởi đầu giả nhưng cũng loại bỏ một phần nhịp đi và không loại bỏ các thất bại. Hãy đánh giá một quy tắc xác nhận bằng độ trễ đã đo và tỷ lệ thất bại trên các lệnh bạn đã ghi lại, không phải bằng cảm giác nó thận trọng đến đâu.
@@ -96,7 +96,7 @@ Một tín hiệu muộn hơn không phải là tín hiệu đáng tin hơn. Ch�
 
 ## Bài Liên Quan
 
-[Nguồn Gốc & Lịch Sử](/dow-theory/origins-history) · [Sáu Nguyên Lý](/dow-theory/the-six-tenets) · [Cơ Chế Xu Hướng](/dow-theory/trend-mechanics) · [Kết Nối Với Các Phương Pháp Hiện Đại](/dow-theory/connection-to-modern-frameworks) · [Giai Đoạn & Sự Kiện Wyckoff](/wyckoff/phases-and-events)
+[Nguồn Gốc & Lịch Sử](/knowledge-base/dow-theory/origins-history) · [Sáu Nguyên Lý](/knowledge-base/dow-theory/the-six-tenets) · [Cơ Chế Xu Hướng](/knowledge-base/dow-theory/trend-mechanics) · [Kết Nối Với Các Phương Pháp Hiện Đại](/knowledge-base/dow-theory/connection-to-modern-frameworks) · [Giai Đoạn & Sự Kiện Wyckoff](/knowledge-base/wyckoff/phases-and-events)
 
 ## Câu Hỏi Thường Gặp
 
@@ -104,7 +104,7 @@ Một tín hiệu muộn hơn không phải là tín hiệu đáng tin hơn. Ch�
 Đ: Nó cung cấp định nghĩa xu hướng và ý tưởng chờ tín hiệu mà hầu hết phương pháp cấu trúc dùng lại. Biết giới hạn của nó cho bạn biết khi nào nó là công cụ sai.
 
 **H: Áp dụng trên M15 có xóa được độ trễ không?**
-Đ: Nó rút ngắn độ trễ về thời gian nhưng không theo tỷ lệ. Tín hiệu trên khung nhỏ cũng thường là nhiễu hơn. Dùng khung lớn cho thiên hướng và khung nhỏ cho điều kiện kích hoạt ([Quy Trình HTF→LTF](/together/htf-ltf-workflow)).
+Đ: Nó rút ngắn độ trễ về thời gian nhưng không theo tỷ lệ. Tín hiệu trên khung nhỏ cũng thường là nhiễu hơn. Dùng khung lớn cho thiên hướng và khung nhỏ cho điều kiện kích hoạt ([Quy Trình HTF→LTF](/knowledge-base/together/htf-ltf-workflow)).
 
 **H: Quy tắc Vận Tải có sai không?**
 Đ: Nó còn tranh cãi, chưa được chứng minh là sai. Với vàng thì đơn giản là không áp dụng được.
