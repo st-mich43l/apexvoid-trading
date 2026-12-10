@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (AVT-2)
+- Replaced the AVT-1 documentation-portal presentation with the ApexVoid Quantum visual system: Be Vietnam Pro typography with Vietnamese subsets, JetBrains Mono for chart/technical data, semantic light/dark tokens, and a stronger branded responsive header and footer.
+- Recomposed the homepage, Knowledge Base academy landing page, and Trading Bot introduction with original chart illustrations, clearer discovery paths, verified capability descriptions, and a responsive service architecture diagram.
+- Refined the Knowledge Base shell and lesson reading typography while retaining its routes, lesson content, search, bilingual behavior, theme persistence, widgets, Nginx SPA fallback, and deployment configuration.
+
+### Changed
+- Release version advanced to 0.2.0.
+
 ### Added (AVT-1)
 - Independent public homepage, `/knowledge-base` learning hub and `/trading-bot` technical introduction, each localized in English and Vietnamese.
 - Shared responsive platform navigation, persistent light/dark themes, global metadata updates and a platform footer with repository links and trading risk disclosures.

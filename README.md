@@ -64,7 +64,7 @@ generic building blocks in `src/shared/`.
 
 ```text
 apexvoid-trading/
-├── public/                 # favicon.svg, icons.svg, banking-qr.jpg (donate dialog)
+├── public/                 # brand mark, local WOFF2 fonts, icons, banking-qr.jpg
 ├── src/
 │   ├── assets/             # hero image, static art
 │   ├── features/
