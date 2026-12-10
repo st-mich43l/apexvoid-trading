@@ -1,51 +1,125 @@
 export const frontmatter = { 
   title: 'Rủi Ro Cháy Tài Khoản & Chuỗi Thua', 
-  description: 'Hiểu sự chắc chắn về mặt toán học của các chuỗi thua và cách cấu trúc rủi ro của bạn để sống sót qua chúng.' 
+  description: 'Chuỗi thua xảy ra thường xuyên đến mức nào, tốn bao nhiêu ở các mức rủi ro khác nhau, và một mô hình rủi ro cháy tài khoản đơn giản với các giả định nêu rõ.' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Rủi Ro Cháy Tài Khoản & Chuỗi Thua
 
-Rủi ro cháy tài khoản (risk of ruin) là xác suất toán học rằng một tài khoản sẽ cạn kiệt đến mức không thể tiếp tục giao dịch (thường được định nghĩa là sụt giảm 50% hoặc 100%).
+**Rủi ro cháy tài khoản (risk of ruin)** là xác suất tài khoản rơi xuống mức không thể tiếp tục giao dịch. KB dùng **mức sụt giảm 50%** làm mức cháy, đây là một quy ước; ở mức đó cần lãi 100% để hồi phục ([Phục Hồi Sụt Giảm](/risk-management/drawdown-recovery)).
 
-Các trader rủi ro 5% đến 10% mỗi lệnh không cháy vì họ nhất thiết phân tích kém; họ cháy vì họ hiểu sai về căn bản phương sai (variance) và tính tất yếu của các chuỗi thua.
+Tài khoản hiếm khi hỏng vì phân tích kém. Chúng hỏng vì kích thước mỗi lệnh quá lớn so với các chuỗi thua mà phương sai thông thường tạo ra.
 
-<Callout type="warn" title="Quy Luật Số Lớn">
-Nếu bạn vào đủ nhiều lệnh, một chuỗi thua 5, 10, hay thậm chí 15 lệnh liên tiếp không chỉ khả dĩ—mà là điều chắc chắn về mặt toán học. Rủi ro mỗi lệnh của bạn BẮT BUỘC phải được định kích thước để sống sót qua chuỗi này mà không gây thiệt hại tâm lý hay tài chính thảm khốc.
+<Callout type="warn" title="Chuỗi thua là bình thường; độ dài phụ thuộc tỷ lệ thắng và cỡ mẫu">
+Các chuỗi năm đến bảy lệnh thua là thường lệ trên một chuỗi giao dịch dài. Các chuỗi dài hơn nhiều là có thể xảy ra nhưng không chắc chắn. Bảng dưới đây cho xác suất thực. Hãy đặt rủi ro sao cho chuỗi bạn dự kiến gặp là sống sót được, và chuỗi bạn mong không bao giờ gặp không gây tử vong.
 </Callout>
 
-## Xác Suất Của Các Chuỗi
+## Chuỗi Thua Xảy Ra Thường Xuyên Đến Mức Nào?
 
-Giả sử bạn có một chiến lược với tỷ lệ thắng 50%. Nhiều trader nghĩ điều này nghĩa là họ sẽ thắng một, thua một, thắng một, thua một.
+Bảng giả định mỗi lệnh độc lập với tỷ lệ thắng cố định. Giao dịch thực không hoàn toàn độc lập và tỷ lệ thắng trôi theo thời gian, nên hãy coi các con số là đường cơ sở. Chúng được tính chính xác bằng một phép đệ quy đơn giản, nên bạn có thể tự tái tạo.
 
-Trong thực tế, tỷ lệ thắng 50% qua 100 lệnh có xác suất gần như 100% trải qua ít nhất một chuỗi 5 hoặc 6 lần thua liên tiếp.
-
-<CompareTable 
-  title="Sụt Giảm Tài Khoản Sau 10 Lần Thua Liên Tiếp"
-  headers={['Rủi Ro Mỗi Lệnh', 'Sụt Giảm (Cố Định)', 'Sụt Giảm (Lãi Kép)']}
+<CompareTable
+  title="Xác suất có ít nhất một chuỗi thua dài tới mức này"
+  headers={['Tỷ lệ thắng', 'Số lệnh', 'Từ 5 trở lên', 'Từ 7 trở lên', 'Từ 10 trở lên']}
   rows={[
-    ['1%', '-10.0%', '-9.5%'],
-    ['2%', '-20.0%', '-18.3%'],
-    ['5%', '-50.0%', '-40.1%'],
-    ['10%', '-100.0% (Cháy)', '-65.1%']
+    ['50%', '100', '81,0%', '31,8%', '4,4%'],
+    ['50%', '500', '≈100%', '86,4%', '21,5%'],
+    ['40%', '100', '97,6%', '68,9%', '20,5%'],
+    ['40%', '500', '≈100%', '99,8%', '70,5%']
   ]}
 />
 
-*Lưu ý: Sụt giảm lãi kép giả định bạn rủi ro đúng X% của số dư MỚI trên mỗi lệnh, điều này làm chậm sự đi xuống nhưng vẫn gây thiệt hại thảm khốc ở mức rủi ro cao.*
+Tỷ lệ thắng 50% không tạo ra "thắng, thua, thắng, thua". Trong 100 lệnh, một chuỗi từ năm lệnh thua trở lên có khả năng xảy ra cao hơn là không.
 
-## Quản Lý Chuỗi Thua
+## Một Chuỗi Thua Tốn Bao Nhiêu
 
-Khi (chứ không phải nếu) bạn gặp một chuỗi thua, tâm lý của bạn sẽ bị thử thách.
+Khi mỗi khoản lỗ là một phần cố định của số dư *hiện tại*, mức sụt giảm sau *n* lệnh thua là 1 − (1 − r)ⁿ.
 
-Nếu bạn rủi ro 1%, một chuỗi 10 lần thua khiến bạn lỗ ~10%. Điều này khó chịu, nhưng có thể phục hồi. Tư duy của bạn vẫn tương đối tỉnh táo. Bạn có thể xem lại các lệnh một cách khách quan và xác định liệu điều kiện thị trường có thay đổi hay bạn đã mắc lỗi.
+<CompareTable
+  title="Sụt giảm sau 10 lệnh thua liên tiếp"
+  headers={['Rủi ro mỗi lệnh', 'Cố định (phần của số dư ban đầu)', 'Lũy kế (phần của số dư hiện tại)', 'Mức lãi cần sau sụt giảm lũy kế']}
+  rows={[
+    ['1%', '−10,0%', '−9,6%', '+10,6%'],
+    ['2%', '−20,0%', '−18,3%', '+22,4%'],
+    ['5%', '−50,0%', '−40,1%', '+67,0%'],
+    ['10%', '−100,0% (cháy)', '−65,1%', '+186,8%']
+  ]}
+/>
 
-Nếu bạn rủi ro 5%, một chuỗi 10 lần thua khiến bạn lỗ ~40-50%. Ở sụt giảm 50%, bạn cần **lợi nhuận 100%** chỉ để hòa vốn. Áp lực "gỡ lại" thường buộc trader tăng rủi ro hoặc vào những setup dưới chuẩn, làm tăng tốc vòng xoáy tử thần.
+Lũy kế làm chậm đà giảm nhưng không ngăn được nó ở các mức rủi ro cao.
+
+## Một Mô Hình Rủi Ro Cháy Đơn Giản
+
+Với một mô hình đơn giản (mỗi lệnh thắng hoặc thua đúng một đơn vị, xác suất thắng *p* trên 50%, các lệnh độc lập, một vùng đệm *N* đơn vị trước khi cháy), xác suất cháy cuối cùng khoảng ((1 − p) ÷ p)ᴺ. Ở đây đơn vị cố định, nên đây chỉ là xấp xỉ cho cách tính kích thước theo phần trăm.
+
+<CompareTable
+  title="Rủi ro cháy xấp xỉ, tỷ lệ thắng 55%, thắng 1R và thua 1R"
+  headers={['Rủi ro mỗi lệnh', 'Vùng đệm tới sụt giảm 50% (N)', 'Xác suất cháy xấp xỉ']}
+  rows={[
+    ['5%', '10 đơn vị', '13,4%'],
+    ['2%', '25 đơn vị', '0,66%'],
+    ['1%', '50 đơn vị', '0,004%']
+  ]}
+/>
+
+Mô hình có các giả định mạnh: biết trước tỷ lệ thắng, các lệnh độc lập và lợi nhuận đối xứng. Tỷ lệ thắng 55% ước lượng từ một chuỗi ngắn là không chắc chắn, và con số thật có thể thấp hơn. Ở tỷ lệ thắng 50% hoặc thấp hơn, mô hình cho kết quả cháy là chắc chắn về lâu dài.
+
+## Tính Kích Thước Cho Một Chuỗi Thua
+
+<StepFlow steps={[
+  "**Chọn chuỗi** bạn muốn sống sót, ví dụ 10 lệnh thua liên tiếp.",
+  "**Chọn mức sụt giảm** bạn chấp nhận sau đó, ví dụ 10%.",
+  "**Giải rủi ro:** r = 1 − (1 − sụt giảm)^(1 ÷ chuỗi). Với 10 lệnh thua và 10%, r = 1,05%.",
+  "**Làm tròn xuống** (1%) và kiểm tra lại: 1 − 0,99¹⁰ = 9,6%."
+]} />
+
+## Ví Dụ Thực Hành (lý tưởng hóa, tài khoản $10.000)
+
+### Ví dụ 1: tính kích thước cho chuỗi 10 lệnh thua
+
+Mục tiêu: sống sót qua 10 lệnh thua với sụt giảm tối đa 10%. 1 − 0,90^(1/10) = 1,05%, nên rủi ro 1%. Sau 10 lệnh thua số dư là $10.000 × 0,99¹⁰ = $9.044, sụt giảm 9,6%, và hồi phục cần +10,6%.
+
+### Ví dụ 2: cùng chuỗi đó với rủi ro 5%
+
+Sau 10 lệnh thua ở mức 5%: $10.000 × 0,95¹⁰ = $5.987, sụt giảm 40,1%. Hồi phục cần +67,0%. Chiến lược không đổi; kích thước đã đổi.
+
+### Ví dụ 3: phản ví dụ, kích thước nhỏ không tạo ra lợi thế
+
+Một trader rủi ro 1% với chiến lược có tỷ lệ thắng 50%, thắng 1R và thua 1R, cùng spread và hoa hồng tốn khoảng 0,1R mỗi lệnh. Kỳ vọng = 0,5 × 1 − 0,5 × 1 − 0,1 = −0,10R mỗi lệnh. Kích thước nhỏ làm chậm khoản lỗ; sau 200 lệnh kết quả kỳ vọng khoảng −20R, tức −20% khi 1R = 1%. Kích thước quyết định bạn thua nhanh hay chậm, còn kỳ vọng quyết định bạn có thua hay không ([Kỳ Vọng](/risk-management/expectancy)).
+
+<Callout type="trap" title="Coi một chuỗi ngắn là tỷ lệ thắng đã biết">
+Tỷ lệ thắng 60% trên 20 lệnh dễ dàng có thể là tỷ lệ thật 45%. Các ước lượng rủi ro cháy xây trên chuỗi ngắn trông chính xác nhưng không phải. Hãy dùng tỷ lệ thắng thận trọng, kiểm tra với mẫu lớn hơn và giữ biên an toàn trong kích thước.
+</Callout>
+
+## Bài Liên Quan
+
+[Tại Sao Rủi Ro Là Tất Cả](/risk-management/why-risk-is-everything) · [Kích Thước Vị Thế](/risk-management/position-sizing) · [Phục Hồi Sụt Giảm](/risk-management/drawdown-recovery) · [Kỳ Vọng](/risk-management/expectancy) · [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist)
+
+## Câu Hỏi Thường Gặp
+
+**H: Vì sao dùng 50% làm mức cháy?**
+Đ: Đó là một quy ước: lỗ 50% cần lãi 100% để hồi phục. Một số trader dùng mức thấp hơn phù hợp giới hạn tâm lý hoặc quy định của quỹ prop.
+
+**H: Tỷ lệ thắng cao hơn có loại bỏ nhu cầu kích thước nhỏ không?**
+Đ: Nó làm giảm khả năng chuỗi dài nhưng không về 0. Các đuôi phân phối vẫn xảy ra, và ước lượng tỷ lệ thắng là không chắc chắn.
+
+**H: Chuỗi thua có nghĩa chiến lược đã ngừng hiệu quả không?**
+Đ: Bản thân chúng thì không. Hãy so với bảng chuỗi thua cho tỷ lệ thắng và cỡ mẫu của bạn. Một chuỗi dài hơn nhiều so với bảng gợi ý là lý do để xem xét lại, không phải để bỏ cuộc hay nhân đôi kích thước.
+
+**H: Công thức rủi ro cháy có đáng tin không?**
+Đ: Nó là một mô hình. Hãy dùng nó để so sánh các kích thước với nhau, không phải để tin vào phần trăm tuyệt đối.
 
 <KeyTakeaways items={[
-  "Các chuỗi thua 5-10 lệnh là tất yếu về mặt toán học, bất kể lợi thế của bạn.",
-  "Rủi ro 1-2% mỗi lệnh đảm bảo các chuỗi thua tất yếu chỉ để lại một vết lõm có thể quản lý, không phải sự cháy tài khoản.",
-  "Ở sụt giảm 50%, bạn cần lợi nhuận 100% chỉ để về hòa vốn."
+  "Trong 100 lệnh với tỷ lệ thắng 50%, một chuỗi năm lệnh thua có khả năng cao hơn không (81%); mười lệnh là khoảng 4%.",
+  "Sụt giảm sau n lệnh thua ở rủi ro r là 1 − (1 − r)ⁿ; mười lệnh thua ở 5% là −40,1% và cần +67,0%.",
+  "Trong một mô hình đơn giản, rủi ro 1% thay vì 5% giảm xác suất sụt giảm 50% từ khoảng 13% xuống rất dưới 0,1% ở tỷ lệ thắng 55%.",
+  "Kích thước nhỏ làm chậm khoản lỗ nhưng không tạo ra lợi thế; kỳ vọng âm vẫn thua.",
+  "Ước lượng tỷ lệ thắng từ chuỗi ngắn không đáng tin; hãy giữ biên an toàn trong kích thước."
 ]} />
+
+---
+*Tài liệu tham khảo:* Vince, R. (1992). *The Mathematics of Money Management*. Feller, W. (1968). *An Introduction to Probability Theory and Its Applications* (bài toán phá sản của người đánh bạc). Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. Các số liệu chuỗi thua và sụt giảm được tính từ các giả định nêu rõ. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

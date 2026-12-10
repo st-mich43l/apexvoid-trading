@@ -1,50 +1,96 @@
 export const frontmatter = { 
   title: 'Danh Sách Kiểm Tra Rủi Ro', 
-  description: 'Cánh cổng cuối cùng trước khi thực thi. Nếu không qua được danh sách kiểm tra, nó không được giao dịch.' 
+  description: 'Danh sách kiểm tra tám cổng trước giao dịch cho XAU/USD: bối cảnh, setup, điều kiện kích hoạt, tin tức, lệnh dừng, rủi ro, lợi nhuận và trạng thái. Một \'không\' nghĩa là bỏ qua.' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Danh Sách Kiểm Tra Rủi Ro
 
-Phi công chuyên nghiệp không dựa vào trí nhớ trước khi cất cánh; họ dùng một danh sách kiểm tra. Trader cũng phải làm vậy. Trong lúc căng thẳng, bộ não sẽ biện minh cho những setup chất lượng thấp vì nó muốn hành động. Danh sách kiểm tra là bộ lọc khách quan lấn át xung động cảm xúc.
+Phi công dùng danh sách kiểm tra vì trí nhớ hỏng dưới áp lực. Trader gặp cùng vấn đề: trong khoảnh khắc đó, tâm trí sẽ biện minh cho một setup yếu vì nó muốn hành động. Danh sách kiểm tra là một bộ lọc bằng văn bản được áp dụng trước lệnh, không phải sau.
 
-<Callout type="note" title="Giao Thức WAIT">
-Trước khi nhìn vào danh sách kiểm tra, hãy tự hỏi: **WAIT** (Why Am I Trading? — Vì sao tôi đang giao dịch?). Bạn đang giao dịch vì lợi thế của bạn hiện diện, hay vì bạn chán, tức giận, hay đang cố gỡ lại một khoản thua gần đây? Nếu câu trả lời là bất cứ điều gì khác ngoài "lợi thế của tôi hiện diện", hãy đóng biểu đồ lại.
+Danh sách của KB có tám cổng có/không. Một lệnh chỉ được vào nếu mọi cổng đều "có". Bất kỳ "không" nào nghĩa là bỏ qua; không bao giờ nghĩa là "chỉnh con số cho tới khi qua".
+
+<Callout type="note" title="Câu hỏi WAIT">
+Trước danh sách, hãy hỏi: **Why Am I Trading? (Tại sao tôi giao dịch?)** Nếu câu trả lời trung thực là chán, giận, hay muốn gỡ lại khoản lỗ thay vì "setup đã viết của tôi đang hiện diện", hãy đóng biểu đồ.
 </Callout>
 
-## Cổng Trước Khi Giao Dịch
+## Cổng Trước Giao Dịch
 
-Đừng thực thi lệnh trừ khi mọi ô đều được đánh dấu.
-
-1. **Setup đã hình thành đúng theo kế hoạch giao dịch đã viết của tôi chưa?**
-   - Không đoán mò, không "gần đúng". Nó phải khớp bản thiết kế.
-2. **Stop loss đã đặt tại một điểm vô hiệu hóa cấu trúc chưa?**
-   - Stop đặt nơi ý tưởng bị chứng minh sai, không dựa trên đô-la hay pip tùy tiện.
-3. **Tổng rủi ro có đúng bằng hoặc dưới mức chặn tối đa của tôi (ví dụ 1%) không?**
-   - Kích thước vị thế đã được tính toán học dựa trên khoảng cách stop.
-4. **Tỷ lệ reward-to-risk có ít nhất 1:2 tới mục tiêu hợp lý *đầu tiên* không?**
-   - Nếu bạn phải hy vọng giá phá kháng cự lớn chỉ để đạt 1:2, đó là một lệnh tồi.
-5. **Tôi có trung tính về cảm xúc không?**
-   - Nếu tim bạn đập nhanh trước cả khi nhấn mua, kích thước vị thế của bạn quá lớn hoặc bạn đang bị tổn hại cảm xúc.
-
-## Cái Giá Của Việc Phá Luật
-
-Khi bạn bỏ qua danh sách kiểm tra, bạn chuyển từ hoạt động như một sòng bạc sang hoạt động như một con bạc.
-
-<CompareTable 
-  title="Kết Quả Của Việc Tuân Thủ Danh Sách Kiểm Tra"
-  headers={['Hành Động', 'Kết Quả (Nếu Thắng)', 'Kết Quả (Nếu Thua)']}
+<CompareTable
+  title="Tám cổng, tất cả phải là có"
+  headers={['Cổng', 'Điều kiện qua', 'Nếu không qua']}
   rows={[
-    ['Tuân Theo Danh Sách', 'Củng cố kỷ luật và lợi thế.', 'Khoản thua có kiểm soát. Lợi thế nguyên vẹn.'],
-    ['Bỏ Qua Danh Sách', 'Củng cố thói quen xấu (nguy hiểm).', 'Sụt giảm quá mức, tilt tâm lý.']
+    ['1. Bối cảnh', 'Thiên hướng khung thời gian lớn đã được viết ra (xu hướng hoặc range, cùng swing được bảo vệ)', 'Không giao dịch cho tới khi thiên hướng được nêu'],
+    ['2. Setup', 'Mọi điều kiện trong kế hoạch bằng văn bản đều đạt, không phải "gần đúng"', 'Bỏ qua'],
+    ['3. Điều kiện kích hoạt', 'Xác nhận dựa trên đóng nến đã hình thành, không phải đoán trước', 'Chờ nến đóng'],
+    ['4. Tin tức', 'Không có bản tin Tier-1 trong ±30 phút ([Giao Dịch Quanh Tin Tức](/gold-context/trading-around-news))', 'Chờ cho tới khi cửa sổ qua đi'],
+    ['5. Lệnh dừng', 'Ở cấu trúc cộng vùng đệm ATR, và không bị siết lại để cải thiện tỷ lệ ([Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops))', 'Bỏ qua; không siết lại'],
+    ['6. Rủi ro', 'Rủi ro bằng hoặc dưới giới hạn, bao gồm rủi ro đang mở ở các lệnh khác', 'Giảm kích thước hoặc bỏ qua'],
+    ['7. Lợi nhuận', 'Ít nhất 2R tới mục tiêu cấu trúc đầu tiên (quy ước KB)', 'Bỏ qua; không dời mục tiêu'],
+    ['8. Trạng thái', 'Không trả thù, chán hay mệt; chưa chạm giới hạn lỗ trong ngày', 'Dừng cho ngày hôm đó']
   ]}
 />
 
-<KeyTakeaways items={[
-  "Dùng một danh sách kiểm tra cứng để loại bỏ sự bốc đồng cảm xúc trước khi thực thi.",
-  "Kiểm tra kích thước vị thế, đặt stop cấu trúc, và R:R kỳ vọng.",
-  "Thắng một lệnh mà bạn phá luật còn tệ hơn nhận một khoản thua có kỷ luật."
+Mức tối thiểu 2R ở cổng 7 là một quy ước khiến tỷ lệ thắng 40% khả thi trên giấy. Chỉ đổi nó khi có bằng chứng từ nhật ký của chính bạn.
+
+## Dùng Nó Trong Bốn Bước
+
+<StepFlow steps={[
+  "**In hoặc lưu danh sách** ở nơi bạn giao dịch, để không phải dựng lại từ trí nhớ.",
+  "**Trả lời từng cổng bằng văn bản,** kèm giá hoặc con số thực, không chỉ đánh dấu.",
+  "**Chỉ đặt lệnh sau cổng 8.** Nếu có câu trả lời \"không\", ghi lại setup bị bỏ qua và lý do.",
+  "**Xem lại hàng tuần:** đếm số lần bỏ qua theo cổng. Cổng thất bại nhiều nhất cho thấy quy trình của bạn rò rỉ ở đâu."
 ]} />
+
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; tài khoản $10.000; 1 pip = $0,10)
+
+### Ví dụ 1: một lệnh qua được
+
+Mua tại 2312,00. Đáy cấu trúc 2307,00; ATR(14) H1 = $4,00, nên vùng đệm là 0,5 × $4,00 = $2,00 và dừng lỗ là 2305,00 (70 pip, $7,00). Rủi ro 1% = $100, nên lot = 100 ÷ (7,00 × 100) = 0,14 lot, rủi ro thực 0,14 × 100 × 7,00 = $98.
+
+Mục tiêu cấu trúc đầu tiên 2326,00 cho 14,00 ÷ 7,00 = 2,0R. Cổng 7 qua với đúng mức tối thiểu. Cả tám cổng đều là có.
+
+### Ví dụ 2: một lệnh không qua cổng 7
+
+Cùng điểm vào và dừng lỗ, nhưng mục tiêu cấu trúc đầu tiên là 2320,00. Lợi nhuận 8,00 ÷ 7,00 = 1,14R, dưới 2R. Dời dừng lên 2309,00 sẽ cho 2,67R, nhưng dừng đó cách 3,00, gần hơn một ATR ($4,00), nên nhiễu thông thường có thể chạm tới. Đó là siết lệnh dừng để qua cổng. Câu trả lời của danh sách là bỏ qua.
+
+### Ví dụ 3: phản ví dụ, qua hết mà vẫn thua
+
+Mọi cổng đều qua và giá chạm 2305,00. Lỗ = $98. Danh sách kiểm tra không dự đoán kết quả của một lệnh. Nó kiểm soát độ lớn khoản lỗ và giữ quy trình nhất quán. Hãy đánh giá danh sách bằng chất lượng quyết định qua nhiều lệnh, không phải một kết quả.
+
+<Callout type="trap" title="Điền danh sách sau khi đã vào lệnh">
+Một danh sách điền sau khi bạn bấm mua là bản ghi lời biện minh, không phải bộ lọc. Câu trả lời của các cổng phải được viết trước lệnh. Nếu bạn thấy mình uốn điều kiện qua, đó là tín hiệu lệnh không đạt.
+</Callout>
+
+## Bài Liên Quan
+
+[Kích Thước Vị Thế](/risk-management/position-sizing) · [Quản Lý Giao Dịch & Dừng Lỗ](/risk-management/trade-management-and-stops) · [Giao Thức Chờ Đợi](/strategies/the-wait-protocol) · [Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops) · [Giao Dịch Quanh Tin Tức](/gold-context/trading-around-news)
+
+## Câu Hỏi Thường Gặp
+
+**H: Tám cổng có quá nhiều không?**
+Đ: Khi kế hoạch đã được viết, mỗi cổng mất vài giây. Cổng 1–3 được trả lời khi bạn nhận diện setup; 4–8 là kiểm tra các con số.
+
+**H: Nếu tôi bỏ một lệnh rồi nó lại thắng thì sao?**
+Đ: Chuyện đó sẽ xảy ra. Một lệnh bị bỏ mà thắng là cái giá của bộ lọc; một lệnh đã vào mà không đạt danh sách là cái giá của thói quen. Hãy theo dõi cả hai.
+
+**H: Tôi có thể đổi một cổng không?**
+Đ: Có, trong kế hoạch bằng văn bản của bạn, sau khi xem lại các lệnh đã ghi, và không bao giờ giữa chừng một phiên.
+
+**H: Tại sao 2R ở cổng 7?**
+Đ: Đó là quy ước của KB giữ tỷ lệ thắng cần thiết gần 33% trước chi phí. Một tỷ lệ khác vẫn ổn nếu bạn có bằng chứng cho các setup của mình.
+
+<KeyTakeaways items={[
+  "Danh sách có tám cổng có/không; một \"không\" nghĩa là bỏ qua, không phải điều chỉnh.",
+  "Câu trả lời của các cổng được viết bằng giá thực trước khi đặt lệnh.",
+  "Một lệnh dừng bị siết để tỷ lệ qua được là không qua cổng lệnh dừng; hãy bỏ qua.",
+  "Mức tối thiểu 2R là một quy ước; chỉ đổi khi có bằng chứng từ nhật ký của bạn.",
+  "Một lệnh qua danh sách vẫn có thể thua; danh sách kiểm soát quy trình và độ lớn khoản lỗ, không phải kết quả."
+]} />
+
+---
+*Tài liệu tham khảo:* Gawande, A. (2009). *The Checklist Manifesto*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. Steenbarger, B. (2003). *The Psychology of Trading*. Các phép tính trong ví dụ được tính từ các con số nêu rõ. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

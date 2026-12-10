@@ -1,40 +1,98 @@
 export const frontmatter = { 
   title: 'Tại Sao Rủi Ro Là Tất Cả', 
-  description: 'Nền tảng của giao dịch chuyên nghiệp không phải là dự đoán cú đi tiếp theo—mà là sống sót đủ lâu để lợi thế của bạn phát huy tác dụng.' 
+  description: 'Rủi ro là số tiền bạn mất nếu lệnh dừng bị chạm. Vì sao kích thước lệnh và sự sống sót quan trọng hơn dự đoán cú đi kế tiếp, kèm các con số kiểm chứng được.' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Tại Sao Rủi Ro Là Tất Cả
 
-Hầu hết trader nghiệp dư dành 90% thời gian để tìm mẫu hình vào lệnh hoàn hảo, chỉ báo thần kỳ, hay thiên hướng (bias) tối thượng. Họ chỉ dành 10% (hoặc ít hơn) thời gian cho quản lý rủi ro.
+Phần lớn giáo dục giao dịch dành thời gian cho điểm vào lệnh: mẫu hình, chỉ báo và thiên hướng. Kích thước lệnh và điểm thoát nhận ít sự chú ý hơn, dù chúng quyết định một lệnh sai tốn bao nhiêu. Đây là một quan sát về thói quen phổ biến, không phải một tỷ lệ đã đo.
 
-Trader chuyên nghiệp làm ngược lại. Họ hiểu rằng lợi thế (edge) rất mong manh và thị trường mang tính ngẫu nhiên trong ngắn hạn. Thứ duy nhất bạn kiểm soát được chính là rủi ro của mình.
+Bạn không kiểm soát được một lệnh cụ thể thắng hay thua. Bạn kiểm soát được nó tốn bao nhiêu khi thua. Đó là việc của quản lý rủi ro.
 
-<Callout type="warn" title="Ngụy Biện Của Con Bạc (Gambler's Fallacy)">
-Một chiến lược có tỷ lệ thắng 60% vẫn có thể thổi bay tài khoản của bạn nếu các khoản thua quá lớn. Tỷ lệ thắng chẳng có ý nghĩa gì nếu thiếu quản lý rủi ro đúng cách.
+## Định Nghĩa
+
+Trong KB này, **rủi ro** của một lệnh là số tiền bạn mất nếu lệnh dừng bị chạm: kích thước vị thế × khoảng cách dừng lỗ × giá trị hợp đồng. Trên XAU/USD, 1 lot = 100 oz và 1 pip = $0,10, nên 0,10 lot với dừng lỗ 5,00 (50 pip) rủi ro 0,10 × 100 × 5,00 = $50.
+
+**Quản lý rủi ro** là bộ quy tắc bằng văn bản giới hạn con số đó theo từng lệnh, từng ngày và cho toàn tài khoản. Xem [Kích Thước Vị Thế](/risk-management/position-sizing) để biết cách tính.
+
+<Callout type="warn" title="Tỷ lệ thắng cao không bảo vệ bạn">
+Chỉ riêng tỷ lệ thắng không nói gì về lợi nhuận. Lấy tỷ lệ thắng 60% với lãi trung bình 0,5R và lỗ trung bình 1R. Kỳ vọng mỗi lệnh = 0,60 × 0,5 − 0,40 × 1,0 = −0,10R. Chiến lược thắng phần lớn các lệnh mà vẫn thua tiền. Xem [Kỳ Vọng](/risk-management/expectancy).
 </Callout>
 
 ## Sống Sót Là Ưu Tiên Số Một
 
-Mục tiêu đầu tiên của giao dịch không phải là kiếm tiền. Mục tiêu đầu tiên là **không mất hết vốn (chips)**. Nếu mất hết vốn, bạn không còn được chơi tiếp nữa.
+Việc đầu tiên là ở lại cuộc chơi. Khoản lỗ phải được bù từ một số dư nhỏ hơn, nên mức lãi cần có tăng nhanh hơn khoản lỗ. Mức lãi cần thiết = lỗ ÷ (1 − lỗ).
 
-Hãy xem điều này:
-- Nếu bạn mất 10% tài khoản, bạn cần lãi 11% để về hòa vốn.
-- Nếu bạn mất 20%, bạn cần lãi 25%.
-- Nếu bạn mất 50%, bạn cần lãi **100%** chỉ để quay về điểm xuất phát.
+<CompareTable
+  title="Mức lãi cần để hồi phục từ một đợt sụt giảm"
+  headers={['Sụt giảm', 'Mức lãi cần để về điểm xuất phát', 'Ví dụ trên $10.000']}
+  rows={[
+    ['10%', '11,1%', '$9.000 cần +$1.000'],
+    ['20%', '25,0%', '$8.000 cần +$2.000'],
+    ['30%', '42,9%', '$7.000 cần +$3.000'],
+    ['50%', '100%', '$5.000 cần +$5.000'],
+    ['75%', '300%', '$2.500 cần +$7.500']
+  ]}
+/>
 
-Sụt giảm (drawdown) càng lớn thì càng khó phục hồi theo cấp số nhân. Đây chính là lý do toán học vì sao việc chỉ rủi ro 1-2% mỗi lệnh là tiêu chuẩn ngành đối với các nhà đầu cơ chuyên nghiệp.
+Đường cong này dốc chứ không phải hàm mũ: mỗi điểm sụt giảm thêm tốn nhiều hơn điểm trước để hồi phục. Đó là lý do nhiều hướng dẫn rủi ro đề nghị giới hạn mỗi lệnh ở 1–2% vốn. Khoảng đó là một quy ước được dạy rộng rãi, không phải định luật. Xem [Phục Hồi Sụt Giảm](/risk-management/drawdown-recovery).
 
-## Ảo Tưởng Về Sự Chắc Chắn
+## Ba Lớp Của Một Kế Hoạch Rủi Ro
 
-Khi một setup trông "hoàn hảo", cám dỗ là tăng khối lượng lệnh (size up). Đây là một cái bẫy.
+<StepFlow steps={[
+  "**Mỗi lệnh:** một phần trăm vốn cố định, đổi ra lot từ khoảng cách dừng lỗ ([Kích Thước Vị Thế](/risk-management/position-sizing)).",
+  "**Mỗi ngày:** một giới hạn lỗ chọn trước. Khi chạm, bạn dừng. KB không quy định con số; hãy ghi con số của bạn ra trước phiên.",
+  "**Toàn tài khoản:** mức sụt giảm mà tại đó bạn ngừng giao dịch và xem xét lại. Các chuỗi thua là điều chắc chắn về mặt thống kê trên một chuỗi giao dịch đủ dài ([Rủi Ro Cháy Tài Khoản & Chuỗi Thua](/risk-management/risk-of-ruin-and-streaks))."
+]} />
 
-Không có sự chắc chắn nào trong giao dịch. Mỗi lệnh chỉ là một xác suất. Một setup "hoàn hảo" vẫn có thể thất bại vì một tin tức đột ngột, một lệnh lớn làm giá chạy, hay đơn giản là nhiễu ngẫu nhiên. Nếu bạn rủi ro 10% cho một "kèo chắc ăn" và nó thất bại, tổn thương tâm lý thường sẽ dẫn tới giao dịch trả thù (revenge trading) và cháy tài khoản.
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; tài khoản $10.000; 1 pip = $0,10)
+
+### Ví dụ 1: tính kích thước từ lệnh dừng
+
+Rủi ro 1% = $100. Khoảng cách dừng 5,00 (50 pip). Lot = 100 ÷ (5,00 × 100) = 0,20 lot. Nếu dừng bị chạm, khoản lỗ là 0,20 × 100 × 5,00 = $100, tức 1% tài khoản. Hồi phục cần $100 ÷ $9.900 = 1,01%.
+
+### Ví dụ 2: tăng kích thước vì setup "hoàn hảo"
+
+Cùng lệnh đó với rủi ro 10% là $1.000. Dừng lỗ bị chạm để lại $9.000 và cần +11,1% để hồi phục. Setup không đổi; cái giá của việc sai tăng gấp mười. Không có gì trên biểu đồ cho bạn biết trước lệnh nào sẽ thua.
+
+### Ví dụ 3: phản ví dụ, kế hoạch không được giữ
+
+Một trader lên kế hoạch rủi ro 1% (0,20 lot, dừng 5,00). Lệnh đi ngược và họ nới dừng lên 8,00 "để cho nó chỗ thở". Dừng vẫn bị chạm. Lỗ = 0,20 × 100 × 8,00 = $160, tức 1,6% thay vì 1%. Một giới hạn rủi ro chỉ có tác dụng nếu lệnh dừng nằm đúng chỗ đã dùng để tính kích thước. Quy tắc của KB là không bao giờ nới lệnh dừng ([Quản Lý Giao Dịch & Dừng Lỗ](/risk-management/trade-management-and-stops)).
+
+<Callout type="trap" title="Tăng kích thước vì setup có vẻ chắc chắn">
+Cảm giác chắc chắn đến từ trader, không đến từ thị trường. Một setup tự tin vẫn có thể thất bại vì một bản tin, một lệnh lớn hay nhiễu thông thường. Kích thước được đặt bởi khoảng cách dừng và giới hạn rủi ro; sự tự tin không phải đầu vào. Nếu muốn chỉ đánh các setup tốt nhất, hãy đánh ít hơn nhưng cùng kích thước.
+</Callout>
+
+## Bài Liên Quan
+
+[Kích Thước Vị Thế](/risk-management/position-sizing) · [Kỳ Vọng](/risk-management/expectancy) · [Phục Hồi Sụt Giảm](/risk-management/drawdown-recovery) · [Rủi Ro Cháy Tài Khoản & Chuỗi Thua](/risk-management/risk-of-ruin-and-streaks) · [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist)
+
+## Câu Hỏi Thường Gặp
+
+**H: 1% có phải con số đúng cho mọi người không?**
+Đ: Không. 1–2% là một quy ước phổ biến. Con số đúng phụ thuộc vào độ rộng lệnh dừng, số lệnh bạn chạy cùng lúc và mức sụt giảm bạn chịu được. Hãy kiểm tra nó bằng bảng chuỗi thua trong [Rủi Ro Cháy Tài Khoản & Chuỗi Thua](/risk-management/risk-of-ruin-and-streaks).
+
+**H: Quản lý rủi ro tốt có sửa được chiến lược không có lợi thế không?**
+Đ: Không. Nó làm chậm khoản lỗ; nó không tạo ra lợi nhuận. Một chiến lược có kỳ vọng âm vẫn thua ở mức rủi ro 0,5%, chỉ chậm hơn.
+
+**H: Sao không rủi ro nhiều hơn khi tôi tự tin?**
+Đ: Sự tự tin không phải một xác suất đã đo. Dùng nó để đặt kích thước biến tâm trạng của bạn thành một tham số rủi ro.
+
+**H: Rủi ro có nên bằng nhau trên mọi lệnh không?**
+Đ: Giữ cố định là quy tắc đơn giản nhất và là quy tắc KB dùng. Kích thước thay đổi cần một lý do đã kiểm tra và một quy tắc bằng văn bản.
 
 <KeyTakeaways items={[
-  "Quản lý rủi ro là thứ duy nhất bạn kiểm soát được tuyệt đối.",
-  "Sụt giảm trừng phạt bạn về mặt toán học; tránh những khoản thua lớn quan trọng hơn việc bắt được những cú thắng lớn.",
-  "Đừng bao giờ tăng khối lượng chỉ vì một setup 'trông có vẻ' hoàn hảo. Mỗi lệnh chỉ là một xác suất."
+  "Rủi ro của một lệnh là kích thước vị thế × khoảng cách dừng × giá trị hợp đồng; đó là khoản lỗ nếu dừng bị chạm.",
+  "Tỷ lệ thắng riêng nó không nói gì: thắng 60% với 0,5R so với lỗ 1R là −0,10R mỗi lệnh.",
+  "Mức lãi cần để hồi phục là lỗ ÷ (1 − lỗ): giảm 50% cần +100%.",
+  "Một kế hoạch rủi ro có ba lớp: mỗi lệnh, mỗi ngày, toàn tài khoản. Hãy viết cả ba trước khi giao dịch.",
+  "Một giới hạn chỉ có tác dụng nếu lệnh dừng nằm đúng chỗ đã dùng để tính kích thước; nới dừng phá vỡ giới hạn."
 ]} />
+
+---
+*Tài liệu tham khảo:* Vince, R. (1992). *The Mathematics of Money Management*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom* (xuất bản lần 2). Elder, A. (2002). *Come Into My Trading Room* (quy tắc 2% và 6%). Các phần trăm trong bảng được tính từ công thức nêu rõ. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.
