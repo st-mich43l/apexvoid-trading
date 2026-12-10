@@ -1,37 +1,161 @@
-export const frontmatter = { title: 'Tiếp diễn Động lượng (Momentum Continuation)', description: 'Tận dụng các động thái bùng nổ sử dụng cấu trúc cờ (flag) và cờ đuôi nheo (pennant).' };
+export const frontmatter = { title: 'Tiếp diễn Động lượng (Phá vỡ Lá cờ)', description: 'Tham gia một nhịp displacement sau một khoảng nghỉ nông và chặt (lá cờ) khi giá đóng cửa ra khỏi khoảng nghỉ, với stop nằm ngoài lá cờ và quy tắc bỏ lệnh.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { StrategyPicker } from '../../components/StrategyPicker';
 
-# Tiếp diễn Động lượng (Momentum Continuation)
+# Tiếp diễn Động lượng (Momentum Continuation): phá vỡ lá cờ
+
+Sau một nhịp chạy dữ dội, giá thường nghỉ trong một vùng nhỏ, có trật tự trước cú đẩy tiếp theo. Khoảng nghỉ là nơi rủi ro rẻ nhất: stop có thể đặt ngay ngoài một cấu trúc chặt thay vì ngoài cả một nhịp xu hướng.
+
+**Tiếp diễn động lượng** là lệnh đi theo hướng của một nhịp displacement gần đây (*cột cờ*, pole), vào khi giá đóng cửa ra khỏi một đoạn tích lũy nông và chặt (*lá cờ*, flag).
 
 <AnnotatedChart chartData={chartRegistry.MOM} />
 
-Khác với các cú pullback tiêu chuẩn thường thoái lui sâu về các đường trung bình động chính, các mô hình tiếp diễn động lượng xảy ra trong những thị trường siêu hung hăng (hyper-aggressive). Áp lực mua quá mãnh liệt khiến giá hầu như không pullback; thay vào đó, nó củng cố đi ngang hoặc dốc nhẹ xuống trong các phạm vi hẹp trước khi tiếp tục bùng trực tiếp lên cao hơn.
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Giá là minh họa lý tưởng hóa; không có tuyên bố nào về hiệu suất.*
 
-Đây thường được gọi là "Cờ Bò" (Bull Flags) hoặc "Cờ đuôi nheo" (Pennants).
+## 1. Luận điểm (Thesis)
 
-## Nhận diện Thiết lập
+Động lượng giá là một trong những hiệu ứng được ghi nhận tốt nhất trong tài chính: Jegadeesh và Titman (1993) thấy các cổ phiếu tăng tốt trong 3 đến 12 tháng có xu hướng tiếp tục vượt trội thêm một thời gian, và Moskowitz, Ooi và Pedersen (2012) thấy hiệu ứng tương tự ở hợp đồng tương lai. Đó là kết quả cắt ngang giữa các tài sản và theo nhiều tháng. Chúng không nói gì về một lá cờ trên biểu đồ M15 của vàng.
 
-Đặc điểm nổi bật của sự tiếp diễn động lượng là **Cột cờ (Pole)** và **Lá cờ (Flag)**.
+Bản thân mô hình lá cờ là kinh nghiệm biểu đồ có kèm vài phép đo: thống kê mô hình của Bulkowski báo cáo tần suất lá cờ phá theo hướng cột cờ trên cổ phiếu, nhưng đó không phải dữ liệu XAU/USD và KB không trích con số nào. Luận điểm ở đây hẹp: **một nhịp displacement cho thấy một phía đang kiểm soát; một khoảng nghỉ chặt và nông cho thấy quyền kiểm soát chưa bị đảo ngược; một lần đóng cửa ra khỏi khoảng nghỉ cho thấy quyền kiểm soát đã tiếp tục.** Lệnh giả định rằng khoảng nghỉ chỉ là khoảng nghỉ, không phải đỉnh.
 
-1. **Cột cờ (The Flag Pole):** Một đợt tăng giá lớn, gần như thẳng đứng (trên vàng giao ngay, tick volume chỉ là thước đo thô về mức độ hoạt động). Nó thường đi sau một cú phá cấu trúc hoặc một tin tức; biểu đồ không cho thấy ai đã mua.
-2. **Lá cờ (The Flag):** Một giai đoạn củng cố chặt chẽ. Giá trôi xuống hoặc đi ngang trong biên độ hẹp với các nến nhỏ hơn (tick volume, nếu bạn dùng, thường cũng co lại). Nó trông có trật tự, không hề hỗn loạn.
+## 2. Điều kiện thị trường
 
-<Callout type="warn" title="Sự Nguy hiểm của Các Lá cờ Sâu">
-Nếu sự củng cố (lá cờ) thoái lui hơn 50% so với cột cờ ban đầu, động lượng đã bị mất đi. Nó không còn là một thiết lập tiếp diễn động lượng xác suất cao nữa. Động lượng thực sự chỉ tạm dừng; nó không trả lại một nửa mức lợi nhuận của mình.
+| | Hoạt động | Thất bại |
+|---|---|---|
+| Cấu trúc | Một nhịp displacement gần đây (biên độ ≥ 1,5 × ATR(14), đóng cửa gần cực trị, phá một swing) | Nến nhiễu, không có nhịp rõ ràng |
+| Khoảng nghỉ | Chặt, nông, có trật tự, nến nhỏ | Pullback sâu, lộn xộn; nến ngược chiều lớn hơn |
+| Bối cảnh | Có chất xúc tác: phá cấu trúc, cú đẩy lúc mở phiên, dữ liệu đã được thị trường hấp thụ | Nhịp chạy đâm thẳng vào chướng ngại HTF |
+
+## 3. Bối cảnh (HTF)
+
+Trên H1 hoặc H4, nhịp chạy nên *thuận* thiên hướng, lý tưởng là phá một swing ([BOS](/price-action/bos)). Hãy kiểm tra khoảng chạy phía trước: cú phá lá cờ phải có chỗ để đi. Một mức HTF lớn nằm ngay trên đỉnh cột cờ là lý do để bỏ lệnh. Nếu nhịp chạy đến từ một đợt công bố tin, hãy xem [Giao thức chờ đợi](/strategies/the-wait-protocol) và [Lịch kinh tế](/gold-context/the-economic-calendar): spread và trượt giá lúc đó tệ nhất.
+
+## 4. Thiết lập (Setup)
+
+Định nghĩa vận hành (mua; bán lấy đối xứng), trên **M5 hoặc M15**:
+
+1. **Cột cờ:** một nhịp displacement (xem [Displacement & Imbalance](/price-action/displacement-imbalance)).
+2. **Lá cờ:** đoạn tích lũy vài nến sau cột cờ, đi ngang hoặc hơi ngược chiều, biên độ nến nhỏ hơn rõ rệt so với cột cờ. Quy tắc làm việc của KB: lá cờ không được hồi quá **một nửa** cột cờ (hồi sâu hơn là pullback, xem [Pullback theo xu hướng](/strategies/trend-following-pullback), hoặc là thất bại). Giới hạn 50% này là quy ước của KB, không phải ngưỡng đã nghiên cứu.
+3. Đánh dấu đỉnh và đáy của lá cờ.
+
+## 5. Tín hiệu / xác nhận
+
+Một nến M5 **đóng cửa vượt cực trị lá cờ** theo hướng cột cờ (trên đỉnh lá cờ với lệnh mua). Râu nến vượt qua chưa phải tín hiệu; chạm cũng vậy. M1 chỉ dùng để thực thi lệnh.
+
+## 6. Điểm vào (Entry)
+
+Vào lệnh khi nến tín hiệu đóng cửa, hoặc đặt lệnh giới hạn ở đỉnh lá cờ sau khi nến đã đóng. Lệnh động lượng bản chất là đuổi giá: trượt giá cao hơn và khớp lệnh kém hơn pullback, điều mà stop và khối lượng phải hấp thụ. Chia lệnh ít hữu ích ở đây; xem [Vào lệnh từng phần](/risk-management/scaling-into-a-zone) nếu lá cờ đủ rộng để chứa nhiều hơn một lệnh.
+
+## 7. Stop
+
+Điểm vô hiệu theo cấu trúc là **phía bên kia của lá cờ**: dưới đáy lá cờ với lệnh mua. Cộng khoảng đệm nhiễu từ ATR (xem [Stop dựa trên ATR](/volatility/atr-based-stops)).
+
+<Callout type="warn" title="Quy tắc bỏ lệnh">
+Lá cờ lỏng nghĩa là stop rộng. Nếu stop quá rộng so với chướng ngại kế tiếp để trả đủ lợi nhuận tối thiểu, hãy **bỏ lệnh**. Đừng đặt stop trong lá cờ cho vừa số; stop trong lá cờ sẽ bị chạm bởi nhiễu thông thường của lá cờ.
 </Callout>
 
-## Các Quy tắc Thực thi
+## 8. Mục tiêu và quản lý lệnh
 
-- **Vào lệnh (Entry):** Mua khi giá phá vỡ ranh giới trên của lá cờ. Ngoài ra, có thể mua gần đáy của lá cờ nếu bạn có niềm tin tột độ vào động lượng, nhưng việc mua khi breakout sẽ an toàn hơn.
-- **Dừng lỗ (Stop Loss):** Đặt nghiêm ngặt bên dưới điểm thấp nhất của vùng củng cố lá cờ.
-- **Mục tiêu (Target):** Đo chiều cao của cột cờ và phóng chiếu nó lên trên từ điểm breakout (Khoảng giá mục tiêu - Measured Move). Các giao dịch động lượng diễn ra rất nhanh; đừng nán lại quá lâu. Hãy chốt lời mạnh mẽ vào nhịp đẩy (thrust) tiếp theo.
+1. **Mục tiêu 1:** vùng thanh khoản hoặc mức HTF đối diện gần nhất phía trên điểm vào (xem [Dùng thanh khoản làm mục tiêu](/liquidity/using-liquidity-as-a-target)). Đóng khoảng một nửa.
+2. **Mục tiêu 2 (chỉ tham khảo):** chiều cao cột cờ chiếu từ lá cờ. "Measured move" này là quy tắc kinh nghiệm phổ biến; hãy coi nó là gợi ý, không phải dự báo.
+3. Sau Mục tiêu 1, dời stop về hòa vốn và trượt stop dưới các swing low M5. Thoát khi có một lần đóng cửa quay lại trong lá cờ.
+
+## 9. Vô hiệu và khi không nên giao dịch
+
+- Một lần đóng cửa quay lại trong lá cờ sau cú phá (cú phá thất bại).
+- Một lần đóng cửa vượt phía đối diện của lá cờ.
+- Lá cờ sâu hoặc lộn xộn: quá một nửa cột cờ, hoặc nến lớn bằng nến của cột cờ.
+- Vào lệnh trong phạm vi một ATR so với chướng ngại HTF lớn theo hướng lệnh.
+- Nhịp chạy đến từ một cú sốc tin tức, spread còn rộng.
+
+<CompareTable
+  title="Lá cờ hay đảo chiều?"
+  headers={['Quan sát', 'Lá cờ (thiết lập hợp lệ)', 'Đảo chiều đang hình thành (đứng ngoài)']}
+  rows={[
+    ['Độ sâu', 'Nông; ở nửa trên của cột cờ (với lệnh mua)', 'Vượt quá điểm giữa của cột cờ'],
+    ['Kích thước nến', 'Nhỏ hơn nến của cột cờ', 'Nến lớn ngược chiều cột cờ'],
+    ['Cấu trúc', 'Đáy lá cờ giữ được; không có CHoCH', 'Đóng cửa phá đáy cao hơn gần nhất (CHoCH)'],
+    ['Thời gian', 'Vài nến', 'Kéo dài, hoặc tăng tốc ngược lại']
+  ]}
+/>
+
+## 10. Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ lệnh mua
+
+Một nhịp M15 chạy từ 2300.00 lên 2330.00 trong bốn nến (displacement $30,00 = 300 pip). Giá rồi nghỉ sáu nến M5/M15 nhỏ giữa **2326.50 và 2330.00**: nông (đáy lá cờ nằm cao hơn nhiều so với điểm giữa cột cờ ở 2315.00) và chặt.
+
+1. Một nến M5 đóng cửa ở 2330.80, trên đỉnh lá cờ. Đó là tín hiệu.
+2. Vào lệnh 2330.80. Stop 2325.50: đáy lá cờ (2326.50) trừ $1,00. Rủi ro = $5,30 = 53 pip.
+3. Mục tiêu 1: một mức HTF ở 2342.00, $11,20 = 112 pip, khoảng 2,1R. Mục tiêu 2 tham khảo: chiều cao cột cờ chiếu từ đáy lá cờ, 2356.50, $25,70 = 257 pip, khoảng 4,8R.
+4. Nếu mục tiêu tham khảo gần hơn 2R so với điểm vào, thiết lập bị bỏ qua thay vì siết stop.
+
+### Ví dụ lệnh bán
+
+Một nhịp M15 giảm từ 2380.00 xuống 2352.00. Một lá cờ hồi lên giữa **2352.00 và 2355.50**, thấp hơn nhiều so với điểm giữa cột cờ ở 2366.00.
+
+1. Một nến M5 đóng cửa ở 2351.30, dưới đáy lá cờ. Tín hiệu.
+2. Vào lệnh 2351.30. Stop 2356.50: đỉnh lá cờ cộng $1,00. Rủi ro = $5,20 = 52 pip.
+3. Mục tiêu 1: 2340.00, một swing low trước đó, $11,30 = 113 pip, khoảng 2,2R.
+
+### Ví dụ thất bại (cú phá lá cờ thất bại)
+
+Lấy thiết lập mua ở trên. Sau khi mua ở 2330.80, nến M5 tiếp theo đóng cửa ở 2328.00, quay lại trong lá cờ. Đây là cú phá thất bại, và kế hoạch cho phép thoát sớm ở lần đóng cửa này. Nếu bạn giữ lệnh, các nến sau đóng cửa dưới 2326.50 và stop 2325.50 khớp với kết quả **−1R** ($5,30, 53 pip).
+
+Cả hai kết quả đều là chiến lược. Đừng vào lại cùng một lá cờ; cú phá đã được thử. Lệnh mới cần một lá cờ mới.
+
+<StrategyPicker 
+  scenario="Vàng in một nhịp displacement M15 tăng 300 pip. Giá giờ trôi trong vùng chặt sáu nến, nằm ở phần tư trên của cột cờ. Một nến M5 đóng cửa trên đỉnh vùng. Cách nào phù hợp?"
+  options={[
+    { id: 'a', text: 'Đánh ngược cú phá: bán ở đỉnh', isCorrect: false, feedback: 'Sai. Cấu trúc là một lá cờ nông và lần đóng cửa thuận chiều cột cờ; đánh ngược là phía có ít bằng chứng hơn.' },
+    { id: 'b', text: 'Tiếp diễn động lượng: mua, stop dưới đáy lá cờ cộng khoảng đệm', isCorrect: true, feedback: 'Đúng. Lá cờ nông, chặt, đóng cửa vượt cực trị lá cờ. Bỏ lệnh nếu stop quá rộng so với chướng ngại gần nhất.' },
+    { id: 'c', text: 'Chờ pullback sâu về gốc cột cờ rồi mới làm gì đó', isCorrect: false, feedback: 'Không sai như một chiến lược khác (pullback), nhưng đó không phải thiết lập này; nó bỏ đi stop rẻ mà lá cờ mang lại.' }
+  ]}
+/>
+
+## 11. Danh sách kiểm tra trước lệnh
+
+<StepFlow steps={[
+  "**Cột cờ:** một nhịp displacement (≥ 1,5 × ATR(14), đóng cửa gần cực trị, phá một swing).",
+  "**Lá cờ:** nến nhỏ, không hồi quá một nửa cột cờ.",
+  "**HTF:** thiên hướng thuận nhịp chạy, không có chướng ngại lớn trong phạm vi một ATR phía trên điểm vào.",
+  "**Tín hiệu:** một nến M5 đã đóng cửa vượt cực trị lá cờ.",
+  "**Stop:** nằm ngoài phía bên kia của lá cờ cộng khoảng đệm ATR, và mục tiêu trả đủ lợi nhuận tối thiểu.",
+  "**Lịch:** không phải ngay sau cú sốc tin tức khi spread còn rộng; không có tin lớn trong 30 phút.",
+  "**Rủi ro:** khối lượng tính từ stop, tổng rủi ro trong 2%, đã tính cả dự phòng trượt giá."
+]} />
+
+<Callout type="trap" title="Gọi mọi pullback là lá cờ">
+Một nhịp hồi sâu, lộn xộn không phải lá cờ. Nó cho thấy nhịp chạy đang mất quyền kiểm soát, và "cú phá" theo sau thường là cái bẫy cho người mua muộn. Độ chặt và độ nông của khoảng nghỉ là bằng chứng; thiếu chúng thì thiết lập không tồn tại.
+</Callout>
+
+## Câu hỏi thường gặp
+
+**H: Khối lượng có xác nhận cú phá lá cờ không?**
+Đ: Sách giáo khoa nói khối lượng nên mở rộng ở cú phá. Trên vàng giao ngay, cột khối lượng là tick volume, một chỉ số thay thế yếu; hãy dùng giá (đóng cửa vượt lá cờ, kích thước nến).
+
+**H: Vì sao giới hạn 50%?**
+Đ: Đó là quy tắc làm việc để phân biệt khoảng nghỉ với pullback hoặc đảo chiều. Nó không đến từ nghiên cứu nào; trang này ghi rõ đó là quy ước của KB.
+
+**H: Đây có giống breakout không?**
+Đ: Đây là breakout của một cấu trúc nhỏ *theo hướng của một nhịp chạy*. Breakout một vùng đi ngang không có nhịp chạy gần với [Breakout & Retest](/strategies/breakout-retest) hơn.
+
+**H: Tôi có thể giao dịch ngay trên cột cờ không?**
+Đ: Đuổi theo cột cờ cho stop rộng nhất và giá khớp tệ nhất. Lá cờ tồn tại để cho một stop nhỏ hơn.
 
 <KeyTakeaways items={[
-  "Yêu cầu một động thái dữ dội ban đầu (cột cờ): các nến lớn đạt phép thử displacement.",
-  "Sự củng cố phải chặt chẽ và có trật tự, với các nến nhỏ.",
-  "Nếu cú pullback quá sâu, tiền đề về động lượng sẽ bị vô hiệu hóa."
+  "Tiếp diễn động lượng cần một nhịp displacement, một lá cờ nông và chặt (không quá một nửa cột cờ, quy ước KB) và một lần đóng cửa vượt lá cờ.",
+  "Bằng chứng về động lượng là theo nhiều tháng và cắt ngang giữa các tài sản; không cái nào bao phủ lá cờ trong ngày trên XAU.",
+  "Stop nằm ngoài phía bên kia lá cờ cộng khoảng đệm. Nếu quá rộng so với mục tiêu, bỏ lệnh.",
+  "Một lần đóng cửa quay lại trong lá cờ hủy lệnh; không vào lại cùng lá cờ.",
+  "Một pullback sâu hoặc lộn xộn không phải lá cờ."
 ]} />
+
+---
+*Tài liệu tham khảo:* Jegadeesh, N., Titman, S. (1993). "Returns to buying winners and selling losers." *Journal of Finance* 48(1). Moskowitz, T., Ooi, Y.H., Pedersen, L.H. (2012). "Time series momentum." *Journal of Financial Economics* 104(2). Bulkowski, T. (2021). *Encyclopedia of Chart Patterns*, 3rd ed. (dữ liệu cổ phiếu; không phải vàng). Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

@@ -1,51 +1,162 @@
-export const frontmatter = { title: 'Mean-Reversion', description: 'Fading the extremes when the market is trapped in a range.' };
+export const frontmatter = { title: 'Mean Reversion (Fading the Extremes)', description: 'Fading a probe of a range edge that closes back inside, targeting the middle of the range, with a hard stop for when the range breaks.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
-import { StrategyPicker } from '../../components/StrategyPicker';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { StrategyPicker } from '../../components/StrategyPicker';
 
-# Mean-Reversion (Fading the Extremes)
+# Mean Reversion (Fading the Extremes)
+
+In a sideways market, trend entries bleed through small stops while price keeps returning to the middle. Mean reversion trades the other side of that: it sells the top of a range and buys the bottom, aiming at the middle.
+
+**Mean reversion** (here) means fading a probe beyond the edge of a defined range that closes back inside it, and targeting the range's midpoint.
 
 <AnnotatedChart chartData={chartRegistry.MR} />
 
-When the market is in a ranging regime, trend-following strategies will bleed your account through a thousand tiny cuts. In a range, breakouts fail, and price repeatedly snaps back to the average (the mean). 
+*Educational content, not trade advice. Prices are idealized; no performance figures are claimed.*
 
-Mean-reversion trading is the art of selling resistance and buying support, anticipating that the boundaries will hold.
+## 1. Thesis
 
-## The Anatomy of a Range
+Short-horizon reversal is documented in some markets: Lo and MacKinlay (1988) reject a pure random walk in US stock indices, and Jegadeesh (1990) finds one-month reversals in individual stocks. Those are equity results over days and months. **Nothing in this KB shows that intraday range fades on XAU/USD have an edge**, so the thesis is a conditional one: *if* a market is bounded between two levels that both have been defended more than once, a close back inside after a probe is evidence the break was not accepted, and the middle of the range is the nearest target.
 
-Ranges occur when buyers and sellers reach a temporary equilibrium. 
-- **Resistance:** The ceiling where sellers consistently step in.
-- **Support:** The floor where buyers consistently step in.
-- **The Mean:** The middle of the range, often acting as a magnet for price.
+The assumption it depends on is that the range holds. It fails exactly when it matters: when the range breaks, the fade is on the wrong side of a move. The strategy is built around that, with a hard stop and a quick exit.
 
-<Callout type="note" title="The Rubber Band Effect">
-Think of price in a range like a rubber band. The further it stretches from the mean toward the extremes (support or resistance), the stronger the force snapping it back to the center.
+## 2. Market condition
+
+| | Works | Fails |
+|---|---|---|
+| Structure | A range with at least two touches of each edge | A trend; a single touch of either edge |
+| Volatility | Contracted or stable, ATR not expanding | Expansion out of a squeeze; news |
+| Time | Quiet phases: late Asia, pre-London, mid-session lulls | London open, New York open, scheduled data (UTC times) |
+
+Ranges on gold are frequently the Asia session's (KB Asia range 00:00 to 07:00 UTC). London often probes it; that is the territory of [Session High/Low](/key-levels/session-high-low) and [Judas Swing](/ict/judas-swing).
+
+## 3. Context (HTF)
+
+The range should sit inside an H1 or H4 picture that is not strongly trending in either direction. A range that forms *against* a strong HTF trend (a flag, in effect) is more likely to break in the trend's direction, so the fade of the counter-trend edge is the weaker side. Read [Trend-Following Pullback](/strategies/trend-following-pullback) before fading anything that looks like a pause in a trend.
+
+## 4. Setup
+
+Operational definition, on **M15 or H1**:
+
+1. Two or more touches of a high zone and two or more touches of a low zone, within a similar band (a range of at least a few ATR so the fade has room).
+2. Mark the **edges as zones**, and mark the **midpoint (mean)** of the range.
+3. Do not trade the middle third. The chop zone gives neither a good stop nor a good target.
+
+## 5. Trigger / confirmation
+
+The trigger is a **probe that closes back inside**: an M5 candle that wicks beyond the edge and **closes back inside** the range (a [liquidity sweep](/smc/liquidity-sweep) of the edge). A wick without a close back inside is not confirmation; a candle that closes beyond the edge is a breakout attempt, so stand aside. M1 is for execution only.
+
+## 6. Entry
+
+Enter on the close of the confirming M5 candle, or on a limit order near the back-inside edge. You can ladder inside the edge zone (see [Scaling Into a Zone](/risk-management/scaling-into-a-zone)), with the total risk fixed in advance.
+
+## 7. Stop
+
+The structural invalidation is the **extreme of the probe**: above the probe high for a short, below the probe low for a long. Add a noise buffer from ATR (see [ATR-Based Stops](/volatility/atr-based-stops)). A stop *inside* the probe is just a wider-than-it-looks guess.
+
+<Callout type="warn" title="The skip rule">
+If that stop is too wide for the mean to pay your minimum reward, **skip the trade**. Do not tighten the stop to the entry candle: a stop inside the probe gets hit by the edge being tested a second time.
 </Callout>
 
-## Strategy Blueprint
+## 8. Targets and management
 
-1. **Regime Identification:** Confirm the market is ranging. You need at least two touches of a high and two touches of a low to define a valid range.
-2. **The Setup:** Wait for price to approach the extreme boundaries. Do not trade in the middle of the range (the chop zone).
-3. **The Trigger:** Look for exhaustion at the extremes. This often looks like a long wick piercing the boundary and immediately failing (a deviation or liquidity sweep).
-4. **Execution:** Enter a short at resistance or a long at support *after* the exhaustion candle closes.
-5. **Targets:** 
-   - Target 1 (Aggressive): The mid-point (the mean) of the range.
-   - Target 2 (Runner): The opposite end of the range.
-6. **Stop Loss:** Place the stop just outside the extreme boundary. If the range breaks, you must exit immediately.
+1. **Target 1:** the midpoint of the range. Take about half. Move the stop to breakeven after this fills, not before.
+2. **Target 2:** the area just inside the opposite edge (not the edge itself, where the other side's orders sit).
+3. If price stalls at the mean and the M5 candles turn against you, exit; the thesis was "back to the middle", not "all the way across".
 
-<StrategyPicker 
-  scenario="Price has been bouncing between $100 and $120 for three weeks. It just spiked to $121 on news, but immediately slammed back down to close the hour at $119, leaving a massive upper wick. What do you do?"
-  options={[
-    { id: 'a', text: 'Go Long (Breakout)', isCorrect: false, feedback: 'Incorrect. The breakout failed, indicating sellers are defending the range.' },
-    { id: 'b', text: 'Go Short (Mean Reversion)', isCorrect: true, feedback: 'Correct! This is a classic liquidity sweep and failure at range resistance. The probability favors a move back toward the mean.' }
+## 9. Invalidation and when not to trade
+
+- A candle **closes beyond the range** (above the high zone or below the low zone). The range has ended; see [Breakout & Retest](/strategies/breakout-retest).
+- A volatility squeeze resolves: ATR rising sharply on the breakout side.
+- Within 30 minutes of major data, or at the London and New York opens (times in UTC).
+- Only one touch on either edge (that is a level, not a range).
+- HTF structure has just broken with displacement.
+
+<CompareTable
+  title="Range probe or breakout?"
+  headers={['Observation', 'Probe that fails (fade valid)', 'Breakout attempt (stand aside)']}
+  rows={[
+    ['Candle close', 'Closes back inside the range', 'Closes beyond the edge'],
+    ['Candle character', 'Long wick, small body', 'Large displacement body'],
+    ['What follows', 'Next candles drift toward the mean', 'Next candles hold beyond the edge or retest it from outside'],
+    ['Preceding behavior', 'Several quiet touches', 'Tightening squeeze, rising ATR']
   ]}
 />
 
-<KeyTakeaways items={[
-  "Only deploy this in established, sideways markets.",
-  "Never initiate trades in the middle of the range.",
-  "A sweep of the boundary followed by a quick rejection is the strongest entry signal."
+## 10. Worked examples (idealized XAU/USD; 1 pip = $0.10)
+
+An M15 range has held between **2300.00 and 2320.00** for several hours, with two touches of each edge. The mean is **2310.00**.
+
+### Bearish fade (short at the top)
+
+1. Price runs up and an M5 candle wicks to 2322.00, then closes at 2318.50, back inside the range. That is the trigger.
+2. Entry 2318.50. Stop 2323.00: the probe high (2322.00) plus $1.00. Risk = $4.50 = 45 pips.
+3. Target 1: the mean at 2310.00, $8.50 = 85 pips, about 1.9R. Half closes there and the stop goes to 2318.50.
+4. Target 2: 2301.00, just inside the low edge, $17.50 = 175 pips, about 3.9R.
+
+### Bullish fade (long at the bottom)
+
+1. An M5 candle wicks to 2298.50, under the low edge, and closes at 2301.50.
+2. Entry 2301.50. Stop 2297.50: probe low plus $1.00. Risk = $4.00 = 40 pips.
+3. Target 1: the mean at 2310.00, $8.50 = 85 pips, about 2.1R. Target 2: 2318.00, $16.50 = 165 pips, about 4.1R.
+
+### Failed example (the range breaks)
+
+Take the bearish fade. After the entry at 2318.50, the next M5 candles hold near 2320.00, then an M15 candle closes at 2324.00, above the range. The stop at 2323.00 is hit for **−1R** ($4.50, 45 pips). Price then retests 2320.00 from above and holds: the range became support, which is the [Breakout & Retest](/strategies/breakout-retest) setup the other way.
+
+The loss is the strategy's built-in cost. A range fade will be on the wrong side of every breakout, so the stop is what makes the strategy survivable. Moving it to "wait for the range to come back" turns a −1R into an open-ended loss.
+
+<StrategyPicker 
+  scenario="Gold has traded between 2300 and 2320 for hours, with two touches on each edge. An M5 candle spikes to 2322 on no news and closes at 2318.50, back inside the range. What fits?"
+  options={[
+    { id: 'a', text: 'Buy the breakout above 2320', isCorrect: false, feedback: 'Incorrect. The candle closed back inside; the break was not accepted.' },
+    { id: 'b', text: 'Fade it short, stop above 2322 plus a buffer, target the mean', isCorrect: true, feedback: 'Correct. Probe closes back inside a defined range: the fade has a clear invalidation (the probe high) and a nearby target (the mean). Skip if the stop is too wide for the target.' },
+    { id: 'c', text: 'Short with the stop at 2319 to keep risk small', isCorrect: false, feedback: 'Incorrect. A stop inside the probe is not structural. If the stop is too wide for the target, skip the trade rather than tightening it.' }
+  ]}
+/>
+
+## 11. Pre-trade checklist
+
+<StepFlow steps={[
+  "**Range:** at least two touches of each edge, marked as zones, with the mean marked.",
+  "**HTF:** no strong HTF trend against the fade, and no fresh HTF structure break.",
+  "**Location:** price is at an edge, not in the middle third.",
+  "**Trigger:** an M5 candle probed beyond the edge and closed back inside.",
+  "**Stop:** beyond the probe extreme plus an ATR buffer; the mean still pays your minimum reward.",
+  "**Volatility:** ATR is flat or falling, no squeeze resolving.",
+  "**Calendar:** not within 30 minutes of major data, not at the London or New York open.",
+  "**Risk:** total risk within 2%; plan for a −1R exit if a candle closes outside the range."
 ]} />
+
+<Callout type="trap" title="Fading a trend because it looks 'stretched'">
+Stretched is not a signal. In a trend, the "extreme" keeps extending and every fade is a new loss. The strategy requires a *defined* range and a probe that closes back inside; without them you are guessing at tops and bottoms.
+</Callout>
+
+## Frequently asked questions
+
+**Q: How many touches make a range?**
+A: At least two on each side by the KB definition. Fewer and you have levels, not a range.
+
+**Q: Should I target the opposite edge?**
+A: Target 2 can go there, but stop short of the edge, and treat the mean as the primary target. The longer the trade, the more likely a breakout catches it.
+
+**Q: Is this the same as a liquidity sweep entry?**
+A: The trigger is the same observable event (wick beyond a level, close back inside). Here it is traded as a range fade with the mean as target; the ICT/SMC explanation of intent is a framework claim and is not required (see [Liquidity Sweep](/smc/liquidity-sweep)).
+
+**Q: What if the range is narrow?**
+A: A narrow range gives a small target, so the skip rule will usually reject it once spread and the ATR buffer are included.
+
+<KeyTakeaways items={[
+  "Mean reversion needs a defined range: at least two touches on each edge, and a marked mean.",
+  "The trigger is a probe that closes back inside; a close beyond the edge is a breakout and means stand aside.",
+  "The stop goes beyond the probe extreme plus a buffer; if the mean does not pay, skip the trade.",
+  "Take half at the mean, then stop to breakeven. Expect the occasional −1R when the range breaks.",
+  "No source here shows an edge for intraday XAU range fades; evidence cited is for equity reversal."
+]} />
+
+---
+*References:* Lo, A.W., MacKinlay, A.C. (1988). "Stock market prices do not follow random walks." *Review of Financial Studies* 1(1). Jegadeesh, N. (1990). "Evidence of predictable behavior of security returns." *Journal of Finance* 45(3). Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Citations written from memory; verify before relying on them.

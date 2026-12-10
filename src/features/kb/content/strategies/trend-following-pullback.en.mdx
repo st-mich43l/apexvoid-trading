@@ -1,47 +1,166 @@
-export const frontmatter = { title: 'Trend-Following Pullback', description: 'How to enter established trends with minimal risk and high probability.' };
+export const frontmatter = { title: 'Trend-Following Pullback', description: 'Joining an established trend on the first controlled pullback into structure, with a confirmed trigger, a structural stop and a skip rule.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { StrategyPicker } from '../../components/StrategyPicker';
 
 # Trend-Following Pullback
 
+Most of a trend's profit comes from the legs, but most of a trend's *risk* comes from chasing them. The pullback entry trades that off: you wait for the market to give back part of the move, then join it where a stop is cheap and obvious.
+
+A **trend-following pullback** is a trade in the direction of an established trend, taken after a counter-trend retracement into support (longs) or resistance (shorts) and a confirmed reaction there.
+
 <AnnotatedChart chartData={chartRegistry.PB} />
-The trend-following pullback strategy is the bread and butter of directional trading. It relies on a simple premise: in a strongly trending market, counter-trend moves (pullbacks) are usually temporary exhaustion or profit-taking, providing a low-risk entry to join the dominant trend.
 
-## Strategy Blueprint
+*Educational content, not trade advice. All prices below are idealized illustrations; no performance figures are claimed.*
 
-**Required Regime:** Clean Trending Market (Higher Highs / Higher Lows for Uptrend)
+## 1. Thesis
 
-<Callout type="warn" title="Failure Mode">
-This strategy fails miserably in choppy or ranging environments. If you are buying pullbacks in a range, you are providing liquidity (buying) right at resistance.
+Trends persist more often than a random walk would predict, at least over multi-week horizons. Moskowitz, Ooi and Pedersen (2012, "Time series momentum") report this across futures markets, and Hurst, Ooi and Pedersen (2017) extend the evidence over a century of data. Those studies test slow, trend-following *portfolios*. They do **not** test the intraday pullback entry on XAU/USD, and no source in this KB shows that entering on a pullback beats entering earlier.
+
+The case for the pullback is about **risk, not about edge**: it moves the stop closer to the entry, so the same account risk buys a larger position. The assumption it depends on is that the trend is still intact when you enter. When that assumption is wrong, the stop is the whole plan.
+
+## 2. Market condition
+
+| | Works | Fails |
+|---|---|---|
+| Structure | Clean higher highs and higher lows (or the mirror) | Overlapping swings, no progress |
+| Volatility | Expanding on the trend leg, contracting on the pullback | Both legs the same size |
+| Gold-specific | Trends driven by a macro move or a London/New York push | The Asia range, or the hour before major data |
+
+If you cannot draw the last three swings without them overlapping, it is not a trend; read [Mean Reversion](/strategies/mean-reversion) or [The Wait Protocol](/strategies/the-wait-protocol) instead.
+
+## 3. Context (HTF)
+
+On H4 or H1 the structure must be a series of higher highs and higher lows, with **no CHoCH against it** (see [CHoCH](/price-action/choch)). The trade should not run straight into a higher-timeframe obstacle: a major swing high, [PDH](/key-levels/pdh-pdl-pwh-pwl) or a round-number handle sitting only a little above the entry cuts the room to the target and is a reason to skip.
+
+## 4. Setup
+
+Operational definition (long side; mirror for shorts), read on **M15 or H1**:
+
+1. A leg up that breaks the previous swing high (a [BOS](/price-action/bos)).
+2. A retracement that **closes** no lower than the last protected higher low. A close through it is a CHoCH and cancels the setup.
+3. The retracement reaches a **zone of interest**: a prior resistance that is now support, a demand zone, or the [50%-to-78.6% region of the leg](/smc/premium-discount-eq) (in discount). An EMA band can be added as a reference, but it is a lagging line, not a reason by itself.
+
+Mark the zone as a band, not a line.
+
+## 5. Trigger / confirmation
+
+A **bare touch of the zone is not a trigger.** On **M5**, wait for a candle that closes back in the trend direction after testing the zone: for example a bullish engulfing candle, or a pin bar whose close is above its midpoint. The trigger candle's low (and the pullback's low) will define the stop. M1 is for execution only.
+
+## 6. Entry
+
+Two acceptable entries: a **market order at the close of the trigger candle**, or a limit at the top of the retest after the close. If the zone is wide, you can ladder entries inside it; see [Scaling Into a Zone](/risk-management/scaling-into-a-zone). Total risk is capped across the ladder, not per leg.
+
+## 7. Stop
+
+The **structural invalidation** is a close below the pullback low (the last protected higher low). Place the stop **beyond it plus a noise buffer** sized from ATR (see [ATR-Based Stops](/volatility/atr-based-stops)); the buffer keeps a routine wick from stopping you out for the wrong reason.
+
+<Callout type="warn" title="The skip rule">
+If that stop is too wide for the next obstacle to pay your minimum reward (for example 2R), **skip the trade**. Do not move the stop closer to make the numbers work. A stop that is tighter than the structure is not a smaller risk; it is a more probable loss.
 </Callout>
 
-### 1. The Setup
-- Identify a clear, undeniable trend (price is respecting moving averages, creating clean structure).
-- Wait for a retracement into a high-value area (e.g., previous resistance turned support, 20 EMA, or a VWAP band).
-- Optionally note shrinking candles (and tick volume) during the pullback, which is weak evidence of limited counter-trend pressure. Volume on spot gold is a proxy; do not rely on it.
+## 8. Targets and management
 
-### 2. Entry Trigger
-Do not place limit orders blindly at support. Wait for a reaction. Enter when price prints a reversal candlestick (like a hammer or engulfing bar) at the support level, signaling buyers are stepping back in.
+1. **Target 1:** the prior swing high, the nearest opposing liquidity pool (see [Using Liquidity as a Target](/liquidity/using-liquidity-as-a-target)). Close about half there.
+2. Move the stop to breakeven only **after** Target 1 is hit, not before: moving earlier turns normal pullbacks into scratch trades.
+3. **Runner:** trail beneath each new M15 swing low, or exit on a CHoCH. If a major data release falls inside the next 30 minutes, close or hedge the plan first (see [The Wait Protocol](/strategies/the-wait-protocol)).
 
-### 3. Stop Placement and Management
-- **Initial Stop Loss:** Placed strictly below the pivot low of the pullback. If this level breaks, the trend structure is compromised, and the premise is void.
-- **Trade Management:** Scale out 50% at the previous swing high (the most logical area for price to stall). Trail the remaining stop behind new swing lows to capture an extended run.
+## 9. Invalidation and when not to trade
 
-<StrategyPicker 
-  scenario="The asset has been making higher highs all morning. It suddenly drops 2% in small, overlapping candles and touches the 20 EMA, printing a bullish pin bar. What is the appropriate strategy?"
-  options={[
-    { id: 'a', text: 'Mean-Reversion Fade', isCorrect: false, feedback: 'Incorrect. Fading a strong trend is dangerous.' },
-    { id: 'b', text: 'Trend-Following Pullback', isCorrect: true, feedback: 'Correct! The asset is trending, pulling back in small candles to a dynamic support, and showing a reversal trigger.' },
-    { id: 'c', text: 'The Wait Protocol', isCorrect: false, feedback: 'Incorrect. The conditions for a high-probability trend continuation are met.' }
+- A candle closes through the pullback low (the trend structure is gone).
+- A CHoCH prints on the setup timeframe before you enter.
+- Price is within one ATR of a major HTF obstacle in the trade direction.
+- The Asia session, or the 30 minutes either side of major scheduled data (times in UTC; see [Killzones & Sessions](/ict/killzones-sessions)).
+- The pullback is as large and fast as the trend leg: that is a reversal attempt, not a pullback.
+
+<CompareTable
+  title="Pullback or reversal?"
+  headers={['Observation', 'Pullback (setup valid)', 'Reversal attempt (stand aside)']}
+  rows={[
+    ['Retracement size', 'Shallow-to-moderate; stays in discount, above the protected low', 'Overshoots the protected low'],
+    ['Candle character', 'Smaller, overlapping candles against the trend', 'Large displacement candles against the trend'],
+    ['Structure', 'Higher low holds on a closing basis', 'Closing break of the higher low (CHoCH)'],
+    ['Reaction at zone', 'Rejection candle, then close back with the trend', 'Price slices through, retest from below fails'],
   ]}
 />
 
-<KeyTakeaways items={[
-  "Only trade pullbacks in established, clean trends.",
-  "Require proof of buyers (entry trigger) before committing capital.",
-  "Structure your stop loss below the invalidation point of the trend."
+## 10. Worked examples (all idealized XAU/USD; 1 pip = $0.10)
+
+### Bullish example
+
+H1 shows an uptrend. A leg runs from 2300.00 to a swing high at 2330.00, then pulls back. Prior resistance at 2317.00 and the 50% retracement (2315.00) overlap, so the zone is 2315.00 to 2318.00.
+
+1. On M5, price tests 2315.00, the pullback low, and a bullish engulfing candle closes at 2318.50. That is the trigger.
+2. Entry 2318.50. Stop 2314.00: below the pullback low (2315.00) with a $1.00 (10-pip) buffer. Risk = $4.50 = 45 pips.
+3. Target 1 is the swing high at 2330.00: $11.50 = 115 pips, about 2.6R. Half is closed there, the stop goes to breakeven, and the runner trails.
+4. Sizing: on a $10,000 account risking 2% ($200), one lot of 100 oz carries $4.50 × 100 = $450 of risk, so the position is about 0.44 lots.
+
+### Bearish example
+
+H1 is in a downtrend. A leg falls from 2360.00 to a swing low at 2332.00. The pullback rises into 2345.00 to 2347.00, a broken support that now acts as resistance, and puts in a high at 2347.50.
+
+1. On M5 a bearish engulfing candle closes at 2344.50 after testing the zone. That is the trigger.
+2. Entry 2344.50. Stop 2348.50: above the pullback high (2347.50) plus $1.00. Risk = $4.00 = 40 pips.
+3. Target 1 is the prior swing low at 2332.00: $12.50 = 125 pips, about 3.1R.
+
+### Failed example (the stop doing its job)
+
+Take the bullish setup, but after the entry at 2318.50 an M5 candle closes below 2315.00, then an M15 candle closes at 2312.00. The higher low has failed on a closing basis and structure now reads as a CHoCH. The stop at 2314.00 is hit for **−1R**, a $4.50 (45-pip) loss per ounce, about $200 on the 0.44-lot plan.
+
+Nothing went wrong with the process. The loss was the price of finding out the trend had ended, and it was sized in advance. The mistake would have been moving the stop to 2310.00 "to give it room": that is a bigger loss on a setup whose premise is already gone.
+
+<StrategyPicker 
+  scenario="Gold has made higher highs on H1 all morning. It pulls back in small, overlapping M15 candles into a prior resistance level that now acts as support, and an M5 bullish engulfing candle closes back above the zone. Which approach fits?"
+  options={[
+    { id: 'a', text: 'Mean-reversion fade (sell the strength)', isCorrect: false, feedback: 'Incorrect. The structure is trending and the reaction is with the trend; fading it has no support in the context.' },
+    { id: 'b', text: 'Trend-following pullback (buy the confirmed reaction)', isCorrect: true, feedback: 'Correct. HTF trend intact, shallow pullback into support, confirmed M5 trigger. Stop below the pullback low plus a buffer; skip if it is too wide for the target.' },
+    { id: 'c', text: 'Stand aside: any pullback is a reversal', isCorrect: false, feedback: 'Incorrect. A shallow pullback that holds above the protected low is exactly the setup; it only turns into a reversal if a candle closes through the low.' }
+  ]}
+/>
+
+## 11. Pre-trade checklist
+
+<StepFlow steps={[
+  "**HTF trend:** H1/H4 shows higher highs and higher lows with no closing CHoCH against it.",
+  "**Pullback quality:** smaller candles, and no close below the last protected low.",
+  "**Zone:** the retracement has reached a marked band (flipped level, demand zone or 50–78.6% region).",
+  "**Trigger:** an M5 candle has closed back in the trend direction after testing the zone.",
+  "**Stop:** beyond the pullback low plus an ATR buffer, and the target still pays at least your minimum reward.",
+  "**Room:** no major HTF obstacle within one ATR of the entry.",
+  "**Calendar:** no major data release within 30 minutes, and not in the Asia session.",
+  "**Risk:** size computed from the stop; total ladder risk within 2%."
 ]} />
+
+<Callout type="trap" title="Buying 'cheap' instead of buying confirmed">
+The commonest mistake is entering because price "has pulled back enough" without a reaction. A pullback has no natural floor. Cheap is not a signal; a confirmed close back in the trend direction is, and even that can fail. If you catch yourself widening the stop to stay in, the trade has already told you it is over.
+</Callout>
+
+## Frequently asked questions
+
+**Q: Do I need an EMA for this?**
+A: No. Structure defines the setup. An EMA can be a reference, but it lags, and price often passes through it. Treat it as a helper for choosing the zone, not as a trigger.
+
+**Q: Is waiting for the pullback better than entering the breakout?**
+A: It trades a better stop for a chance of missing the move: strong trends can run without a pullback. The KB has no sourced win-rate comparison. Judge it on your own sample using [Expectancy](/risk-management/expectancy).
+
+**Q: Where does the zone come from if there are several candidates?**
+A: Use the one with the most independent reasons (see [What is Confluence](/confluence/what-is-confluence)); two labels on the same candle count once.
+
+**Q: What if the pullback is deep?**
+A: A pullback that stays above the protected low is still a pullback, but a deep one leaves a wider stop. Run the skip rule: if the target no longer pays, stand aside.
+
+<KeyTakeaways items={[
+  "The pullback entry is about a cheaper stop, not a proven higher win rate; trend persistence is documented for slow portfolios, not for this intraday entry.",
+  "The setup needs a trend with no closing CHoCH against it, a retracement into a marked zone, and a confirmed M5 trigger.",
+  "The stop goes beyond the pullback low plus an ATR buffer. If it is too wide for the target, skip; never tighten it.",
+  "Move to breakeven only after Target 1. A full −1R loss at the structural stop is the plan working.",
+  "Stand aside in ranges, in the Asia session and around major data."
+]} />
+
+---
+*References:* Moskowitz, T., Ooi, Y.H., Pedersen, L.H. (2012). "Time series momentum." *Journal of Financial Economics* 104(2). Hurst, B., Ooi, Y.H., Pedersen, L.H. (2017). "A Century of Evidence on Trend-Following Investing," AQR. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Citations written from memory; verify before relying on them.

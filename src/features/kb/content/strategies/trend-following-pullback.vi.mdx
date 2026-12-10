@@ -1,47 +1,166 @@
-export const frontmatter = { title: 'Pullback theo Xu hướng (Trend-Following Pullback)', description: 'Cách tham gia vào các xu hướng đã được thiết lập với rủi ro tối thiểu và xác suất cao.' };
+export const frontmatter = { title: 'Pullback theo Xu hướng (Trend-Following Pullback)', description: 'Vào lệnh theo một xu hướng đã hình thành ở nhịp pullback có kiểm soát đầu tiên về cấu trúc, với tín hiệu xác nhận, stop theo cấu trúc và quy tắc bỏ lệnh.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { StrategyPicker } from '../../components/StrategyPicker';
 
 # Pullback theo Xu hướng (Trend-Following Pullback)
 
+Phần lớn lợi nhuận của một xu hướng nằm ở các nhịp chạy, nhưng phần lớn *rủi ro* cũng đến từ việc đuổi theo các nhịp đó. Vào lệnh ở pullback là cách đánh đổi: bạn chờ thị trường trả lại một phần nhịp tăng, rồi mới tham gia ở nơi stop rẻ và rõ ràng.
+
+**Pullback theo xu hướng** là lệnh đi cùng chiều một xu hướng đã hình thành, vào sau một nhịp hồi ngược chiều về hỗ trợ (lệnh mua) hoặc kháng cự (lệnh bán) và có phản ứng được xác nhận tại đó.
+
 <AnnotatedChart chartData={chartRegistry.PB} />
-Chiến lược pullback theo xu hướng là nguồn sống (bread and butter) của giao dịch theo hướng. Nó dựa trên một tiền đề đơn giản: trong một thị trường có xu hướng mạnh, các động thái ngược xu hướng (pullbacks) thường chỉ là sự cạn kiệt tạm thời hoặc chốt lời, mang lại một điểm vào lệnh rủi ro thấp để hòa mình vào xu hướng chủ đạo.
 
-## Kế hoạch Chiến lược
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Mọi mức giá bên dưới là minh họa lý tưởng hóa; không có tuyên bố nào về hiệu suất.*
 
-**Chế độ Yêu cầu:** Thị trường Có xu hướng Rõ ràng (Đỉnh cao hơn / Đáy cao hơn đối với Xu hướng Tăng)
+## 1. Luận điểm (Thesis)
 
-<Callout type="warn" title="Chế độ Thất bại">
-Chiến lược này thất bại thảm hại trong các môi trường choppy hoặc đi ngang. Nếu bạn đang mua các cú pullback trong một phạm vi (range), bạn đang cung cấp thanh khoản (mua vào) ngay tại mức kháng cự.
+Xu hướng có xu hướng kéo dài nhiều hơn so với bước đi ngẫu nhiên, ít nhất trên các chân trời nhiều tuần. Moskowitz, Ooi và Pedersen (2012, "Time series momentum") ghi nhận điều này trên các thị trường hợp đồng tương lai, và Hurst, Ooi và Pedersen (2017) mở rộng bằng dữ liệu một thế kỷ. Các nghiên cứu đó kiểm tra *danh mục* theo xu hướng chậm. Chúng **không** kiểm tra lệnh vào ở pullback trong ngày trên XAU/USD, và không nguồn nào trong KB cho thấy vào ở pullback tốt hơn vào sớm hơn.
+
+Lý lẽ cho pullback nằm ở **rủi ro, không phải lợi thế (edge)**: nó đưa stop lại gần điểm vào, nên cùng một mức rủi ro tài khoản mua được vị thế lớn hơn. Giả định mà nó dựa vào là xu hướng vẫn còn nguyên khi bạn vào lệnh. Khi giả định sai, stop chính là toàn bộ kế hoạch.
+
+## 2. Điều kiện thị trường
+
+| | Hoạt động | Thất bại |
+|---|---|---|
+| Cấu trúc | Đỉnh cao hơn và đáy cao hơn rõ ràng (hoặc ngược lại) | Các swing chồng lấn, không tiến triển |
+| Biến động | Mở rộng ở nhịp xu hướng, co lại ở pullback | Hai nhịp có kích thước như nhau |
+| Riêng với vàng | Xu hướng do một động thái vĩ mô hoặc cú đẩy phiên London/New York | Vùng giá phiên Á, hoặc giờ trước tin lớn |
+
+Nếu bạn không thể vẽ ba swing gần nhất mà không bị chồng lấn, đó không phải xu hướng; hãy xem [Hồi quy về trung bình](/strategies/mean-reversion) hoặc [Giao thức chờ đợi](/strategies/the-wait-protocol).
+
+## 3. Bối cảnh (HTF)
+
+Trên H4 hoặc H1, cấu trúc phải là chuỗi đỉnh cao hơn và đáy cao hơn, **không có CHoCH đóng cửa ngược lại** (xem [CHoCH](/price-action/choch)). Lệnh không nên đâm thẳng vào một chướng ngại khung lớn: một swing high quan trọng, [PDH](/key-levels/pdh-pdl-pwh-pwl) hoặc một mức giá tròn nằm ngay phía trên điểm vào làm giảm khoảng chạy tới mục tiêu và là lý do để bỏ lệnh.
+
+## 4. Thiết lập (Setup)
+
+Định nghĩa vận hành (phía mua; phía bán lấy đối xứng), đọc trên **M15 hoặc H1**:
+
+1. Một nhịp tăng phá swing high trước đó (một [BOS](/price-action/bos)).
+2. Một nhịp hồi mà **đóng cửa** không thấp hơn đáy cao hơn được bảo vệ gần nhất. Một lần đóng cửa xuyên qua là CHoCH và hủy thiết lập.
+3. Nhịp hồi chạm một **vùng quan tâm**: kháng cự cũ nay là hỗ trợ, một vùng cầu, hoặc [vùng từ 50% đến 78,6% của nhịp](/smc/premium-discount-eq) (trong vùng discount). Có thể thêm dải EMA làm tham chiếu, nhưng đó là đường trễ, tự nó không phải lý do.
+
+Hãy đánh dấu vùng là một dải giá, không phải một đường.
+
+## 5. Tín hiệu / xác nhận
+
+**Chỉ chạm vùng không phải là tín hiệu.** Trên **M5**, chờ một nến đóng cửa trở lại theo hướng xu hướng sau khi kiểm tra vùng: ví dụ nến nhấn chìm tăng (bullish engulfing), hoặc nến pin bar có giá đóng cửa trên điểm giữa của nến. Đáy của nến tín hiệu (và đáy pullback) sẽ xác định stop. M1 chỉ dùng để thực thi lệnh.
+
+## 6. Điểm vào (Entry)
+
+Hai cách vào lệnh chấp nhận được: **lệnh thị trường ở lúc đóng nến tín hiệu**, hoặc lệnh giới hạn ở phần trên của vùng retest sau khi nến đóng. Nếu vùng rộng, bạn có thể chia lệnh trong vùng; xem [Vào lệnh từng phần](/risk-management/scaling-into-a-zone). Tổng rủi ro được giới hạn trên toàn bộ các lệnh, không phải trên từng lệnh.
+
+## 7. Stop
+
+**Điểm vô hiệu theo cấu trúc** là một lần đóng cửa dưới đáy pullback (đáy cao hơn được bảo vệ gần nhất). Đặt stop **phía ngoài mức đó cộng một khoảng đệm nhiễu** tính từ ATR (xem [Stop dựa trên ATR](/volatility/atr-based-stops)); khoảng đệm này giúp một cái râu nến thông thường không quét bạn ra khỏi lệnh vì lý do sai.
+
+<Callout type="warn" title="Quy tắc bỏ lệnh">
+Nếu stop đó quá rộng so với chướng ngại kế tiếp để trả ít nhất mức lợi nhuận tối thiểu của bạn (ví dụ 2R), hãy **bỏ lệnh**. Đừng kéo stop lại gần để các con số trông hợp lý. Stop chặt hơn cấu trúc không phải rủi ro nhỏ hơn; đó là một khoản thua có khả năng xảy ra cao hơn.
 </Callout>
 
-### 1. Thiết lập (The Setup)
-- Xác định một xu hướng rõ ràng, không thể chối cãi (giá đang tôn trọng các đường trung bình động, tạo ra cấu trúc rõ ràng).
-- Chờ đợi một sự thoái lui (retracement) vào một vùng giá trị cao (ví dụ: kháng cự trước đó biến thành hỗ trợ, đường EMA 20, hoặc dải VWAP).
-- Có thể ghi nhận các nến nhỏ dần (và tick volume) trong lúc pullback, đây là bằng chứng yếu cho thấy áp lực ngược xu hướng hạn chế. Khối lượng trên vàng giao ngay chỉ là chỉ số thay thế; đừng dựa vào nó.
+## 8. Mục tiêu và quản lý lệnh
 
-### 2. Tín hiệu Kích hoạt (Entry Trigger)
-Không đặt các lệnh limit (giới hạn) một cách mù quáng tại mức hỗ trợ. Hãy chờ đợi một phản ứng. Vào lệnh khi giá in ra một cây nến đảo chiều (chẳng hạn như nến búa - hammer hoặc nến nhấn chìm - engulfing) tại mức hỗ trợ, báo hiệu người mua đang quay trở lại.
+1. **Mục tiêu 1:** swing high trước đó, vùng thanh khoản đối diện gần nhất (xem [Dùng thanh khoản làm mục tiêu](/liquidity/using-liquidity-as-a-target)). Đóng khoảng một nửa ở đó.
+2. Chỉ dời stop về hòa vốn **sau khi** chạm Mục tiêu 1, không trước đó: dời sớm biến các nhịp hồi bình thường thành lệnh hòa.
+3. **Phần chạy tiếp:** trượt stop theo từng swing low mới trên M15, hoặc thoát khi có CHoCH. Nếu một tin lớn sắp ra trong 30 phút tới, hãy đóng hoặc điều chỉnh kế hoạch trước (xem [Giao thức chờ đợi](/strategies/the-wait-protocol)).
 
-### 3. Đặt Stop Loss và Quản lý Lệnh
-- **Stop Loss Ban đầu:** Đặt nghiêm ngặt dưới đáy xoay chiều (pivot low) của cú pullback. Nếu mức này bị phá vỡ, cấu trúc xu hướng đã bị tổn hại, và tiền đề bị vô hiệu hóa.
-- **Quản lý Giao dịch:** Chốt lời (Scale out) 50% tại đỉnh xoay chiều (swing high) trước đó (khu vực logic nhất để giá bị chững lại). Di chuyển (Trail) phần Stop Loss còn lại theo phía sau các đáy xoay chiều mới để bắt được một nhịp chạy mở rộng.
+## 9. Vô hiệu và khi không nên giao dịch
 
-<StrategyPicker 
-  scenario="Tài sản đã tạo ra các đỉnh cao hơn trong suốt buổi sáng. Nó đột ngột giảm 2% bằng các nến nhỏ chồng lấn nhau và chạm vào đường EMA 20, in ra một cây nến pin bar tăng giá. Chiến lược phù hợp là gì?"
-  options={[
-    { id: 'a', text: 'Đánh ngược (Fade) Mean-Reversion', isCorrect: false, feedback: 'Không chính xác. Đánh ngược một xu hướng mạnh là rất nguy hiểm.' },
-    { id: 'b', text: 'Pullback theo Xu hướng', isCorrect: true, feedback: 'Chính xác! Tài sản đang có xu hướng, pullback bằng các nến nhỏ về một mức hỗ trợ động và hiển thị một tín hiệu đảo chiều.' },
-    { id: 'c', text: 'Giao thức Chờ đợi (The Wait Protocol)', isCorrect: false, feedback: 'Không chính xác. Các điều kiện cho một sự tiếp diễn xu hướng xác suất cao đã được đáp ứng.' }
+- Một nến đóng cửa xuyên đáy pullback (cấu trúc xu hướng không còn).
+- Một CHoCH xuất hiện trên khung thiết lập trước khi bạn vào lệnh.
+- Giá nằm trong phạm vi một ATR so với chướng ngại HTF lớn theo hướng lệnh.
+- Phiên Á, hoặc 30 phút quanh tin lớn đã lên lịch (giờ UTC; xem [Killzone & Phiên](/ict/killzones-sessions)).
+- Nhịp hồi lớn và nhanh bằng nhịp xu hướng: đó là một nỗ lực đảo chiều, không phải pullback.
+
+<CompareTable
+  title="Pullback hay đảo chiều?"
+  headers={['Quan sát', 'Pullback (thiết lập hợp lệ)', 'Nỗ lực đảo chiều (đứng ngoài)']}
+  rows={[
+    ['Độ sâu nhịp hồi', 'Nông đến vừa; ở trong vùng discount, trên đáy được bảo vệ', 'Vượt qua đáy được bảo vệ'],
+    ['Đặc điểm nến', 'Nến nhỏ, chồng lấn ngược xu hướng', 'Nến displacement lớn ngược xu hướng'],
+    ['Cấu trúc', 'Đáy cao hơn giữ được theo giá đóng cửa', 'Đóng cửa phá đáy cao hơn (CHoCH)'],
+    ['Phản ứng tại vùng', 'Nến từ chối, rồi đóng cửa lại theo xu hướng', 'Giá xuyên qua, retest từ bên dưới thất bại'],
   ]}
 />
 
-<KeyTakeaways items={[
-  "Chỉ giao dịch pullback trong các xu hướng rõ ràng, đã được thiết lập.",
-  "Yêu cầu bằng chứng về sự hiện diện của người mua (tín hiệu vào lệnh) trước khi dốc vốn.",
-  "Cấu trúc Stop Loss của bạn nằm dưới điểm vô hiệu hóa của xu hướng."
+## 10. Ví dụ thực hành (đều lý tưởng hóa trên XAU/USD; 1 pip = $0,10)
+
+### Ví dụ lệnh mua
+
+H1 cho thấy xu hướng tăng. Một nhịp chạy từ 2300.00 lên swing high 2330.00 rồi hồi lại. Kháng cự cũ ở 2317.00 và mức hồi 50% (2315.00) chồng lên nhau, nên vùng là 2315.00 đến 2318.00.
+
+1. Trên M5, giá kiểm tra 2315.00, đáy pullback, và một nến nhấn chìm tăng đóng cửa ở 2318.50. Đó là tín hiệu.
+2. Vào lệnh 2318.50. Stop 2314.00: dưới đáy pullback (2315.00) với khoảng đệm $1,00 (10 pip). Rủi ro = $4,50 = 45 pip.
+3. Mục tiêu 1 là swing high 2330.00: $11,50 = 115 pip, khoảng 2,6R. Đóng một nửa ở đó, dời stop về hòa vốn, phần còn lại trượt stop.
+4. Khối lượng: tài khoản $10.000 rủi ro 2% ($200); một lot 100 oz mang rủi ro $4,50 × 100 = $450, nên vị thế khoảng 0,44 lot.
+
+### Ví dụ lệnh bán
+
+H1 đang trong xu hướng giảm. Một nhịp rơi từ 2360.00 xuống swing low 2332.00. Nhịp hồi lên vùng 2345.00 đến 2347.00, một hỗ trợ bị phá nay thành kháng cự, và tạo đỉnh ở 2347.50.
+
+1. Trên M5, một nến nhấn chìm giảm đóng cửa ở 2344.50 sau khi kiểm tra vùng. Đó là tín hiệu.
+2. Vào lệnh 2344.50. Stop 2348.50: trên đỉnh pullback (2347.50) cộng $1,00. Rủi ro = $4,00 = 40 pip.
+3. Mục tiêu 1 là swing low trước đó ở 2332.00: $12,50 = 125 pip, khoảng 3,1R.
+
+### Ví dụ thất bại (stop làm đúng việc của nó)
+
+Lấy thiết lập mua ở trên, nhưng sau khi vào lệnh ở 2318.50, một nến M5 đóng cửa dưới 2315.00, rồi một nến M15 đóng cửa ở 2312.00. Đáy cao hơn đã thất bại theo giá đóng cửa, và cấu trúc giờ được đọc là CHoCH. Stop 2314.00 bị chạm với kết quả **−1R**, lỗ $4,50 (45 pip) mỗi ounce, khoảng $200 với kế hoạch 0,44 lot.
+
+Quy trình không có gì sai. Khoản lỗ là cái giá để biết xu hướng đã kết thúc, và nó đã được định mức từ trước. Sai lầm sẽ là dời stop xuống 2310.00 "để có thêm chỗ thở": đó là khoản lỗ lớn hơn trên một thiết lập mà tiền đề đã mất.
+
+<StrategyPicker 
+  scenario="Vàng liên tục tạo đỉnh cao hơn trên H1 suốt buổi sáng. Giá hồi bằng các nến M15 nhỏ, chồng lấn về một mức kháng cự cũ nay là hỗ trợ, và một nến nhấn chìm tăng M5 đóng cửa lại phía trên vùng. Cách tiếp cận nào phù hợp?"
+  options={[
+    { id: 'a', text: 'Hồi quy về trung bình (bán vào đà tăng)', isCorrect: false, feedback: 'Sai. Cấu trúc đang có xu hướng và phản ứng thuận xu hướng; bán ngược không có cơ sở trong bối cảnh này.' },
+    { id: 'b', text: 'Pullback theo xu hướng (mua phản ứng đã được xác nhận)', isCorrect: true, feedback: 'Đúng. Xu hướng HTF còn nguyên, pullback nông vào hỗ trợ, có tín hiệu M5 xác nhận. Stop dưới đáy pullback cộng khoảng đệm; bỏ lệnh nếu stop quá rộng so với mục tiêu.' },
+    { id: 'c', text: 'Đứng ngoài: mọi pullback đều là đảo chiều', isCorrect: false, feedback: 'Sai. Một pullback nông giữ trên đáy được bảo vệ chính là thiết lập này; nó chỉ trở thành đảo chiều nếu một nến đóng cửa xuyên đáy.' }
+  ]}
+/>
+
+## 11. Danh sách kiểm tra trước lệnh
+
+<StepFlow steps={[
+  "**Xu hướng HTF:** H1/H4 có đỉnh cao hơn và đáy cao hơn, không có CHoCH đóng cửa ngược lại.",
+  "**Chất lượng pullback:** nến nhỏ hơn, và không có lần đóng cửa nào dưới đáy được bảo vệ gần nhất.",
+  "**Vùng:** nhịp hồi đã chạm một dải đã đánh dấu (mức đã đảo vai, vùng cầu hoặc vùng 50–78,6%).",
+  "**Tín hiệu:** một nến M5 đã đóng cửa trở lại theo hướng xu hướng sau khi kiểm tra vùng.",
+  "**Stop:** nằm ngoài đáy pullback cộng khoảng đệm ATR, và mục tiêu vẫn trả ít nhất mức lợi nhuận tối thiểu.",
+  "**Khoảng chạy:** không có chướng ngại HTF lớn trong phạm vi một ATR từ điểm vào.",
+  "**Lịch:** không có tin lớn trong 30 phút, và không phải phiên Á.",
+  "**Rủi ro:** khối lượng tính từ stop; tổng rủi ro các lệnh chia nhỏ trong 2%."
 ]} />
+
+<Callout type="trap" title="Mua 'rẻ' thay vì mua khi đã xác nhận">
+Sai lầm phổ biến nhất là vào lệnh vì giá "đã hồi đủ sâu" mà chưa có phản ứng. Pullback không có đáy tự nhiên. Rẻ không phải tín hiệu; một lần đóng cửa trở lại theo hướng xu hướng mới là tín hiệu, và ngay cả nó cũng có thể thất bại. Nếu bạn thấy mình đang nới stop để ở lại trong lệnh, thì lệnh đã cho bạn biết nó kết thúc.
+</Callout>
+
+## Câu hỏi thường gặp
+
+**H: Tôi có cần EMA cho chiến lược này không?**
+Đ: Không. Cấu trúc xác định thiết lập. EMA có thể là tham chiếu, nhưng nó trễ, và giá thường xuyên cắt qua. Hãy coi nó là công cụ phụ để chọn vùng, không phải tín hiệu vào lệnh.
+
+**H: Chờ pullback có tốt hơn vào lệnh ở breakout không?**
+Đ: Nó đánh đổi một stop tốt hơn lấy khả năng bỏ lỡ nhịp chạy: xu hướng mạnh có thể chạy mà không có pullback. KB không có so sánh tỷ lệ thắng có nguồn. Hãy đánh giá bằng mẫu giao dịch của chính bạn với [Kỳ vọng (Expectancy)](/risk-management/expectancy).
+
+**H: Nếu có nhiều vùng ứng viên thì chọn vùng nào?**
+Đ: Chọn vùng có nhiều lý do độc lập nhất (xem [Hội tụ (Confluence) là gì](/confluence/what-is-confluence)); hai nhãn trên cùng một cây nến chỉ tính một lần.
+
+**H: Nếu pullback sâu thì sao?**
+Đ: Pullback vẫn nằm trên đáy được bảo vệ thì vẫn là pullback, nhưng nhịp sâu làm stop rộng hơn. Áp dụng quy tắc bỏ lệnh: nếu mục tiêu không còn đủ trả, hãy đứng ngoài.
+
+<KeyTakeaways items={[
+  "Lệnh pullback là về stop rẻ hơn, không phải tỷ lệ thắng cao hơn đã được chứng minh; tính bền của xu hướng được ghi nhận cho danh mục chậm, không phải cho kiểu vào lệnh trong ngày này.",
+  "Thiết lập cần xu hướng không có CHoCH đóng cửa ngược lại, nhịp hồi vào một vùng đã đánh dấu, và tín hiệu M5 được xác nhận.",
+  "Stop nằm ngoài đáy pullback cộng khoảng đệm ATR. Nếu quá rộng so với mục tiêu, bỏ lệnh; không bao giờ siết lại.",
+  "Chỉ dời về hòa vốn sau Mục tiêu 1. Khoản lỗ −1R tại stop cấu trúc là kế hoạch đang hoạt động đúng.",
+  "Đứng ngoài khi thị trường đi ngang, trong phiên Á và quanh tin lớn."
+]} />
+
+---
+*Tài liệu tham khảo:* Moskowitz, T., Ooi, Y.H., Pedersen, L.H. (2012). "Time series momentum." *Journal of Financial Economics* 104(2). Hurst, B., Ooi, Y.H., Pedersen, L.H. (2017). "A Century of Evidence on Trend-Following Investing," AQR. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.
