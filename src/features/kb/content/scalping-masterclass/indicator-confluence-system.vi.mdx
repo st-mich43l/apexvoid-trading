@@ -7,6 +7,7 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { ATRStopSizer } from '../../components/ATRStopSizer';
 
 # Danh Sách Kiểm Tra Hợp Lưu RSI, MACD & EMA
 
@@ -80,6 +81,43 @@ MACD của Appel là hiệu của một EMA nhanh và một EMA chậm (mặc đ
 <Callout type="trap" title="Cái bẫy chỉ báo">
   Chồng nhiều chỉ báo tạo cảm giác xác nhận nhưng phần lớn lặp lại cùng một dữ liệu giá. Nếu cấu trúc nói xu hướng giảm mà một bộ dao động trông có vẻ tăng, hãy tin cấu trúc. Danh sách kiểm tra là bộ lọc cuối cùng đặt trên hành động giá, không bao giờ thay thế nó.
 </Callout>
+
+## Ví dụ minh họa 1: danh sách kiểm tra đạt (lý tưởng hóa)
+
+*Giá XAU/USD lý tưởng hóa trên M5, chọn để phép tính dễ kiểm tra. Không phải dữ liệu thực.*
+
+Cấu trúc H1 tăng và các EMA trên M5 xếp đúng thứ tự, dốc lên. Giá hồi chậm về vùng **2319.00–2319.40**, nơi EMA 50 (2319.00) trùng một mức kháng cự cũ đã đổi vai thành hỗ trợ. Đáy nhịp hồi là **2318.40**. RSI cho thấy phân kỳ tăng ẩn (hidden bullish divergence). Một nến nhấn chìm tăng (bullish engulfing) M5 **đóng cửa** ở 2320.60.
+
+| Mục | Giá trị | Phép tính |
+|---|---|---|
+| Vào lệnh | 2320.60 | Giá đóng cửa của nến kích hoạt |
+| Điểm vô hiệu hóa theo cấu trúc | 2318.40 | Đáy nhịp hồi |
+| ATR(14) trên M5 | 1.60 | Đệm = 0.5 × 1.60 = 0.80 |
+| Dừng lỗ | 2317.60 | 2318.40 − 0.80 |
+| Khoảng dừng lỗ | $3.00 (30 pip) | 2320.60 − 2317.60 |
+| Khối lượng ở mức 1% của $10,000 | 0.33 lot | $100 ÷ ($3.00 × 100) = 0.333, làm tròn xuống; rủi ro thực $99 |
+| Mục tiêu đầu tiên | 2326.80 | Đỉnh swing trước đó |
+| Lời / lỗ (R) | 2.07R | (2326.80 − 2320.60) ÷ 3.00 = 6.20 ÷ 3.00 |
+
+Cả sáu câu hỏi đều trả lời "có", và phần lời vượt ngưỡng 2R. Chỉ báo cung cấp mục 1 và 3; **vị trí** (mục 2) và **nến kích hoạt đã đóng cửa** (mục 4) mới là thứ khiến lệnh đáng vào.
+
+## Ví dụ minh họa 2: cùng biểu đồ, bỏ qua vì chi phí (lý tưởng hóa)
+
+Cùng thiết lập, nhưng biến động cao hơn: ATR(14) là 4.00 và cấu trúc đối diện gần nhất ở **2323.00**.
+
+- Đệm = 0.5 × 4.00 = 2.00, nên dừng lỗ là 2318.40 − 2.00 = **2316.40**.
+- Khoảng dừng lỗ = 2320.60 − 2316.40 = **$4.20**.
+- Phần lời tới cấu trúc gần nhất = 2323.00 − 2320.60 = $2.40, tức 2.40 ÷ 4.20 = **0.57R**.
+
+Bảng chỉ báo trông giống hệt, nhưng mục 5 trượt: dừng lỗ mà cấu trúc và nhiễu đòi hỏi quá rộng so với mục tiêu. Hành động đúng là **bỏ qua**, không phải siết dừng lỗ về 2318.00 để tỷ lệ nhìn đẹp hơn.
+
+Hãy tự thử phép tính dừng lỗ của ví dụ 2: nhập giá vào, mức cấu trúc và ATR, rồi xem khi nào dừng lỗ trở nên quá rộng so với mục tiêu.
+
+<ATRStopSizer />
+
+## Ví dụ minh họa 3: chỉ báo đồng thuận, chưa có kích hoạt (lý tưởng hóa)
+
+Giá lao xuống 2319.00 bằng một nến M5 thân dài, RSI in phân kỳ tăng ẩn và histogram MACD đang co lại. Cả hai bộ dao động đều "đồng thuận", nhưng chưa có nến nào đóng cửa quay lên từ vùng đó. Vào lệnh lúc này là mua một dự đoán. Nếu nến M5 kế tiếp đóng dưới 2318.40, nhịp hồi đã thành [CHoCH](/price-action/choch) và mọi chỉ số trên đều là sớm. Câu trả lời cho mục 4 là "không", nên không có lệnh.
 
 ## Câu hỏi thường gặp
 

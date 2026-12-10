@@ -7,6 +7,7 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { ATRStopSizer } from '../../components/ATRStopSizer';
 
 # The RSI, MACD & EMA Confluence Checklist
 
@@ -80,6 +81,43 @@ The KB's definition of [confluence](/confluence/what-is-confluence) requires **i
 <Callout type="trap" title="The Indicator Trap">
   Stacking indicators feels like confirmation but mostly repeats the same price data. If the structure says downtrend and an oscillator looks bullish, trust the structure. The checklist is a final filter on top of price action, never a replacement for it.
 </Callout>
+
+## Worked example 1: the checklist passes (idealized)
+
+*Idealized XAU/USD prices on M5, chosen so the arithmetic is checkable. Not real data.*
+
+H1 structure is bullish and the M5 EMAs are ordered and rising. Price pulls back slowly to **2319.00–2319.40**, where the 50 EMA (2319.00) overlaps a prior resistance level that has flipped to support. The pullback low is **2318.40**. RSI shows hidden bullish divergence. An M5 bullish engulfing candle **closes** at 2320.60.
+
+| Item | Value | Arithmetic |
+|---|---|---|
+| Entry | 2320.60 | Close of the trigger candle |
+| Structural invalidation | 2318.40 | The pullback low |
+| ATR(14) on M5 | 1.60 | Buffer = 0.5 × 1.60 = 0.80 |
+| Stop | 2317.60 | 2318.40 − 0.80 |
+| Stop distance | $3.00 (30 pips) | 2320.60 − 2317.60 |
+| Size at 1% of $10,000 | 0.33 lot | $100 ÷ ($3.00 × 100) = 0.333, rounded down; actual risk $99 |
+| First target | 2326.80 | The prior swing high |
+| Reward / risk | 2.07R | (2326.80 − 2320.60) ÷ 3.00 = 6.20 ÷ 3.00 |
+
+All six checklist questions are answered "yes", and the reward clears the 2R gate. The indicators supplied items 1 and 3; the **location** (item 2) and the **closed trigger** (item 4) are what made it tradeable.
+
+## Worked example 2: the same chart, skipped for cost (idealized)
+
+Same setup, but volatility is higher: ATR(14) is 4.00 and the nearest opposing structure is at **2323.00**.
+
+- Buffer = 0.5 × 4.00 = 2.00, so the stop is 2318.40 − 2.00 = **2316.40**.
+- Stop distance = 2320.60 − 2316.40 = **$4.20**.
+- Reward to the nearest structure = 2323.00 − 2320.60 = $2.40, which is 2.40 ÷ 4.20 = **0.57R**.
+
+The setup looks identical on the indicator panel, but checklist item 5 fails: the stop that structure and noise require is too wide for the target. The correct action is to **skip**, not to tighten the stop to 2318.00 to make the ratio look better.
+
+Try the stop arithmetic from example 2 yourself: enter the entry, structure level and ATR, and see when the stop becomes too wide for the target.
+
+<ATRStopSizer />
+
+## Worked example 3: indicators agree, no trigger (idealized)
+
+Price falls into 2319.00 on a long, wide-bodied M5 candle, RSI prints a hidden bullish divergence and the MACD histogram is shrinking. Both oscillators "agree", but no candle has closed back up from the zone. Entering here is buying a prediction. If the next M5 candle closes below 2318.40, the pullback has become a [CHoCH](/price-action/choch) and every one of those readings was early. The checklist answer for item 4 is "no", so there is no trade.
 
 ## Frequently asked questions
 

@@ -6,6 +6,7 @@ export const frontmatter = {
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { ScaleInPlanner } from '../../components/ScaleInPlanner';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
@@ -71,12 +72,71 @@ Use the tool below. The table shows, for each rung, the distance to the stop in 
 A ladder does not fix a bad zone. If the stop is too wide for the target to pay, **skip the trade**. Do not squeeze the stop inside the zone or add more rungs to "average" your way out. The same entry-zone, stop and target rules apply as for a single order.
 </Callout>
 
+## Reward Side: R Multiples by Fill Level (Idealized XAU/USD short; $18,000 account)
+
+Use the same ladder as above: rungs of 0.10 lot at 2660.00, 2662.00 and 2664.00, stop 2668.00, and a target at 2650.00 (below the zone).
+
+<CompareTable
+  title="Risk, reward and R at each fill level"
+  headers={['Rungs filled', 'Average entry', 'Risk if stopped', 'Reward at 2650.00', 'R']}
+  rows={[
+    ['Front only (0.10 lot)', '2660.00', '$80', '0.10 × 100 × 10.00 = $100', '1.25R'],
+    ['Front + middle (0.20 lot)', '2661.00', '$140', '0.20 × 100 × 11.00 = $220', '1.57R'],
+    ['All three (0.30 lot)', '2662.00', '$180', '0.30 × 100 × 12.00 = $360', '2.00R']
+  ]}
+/>
+
+The ratio is best when the deep rungs fill, because the average entry is better. When only the front rung fills, the position is smaller and the ratio is lower. Check that the *front-only* case still clears your minimum before you place the ladder.
+
+## Building a Ladder in Five Steps
+
+<StepFlow steps={[
+  "**Mark the zone** edges (proximal and distal) and grade it ([Zone Quality](/support-resistance/zone-quality)).",
+  "**Place one stop** beyond the distal edge, plus an ATR buffer.",
+  "**Size for the full-fill case** so that Σ (leg size × distance to stop) equals the risk cap.",
+  "**Place the rungs** at structural prices inside the zone, with no more rungs than the zone can separate.",
+  "**Cancel unfilled rungs** if price closes through the distal edge or the setup's time window ends."
+]} />
+
+## More Worked Examples
+
+### Example 2: the full ladder is stopped out
+
+All three rungs fill and price runs through 2668.00. Loss = $180, which is 1% of $18,000. The cap held. The ladder does not make losing trades smaller than planned; it keeps them at or below the plan.
+
+### Example 3: counter-example, the market never reaches the ladder
+
+Price turns at 2659.00 without touching the first rung at 2660.00. No order fills and there is no trade. A ladder's price improvement has this cost: some moves are missed. If you then chase the move with a market order, you are no longer running the plan.
+
+<Callout type="note" title="Laddering and expectancy">
+The KB has no measured comparison between a single limit order and a ladder on gold. Laddering changes the average entry and the position size by fill level, so its effect on expectancy depends on how often each rung fills. Test it on your own logged trades before treating it as an improvement.
+</Callout>
+
+## Related Lessons
+
+[Position Sizing](/risk-management/position-sizing) · [Trade Management & Stops](/risk-management/trade-management-and-stops) · [ATR-Based Stops](/volatility/atr-based-stops) · [Supply & Demand Zones](/support-resistance/supply-and-demand-zones) · [The Risk Checklist](/risk-management/the-risk-checklist)
+
+## Frequently Asked Questions
+
+**Q: How many rungs should a ladder have?**
+A: Two or three are enough for most zones. More rungs add order management without changing the arithmetic, and a narrow zone gives little room to separate them.
+
+**Q: Does laddering improve results?**
+A: It changes the average entry and the size by fill level. Whether that improves results is untested in the KB, so treat it as a choice to evaluate on your own data.
+
+**Q: Can I add a rung after the stop is set?**
+A: No. All rungs and the stop are fixed before the first order. Adding size afterwards is averaging down.
+
+**Q: What if the stop would have to sit inside the zone?**
+A: Then the zone is too narrow or the stop too tight for the plan. Skip the trade; do not move the stop inside the zone.
+
 <KeyTakeaways items={[
   "A ladder is a set of pre-planned limit orders with one stop beyond the zone. It is not dollar-cost averaging.",
-  "Total risk = **Σ (leg size × distance to stop)**. Size the full ladder to your risk cap before placing the first order.",
-  "If only the front rung fills, you hold a smaller position and risk less. The ladder buys a better average price at the cost of being under-sized on moves that never reach the deep rungs.",
-  "The stop goes outside the zone. Never move it, and never add size after the plan is set: that is Martingale."
+  "Total risk = Σ (leg size × distance to stop). Size the full ladder to your risk cap before placing the first order.",
+  "A front-only fill is a smaller position with a lower reward ratio (1.25R versus 2.00R in the example); check that case too.",
+  "The stop goes outside the zone and never moves. Adding size after the plan is set is Martingale.",
+  "Laddering has no measured advantage in the KB; evaluate it on your own logged trades."
 ]} />
 
 ---
-*References:* Standard position-sizing arithmetic (risk = position size × stop distance × contract value). Vince, R. (1992). *The Mathematics of Money Management*. For the definition of dollar-cost averaging: any standard investment text, e.g. Bodie, Kane & Marcus, *Investments*.
+*References:* Standard position-sizing arithmetic (risk = position size × stop distance × contract value). Vince, R. (1992). *The Mathematics of Money Management*. For the definition of dollar-cost averaging: any standard investment text, e.g. Bodie, Kane & Marcus, *Investments*. Arithmetic in examples is computed from the stated numbers. Citations written from memory; verify before relying on them.

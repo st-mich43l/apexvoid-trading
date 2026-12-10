@@ -7,6 +7,9 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Callout } from '../../../../shared/components/Callout';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Tích lũy Wyckoff (Wyckoff Accumulation)
 
@@ -23,15 +26,81 @@ Biên độ tích lũy có thể chia thành các sự kiện có tên mô tả 
 5.  **Cú Bật (The Spring) hoặc Rũ bỏ (Shakeout):** Giá giảm xuống dưới đáy biên độ (hỗ trợ SC/ST) rồi quay lại bên trong. Điều này bẫy người bán breakout và rũ bỏ người giữ lệnh mua yếu. Theo cách kể của Wyckoff, Composite Operator mua lực bán này. Quan sát được: một cú phá đáy biên độ thất bại và đóng cửa trở lại bên trong. Xem [Spring & Upthrust](/wyckoff/the-spring-and-upthrust).
 6.  **Kiểm tra Spring (Test of the Spring):** Một đáy cao hơn sau cú Spring với khối lượng thấp, xác nhận người bán đã rời đi.
 7.  **Dấu hiệu Sức mạnh (Sign of Strength - SOS):** Một động thái tăng giá mạnh mẽ, khối lượng cao phá vỡ đỉnh của phạm vi giao dịch (kháng cự).
-8.  **Điểm Hỗ trợ Cuối cùng (Last Point of Support - LPS) / Backup (BU):** Sau SOS, giá kéo ngược lại (pullback) để kiểm tra mức kháng cự bị phá vỡ với tư cách là một hỗ trợ mới. Đây là điểm vào lệnh tối ưu.
+8.  **Điểm Hỗ trợ Cuối cùng (Last Point of Support - LPS) / Backup (BU):** Sau SOS, giá kéo ngược lại (pullback) để kiểm tra mức kháng cự bị phá vỡ với tư cách là một hỗ trợ mới. Nhiều trader Wyckoff coi đây là điểm vào rủi ro thấp hơn vì stop có thể đặt ngay dưới đáy nhịp lùi; đó là một điểm vào ứng viên, không phải sự đảm bảo.
 
 <AnnotatedChart chartData={chartRegistry.WYCK} />
 
-<KeyTakeaways 
-  items={[
-        "Tích lũy là một biên độ xây nền; Wyckoff giải thích nó là nguồn cung được Composite Operator hấp thụ (một công cụ giảng dạy).",
-    "Cao trào Bán (SC) và Phục hồi Tự động (AR) xác định các ranh giới của phạm vi.",
-    "Spring là một cú quét thanh khoản (liquidity sweep) được thiết kế để bẫy các nhà giao dịch nhỏ lẻ.",
-    "Điểm Hỗ trợ Cuối cùng (LPS) mang đến điểm vào lệnh với xác suất cao nhất cho đợt tăng giá (markup)."
+## Các phép kiểm tra vận hành cho từng sự kiện
+
+Sơ đồ là một khuôn mẫu. Trên biểu đồ thật, mỗi sự kiện cần một điều kiện kiểm tra được để nhãn có thể sai. Đây là các quy ước làm việc của KB, áp dụng trên H1 cho range và M15/M5 cho điểm vào.
+
+<CompareTable
+  title="Các sự kiện tích lũy như điều kiện trên biểu đồ (quy ước KB)"
+  headers={['Sự kiện', 'Điều kiện để gọi tên', 'Bằng chứng là sai']}
+  rows={[
+    ['SC', 'Đáy thấp nhất của nhịp giảm; biên độ nến ít nhất 1,5 × ATR(14); đóng cửa ở nửa trên', 'Giá tiếp tục tạo đáy thấp hơn dưới nó mà không bật lại'],
+    ['AR', 'Nhịp tăng đầu tiên sau SC tạo swing high đã xác nhận; đỉnh của nó là đỉnh range', 'Không có swing high hình thành và nhịp giảm tiếp tục'],
+    ['ST', 'Quay lại vùng SC và giữ trên đáy SC', 'Đóng cửa dưới đáy SC (range đang bị phá xuống)'],
+    ['Spring', 'Râu dưới đáy SC/ST và đóng cửa quay lại trong range', 'Đóng cửa dưới đáy đó mà không phục hồi'],
+    ['SOS', 'Đóng cửa trên đỉnh AR (đỉnh range)', 'Râu trên nó nhưng đóng cửa quay lại trong range'],
+    ['LPS / BU', 'Nhịp lùi sau SOS giữ trên đỉnh range đã bị phá', 'Đóng cửa quay lại dưới đỉnh range']
   ]}
 />
+
+<StepFlow steps={[
+  "**Đánh dấu range trên H1:** đáy SC và đỉnh AR. Đo chiều cao của nó bằng đô la.",
+  "**Ghi các sự kiện theo thứ tự** kèm giờ UTC. Nếu thứ tự không khớp (ví dụ không có SC), đừng ép nhãn.",
+  "**Chờ sự kiện dựa trên giá đóng cửa:** một Spring đóng cửa quay lại trong range, rồi một SOS đóng cửa trên đỉnh range.",
+  "**Vào lệnh ở nhịp backup, không phải ở cú breakout:** sau SOS, chờ nhịp lùi giữ được đỉnh range cũ và một CHoCH tăng trên M15/M5.",
+  "**Đặt stop** dưới đáy backup cộng đệm ATR. Nếu quá rộng so với mục tiêu, bỏ qua; không bao giờ siết.",
+  "**Mục tiêu:** một swing high từ cấu trúc lớn hơn trước, rồi phép chiếu theo chiều cao range (quy ước của KB, không phải số đếm Point and Figure của Wyckoff)."
+]} />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: một range đúng dạng sách giáo khoa và hiệu quả
+
+H1. Một nhịp giảm kết thúc bằng Selling Climax với đáy 2290.00 (biên độ $7,20 so với ATR(14) $4,00, đóng cửa ở nửa trên). Automatic Rally đạt đỉnh 2312.00, nên range cao $22,00. Một Secondary Test tạo đáy 2292.50, trên đáy SC. Vài ngày sau Spring có râu xuống 2287.50 và nến H1 đóng cửa ở 2293.00, quay lại bên trong. Tiếp theo là một đáy cao hơn ở 2294.00. Lúc 14:00 UTC một nến H1 đóng cửa ở 2314.50, trên đỉnh range: Sign of Strength. Giá sau đó lùi và giữ ở 2312.10 (Last Point of Support), và một CHoCH tăng M15 hình thành.
+
+Vào lệnh 2314.00. Stop 2312.10 trừ 0,5 × ATR M15 ($3,00) = 2310.60, rủi ro $3,40 = 34 pip. Mục tiêu đầu tiên 2326.00, một swing high H4 trước đó, $12,00 = 3,5R. Mục tiêu thứ hai là phép chiếu chiều cao range 2312.00 + 22,00 = 2334.00, $20,00 = 5,9R. Đây là mẫu lý tưởng hóa, không phải kết quả đã đo.
+
+### Ví dụ 2: phản ví dụ, Spring không phục hồi
+
+Cùng range. Nến H1 xuyên 2290.00 đóng cửa ở 2286.80 và nến kế tiếp đóng cửa ở 2285.00. Không có sự quay lại bên trong. Cách đọc tích lũy là sai; range đang bị phá xuống. Người mua vào ở 2289.00 với stop ở 2286.00 ($3,00, 30 pip) chịu lỗ 1R. Điều kiện "đóng cửa quay lại bên trong" là ranh giới giữa Spring và phá xuống.
+
+### Ví dụ 3: phản ví dụ, gắn nhãn nhìn lại
+
+Một trader nhìn biểu đồ đã hoàn thành và gắn nhãn PS, SC, AR, ST, Spring, SOS. Trong thời gian thực, trader chỉ có thể gọi SC sau AR, gọi Spring sau khi giá đóng cửa quay lại, và không thể biết range này sẽ thành tích lũy hay chỉ là một quãng nghỉ của xu hướng giảm. Hãy gắn nhãn các sự kiện khi chúng đóng cửa, và nói "range" cho tới khi bằng chứng ủng hộ nhiều hơn.
+
+<Callout type="trap" title="Mua theo râu Spring thay vì chờ SOS và backup">
+Vào lệnh ở râu coi một sự kiện chưa được xác nhận là tín hiệu. Nhiều range bị phá xuống. Phiên bản của KB chờ giá đóng cửa quay lại bên trong, rồi đóng cửa trên đỉnh range, rồi một backup giữ được, chấp nhận điểm vào muộn hơn và stop rộng hơn.
+</Callout>
+
+## Bài liên quan
+
+[Phân phối](/wyckoff/distribution-schematic) · [Các giai đoạn và sự kiện](/wyckoff/phases-and-events) · [Spring và Upthrust](/wyckoff/the-spring-and-upthrust) · [Stop dựa trên ATR](/volatility/atr-based-stops) · [Đảo vai trò](/support-resistance/role-reversal-flip)
+
+## Câu hỏi thường gặp
+
+**H: Mọi range tích lũy đều có Spring không?**
+Đ: Không. Các giáo viên Wyckoff mô tả cả biến thể có và không có. Một range đi thẳng tới Sign of Strength vẫn được một số người gọi là tích lũy và người khác thì không.
+
+**H: Một giai đoạn tích lũy kéo dài bao lâu?**
+Đ: Cách kể của Wyckoff gắn thời lượng với độ lớn của nhịp đi sau đó. KB không có mối quan hệ đã đo cho XAU/USD, nên đừng dùng thời lượng làm mục tiêu.
+
+**H: Có cần khối lượng để xác nhận SC không?**
+Đ: Wyckoff dùng khối lượng. Vàng giao ngay chỉ có khối lượng tick (số lần cập nhật giá), nên KB dùng biên độ và vị trí đóng cửa thay vào đó.
+
+**H: Nếu range bị phá xuống thì sao?**
+Đ: Khi đó nó là phân phối hoặc một quãng nghỉ. Đó là rủi ro chính; stop tồn tại vì nó.
+
+<KeyTakeaways items={[
+  "Tích lũy là một range xây nền sau một nhịp giảm; cách kể 'Composite Operator' về nó là công cụ giảng dạy, không phải dữ liệu.",
+  "Mỗi sự kiện cần một điều kiện dựa trên giá đóng cửa và một cách để bị sai: SC, AR, ST, Spring, SOS, LPS.",
+  "Vào lệnh ở backup sau Sign of Strength, với stop sau đáy backup cộng đệm ATR; bỏ qua nếu quá rộng so với mục tiêu.",
+  "Một Spring đóng cửa dưới đáy range và không phục hồi nghĩa là range đang bị phá xuống.",
+  "Gắn nhãn các sự kiện khi chúng đóng cửa; gắn nhãn một biểu đồ đã hoàn thành không chứng minh gì."
+]} />
+
+---
+*Tài liệu tham khảo:* Giáo trình của Wyckoff (Wyckoff Stock Market Institute). Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

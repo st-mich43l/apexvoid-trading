@@ -1,44 +1,155 @@
-export const frontmatter = { title: 'Giao thức Chờ đợi (The Wait Protocol)', description: 'Lớp kỷ luật. Khi nào cần bảo vệ vốn và đứng ngoài thị trường.' };
+export const frontmatter = { title: 'Giao thức Chờ đợi (The Wait Protocol)', description: 'Bộ quy tắc về lúc không giao dịch: cấu trúc không đọc được, khung giờ tin tức, ngoài giờ và giới hạn lỗ đặt trước, kèm chi phí của việc chờ được nêu trung thực.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { StrategyPicker } from '../../components/StrategyPicker';
 
-# Giao thức Chờ đợi (The Wait Protocol)
+# Giao thức Chờ đợi (The Wait Protocol): đứng ngoài
 
-Lời nói dối tai hại nhất trong giao dịch là bạn phải có một vị thế (position) để trở thành một nhà giao dịch. Trên thực tế, giao dịch chuyên nghiệp bao gồm 10% thực thi và 90% chờ đợi. Tiền mặt (Cash) là một vị thế chủ động, hoàn toàn hợp lệ.
+Phần lớn tài khoản không bị tổn hại bởi các lệnh mà một phương pháp vào khi đủ điều kiện. Chúng bị tổn hại bởi các lệnh vào khi điều kiện không đủ. Đứng ngoài là một quyết định có quy tắc đứng sau, không phải sự thiếu vắng quyết định.
 
-Giao thức Chờ đợi không phải là một chiến lược để kiếm tiền; nó là chiến lược tối thượng để **giữ** tiền.
+**Giao thức Chờ đợi** là một tập điều kiện cố định mà khi gặp, bạn không vào lệnh mới. Nó không phải chiến lược kiếm tiền; nó là bộ lọc ngăn các chiến lược khác chạy trong môi trường sai.
 
-## Khi Nào Cần Đứng Ngoài
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Giá và con số ví dụ là lý tưởng hóa.*
 
-Bạn phải kích hoạt Giao thức Chờ đợi trong các điều kiện sau:
+## 1. Luận điểm (Thesis)
 
-### 1. Hành động giá Nhiễu loạn / Khó đọc (Choppy / Unreadable Price Action)
-Nếu bạn nhìn vào một biểu đồ và không thể xác định ngay lập tức chế độ (Xu hướng hay Đi ngang) trong vòng 5 giây, thị trường đang ở trạng thái nhiễu (choppy). Trong điều kiện chop, giá chồng chéo lên nhau rất nhiều, không có động lượng (momentum), và các đường trung bình động đi ngang và cắt nhau liên tục. Lợi thế của bạn ở đây là số 0.
+Có hai lập luận ủng hộ việc đứng ngoài, và một chi phí phải được cân nhắc.
 
-### 2. Các Sự kiện Tin tức Có Tác động Cao
-Giao dịch trực tiếp vào thời điểm công bố CPI, FOMC, hoặc Non-Farm Payrolls là đánh bạc, không phải giao dịch. Chênh lệch giá (Spreads) mở rộng, trượt giá (slippage) diễn ra khốc liệt, và giá có thể nhảy qua các mức vì thanh khoản niêm yết mỏng đi quanh thời điểm công bố. Hãy đợi bụi lắng xuống và xu hướng thực sự xuất hiện sau tin tức.
+- **Tần suất có cái giá của nó.** Barber và Odean (2000, "Trading is hazardous to your wealth") nghiên cứu hàng chục nghìn tài khoản môi giới cá nhân và thấy tài khoản giao dịch càng nhiều thì lợi nhuận ròng càng thấp, chủ yếu qua chi phí và thời điểm kém. Đó là dữ liệu cổ phiếu, nhưng logic chi phí áp dụng được cho spread và trượt giá trên vàng.
+- **Sụt giảm là bất đối xứng.** Khoản lỗ L% cần mức lãi L/(1 − L) để hồi phục. Xem bảng bên dưới và [Phục hồi sau sụt giảm](/risk-management/drawdown-recovery).
+- **Chi phí của việc chờ là có thật.** Mọi quy tắc giữ bạn ngoài thị trường đôi khi sẽ giữ bạn ngoài một lệnh tốt. Giao thức chỉ đáng giá nếu các giai đoạn bị lọc nhìn chung tệ hơn giai đoạn trung bình. KB không có dữ liệu chứng minh điều này cho bất kỳ quy tắc cụ thể nào; logic là spread, trượt giá và nhiễu cấu trúc khách quan tệ hơn trong các khung giờ đó.
 
-### 3. Tổn thương Cảm xúc (Emotional Compromise)
-Nếu bạn vừa phải chịu một khoản lỗ nặng, hoặc liên tiếp dính 3-4 lệnh thua, khả năng phán đoán khách quan của bạn đã bị tổn thương. Sự thôi thúc "giao dịch trả thù" (revenge trade) sẽ trỗi dậy. Giao thức Chờ đợi bắt buộc bạn phải dừng hẳn lại trong phiên giao dịch đó.
+<CompareTable
+  title="Mức lỗ và mức lãi cần để hồi phục"
+  headers={['Lỗ', 'Lãi cần để về hòa vốn']}
+  rows={[
+    ['10%', '11,1%'],
+    ['20%', '25,0%'],
+    ['30%', '42,9%'],
+    ['50%', '100%'],
+  ]}
+/>
 
-<Callout type="warn" title="Thực tế Toán học về Sụt giảm Tài khoản (Drawdowns)">
-Nếu bạn mất 50% vốn của mình trong các thị trường choppy vì bạn không thể ngồi yên, bạn không cần lợi nhuận 50% để phục hồi—bạn cần lợi nhuận 100% chỉ để hòa vốn. Bảo toàn vốn quan trọng hơn về mặt toán học so với việc kiếm ra nó.
+## 2. Điều kiện thị trường (khi nào giao thức áp dụng)
+
+| Điều kiện | Cách nhận biết | Vì sao bị lọc |
+|---|---|---|
+| Cấu trúc không đọc được | Bạn không đánh dấu được ba swing gần nhất trên khung thiết lập mà không bị chồng lấn; không có displacement gần đây | Không chiến lược nào của KB có lợi thế xác định ở đây |
+| Khung giờ tin tức | Trong 30 phút trước và sau một đợt công bố tin cấp 1 của Mỹ (xem bên dưới) | Spread giãn, trượt giá tăng, giá có thể nhảy qua các mức |
+| Ngoài giờ | Cuối phiên New York, và giữa phiên Á, trừ khi có kế hoạch giao dịch vùng đi ngang (giờ UTC) | Thanh khoản mỏng; setup có ít chỗ chạy hơn |
+| Chạm giới hạn lỗ đặt trước | Đã đạt giới hạn lỗ trong ngày mà bạn viết ra từ trước | Phán đoán lúc căng thẳng là mắt xích yếu nhất của quy trình |
+| Khoảng cách phục hồi | Lệnh trước thua và bạn thấy thôi thúc "gỡ lại" | Xem bẫy bên dưới |
+
+Giờ công bố tin cấp 1 điển hình cho vàng (UTC; thay đổi theo giờ mùa hè Mỹ): dữ liệu 08:30 New York (NFP, CPI) là 13:30 UTC vào mùa đông và 12:30 UTC vào mùa hè; tuyên bố FOMC lúc 14:00 New York là 19:00 và 18:00 UTC. Hãy kiểm tra lịch mỗi tuần; xem [Lịch kinh tế](/gold-context/the-economic-calendar).
+
+## 3. Bối cảnh (HTF)
+
+Giao thức không cần phân tích HTF, nhưng có một kiểm tra HTF quan trọng: **đừng giao dịch vào một sự kiện đã biết** dù cấu trúc HTF hoàn hảo. Cấu trúc hoàn hảo không bảo vệ stop khỏi spread giãn gấp nhiều lần.
+
+## 4. Thiết lập (các điều kiện kích hoạt)
+
+Hãy viết giao thức ra trước phiên bằng những lời không thể cãi:
+
+1. **Kiểm tra cấu trúc:** đánh dấu ba swing gần nhất trên M15. Nếu hai swing bất kỳ chồng lấn, hoặc chuỗi swing không phải đỉnh cao hơn/đáy cao hơn (hay ngược lại), tuyên bố chế độ thị trường là không đọc được.
+2. **Kiểm tra sự kiện:** liệt kê các sự kiện cấp 1 hôm nay theo UTC và đánh dấu ±30 phút quanh mỗi sự kiện.
+3. **Kiểm tra thời gian:** ghi nhận phiên bạn đang ở. Nếu ngoài kế hoạch, đứng ngoài.
+4. **Kiểm tra lỗ:** viết giới hạn lỗ trong ngày trước khi bắt đầu (ví dụ hai lần dính stop đầy đủ hoặc một tỷ lệ cố định của tài khoản). Con số là chính sách cá nhân, không phải số liệu đã nghiên cứu: điều quan trọng là nó được đặt từ trước và không thể thương lượng.
+
+## 5. Tín hiệu kích hoạt
+
+Giao thức kích hoạt khi **bất kỳ một** điều kiện nào ở trên đúng. Nó là quyền phủ quyết: không cần xác nhận và nó ghi đè mọi thiết lập.
+
+## 6. Hành động (thay cho điểm vào)
+
+- Không vào lệnh mới. Không đặt lệnh chờ nào có thể khớp vào khung giờ đó.
+- Vị thế đang mở: quyết định từ trước là đóng, giảm hay dời về hòa vốn trước sự kiện. Giữ qua tin cấp 1 là lựa chọn có chủ ý, không phải mặc định.
+- Tận dụng thời gian: đánh dấu mức giá, xem lại các lệnh hôm qua, lên kế hoạch cho thiết lập sau sự kiện.
+
+## 7. Stop (và giới hạn hoạt động như một stop)
+
+Không có stop giá vì không có vị thế. Tương đương là **giới hạn lỗ trong ngày**: khi chạm, phiên kết thúc. Đây là cách duy nhất để giao thức bảo vệ khỏi thất bại tốn kém nhất, đó là giao dịch tiếp sau khi vừa dính stop.
+
+## 8. Mục tiêu và quản lý (thế nào là "đã chờ xong")
+
+Bạn thoát giao thức khi điều kiện đã hết *và* một thiết lập bình thường xuất hiện:
+
+- Sau sự kiện, chờ cấu trúc hình thành lại: một nến M15 đã đóng cửa giữ vững ngoài vùng giá của sự kiện, rồi theo các quy tắc pullback hoặc breakout-retest thông thường ([Pullback theo xu hướng](/strategies/trend-following-pullback), [Breakout & Retest](/strategies/breakout-retest)).
+- Sau khi chạm giới hạn lỗ, quay lại vào phiên kế tiếp, không phải trong cùng giờ.
+
+## 9. Vô hiệu và khi *không* áp dụng giao thức
+
+Bản thân giao thức có thể bị lạm dụng. Đừng viện đến nó:
+
+- như một lý do để không bao giờ giao dịch vì "có thể có chuyện xảy ra";
+- để bỏ qua một thiết lập đáp ứng mọi quy tắc và nằm ngoài mọi bộ lọc chỉ vì lệnh trước thua;
+- sau sự việc, để biện minh cho việc đã không vào lệnh.
+
+Nếu bạn bỏ nhiều hơn các quy tắc yêu cầu, bạn đang có thêm một quy tắc: hãy viết nó ra và kiểm chứng, hoặc bỏ nó.
+
+## 10. Ví dụ thực hành (lý tưởng hóa XAU/USD)
+
+### Tình huống A: chờ qua đợt công bố, rồi giao dịch phần hậu quả
+
+Lúc 12:00 UTC, một bản tin CPI của Mỹ dự kiến ra lúc 12:30 UTC (giờ mùa hè). Vàng nằm ở 2330.00 trong một vùng hẹp. Giao thức kích hoạt lúc 12:00. Không vào lệnh mới. Giá vọt lên 2342.00 khi công bố, rồi rơi lại 2334.00, một cú giật $8,00 (80 pip). Lúc 13:00 UTC, một nến M15 đóng cửa ở 2336.00, nến đầu tiên giữ được trên đỉnh trước công bố là 2335.50 (lý tưởng hóa). Thời gian chờ đã hết, và kế hoạch [Breakout & Retest](/strategies/breakout-retest) thông thường được áp dụng: chờ retest và một sự từ chối M5, với stop và quy tắc bỏ lệnh như bình thường.
+
+### Tình huống B: cấu trúc nhiễu không đọc được
+
+Trên M15, bốn swing gần nhất đều nằm giữa 2310.00 và 2314.00 và chồng lấn. Ba giờ qua không có displacement. Kiểm tra cấu trúc không đạt, nên không chiến lược nào áp dụng. Không đặt gì cả. Nếu vùng đi ngang sau đó được giải quyết bằng một lần đóng cửa và một retest, các chiến lược khác sẽ quay lại.
+
+### Tình huống C: chi phí của việc chờ (một lần áp giao thức sai)
+
+Một xu hướng H1 có pullback sạch hình thành lúc 11:20 UTC. Tin cấp 1 ra lúc 12:30 UTC, nên quy tắc sự kiện chưa áp dụng cho đến 12:00 (±30 phút). Nhà giao dịch vẫn bỏ thiết lập "cho an toàn". Lệnh đó đã chạm Mục tiêu 1 lúc 11:50 UTC, trước khi khung giờ mở. Đây là cái giá của một cách diễn giải quá rộng: quy tắc nói 30 phút, không phải "cả buổi sáng". Nếu quy tắc quá hẹp so với mức chịu đựng của bạn, hãy đổi quy tắc và viết ra; đừng kéo giãn từng trường hợp một.
+
+<StrategyPicker 
+  scenario="Bạn dính một lần stop đầy đủ trên vàng lúc 09:10 UTC và giới hạn trong ngày bạn đã viết là hai lần dính stop. Lúc 09:50 UTC, một thiết lập sạch đáp ứng mọi quy tắc xuất hiện, ngoài mọi khung giờ tin. Giao thức nói gì?"
+  options={[
+    { id: 'a', text: 'Vào lệnh: thiết lập hợp lệ và chưa chạm giới hạn', isCorrect: true, feedback: 'Đúng. Một lần dính stop so với giới hạn hai lần; mọi quy tắc được đáp ứng và không có bộ lọc nào đang bật. Bỏ qua sẽ là một quy tắc thêm không được viết ra.' },
+    { id: 'b', text: 'Bỏ qua: lệnh trước thua nên chờ đến mai', isCorrect: false, feedback: 'Sai. Đó là một quy tắc không viết ra. Nếu muốn có, hãy viết và kiểm chứng; nếu không thì theo kế hoạch.' },
+    { id: 'c', text: 'Vào lệnh với khối lượng gấp đôi để gỡ khoản lỗ', isCorrect: false, feedback: 'Sai. Tăng khối lượng để gỡ lỗ chính là hành vi mà giao thức tồn tại để ngăn chặn.' }
+  ]}
+/>
+
+## 11. Danh sách kiểm tra trước lệnh (chạy trước mỗi lệnh)
+
+<StepFlow steps={[
+  "**Cấu trúc:** tôi đánh dấu được ba swing gần nhất không chồng lấn, hoặc có vùng đi ngang rõ với hai lần chạm mỗi cạnh.",
+  "**Phù hợp chiến lược:** thiết lập thuộc về chế độ thị trường tôi đang ở (xem [Tổng quan](/strategies/overview-no-universal-best)).",
+  "**Sự kiện:** không có tin cấp 1 trong 30 phút mỗi phía (đã đối chiếu UTC với lịch).",
+  "**Phiên:** thời điểm nằm trong kế hoạch của tôi.",
+  "**Giới hạn lỗ:** giới hạn trong ngày đã viết chưa bị chạm.",
+  "**Trạng thái:** tôi không vào lệnh để gỡ lỗ hay vì chán.",
+  "**Stop và mục tiêu:** stop theo cấu trúc không quá rộng so với mục tiêu; nếu có, tôi bỏ lệnh thay vì siết lại.",
+  "**Rủi ro:** khối lượng tính từ stop; tổng trong 2%."
+]} />
+
+<Callout type="trap" title="Giao dịch trả thù và lệnh 'thêm một lần nữa'">
+Sau một khoản lỗ, phán đoán yếu nhất và sức hút "gỡ lại" mạnh nhất. Tăng khối lượng hay hạ tiêu chuẩn để làm điều đó là cách một ngày −2% thành −10%. Giới hạn lỗ được viết sẵn đúng cho khoảnh khắc này, vì bạn sẽ không đặt nó tốt khi sự việc đang diễn ra.
 </Callout>
 
-## Danh sách kiểm tra Kỷ luật
+## Câu hỏi thường gặp
 
-Trước khi thực hiện bất kỳ giao dịch nào, hãy chạy qua bộ lọc này:
-- [ ] Chế độ thị trường hiện tại có rõ ràng và hiển nhiên không?
-- [ ] Chiến lược tôi đã chọn có phù hợp với chế độ này không?
-- [ ] Có một thiết lập hạng 1 (tier-1 setup) nào đang xuất hiện ngay lúc này không?
-- [ ] Chúng ta đã tránh được các tin tức kinh tế vĩ mô lớn chưa?
-- [ ] Tôi có đang bình tĩnh, khách quan và giao dịch theo kế hoạch (chứ không phải theo PnL) không?
+**H: Ngồi ngoài chẳng phải chỉ là sợ hãi sao?**
+Đ: Đúng nếu quy tắc mơ hồ. Một quy tắc viết ra với điều kiện kích hoạt rõ ràng (khung giờ tin, kiểm tra chồng lấn swing, giới hạn lỗ) thì ngược lại: nó thay một cảm giác bằng một phép thử.
 
-Nếu câu trả lời cho *bất kỳ* câu hỏi nào trong số này là KHÔNG, hãy kích hoạt Giao thức Chờ đợi.
+**H: Tôi có nên đóng vị thế trước tin không?**
+Đ: Hãy quyết định trước phiên. Giữ qua sự kiện được phép nếu đó là kế hoạch và khối lượng đã tính đến spread rộng và trượt giá; giữ vì quên thì không.
+
+**H: Sau tin nên chờ bao lâu?**
+Đ: Quy tắc làm việc của KB là 30 phút mỗi phía, rồi một nến M15 đã đóng cửa vượt vùng giá của sự kiện. 30 phút là quy ước, không phải khung giờ đã nghiên cứu.
+
+**H: Nếu tôi chẳng bao giờ có lệnh thì sao?**
+Đ: Hãy xem lại các bộ lọc. Nếu chúng loại gần hết mọi thiết lập, chúng quá rộng; hãy kiểm tra từng bộ lọc với nhật ký của bạn.
 
 <KeyTakeaways items={[
-  "Tiền mặt là một vị thế. Thường thì, nó là vị thế tốt nhất.",
-  "Không bao giờ ép buộc một giao dịch khi thị trường không cung cấp một lợi thế rõ ràng.",
-  "Bảo vệ vốn trong các điều kiện chưa tối ưu là điều cho phép bạn tận dụng cơ hội khi thiết lập hoàn hảo xuất hiện."
+  "Đứng ngoài là một quy tắc có điều kiện kích hoạt, không phải tâm trạng. Hãy viết điều kiện ra trước phiên.",
+  "Tần suất giao dịch của nhà đầu tư cá nhân đi kèm lợi nhuận ròng thấp hơn (Barber và Odean, 2000); phục hồi sụt giảm là bất đối xứng (lỗ 50% cần lãi 100%).",
+  "Bộ lọc: cấu trúc không đọc được, ±30 phút quanh tin cấp 1, phiên ngoài kế hoạch (UTC), và giới hạn lỗ trong ngày đặt trước.",
+  "Giao thức có chi phí: nó sẽ bỏ lỡ vài lệnh tốt. Kéo giãn nó từng trường hợp là chế độ thất bại.",
+  "Chỉ thoát giao thức khi điều kiện đã hết và một thiết lập bình thường xuất hiện."
 ]} />
+
+---
+*Tài liệu tham khảo:* Barber, B., Odean, T. (2000). "Trading is hazardous to your wealth: the common stock investment performance of individual investors." *Journal of Finance* 55(2). Số học sụt giảm: L/(1 − L). Giờ công bố tin theo lịch dữ liệu Mỹ và thay đổi theo giờ mùa hè Mỹ. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

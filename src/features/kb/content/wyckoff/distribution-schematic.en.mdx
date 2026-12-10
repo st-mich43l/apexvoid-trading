@@ -7,6 +7,9 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Callout } from '../../../../shared/components/Callout';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Wyckoff Distribution
 
@@ -22,15 +25,79 @@ Distribution ranges describe the transition from an uptrend to a downtrend: heav
 4.  **Secondary Test (ST):** Price rallies back to test the area of the BC. Usually, volume is lower, confirming buying power is waning.
 5.  **Upthrust (UT) / Upthrust After Distribution (UTAD):** The bearish equivalent of the Spring. Price breaks above the range resistance, triggering buy stops and breakout buyers, then returns inside. In Wyckoff's account the Composite Operator uses this buying to finish selling. Observable: a break of the range high that fails and closes back inside.
 6.  **Sign of Weakness (SOW):** A strong, high-volume move down that breaks the bottom of the trading range (support).
-7.  **Last Point of Supply (LPSY):** A weak rally that tests the broken support as new resistance. This is the optimal entry point for a short position.
+7.  **Last Point of Supply (LPSY):** A weak rally that tests the broken support as new resistance. Many Wyckoff traders treat this as the lower-risk short entry because the stop can sit just above the rally high; it is a candidate entry, not a guarantee.
 
 <AnnotatedChart chartData={chartRegistry.WYCKD} />
 
-<KeyTakeaways 
-  items={[
-    "Distribution is the transferring of assets from strong hands to weak hands.",
-    "The Buying Climax (BC) marks extreme retail euphoria.",
-        "The UTAD is a failed break of the range high; Wyckoff reads it as the last selling into breakout buyers (a teaching device).",
-    "The LPSY is the safest place to enter the subsequent markdown phase."
+## Operational checks for each event
+
+<CompareTable
+  title="Distribution events as chart conditions (KB conventions)"
+  headers={['Event', 'Condition to call it', 'Evidence it is wrong']}
+  rows={[
+    ['BC', 'Highest high of the advance; bar range at least 1.5 × ATR(14); closes in its lower half', 'Price keeps making higher highs above it'],
+    ['AR', 'First decline after the BC that makes a confirmed swing low; its low is the range floor', 'No swing low forms and the advance resumes'],
+    ['ST', 'Revisit of the BC area that holds below the BC high', 'A close above the BC high (the range is breaking up)'],
+    ['UT / UTAD', 'Wick above the BC/ST high that closes back inside the range', 'A close above that high that holds'],
+    ['SOW', 'A close below the AR low (the range floor)', 'A wick below it that closes back inside'],
+    ['LPSY', 'A rally after the SOW that fails below the broken range floor', 'A close back above the range floor']
   ]}
 />
+
+<StepFlow steps={[
+  "**Mark the range on H1:** the BC high and the AR low; measure its height in dollars.",
+  "**Log the events with UTC times** and drop any label that does not fit the order.",
+  "**Wait for close-based events:** an Upthrust that closes back inside, then a Sign of Weakness that closes below the range floor.",
+  "**Enter on the weak rally (LPSY)** with an M15/M5 bearish CHoCH, not on the breakdown candle.",
+  "**Stop** above the LPSY high plus an ATR buffer; skip if too wide for the target.",
+  "**Targets:** the next swing low from the larger structure, then a range-height projection (KB convention)."
+]} />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: bearish range that works
+
+H1. An advance ends at a Buying Climax high of 2350.00 (range $7.50, close in the lower half). The Automatic Reaction lows at 2328.00 (range height $22.00). A Secondary Test highs at 2348.50, below the BC high. The Upthrust After Distribution wicks to 2353.00 and the H1 candle closes at 2347.50, back inside. At 15:00 UTC an H1 candle closes at 2326.00, below the range floor: Sign of Weakness. A rally to 2328.60 (the Last Point of Supply) fails below the old floor and an M15 bearish CHoCH prints.
+
+Entry 2327.00. Stop 2328.60 plus 0.5 × M15 ATR ($3.00) = 2330.10, risk $3.10 = 31 pips. First target 2316.00, a prior swing low, $11.00 = 3.5R. Second target the range projection 2328.00 minus 22.00 = 2306.00, $21.00 = 6.8R. Idealized; not a measured outcome.
+
+### Example 2: counter-example, the Upthrust that holds
+
+The H1 candle that pierces 2350.00 closes at 2354.00 and the next candle closes at 2355.50. There is no return inside; the range is breaking up. A short at 2349.00 with a stop at 2352.00 ($3.00) is a 1R loss. Distribution reads need the close back inside.
+
+### Example 3: counter-example, a trend pause labeled as distribution
+
+After a strong advance, a $10.00 range forms for four hours and the trader labels it distribution because the price "feels topping". With no SC-like climax bar and no Upthrust, the structure test fails. The range later breaks up. The label was a guess.
+
+<Callout type="trap" title="Selling a range high because 'it must be distribution'">
+Many ranges after an advance are pauses and resolve upward. Without a failed break that closes back inside and a close below the range floor, the distribution label is a guess. Wait for the evidence.
+</Callout>
+
+## Related lessons
+
+[Accumulation](/wyckoff/accumulation-schematic) · [Phases and Events](/wyckoff/phases-and-events) · [Spring and Upthrust](/wyckoff/the-spring-and-upthrust) · [ATR-Based Stops](/volatility/atr-based-stops) · [Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts)
+
+## Frequently asked questions
+
+**Q: Is distribution just accumulation upside down?**
+A: The structure is symmetrical in Wyckoff's account, but the KB has no measured difference in how often each pattern completes on gold.
+
+**Q: What is the difference between UT and UTAD?**
+A: In Wyckoff teaching a UT is an upthrust in the range; a UTAD is one that occurs late, after the distribution has built, typically followed by the Sign of Weakness. The KB treats both as a failed break of the range high.
+
+**Q: How do I tell it from a bull flag?**
+A: A flag is a brief, shallow consolidation after an impulse ([Momentum Continuation](/strategies/momentum-continuation)). Distribution is a wider range with a climax, a failed break and a close below the floor.
+
+**Q: Do I need volume?**
+A: Wyckoff did. Spot gold has tick volume only, so the KB uses bar range and close position.
+
+<KeyTakeaways items={[
+  "Distribution is a topping range after an advance; the 'Composite Operator unloads' account is a teaching device.",
+  "Each event needs a close-based condition and a way to be wrong: BC, AR, ST, UTAD, SOW, LPSY.",
+  "Enter on the weak rally after the Sign of Weakness with a stop above it plus an ATR buffer; skip if too wide.",
+  "An Upthrust that closes above the range high and holds means the range is breaking up.",
+  "Many ranges after an advance are pauses; do not label distribution without the evidence."
+]} />
+
+---
+*References:* Wyckoff, R. D. course material (Wyckoff Stock Market Institute). Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Citations written from memory; verify before relying on them.

@@ -1,51 +1,125 @@
 export const frontmatter = { 
   title: 'Risk of Ruin & Losing Streaks', 
-  description: 'Understanding the mathematical certainty of losing streaks and how to structure your risk to survive them.' 
+  description: 'How often losing streaks occur, what they cost at different risk sizes, and a simple risk-of-ruin model with its assumptions stated.' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Risk of Ruin & Losing Streaks
 
-Risk of ruin is the mathematical probability that an account will be depleted to a point where trading can no longer continue (often defined as a 50% or 100% drawdown). 
+**Risk of ruin** is the probability that an account falls to a level where trading can no longer continue. The KB uses a **50% drawdown** as the ruin level, which is a convention; at that point a 100% gain is needed to recover ([Drawdown Recovery](/risk-management/drawdown-recovery)).
 
-Traders who risk 5% to 10% per trade don't blow up because they are necessarily bad at analysis; they blow up because they fundamentally misunderstand variance and the inevitability of losing streaks.
+Accounts rarely fail because the analysis was poor. They fail because the size per trade was too large for the losing streaks that ordinary variance produces.
 
-<Callout type="warn" title="The Law of Large Numbers">
-If you take enough trades, a losing streak of 5, 10, or even 15 trades in a row is not just possible—it is a mathematical certainty. Your risk per trade MUST be sized to survive this streak without catastrophic psychological or financial damage.
+<Callout type="warn" title="Streaks are normal; their length depends on win rate and sample size">
+Streaks of five to seven losses are routine over a long record. Much longer streaks are plausible but not certain. The table below shows the actual probabilities. Size your risk so that the streak you expect to meet is survivable, and the one you hope never to meet is not fatal.
 </Callout>
 
-## The Probability of Streaks
+## How Often Do Streaks Occur?
 
-Let's assume you have a strategy with a 50% win rate. Many traders think this means they will win one, lose one, win one, lose one. 
+The table assumes each trade is independent with a fixed win rate. Real trades are not perfectly independent and win rates drift, so treat the numbers as a baseline. They are computed exactly with a simple recursion, so you can reproduce them.
 
-In reality, a 50% win rate over 100 trades has a nearly 100% probability of experiencing at least one streak of 5 or 6 losses in a row. 
-
-<CompareTable 
-  title="Account Drawdown After 10 Consecutive Losses"
-  headers={['Risk Per Trade', 'Drawdown (Fixed)', 'Drawdown (Compounded)']}
+<CompareTable
+  title="Chance of at least one losing streak of this length"
+  headers={['Win rate', 'Trades', '5 or more', '7 or more', '10 or more']}
   rows={[
-    ['1%', '-10.0%', '-9.5%'],
-    ['2%', '-20.0%', '-18.3%'],
-    ['5%', '-50.0%', '-40.1%'],
-    ['10%', '-100.0% (Blown)', '-65.1%']
+    ['50%', '100', '81.0%', '31.8%', '4.4%'],
+    ['50%', '500', '≈100%', '86.4%', '21.5%'],
+    ['40%', '100', '97.6%', '68.9%', '20.5%'],
+    ['40%', '500', '≈100%', '99.8%', '70.5%']
   ]}
 />
 
-*Note: Compounded drawdown assumes you risk exactly X% of your NEW balance on each trade, which slows the descent but still causes catastrophic damage at high risk levels.*
+A 50% win rate does not produce "win, lose, win, lose". Over 100 trades, a run of five or more losses is more likely than not.
 
-## Managing the Streak
+## What a Streak Costs
 
-When (not if) you hit a losing streak, your psychology will be tested.
+When each loss is a fixed share of the *current* balance, the drawdown after *n* losses is 1 − (1 − r)ⁿ.
 
-If you risk 1%, a 10-loss streak leaves you down ~10%. This is annoying, but recoverable. Your mindset stays relatively clear. You can objectively review your trades and determine if market conditions shifted or if you made errors.
+<CompareTable
+  title="Drawdown after 10 consecutive losses"
+  headers={['Risk per trade', 'Fixed (share of start balance)', 'Compounded (share of current balance)', 'Gain needed after compounded drawdown']}
+  rows={[
+    ['1%', '−10.0%', '−9.6%', '+10.6%'],
+    ['2%', '−20.0%', '−18.3%', '+22.4%'],
+    ['5%', '−50.0%', '−40.1%', '+67.0%'],
+    ['10%', '−100.0% (blown)', '−65.1%', '+186.8%']
+  ]}
+/>
 
-If you risk 5%, a 10-loss streak leaves you down ~40-50%. At a 50% drawdown, you need a **100% return** just to break even. The pressure to "make it back" usually forces traders to increase risk or take subpar setups, accelerating the death spiral.
+Compounding slows the descent but does not prevent it at high risk levels.
+
+## A Simple Ruin Model
+
+For a simplified model (each trade wins or loses exactly one unit, win probability *p* above 50%, independent trades, a buffer of *N* units before ruin), the chance of eventual ruin is about ((1 − p) ÷ p)ᴺ. Units are fixed here, so this is only an approximation for percentage sizing.
+
+<CompareTable
+  title="Approximate risk of ruin, win rate 55%, 1R wins and 1R losses"
+  headers={['Risk per trade', 'Buffer to a 50% drawdown (N)', 'Approximate chance of ruin']}
+  rows={[
+    ['5%', '10 units', '13.4%'],
+    ['2%', '25 units', '0.66%'],
+    ['1%', '50 units', '0.004%']
+  ]}
+/>
+
+The model has strong assumptions: a known win rate, independent trades and symmetric payoffs. A 55% win rate estimated from a short record is uncertain, and the true figure may be lower. At a win rate of 50% or less, the model gives ruin as certain in the long run.
+
+## Sizing for a Streak
+
+<StepFlow steps={[
+  "**Choose the streak** you want to survive, for example 10 losses in a row.",
+  "**Choose the drawdown** you can accept after it, for example 10%.",
+  "**Solve for risk:** r = 1 − (1 − drawdown)^(1 ÷ streak). For 10 losses and 10%, r = 1.05%.",
+  "**Round down** (1%) and recheck: 1 − 0.99¹⁰ = 9.6%."
+]} />
+
+## Worked Examples (Idealized, $10,000 account)
+
+### Example 1: sizing for a 10-loss streak
+
+Target: survive 10 losses with at most a 10% drawdown. 1 − 0.90^(1/10) = 1.05%, so risk 1%. After 10 losses the balance is $10,000 × 0.99¹⁰ = $9,044, a 9.6% drawdown, and recovery needs +10.6%.
+
+### Example 2: the same streak at 5% risk
+
+After 10 losses at 5%: $10,000 × 0.95¹⁰ = $5,987, a 40.1% drawdown. Recovery needs +67.0%. The strategy did not change; the size did.
+
+### Example 3: counter-example, small size does not create an edge
+
+A trader risks 1% on a strategy with a 50% win rate, 1R wins and 1R losses, and spread and commission that cost about 0.1R per trade. Expectancy = 0.5 × 1 − 0.5 × 1 − 0.1 = −0.10R per trade. Small size delays the loss; after 200 trades the expected result is about −20R, or −20% at 1R = 1%. Sizing controls how fast you lose, and expectancy decides whether you do ([Expectancy](/risk-management/expectancy)).
+
+<Callout type="trap" title="Treating a short record as a known win rate">
+A win rate of 60% over 20 trades could easily be a true rate of 45%. Ruin estimates built on a short record look precise and are not. Use a conservative win rate, test with a larger sample, and keep a margin of safety in the size.
+</Callout>
+
+## Related Lessons
+
+[Why Risk is Everything](/risk-management/why-risk-is-everything) · [Position Sizing](/risk-management/position-sizing) · [Drawdown Recovery](/risk-management/drawdown-recovery) · [Expectancy](/risk-management/expectancy) · [The Risk Checklist](/risk-management/the-risk-checklist)
+
+## Frequently Asked Questions
+
+**Q: Why use 50% as the ruin level?**
+A: It is a convention: a 50% loss needs a 100% gain to recover. Some traders use a lower level that matches their psychological limit or a prop-firm rule.
+
+**Q: Does a higher win rate remove the need for small size?**
+A: It lowers the odds of long streaks but not to zero. Tails still happen, and win-rate estimates are uncertain.
+
+**Q: Do losing streaks mean my strategy stopped working?**
+A: Not by themselves. Check them against the streak table for your win rate and sample size. A streak far longer than the table suggests is a reason to review, not to quit or to double the size.
+
+**Q: Is the ruin formula reliable?**
+A: It is a model. Use it to compare sizes against one another, not to trust the absolute percentage.
 
 <KeyTakeaways items={[
-  "Losing streaks of 5-10 trades are mathematically inevitable, regardless of your edge.",
-  "Risking 1-2% per trade ensures that inevitable streaks result in a manageable dent, not account ruin.",
-  "At a 50% drawdown, you need a 100% return just to reach breakeven."
+  "Over 100 trades at a 50% win rate, a run of five losses is more likely than not (81%); ten is about 4%.",
+  "Drawdown after n losses at risk r is 1 − (1 − r)ⁿ; ten losses at 5% is −40.1% and needs +67.0%.",
+  "In a simple model, risking 1% instead of 5% cuts the chance of a 50% drawdown from about 13% to well under 0.1% at a 55% win rate.",
+  "Small size slows losses but cannot create an edge; negative expectancy still loses.",
+  "Win-rate estimates from short records are unreliable; keep a margin of safety in the size."
 ]} />
+
+---
+*References:* Vince, R. (1992). *The Mathematics of Money Management*. Feller, W. (1968). *An Introduction to Probability Theory and Its Applications* (gambler's ruin). Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. The streak and drawdown figures are computed from the stated assumptions. Citations written from memory; verify before relying on them.

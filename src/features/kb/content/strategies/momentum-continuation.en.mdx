@@ -1,37 +1,161 @@
-export const frontmatter = { title: 'Momentum Continuation', description: 'Capitalizing on explosive moves using flag and pennant structures.' };
+export const frontmatter = { title: 'Momentum Continuation (Flag Break)', description: 'Joining a displacement leg after a shallow, tight pause (a flag) when price closes out of the pause, with a stop beyond the flag and a skip rule.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { StrategyPicker } from '../../components/StrategyPicker';
 
-# Momentum Continuation
+# Momentum Continuation (Flag Break)
+
+After a violent move, price often pauses in a small, orderly range before the next push. The pause is where the risk is cheapest: the stop can go just beyond a tight structure instead of beyond a whole trend leg.
+
+**Momentum continuation** is a trade in the direction of a recent displacement leg (the *pole*), taken when price closes out of a shallow, tight consolidation (the *flag*).
 
 <AnnotatedChart chartData={chartRegistry.MOM} />
 
-Unlike standard pullbacks which retrace deeply to major moving averages, momentum continuation patterns occur in hyper-aggressive markets. The buying pressure is so intense that price barely pulls back; instead, it consolidates sideways or slightly downward in tight ranges before exploding higher again.
+*Educational content, not trade advice. Prices are idealized; no performance figures are claimed.*
 
-These are classically known as "Bull Flags" or "Pennants."
+## 1. Thesis
 
-## Recognizing the Setup
+Price momentum is one of the better-documented effects in finance: Jegadeesh and Titman (1993) find that stocks that did well over 3 to 12 months tend to keep outperforming for a time, and Moskowitz, Ooi and Pedersen (2012) find a similar effect in futures. Those are cross-sectional and multi-month results. They say nothing about a flag on an M15 gold chart.
 
-The hallmark of a momentum continuation is the **Pole** and the **Flag**.
+The flag pattern itself is chart folklore with some measurement: Bulkowski's pattern statistics report how often flags break in the pole's direction on equities, but they are not data on XAU/USD and the KB does not quote a figure. The thesis here is narrow: **a displacement leg shows one side was in control; a tight, shallow pause shows it has not been reversed; a close out of the pause shows control has resumed.** The trade assumes the pause is a pause and not a top.
 
-1. **The Flag Pole:** A large, near-vertical surge in price (on spot gold, tick volume is only a rough gauge of activity). It often follows a structural break or a news release; the chart does not show who was buying.
-2. **The Flag:** A period of tight consolidation. Price drifts lower or sideways in a narrow range with smaller candles (tick volume, if you use it, usually shrinks too). It looks orderly, not chaotic.
+## 2. Market condition
 
-<Callout type="warn" title="The Danger of Deep Flags">
-If the consolidation (the flag) retraces more than 50% of the initial flagpole, momentum has been lost. It is no longer a high-probability momentum continuation setup. True momentum only pauses; it doesn't give back half its gains.
+| | Works | Fails |
+|---|---|---|
+| Structure | A recent displacement leg (≥ 1.5 × ATR(14) range, close near the extreme, breaks a swing) | Choppy candles with no clear leg |
+| Pause | Tight, shallow, orderly, small candles | Deep, sloppy pullback; bigger candles against the move |
+| Context | A catalyst: structure break, session open push, data release already absorbed | A leg that ran straight into a HTF obstacle |
+
+## 3. Context (HTF)
+
+On H1 or H4 the leg should be *with* the bias, ideally breaking a swing ([BOS](/price-action/bos)). Check the room ahead: the flag break has to have somewhere to go. A major HTF level a short distance beyond the pole's top is a reason to skip. If the leg came out of a news release, see [The Wait Protocol](/strategies/the-wait-protocol) and [The Economic Calendar](/gold-context/the-economic-calendar): spreads and slippage are at their worst there.
+
+## 4. Setup
+
+Operational definition (long; mirror for shorts), on **M5 or M15**:
+
+1. **Pole:** a displacement leg (see [Displacement & Imbalance](/price-action/displacement-imbalance)).
+2. **Flag:** a consolidation of several candles after the pole, drifting sideways or slightly against it, with candle ranges clearly smaller than the pole's. KB working rule: the flag must not retrace more than **half** of the pole (a deeper retracement is a pullback, see [Trend-Following Pullback](/strategies/trend-following-pullback), or a failure). That 50% limit is a KB convention, not a researched threshold.
+3. Mark the flag high and the flag low.
+
+## 5. Trigger / confirmation
+
+An M5 candle **closes beyond the flag extreme** in the pole's direction (above the flag high for longs). A wick beyond it is not a trigger; neither is a touch. M1 is for execution only.
+
+## 6. Entry
+
+Enter on the close of the trigger candle, or on a limit order at the flag high after the close. Momentum entries are chasing by nature: slippage is higher and fills are worse than in a pullback, which the stop and sizing must absorb. Laddering is less useful here; see [Scaling Into a Zone](/risk-management/scaling-into-a-zone) if the flag is wide enough to hold more than one fill.
+
+## 7. Stop
+
+Structural invalidation is the **other side of the flag**: below the flag low for a long. Add a noise buffer from ATR (see [ATR-Based Stops](/volatility/atr-based-stops)).
+
+<Callout type="warn" title="The skip rule">
+A loose flag means a wide stop. If the stop is too wide for the next obstacle to pay your minimum reward, **skip the trade**. Do not place the stop inside the flag to make the numbers work; a stop inside the flag is hit by ordinary flag noise.
 </Callout>
 
-## Execution Rules
+## 8. Targets and management
 
-- **Entry:** Buy the breakout of the flag's upper boundary. Alternatively, buy near the bottom of the flag if you have extreme confidence in the momentum, but the breakout is safer.
-- **Stop Loss:** Placed strictly beneath the lowest point of the flag consolidation. 
-- **Target:** Measure the height of the flagpole and project it upward from the breakout point (Measured Move). Momentum trades are fast; do not overstay your welcome. Take profits aggressively into the next thrust.
+1. **Target 1:** the nearest opposing liquidity or HTF level above the entry (see [Using Liquidity as a Target](/liquidity/using-liquidity-as-a-target)). Close about half.
+2. **Target 2 (reference only):** the pole's height projected from the flag. This "measured move" is a common rule of thumb; treat it as a guide, not a forecast.
+3. After Target 1, move the stop to breakeven and trail beneath M5 swing lows. Exit on a close back inside the flag.
+
+## 9. Invalidation and when not to trade
+
+- A close back inside the flag after the break (the break failed).
+- A close beyond the opposite side of the flag.
+- A deep or sloppy flag: more than half the pole, or candles as large as the pole's.
+- Entry within one ATR of a major HTF obstacle in the trade direction.
+- A leg that came from a news spike, with spreads still wide.
+
+<CompareTable
+  title="Flag or reversal?"
+  headers={['Observation', 'Flag (setup valid)', 'Reversal forming (stand aside)']}
+  rows={[
+    ['Depth', 'Shallow; stays in the pole’s upper half (for longs)', 'Past the pole’s midpoint'],
+    ['Candle size', 'Smaller than the pole’s candles', 'Large candles against the pole'],
+    ['Structure', 'Flag lows hold; no CHoCH', 'Closing break of the last higher low (CHoCH)'],
+    ['Time', 'A handful of candles', 'Drags on, or accelerates against']
+  ]}
+/>
+
+## 10. Worked examples (idealized XAU/USD; 1 pip = $0.10)
+
+### Bullish example
+
+An M15 leg runs from 2300.00 to 2330.00 in four candles (a $30.00 = 300-pip displacement). Price then pauses for six small M5/M15 candles between **2326.50 and 2330.00**: shallow (the flag low is well above the pole's midpoint at 2315.00) and tight.
+
+1. An M5 candle closes at 2330.80, above the flag high. That is the trigger.
+2. Entry 2330.80. Stop 2325.50: flag low (2326.50) minus $1.00. Risk = $5.30 = 53 pips.
+3. Target 1: an HTF level at 2342.00, $11.20 = 112 pips, about 2.1R. Reference Target 2: pole height projected from the flag low, 2356.50, $25.70 = 257 pips, about 4.8R.
+4. If a reference target is closer than 2R to the entry, the setup is skipped rather than the stop tightened.
+
+### Bearish example
+
+An M15 leg falls from 2380.00 to 2352.00. A flag rallies between **2352.00 and 2355.50**, well below the pole's midpoint at 2366.00.
+
+1. An M5 candle closes at 2351.30, below the flag low. Trigger.
+2. Entry 2351.30. Stop 2356.50: flag high plus $1.00. Risk = $5.20 = 52 pips.
+3. Target 1: 2340.00, a prior swing low, $11.30 = 113 pips, about 2.2R.
+
+### Failed example (a flag break that fails)
+
+Take the bullish setup. After the long at 2330.80, the next M5 candle closes at 2328.00, back inside the flag. This is a failed break, and the plan allows an early exit on this close. If you hold instead, the next candles close below 2326.50 and the stop at 2325.50 fills for **−1R** ($5.30, 53 pips).
+
+Both outcomes are the strategy. Do not re-enter the same flag; the break has been tried. A new entry needs a new flag.
+
+<StrategyPicker 
+  scenario="Gold printed a 300-pip M15 displacement up. Price now drifts in a tight six-candle range inside the pole's upper quarter. An M5 candle closes above the range high. Which approach fits?"
+  options={[
+    { id: 'a', text: 'Fade the break: sell the high', isCorrect: false, feedback: 'Incorrect. The structure is a shallow flag and the close was with the pole; fading is the lower-evidence side.' },
+    { id: 'b', text: 'Momentum continuation: long, stop below the flag low plus a buffer', isCorrect: true, feedback: 'Correct. Shallow, tight flag, close beyond the flag extreme. Skip if the stop is too wide for the nearest obstacle.' },
+    { id: 'c', text: 'Wait for a deep pullback to the pole’s origin before doing anything', isCorrect: false, feedback: 'Not wrong as a different strategy (pullback), but it is not this setup; it gives up the cheap stop the flag provides.' }
+  ]}
+/>
+
+## 11. Pre-trade checklist
+
+<StepFlow steps={[
+  "**Pole:** a displacement leg (≥ 1.5 × ATR(14), close near the extreme, breaks a swing).",
+  "**Flag:** small candles, not retracing more than half the pole.",
+  "**HTF:** bias with the leg, no major obstacle within one ATR above the entry.",
+  "**Trigger:** an M5 candle has closed beyond the flag extreme.",
+  "**Stop:** beyond the far side of the flag plus an ATR buffer, and the target pays your minimum reward.",
+  "**Calendar:** not straight after a news spike with wide spreads; no major data within 30 minutes.",
+  "**Risk:** size from the stop, total risk within 2%, slippage allowance included."
+]} />
+
+<Callout type="trap" title="Calling any pullback a flag">
+A deep, sloppy retracement is not a flag. It says the move is losing control, and the "break" that follows is often a trap for the late buyers. The tightness and shallowness of the pause are the evidence; without them the setup does not exist.
+</Callout>
+
+## Frequently asked questions
+
+**Q: Does volume confirm the flag break?**
+A: Textbooks say volume should expand on the break. On spot gold the volume bars are tick volume, a weak proxy; use price (a close beyond the flag, candle size) instead.
+
+**Q: Why a 50% limit?**
+A: It is a working rule that separates a pause from a pullback or reversal. It is not from a study; the page marks it as a KB convention.
+
+**Q: Is this the same as a breakout?**
+A: It is a breakout of a small structure *in the direction of a leg*. A breakout of a range with no leg is closer to [Breakout & Retest](/strategies/breakout-retest).
+
+**Q: Can I trade the pole itself?**
+A: Chasing it has the widest stop and worst fill. The flag exists to give a smaller stop.
 
 <KeyTakeaways items={[
-  "Requires an initial violent move (the pole): large candles that meet the displacement test.",
-  "The consolidation must be tight and orderly, with small candles.",
-  "If the pullback is too deep, the momentum premise is invalidated."
+  "Momentum continuation needs a displacement leg, a shallow tight flag (no more than half the pole, a KB convention) and a close beyond the flag.",
+  "Evidence for momentum is multi-month and cross-sectional; none of it covers intraday flags on XAU.",
+  "The stop sits beyond the far side of the flag plus a buffer. If it is too wide for the target, skip the trade.",
+  "A close back inside the flag cancels the trade; do not re-enter the same flag.",
+  "A deep or sloppy pullback is not a flag."
 ]} />
+
+---
+*References:* Jegadeesh, N., Titman, S. (1993). "Returns to buying winners and selling losers." *Journal of Finance* 48(1). Moskowitz, T., Ooi, Y.H., Pedersen, L.H. (2012). "Time series momentum." *Journal of Financial Economics* 104(2). Bulkowski, T. (2021). *Encyclopedia of Chart Patterns*, 3rd ed. (equity data; not gold). Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Citations written from memory; verify before relying on them.

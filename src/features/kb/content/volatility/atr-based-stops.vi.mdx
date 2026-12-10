@@ -1,49 +1,102 @@
-export const frontmatter = { title: 'Đặt Stop Loss dựa trên ATR', description: 'Sử dụng ATR để đặt Stop Loss một cách khách quan nhằm thích ứng với nhiễu thị trường.' };
+export const frontmatter = { title: 'Đặt Stop Loss dựa trên ATR', description: 'Đặt stop sau cấu trúc cộng đệm ATR, bỏ qua lệnh có stop quá rộng so với mục tiêu, và không bao giờ siết cho vừa.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { ATRStopSizer } from '../../components/ATRStopSizer';
 
-# Đặt Stop Loss dựa trên ATR
+# Đặt stop dựa trên ATR
 
-Việc đặt Stop Loss dựa trên số pip hoặc số tiền tùy ý khiến các nhà giao dịch phải đối mặt với rủi ro bị cắt lỗ sớm do nhiễu thị trường (market noise) thông thường. ATR cung cấp một khuôn khổ động cho việc đặt Stop Loss thích ứng với biến động (volatility) hiện tại.
+Stop quá sát sẽ bị nhiễu thông thường quét; stop quá rộng khiến lệnh không đáng vào. ATR cho phép bạn định cỡ mức nhiễu cho phép từ thị trường thay vì từ phỏng đoán.
 
-## Logic của Volatility Stops
+**Quy tắc của KB:** cấu trúc quyết định stop, nhiễu quyết định đệm. Stop đặt sau điểm cấu trúc làm vô hiệu lệnh (với lệnh long là dưới swing low hoặc cạnh distal của vùng), cộng một đệm bằng một phần của ATR(14) trên khung thời gian vào lệnh. Nếu stop đó quá rộng so với mục tiêu hợp lý gần nhất, lệnh bị bỏ qua. Stop không bao giờ bị siết lại để cải thiện tỷ lệ lời/lỗ.
 
-Nếu một thị trường thường di chuyển 15 pip trong một cây nến 5 phút, việc đặt Stop Loss 10 pip đảm bảo xác suất khớp lệnh cao đơn giản là do phương sai bước ngẫu nhiên (random walk variance). Một Stop Loss lý tưởng nên được đặt ngoài ngưỡng nhiễu dự kiến để việc cắt lỗ chỉ xảy ra khi tiền đề của giao dịch bị vô hiệu hóa.
-
-<ConceptCard title="Hệ số nhân ATR (ATR Multiplier)">
-  Các nhà giao dịch thường áp dụng một hệ số nhân (multiplier) vào ATR hiện tại để đặt Stop Loss.
-  - **1x ATR**: Chặt chẽ, giả định sự tiếp diễn ngay lập tức. Nguy cơ cao bị cắt lỗ do nhiễu (noiseouts).
-  - **1.5x - 2x ATR**: Tiêu chuẩn. Đáp ứng được các cú Pullback bình thường trong khi vẫn bảo vệ được vốn.
-  - **3x ATR**: Rộng, phù hợp với các chiến lược theo xu hướng (trend-following) nhằm nắm bắt các nhịp Swing chính.
+<ConceptCard title="Đệm và hệ số nhân: quy ước, không phải định luật">
+  - **Đệm sau cấu trúc:** quy ước làm việc của KB là 0,25 đến 0,5 × ATR(14). Nó tồn tại để sống sót qua một cú quét nhẹ đúng mức giá, không phải để nới rộng lệnh.
+  - **Stop ATR thuần** (giá vào trừ N × ATR) bỏ qua cấu trúc. Lựa chọn phổ biến là 1,5 đến 3 × ATR. Chandelier Exit, được gán cho Chuck LeBeau, kéo stop theo khoảng 3 × ATR từ đỉnh.
+  - Không có hệ số nào được chứng minh là tối ưu. Hệ số nhỏ bị nhiễu quét thường xuyên hơn; hệ số lớn rủi ro nhiều hơn cho cùng khối lượng, nên vị thế phải nhỏ lại ([Biến động và kích thước vị thế](/volatility/volatility-and-position-size)).
 </ConceptCard>
-
-## Áp dụng Stop Loss ATR vào Cấu trúc (Structure)
-
-Mặc dù các Trailing Stop thuần túy bằng ATR (như Chandelier Exits) rất phổ biến, ATR tốt nhất nên được sử dụng kết hợp với Cấu trúc thị trường (Market Structure).
 
 <AnnotatedChart chartData={chartRegistry.ATR} />
 
-<Callout type="note">
-  Khi đặt Stop Loss dưới một Swing Low, hãy trừ đi 1x hoặc 0.5x ATR từ mức giá thấp nhất tuyệt đối. Điều này đảm bảo Stop Loss của bạn không bị kích hoạt bởi một cú quét thanh khoản (Liquidity sweep) nhỏ tại đúng điểm đáy.
+## Cách đặt stop
+
+<StepFlow steps={[
+  "**Tìm điểm cấu trúc làm vô hiệu:** swing low (long) hoặc swing high (short) mà nếu bị phá bằng giá đóng cửa nghĩa là ý tưởng lệnh sai. Với lệnh vào theo vùng, dùng cạnh distal ([Bảng thuật ngữ](/together/glossary)).",
+  "**Đọc ATR(14) trên khung thời gian vào lệnh** theo đô la.",
+  "**Thêm đệm:** 0,25 đến 0,5 × ATR sau điểm cấu trúc.",
+  "**Đo khoảng cách stop** từ điểm vào theo đô la và pip (1 pip = $0,10).",
+  "**So với mục tiêu gần nhất:** nếu mục tiêu cách stop này ít hơn R tối thiểu của bạn, hãy bỏ qua lệnh.",
+  "**Tính khối lượng từ stop**, không phải ngược lại ([Kích thước vị thế](/risk-management/position-sizing))."
+]} />
+
+<CompareTable
+  title="Ba cách đặt stop"
+  headers={['', 'Cố định (ví dụ 40 pip)', 'ATR thuần (vào − 1,5 × ATR)', 'Cấu trúc + đệm ATR (KB)']}
+  rows={[
+    ['Gắn với ý tưởng lệnh?', 'Không', 'Không', 'Có: sau điểm vô hiệu'],
+    ['Thích ứng với biến động?', 'Không', 'Có', 'Có, qua đệm'],
+    ['Thất bại điển hình', 'Quá sát khi có tin, quá rộng ở phiên Á', 'Nằm trong một nhịp hồi vẫn còn hợp lệ', 'Stop quá rộng so với mục tiêu (nên bỏ qua)'],
+    ['Cách xử lý khi thất bại', 'Nới hoặc siết tùy ý', 'Chuyển về cấu trúc', 'Bỏ qua lệnh; không bao giờ siết']
+  ]}
+/>
+
+## Công cụ ATR Stop Sizer tương tác
+
+<ATRStopSizer />
+
+Bản tĩnh (các giá trị mặc định của công cụ, để trang vẫn đọc được khi không có widget): giá vào 2340.00, khoảng cách cấu trúc $2,00, ATR $2,50, đệm 0,5 × ATR = $1,25, khoảng cách stop $3,25 (33 pip, làm tròn), stop long ở 2336.75, mục tiêu cách $8,00 = 2,46R, rủi ro 1% của $10.000 = $100, vị thế 0,31 lot.
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: long
+
+ATR(14) M15 là $3,00. Một nhịp hồi giữ trên swing low ở 2316.00. Đệm 0,5 × 3,00 = $1,50, nên stop là 2314.50. Vào ở 2318.50 cho khoảng cách stop $4,00 (40 pip). Mục tiêu gần nhất, swing high trước đó ở 2328.00, cách $9,50: 2,4R. Rủi ro 1% của $10.000 = $100; vị thế = 100 / (4,00 × 100) = 0,25 lot.
+
+### Ví dụ 2: short
+
+ATR(14) M15 là $3,00. Một nhịp tăng chững dưới swing high ở 2344.00. Stop 2344.00 + 1,50 = 2345.50. Vào ở 2341.50 cho $4,00 (40 pip). Mục tiêu, đáy trước đó ở 2331.00, cách $10,50: 2,6R.
+
+### Ví dụ 3: bỏ qua, stop quá rộng so với mục tiêu
+
+Vào ở 2318.50, nhưng cấu trúc biện minh cho lệnh long là một swing low sâu hơn ở 2310.00. Với đệm 0,5 × ATR, stop là 2308.50: rủi ro $10,00 (100 pip). Mục tiêu gần nhất ở 2326.00 cách $7,50: 0,75R. Không đạt mức tối thiểu 2R. Dùng đáy nông hơn ở 2316.00 sẽ cho stop $4,00, nhưng đáy đó không phải điểm vô hiệu của ý tưởng này; lệnh sẽ bị quét ngay trong cấu trúc nó dựa vào. Phản ứng đúng là bỏ qua.
+
+### Ví dụ 4: phản ví dụ, stop không có đệm
+
+Một lệnh long có stop đúng tại swing low 2316.00. Một cú quét nhỏ đưa giá xuống 2315.60, stop khớp, rồi giá tăng lên 2328.00. Với đệm 0,5 × ATR, stop ở 2314.50 sống sót. Điều ngược lại cũng xảy ra: đôi khi giá đóng cửa xuyên swing low và tiếp tục giảm, và đệm chỉ đơn giản cộng thêm $1,50 vào khoản lỗ. Đệm giảm số lần bị nhiễu quét; nó không làm lệnh trở nên đúng.
+
+<Callout type="trap" title="Chọn hệ số sau khi đã thấy kết quả">
+Nếu bạn chỉnh hệ số ATR cho đến khi stop "vừa" mục tiêu, bạn đang siết stop trá hình. Hãy cố định đệm (0,25 đến 0,5 × ATR) và R tối thiểu trước lệnh, áp dụng máy móc, và chấp nhận các lần bỏ qua.
 </Callout>
 
-<CompareTable 
-  headers={['Stop Loss cố định (VD: 20 pip)', 'Stop Loss ATR (VD: 1.5x ATR)']}
-  rows={[
-    ['Tĩnh, bất kể điều kiện thị trường', 'Mở rộng và thu hẹp theo biến động (volatility)'],
-    ['Nguy cơ cao bị noiseout trong thời điểm có tin tức', 'Thích ứng với các phạm vi (ranges) được mở rộng'],
-    ['Tính toán nhanh và đơn giản', 'Yêu cầu chỉ báo hoặc ước tính nhẩm']
-  ]}
-/>
+## Bài liên quan
 
-<KeyTakeaways 
-  items={[
-    "Stop Loss ATR loại bỏ các con số tùy ý khỏi quản lý rủi ro.",
-    "Áp dụng hệ số nhân cho ATR cho phép bạn định cỡ Stop Loss cho các loại chiến lược khác nhau (Scalp vs Swing).",
-    "Kết hợp khoảng đệm (offset) ATR với các điểm xoay cấu trúc (structural swing points) cung cấp các mức vô hiệu hóa mạnh mẽ."
-  ]}
-/>
+[ATR được giải thích](/volatility/atr-explained) · [Biến động và kích thước vị thế](/volatility/volatility-and-position-size) · [Quản lý lệnh và Stop](/risk-management/trade-management-and-stops) · [Nhồi lệnh vào vùng](/risk-management/scaling-into-a-zone) · [Pullback theo xu hướng](/strategies/trend-following-pullback)
+
+## Câu hỏi thường gặp
+
+**H: Tôi dùng ATR của khung thời gian nào?**
+Đ: Khung thời gian bạn vào lệnh (nơi thiết lập và trigger được đọc). ATR của khung lớn hơn mô tả biên độ kỳ vọng của nhịp đi, không phải nhiễu quanh điểm vào.
+
+**H: Đệm có nên thay đổi khi có tin không?**
+Đ: Chỉ số ATR đã phản ánh biến động gần đây, nhưng nó trễ trước một cú tăng đột biến. Câu trả lời của KB là tránh vào lệnh trong ±30 phút quanh bản tin cấp 1 ([Giao thức chờ đợi](/strategies/the-wait-protocol)), không phải nới đệm để chịu đựng chúng.
+
+**H: Sao không dùng 2 × ATR từ điểm vào?**
+Đ: Vì nó bỏ qua nơi ý tưởng sai. Stop ATR thuần có thể nằm giữa một nhịp hồi hợp lệ (bị quét mà không có lý do cấu trúc) hoặc xa hơn điểm vô hiệu (rủi ro nhiều hơn cần thiết).
+
+**H: Còn trailing stop thì sao?**
+Đ: Trailing bằng ATR (như Chandelier Exit) là kỹ thuật quản lý lệnh. Hãy dời theo cấu trúc trước (các swing mới), và coi trailing ATR là phương án dự phòng khi cấu trúc không rõ.
+
+<KeyTakeaways items={[
+  "Cấu trúc quyết định stop và nhiễu quyết định đệm: sau điểm vô hiệu cộng 0,25 đến 0,5 × ATR(14) trên khung thời gian vào lệnh (quy ước của KB).",
+  "Nếu stop quá rộng so với mục tiêu hợp lý gần nhất, hãy bỏ qua lệnh; không bao giờ siết để cải thiện R.",
+  "Stop ATR thuần bỏ qua ý tưởng đằng sau lệnh và có thể nằm giữa một nhịp hồi hợp lệ.",
+  "Tính khối lượng từ khoảng cách stop; stop rộng hơn nghĩa là ít lot hơn.",
+  "Không có hệ số nào được chứng minh tối ưu; hãy cố định trước lệnh và áp dụng máy móc."
+]} />
+
+---
+*Tài liệu tham khảo:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. LeBeau, C. (Chandelier Exit), như mô tả trong Elder, A., *Come Into My Trading Room* (2002). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

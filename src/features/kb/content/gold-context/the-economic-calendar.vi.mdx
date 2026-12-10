@@ -4,11 +4,12 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Lịch Kinh tế
 
-Đối với các nhà giao dịch trong ngày (day traders) và giao dịch theo sóng (swing traders) trên XAUUSD, lịch kinh tế cũng quan trọng không kém hành động giá. Các đợt công bố dữ liệu lớn bơm thanh khoản (liquidity) và độ biến động khổng lồ vào thị trường, thường xuyên kích hoạt các đợt săn stop loss (stop hunts) và thiết lập các xu hướng có hướng đi mới.
+Đối với các nhà giao dịch trong ngày (day traders) và giao dịch theo sóng (swing traders) trên XAUUSD, lịch kinh tế cũng quan trọng không kém hành động giá. Các đợt công bố dữ liệu lớn bơm biến động và, trong thời gian ngắn, làm mỏng thanh khoản: spread giãn ra và lệnh stop có thể khớp rất xa giá đặt, thường trông như một cú quét stop rồi đổi hướng.
 
 ## Dữ liệu Cấp 1 (Tier 1) đối với Nhà giao dịch Vàng
 
@@ -17,10 +18,10 @@ Không phải tất cả tin tức đều được tạo ra như nhau. Vàng ch�
 <CompareTable 
   headers={['Phát hành Dữ liệu', 'Tần suất', 'Tác động lên Vàng']}
   rows={[
-    ['Bảng lương Phi nông nghiệp (NFP)', 'Hàng tháng (Thứ Sáu đầu tiên)', 'Biến động mạnh. Việc làm mạnh = vàng giảm.'],
-    ['Chỉ số Giá Tiêu dùng (CPI)', 'Hàng tháng', 'Biến động cao. Lạm phát nóng = phản ứng phức tạp tùy thuộc vào Fed.'],
-    ['Quyết định Lãi suất của FOMC', '8 lần/năm', 'Xác định xu hướng. Giọng điệu diều hâu (Hawkish) = vàng giảm.'],
-    ['Các bài phát biểu của Jerome Powell', 'Biến đổi', 'Biến động cao. Định hướng tương lai (Forward guidance) thúc đẩy giá cả.']
+    ['Bảng lương Phi nông nghiệp (NFP)', 'Hàng tháng (Thứ Sáu đầu tiên)', 'Biến động rất mạnh. Việc làm mạnh thường gây áp lực lên vàng qua kỳ vọng về Fed; phản ứng phụ thuộc vào mức bất ngờ.'],
+    ['Chỉ số Giá Tiêu dùng (CPI)', 'Hàng tháng', 'Biến động cao. Một con số nóng có tác động phức tạp tùy theo kỳ vọng về hành động của Fed.'],
+    ['Quyết định Lãi suất của FOMC', '8 lần/năm', 'Có thể định hướng trong nhiều ngày. Giọng điệu diều hâu (Hawkish) thường gây áp lực lên vàng; phản ứng phụ thuộc vào mức bất ngờ.'],
+    ['Phát biểu của Chủ tịch Fed', 'Biến đổi', 'Biến động cao. Định hướng tương lai (Forward guidance) làm thay đổi kỳ vọng lãi suất.']
   ]}
 />
 
@@ -40,10 +41,93 @@ Thị trường thường thể hiện các hành vi cụ thể dẫn đến cá
   Cây nến 1 phút ban đầu của một đợt công bố tin lớn thường bị đảo ngược. Spread rộng nhất và trượt giá cao nhất vào lúc đó, nên một lệnh stop có thể khớp rất xa giá đặt. Hãy chờ một nến M5 hoặc M15 đã đóng cửa rồi mới đánh giá hướng.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Chỉ có dữ liệu Cấp 1 của Mỹ mới tác động đáng kể đến cấu trúc của vàng.",
-    "Biến động được thúc đẩy bởi sự sai lệch giữa dữ liệu thực tế và sự đồng thuận của thị trường.",
-    "Sự tích lũy trước tin tức thường đóng vai trò như một cái bẫy thanh khoản."
+## Đọc một mục trong lịch
+
+<CompareTable
+  title="Các trường trên lịch kinh tế"
+  headers={['Trường', 'Ý nghĩa', 'Cần kiểm tra']}
+  rows={[
+    ['Giờ', 'Giờ công bố dự kiến', 'Trang hiển thị múi giờ nào; quy đổi sang UTC'],
+    ['Kỳ trước', 'Lần công bố trước (có thể đã được điều chỉnh)', 'Có được điều chỉnh không'],
+    ['Dự báo / đồng thuận', 'Kỳ vọng trung bình của các nhà phân tích', 'Nguồn khác nhau giữa các trang'],
+    ['Thực tế', 'Con số được công bố', 'So với đồng thuận, không so với số 0'],
+    ['Xếp hạng tác động', 'Nhãn cao/trung bình/thấp của chính trang đó', 'KB dùng danh sách cấp bậc riêng bên dưới']
   ]}
 />
+
+## Các sự kiện cấp 1 theo UTC
+
+Các bản tin Mỹ được lên lịch theo giờ New York, nên giờ UTC của chúng dịch chuyển theo giờ mùa hè. Mỹ đổi đồng hồ vào Chủ nhật thứ hai của tháng 3 và Chủ nhật đầu tiên của tháng 11; Anh và EU đổi vào Chủ nhật cuối của tháng 3 và tháng 10. Trong vài tuần mỗi năm khoảng chênh giữa London và New York khác đi một giờ, nên hãy luôn quy đổi sang UTC một cách rõ ràng.
+
+<CompareTable
+  title="Các bản tin cấp 1 (danh sách KB) và giờ UTC"
+  headers={['Sự kiện', 'Giờ New York', 'UTC (mùa đông, EST)', 'UTC (mùa hè, EDT)', 'Tần suất']}
+  rows={[
+    ['Non-Farm Payrolls', '08:30', '13:30', '12:30', 'Hàng tháng, thường vào thứ Sáu đầu tiên'],
+    ['Chỉ số giá tiêu dùng', '08:30', '13:30', '12:30', 'Hàng tháng'],
+    ['Quyết định lãi suất FOMC (tuyên bố)', '14:00', '19:00', '18:00', '8 lần mỗi năm'],
+    ['Họp báo FOMC', '14:30', '19:30', '18:30', 'Sau 8 cuộc họp mỗi năm'],
+    ['Phát biểu của Chủ tịch Fed', 'Thay đổi', 'Thay đổi', 'Thay đổi', 'Không lên lịch hoặc bán lên lịch']
+  ]}
+/>
+
+## Các bước cho một tuần có tin
+
+<StepFlow steps={[
+  "**Chủ nhật:** liệt kê các sự kiện cấp 1 trong tuần và quy đổi sang UTC. Ghi chú hai sự kiện nào cách nhau dưới một giờ.",
+  "**Đánh dấu các cửa sổ:** ±30 phút quanh mỗi sự kiện ([Giao thức chờ đợi](/strategies/the-wait-protocol)).",
+  "**Trước mỗi sự kiện:** ghi giá trị đồng thuận, kỳ trước và các mức cấu trúc gần nhất. Đừng dự đoán kết quả.",
+  "**Sau cửa sổ:** chờ một nến M5 hoặc M15 đóng cửa, rồi đọc cấu trúc như bình thường ([Giao dịch quanh tin tức](/gold-context/trading-around-news)).",
+  "**Ghi lại điều đã xảy ra** (spread, biên độ nến đầu tiên, hướng sau 30 phút) để xây dữ liệu của riêng bạn."
+]} />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: bất ngờ so với đồng thuận
+
+Đồng thuận NFP là +180.000; kỳ trước là +200.000. Con số thực tế là +220.000: bất ngờ +40.000 so với đồng thuận, nhưng +20.000 so với tháng trước. Tiêu đề đọc là "mạnh", nhưng phản ứng của thị trường phụ thuộc vào mức bất ngờ, vào các điều chỉnh của các tháng trước và vào điều nó hàm ý về kỳ vọng của Fed. Nến đầu tiên có thể chạy một hướng và nến kế tiếp hướng kia.
+
+### Ví dụ 2: một lịch đã quy đổi
+
+Vào tháng Một (EST), NFP lúc 08:30 New York = 13:30 UTC. Cửa sổ không giao dịch của KB là 13:00 đến 14:00 UTC. Lệnh đầu tiên sẽ là sau khi nến M5 hoặc M15 đầu tiên đóng cửa sau 14:00 UTC. Vào tháng Bảy (EDT) cùng bản tin lúc 12:30 UTC, với cửa sổ 12:00 đến 13:00 UTC, nằm trong killzone New York (11:00 đến 14:00 UTC mùa hè).
+
+### Ví dụ 3: phản ví dụ, giao dịch theo con số tuyệt đối
+
+Đồng thuận cho một bảng lương là +250.000 và thực tế là +220.000. Một trader thấy "220.000 là con số mạnh" và mua đô la, bán vàng trước khi kiểm tra đồng thuận. Con số hụt kỳ vọng, và vàng tăng $12 trong mười phút tiếp theo. Hãy so sánh con số thực tế với đồng thuận và với các điều chỉnh, không so với số 0.
+
+### Ví dụ 4: phản ví dụ, vùng đi ngang trước tin
+
+Giá nén trong biên độ $4 suốt một giờ trước bản tin. Lúc 13:30 UTC nó trước hết nhảy lên $5 rồi giảm $9 trong cùng năm phút. Một trader đặt lệnh stop hai phía của vùng đã bị khớp long rồi bị quét stop. Vùng đi ngang trước tin không cho biết cú phá đi hướng nào, và cả hai phía có thể bị chạm.
+
+<Callout type="trap" title="Dự đoán con số">
+Việc bản tin sẽ 'tốt' hay 'xấu' với vàng không phải là lợi thế. Thị trường định giá đồng thuận; phản ứng phụ thuộc vào mức bất ngờ và kỳ vọng, và phản ứng đầu tiên thường đảo chiều. Hãy đứng ngoài cửa sổ và giao dịch cấu trúc sau đó.
+</Callout>
+
+## Bài liên quan
+
+[Giao dịch quanh tin tức](/gold-context/trading-around-news) · [Vì sao vàng di chuyển](/gold-context/why-gold-moves) · [DXY & Lợi suất thực](/gold-context/dxy-and-real-yields) · [Chế độ biến động](/volatility/volatility-regimes) · [Giao thức chờ đợi](/strategies/the-wait-protocol)
+
+## Câu hỏi thường gặp
+
+**H: Mọi bản tin tác động cao đều quan trọng với vàng sao?**
+Đ: KB theo dõi danh sách cấp 1 ở trên vì chúng làm thay đổi kỳ vọng về Fed. Các bản tin khác (doanh số bán lẻ, PMI, đơn xin trợ cấp thất nghiệp) cũng có thể làm giá chuyển động; hãy đánh dấu ở mức trung bình và tránh vào lệnh gần đó nếu spread giãn ra.
+
+**H: Tôi lấy lịch ở đâu?**
+Đ: Từ lịch của các cơ quan thống kê và Cục Dự trữ Liên bang, hoặc một trang lịch uy tín. Hãy xác minh múi giờ hiển thị.
+
+**H: NFP có luôn rơi vào thứ Sáu đầu tiên không?**
+Đ: Thường là vậy, nhưng ngày lễ và thay đổi lịch có thể dời nó. Hãy kiểm tra lịch của cơ quan.
+
+**H: Có bằng chứng rằng các thông báo định kỳ làm giá chuyển động không?**
+Đ: Có, trên ngoại hối và các thị trường khác, các thông báo đi kèm với các cú nhảy về biến động và giá (Andersen, Bollerslev, Diebold và Vega, 2003). Hướng phụ thuộc vào mức bất ngờ.
+
+<KeyTakeaways items={[
+  "Dùng danh sách cấp 1 của KB (NFP, CPI, quyết định FOMC và họp báo, phát biểu của Chủ tịch Fed) và quy đổi giờ sang UTC; chúng dịch chuyển theo giờ mùa hè.",
+  "Phản ứng phụ thuộc vào mức bất ngờ so với đồng thuận, vào các điều chỉnh và kỳ vọng về Fed, không phải việc con số trông mạnh hay yếu.",
+  "Các bản tin bơm biến động và làm mỏng thanh khoản, nên spread giãn ra và lệnh bị trượt; đứng ngoài cửa sổ ±30 phút.",
+  "Vùng đi ngang trước tin không chỉ ra hướng của cú phá; cả hai phía có thể bị chạm.",
+  "Ghi lại từng sự kiện để xây dữ liệu của riêng bạn cho vàng."
+]} />
+
+---
+*Tài liệu tham khảo:* Andersen, T., Bollerslev, T., Diebold, F. và Vega, C. (2003). "Micro effects of macro announcements." *American Economic Review* 93(1). Lịch công bố của U.S. Bureau of Labor Statistics; lịch FOMC của Cục Dự trữ Liên bang. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

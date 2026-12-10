@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Tư duy Scalper & Chu kỳ AMD', 
-  description: 'Các yêu cầu tâm lý của khung thời gian siêu nhỏ, và mô hình AMD (Accumulation, Manipulation, Distribution) như ICT dạy, được gắn nhãn là framework chứ không phải sự thật đã xác lập.'
+  description: 'Biến tâm lý scalping thành quy tắc bằng văn bản, và coi mô hình AMD của ICT là danh sách kiểm tra có thể kiểm thử (range, sweep, shift, pullback) với ví dụ vàng và quy tắc bỏ qua.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -9,84 +9,104 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
-# Tư duy Scalper & Chu kỳ AMD
+# Tư Duy Scalper & Chu Kỳ AMD
 
-Scalping thành công không chỉ đơn thuần là thực hiện các giao dịch nhanh chóng; nó đòi hỏi một cách tiếp cận tâm lý khác biệt và sự hiểu biết sâu sắc về cơ chế thị trường ở quy mô vi mô. Các scalper hoạt động chủ yếu trên khung thời gian 1 phút (M1) và 5 phút (M5), đưa ra các quyết định chớp nhoáng dựa trên hành động giá tức thời, luồng lệnh (order flow), và sự dịch chuyển thanh khoản (liquidity), thay vì các yếu tố kinh tế vĩ mô dài hạn.
+Một **scalp**, trong KB, là lệnh giữ trong vài phút: setup được đọc trên M5 hoặc M15 và thực thi trên M1 hoặc M5. Phản hồi đến nhanh, nên lỗi cũng lặp lại nhanh. Vì vậy tâm lý của scalping được xử lý tốt nhất bằng các quy tắc bằng văn bản, không phải bằng thái độ.
 
-Để tồn tại trong môi trường cường độ cao này, nhà giao dịch phải xây dựng lại mối quan hệ với thị trường và chấp nhận rằng giá ngắn hạn có nhiều nhiễu. Khung thời gian càng thấp, áp lực tâm lý càng lớn. Khả năng giữ bình tĩnh trong khi thực thi kế hoạch một cách nhất quán là điều phân biệt một scalper kỷ luật với một người giao dịch bốc đồng.
+Mặc định scalp của KB: lệnh dừng từ cấu trúc cộng vùng đệm ATR; chốt 50% ở 1R, dời lệnh dừng về hòa vốn, và nhắm 2R cho phần còn lại ([Quản Lý Giao Dịch & Dừng Lỗ](/risk-management/trade-management-and-stops)).
 
-## Tâm lý học của Khung thời gian Siêu nhỏ
+## Tư Duy Dưới Dạng Quy Tắc Bằng Văn Bản
 
-Nền tảng của tư duy scalper là sự tập trung toàn diện, không thỏa hiệp vào các xác suất thay vì những dự đoán. Khi bạn giao dịch biểu đồ M1, việc cố gắng đoán xem thị trường sẽ ở đâu trong ba giờ tới là hoàn toàn không liên quan. Mục tiêu của bạn chỉ đơn giản là xác định thuật toán phân phối giá có xác suất cao tiếp theo trong 5 đến 15 phút tới.
+Ý định "giữ kỷ luật" sẽ thất bại dưới áp lực. Một quy tắc bằng văn bản không cần ý chí vào đúng khoảnh khắc giao dịch.
 
-### 1. Xác suất Hơn Dự đoán
-Các nhà giao dịch nhỏ lẻ thường rơi vào cái bẫy của việc cần phải "đúng". Họ phân tích thị trường, hình thành một định kiến (bias), và sau đó bám chặt một cách cứng nhắc vào định kiến đó ngay cả khi hành động giá M1 rõ ràng làm mất hiệu lực của nó. Ngược lại, các scalper chuyên nghiệp không quan tâm đến việc đúng; họ quan tâm đến việc thực thi các setup sở hữu một lợi thế thống kê trên một mẫu (sample size) giao dịch lớn. Mỗi giao dịch riêng lẻ chỉ là một điểm dữ liệu duy nhất trong một chuỗi lớn hơn nhiều. Một khoản lỗ không phải là sự phản ánh kỹ năng phân tích của bạn; nó đơn giản là một chi phí kinh doanh trong quá trình theo đuổi lợi nhuận theo xác suất. Hãy chấp nhận rằng các khoản lỗ là không thể tránh khỏi, xác định trước rủi ro của bạn trước khi bạn nhấp chuột, và quản lý nó với kỷ luật tàn nhẫn.
+<CompareTable
+  title="Thái độ và quy tắc thực thi nó"
+  headers={['Thái độ', 'Quy tắc bằng văn bản']}
+  rows={[
+    ['**Xác suất, không phải dự đoán**', 'Rủi ro cố định mỗi lệnh; đánh giá kết quả trên một loạt lệnh chọn trước, không phải theo lệnh vừa rồi'],
+    ['**Vô hiệu hóa nhanh**', 'Lệnh dừng và điều kiện vô hiệu được viết trước khi vào lệnh; lệnh dừng không bao giờ bị nới'],
+    ['**Tránh nhiễu**', 'Chỉ giao dịch trong các cửa sổ đã định theo UTC; đứng ngoài ±30 phút quanh các bản tin Tier-1 ([Giao Dịch Quanh Tin Tức](/gold-context/trading-around-news))'],
+    ['**Không do dự**', 'Chạy [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist) trước khi đặt lệnh, để cú nhấp chuột chỉ còn là thao tác cơ học'],
+    ['**Xử lý khoản lỗ**', 'Một giới hạn lỗ trong ngày chọn trước; khi chạm, phiên kết thúc']
+  ]}
+/>
 
-### 2. Sự Vô hiệu hóa Nhanh chóng (Fast Invalidation)
-Một trong những lợi thế lớn nhất của việc scalping trên khung thời gian M1 và M5 là sự vô hiệu hóa nhanh chóng. Khi bạn vào một lệnh, bạn sẽ biết rất nhanh liệu bạn đúng hay sai. Không giống như swing trading, nơi bạn có thể chịu đựng chuỗi ngày drawdown để chờ một setup diễn ra, một scalper vào lệnh và thoát lệnh rất nhanh. Nếu setup thất bại, bạn nhận một khoản lỗ nhỏ, đã xác định trước và ngay lập tức thiết lập lại trạng thái tinh thần của mình để tìm kiếm cơ hội tiếp theo. Bạn không thể cho phép mình gắn kết với một định kiến. Nếu cấu trúc thị trường chuyển từ tăng sang giảm chỉ trong vài phút, định kiến của bạn cũng phải chuyển đổi ngay lập tức.
+Các khung thời gian nhỏ quả thật chứa nhiều tick thất thường hơn. Gọi phần nhiễu đó là "thông tin về trader bị kẹt" là một diễn giải, không phải sự thật. Hạn chế bản thân trong các cửa sổ đã định giúp giảm tiếp xúc với các giờ mỏng và giật; KB không có con số đã đo cho mức giảm đó.
 
-### 3. Tránh Nhiễu (Avoiding the Noise)
-Khung thời gian M1 thường được mô tả là "nhiễu". Mặc dù đúng là các khung thời gian thấp hơn chứa nhiều dao động thất thường hơn, nhưng "nhiễu" này thực chất là những khối xây dựng chi tiết cho cấu trúc của khung thời gian cao hơn. Đối với một con mắt được đào tạo, nó không phải là nhiễu; nó là thông tin cực kỳ chi tiết về việc liquidity nằm ở đâu và ai đang bị mắc kẹt. Chìa khóa để tránh sự nhiễu thực sự là chỉ giao dịch trong các khoảng thời gian có xác suất cao (chẳng hạn như thời điểm mở cửa phiên New York hoặc London) khi khối lượng của tổ chức hiện diện để thúc đẩy thị trường một cách rõ ràng.
-
-<ConceptCard title="Khoảng trống Cảm xúc (The Void of Emotion)">
-  Là một scalper, sự do dự là kẻ thù lớn nhất của bạn. Khi setup của bạn xuất hiện trên biểu đồ M1, bạn phải thực thi mà không cần suy nghĩ lại. Không có thời gian để nghi ngờ lại phân tích của bạn hoặc tìm kiếm sự xác nhận bên ngoài. Điều này đòi hỏi một "khoảng trống cảm xúc", nơi bạn trở thành một người điều hành chỉ đơn giản là nhấn nút theo một bộ quy tắc đã được xác định trước, đã được backtest.
-</ConceptCard>
+## Mô Hình AMD (một framework của ICT)
 
 <FrameworkClaim
   observable="Một biên độ chặt, một cú sweep vượt qua nó với giá đóng cửa quay lại bên trong, một sự chuyển cấu trúc và một pullback đều quan sát được và kiểm tra được."
   claim="Người chơi lớn cố ý xây biên độ, quét stop rồi phân phối. Đây là câu chuyện AMD của ICT, có nguồn gốc từ Wyckoff, và không có trong dữ liệu công khai về XAU/USD."
 />
 
-## Mô Hình AMD (Một Framework Của ICT)
+ICT dạy Accumulation, Manipulation, Distribution (AMD) như một dấu vết lặp lại. KB coi nó là một **danh sách kiểm tra bạn có thể kiểm thử**: range, sweep, shift, pullback. Nó không cho bạn biết ai đứng sau nhịp đi, và nhiều range chỉ đơn giản phá vỡ rồi tiếp diễn. Xem [Killzones & Các Phiên](/ict/killzones-sessions).
 
-ICT dạy rằng người chơi lớn để lại dấu vết ba giai đoạn lặp lại trên biểu đồ: Accumulation (Tích lũy), Manipulation (Thao túng), Distribution (Phân phối), viết tắt AMD. Lý lẽ là họ không thể vào hoặc thoát vị thế lớn cùng lúc mà không làm thị trường đi ngược lại mình, nên phải tạo thanh khoản trước. Lý lẽ đó là tuyên bố của framework (có nguồn gốc từ tích lũy/phân phối của Wyckoff), và KB coi AMD là danh sách kiểm tra mô hình bạn có thể kiểm chứng, không phải bằng chứng về ai đang giao dịch. Xem [Killzone & Phiên Giao Dịch](/ict/killzones-sessions).
+<StepFlow steps={[
+  "**Accumulation (range):** đánh dấu đỉnh và đáy của range phiên Á (00:00–07:00 UTC theo quy ước KB).",
+  "**Manipulation (sweep):** chờ giá giao dịch vượt một phía rồi đóng cửa trở lại bên trong.",
+  "**Shift:** chờ một CHoCH dựa trên đóng nến kèm displacement trên M5 theo hướng ngược lại.",
+  "**Distribution (vào lệnh):** vào ở nhịp hồi đầu tiên, với lệnh dừng ngoài cực trị của cú sweep cộng vùng đệm ATR."
+]} />
 
-Dùng như danh sách kiểm tra trên M1 và M5, AMD cho bạn một chuỗi để chờ (biên độ, sweep, chuyển cấu trúc, pullback). Nó không cho biết ai đứng sau nhịp đi, và nhiều biên độ đơn giản là phá rồi tiếp tục.
-
-### 1. Tích lũy (Accumulation - A)
-Giai đoạn Tích lũy, theo mô hình, là lúc người chơi lớn xây vị thế. Trên biểu đồ M1 hoặc M5 nó xuất hiện như một biên độ đi ngang chặt giữa trần (kháng cự) và sàn (hỗ trợ) rõ ràng.
-
-Trong giai đoạn này, người giao dịch breakout biên độ thường bị quét stop khi giá quay lại bên trong. Với scalper, đây là thời kỳ quan sát hơn là hành động: bạn chờ một cú sweep và phản ứng đã xác nhận. Không có quy tắc đo lường nào nói rằng biên độ càng dài thì nhịp đi càng lớn; hãy coi ý đó là dân gian cho tới khi bạn kiểm chứng.
-
-*Ví dụ (lý tưởng hóa, không phải dữ liệu thị trường):* EUR/USD giao dịch trong biên độ chặt 5 pip giữa 1.0500 và 1.0505 trong hai giờ ở phiên Á. Nhiều người đặt stop ngay phía ngoài biên độ (trên 1.0505 và dưới 1.0500), nên một cụm stop nằm ở đó.
-
-### 2. Thao túng (Manipulation - M)
-Giai đoạn Thao túng, thường được gọi là "Judas Swing" hoặc một cú lấy thanh khoản (liquidity grab), là phần lừa đảo và bạo lực nhất của chu kỳ. Đột nhiên, giá phá vỡ khỏi vùng tích lũy.
-
-Theo lời kể của ICT, nếu nhịp lớn hơn là đi lên, giá trước tiên sẽ lao *xuống*. Cú lao này phá hỗ trợ của biên độ (ví dụ từ 1.0500 xuống 1.0492) và, theo mô hình, làm hai việc:
-1. Kích hoạt stop loss của những người đã mua trong biên độ (các stop đó là lệnh bán).
-2. Thu hút người giao dịch breakout vào lệnh bán (thêm lệnh bán).
-
-Theo mô hình, người chơi lớn mua vào lực bán này. Với scalper, đây là giai đoạn bạn phải cảnh giác. Bạn tìm một cú giá quét qua mức quan trọng, bị từ chối ngay (như một nến M1 bullish engulfing lớn hoặc một cái râu dưới dài) và đóng cửa trở lại trong biên độ, tức là một sweep theo định nghĩa của KB.
-
-### 3. Phân phối (Distribution - D)
-Sau cú sweep, mô hình nói nhịp đi thật sự bắt đầu: giá mở rộng theo hướng dự định. Đây là giai đoạn Distribution.
-
-Trong ví dụ của chúng ta, sau cú đâm thao túng xuống 1.0492, giá đột nhiên đảo chiều dữ dội, xuyên thủng vùng tích lũy, vượt qua 1.0505, và có xu hướng tăng đều đặn lên 1.0530 trong 30 phút tiếp theo.
-
-Đây là lúc scalper giao dịch. Bạn không cố bắt đáy chính xác của cú sweep. Bạn chờ sweep kết thúc, xác nhận sự chuyển cấu trúc trên M1 (CHoCH dựa trên giá đóng cửa), rồi vào ở nhịp pullback đầu tiên, với stop sau cấu trúc cộng đệm theo ATR. KB không tuyên bố tỷ lệ thành công.
-
-<AnnotatedChart 
-  title="Chu kỳ AMD trên Biểu đồ 5 Phút"
-  description="Quan sát sự củng cố chặt chẽ (Accumulation), cú fake-out đột ngột phá vỡ đáy để lấy liquidity (Manipulation), và xu hướng mạnh mẽ theo sau (Distribution)."
+<AnnotatedChart
+  title="Danh sách kiểm tra AMD trên biểu đồ 5 phút (sơ đồ minh họa)"
+  description="Chỉ là sơ đồ: một range chặt, một cú sweep vượt qua nó, rồi một nhịp mở rộng. Biểu đồ thật rất đa dạng, và nhiều range chỉ đơn giản phá vỡ rồi tiếp diễn."
 />
 
-## Thích ứng với Sự Biến động Khắc nghiệt
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; tài khoản $10.000; 1 pip = $0,10)
 
-Scalping đòi hỏi một sự hiểu biết sâu sắc về tài sản mà bạn đang giao dịch. Không phải tất cả các công cụ đều di chuyển theo cùng một cách. Các cặp tiền tệ như EUR/USD hoặc GBP/USD có thể cung cấp các chu kỳ AMD mượt mà, có hệ thống. Tuy nhiên, các tài sản như Vàng (XAU/USD) hoặc các chỉ số như NASDAQ 100 lại là một con thú hoàn toàn khác.
+Range phiên Á: đỉnh 2321,00, đáy 2318,00 (30 pip). ATR(14) M5 = $1,60, nên displacement cần biên độ ít nhất 1,5 × 1,60 = $2,40.
 
-<Callout type="warn" title="Scalping Vàng (XAUUSD)">
-  Vàng biến động mạnh và tôn trọng các mức kỹ thuật, nên được nhiều scalper ưa chuộng, nhưng các nhịp nhanh đòi hỏi quản trị rủi ro nghiêm ngặt. Quanh tin tức hoặc giờ thanh khoản thấp, một cú giật vài đô la (hàng chục pip, với 1 pip = $0,10) có thể xảy ra trong vài giây, nên stop cứng đặt trước là quan trọng và bạn không bao giờ được dời stop ra xa hơn khi giá tiến gần.
+### Ví dụ 1: danh sách kiểm tra hoàn tất
+
+Lúc 07:25 UTC giá quét đáy xuống 2316,80 và một nến M5 đóng cửa trở lại bên trong tại 2318,60. Một nến M5 sau đó đóng cửa tại 2319,60 trên đỉnh thấp hơn gần nhất (2319,40) với biên độ $2,60: một CHoCH dựa trên đóng nến kèm displacement. Mua tại 2319,20 ở nhịp hồi.
+
+Lệnh dừng = 2316,80 − 0,5 × 1,60 = 2316,00, rủi ro 3,20 (32 pip). Rủi ro 1% = $100, nên lot = 100 ÷ (3,20 × 100) = 0,31 lot. Đỉnh ngày trước tại 2326,00 cách 6,80, tức 2,13R. Theo quy tắc scalp, một nửa chốt ở 1R (2322,40) và phần còn lại nhắm 2R (2325,60): tính theo R, 0,5 × 1 + 0,5 × 2 = +1,5R nếu cả hai mục tiêu đạt. Spread $0,30 chiếm khoảng 9% của rủi ro 3,20.
+
+### Ví dụ 2: cùng setup, mục tiêu quá gần
+
+Nếu mục tiêu duy nhất là đỉnh phiên Á tại 2321,00, lợi nhuận là 1,80 so với rủi ro 3,20, tức 0,56R. Lệnh bị bỏ qua. Lệnh dừng không bị siết để biến 0,56R thành 2R.
+
+### Ví dụ 3: phản ví dụ, một cú phá không phải là sweep
+
+Giá đóng một nến M5 tại 2317,70, dưới đáy range, và nến kế tiếp đóng thấp hơn. Không có nến đóng trở lại bên trong và không có CHoCH, nên danh sách kiểm tra không bao giờ hoàn tất. Nhịp đi đó là một cú breakout, không phải sweep. Một lệnh mua sớm "vì đáy đã bị quét" sẽ bị dừng.
+
+<Callout type="warn" title="Scalping vàng (XAU/USD)">
+Vàng biến động mạnh quanh tin tức và ở các giờ mỏng; một cú giật vài đô la (hàng chục pip) có thể đến trong vài giây. Hãy dùng lệnh dừng cứng và không bao giờ dời lệnh dừng ra xa hơn. Một lệnh dừng 5 pip ($0,50) nằm trong nhiễu M1 thông thường và có thể bị quét chỉ bởi spread.
 </Callout>
 
-Để scalp tài sản biến động, hãy đặt stop theo cấu trúc và dùng ATR (Average True Range) cho phần đệm. Nếu stop kết quả quá rộng so với mục tiêu, hãy loại lệnh; đừng nén stop. Một stop 5 pip ($0,50) trên vàng nằm trong nhiễu M1 thông thường và thường bị chạm chỉ vì spread giãn ra.
+<Callout type="trap" title="Giao dịch nhiều hơn để gỡ khoản lỗ">
+Sau một khoản lỗ, thôi thúc là tìm ngay một lệnh khác. Scalping làm điều đó dễ vì setup dường như xuất hiện mỗi vài phút. Giới hạn lỗ trong ngày tồn tại để chặn điều này; khi chạm, hãy đóng nền tảng.
+</Callout>
+
+## Bài Liên Quan
+
+[Hành Động Giá & Cấu Trúc](/scalping-masterclass/price-action-and-structure) · [Các Mô Hình Biểu Đồ](/scalping-masterclass/chart-patterns-for-scalping) · [Killzones & Các Phiên](/ict/killzones-sessions) · [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist) · [Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops)
+
+## Câu Hỏi Thường Gặp
+
+**H: Scalping có phù hợp với mọi người không?**
+Đ: Nó đòi hỏi quyết định nhanh và ít chịu được chi phí: spread và trượt giá là phần lớn của một lệnh dừng nhỏ. Nhiều trader thấy khung thời gian chậm hơn dễ thực thi hơn. KB không tuyên bố scalping vượt trội hơn chúng.
+
+**H: AMD có phải một chu kỳ hằng ngày đáng tin cậy không?**
+Đ: Không theo bằng chứng trong KB. Nó là một mẫu để kiểm thử, và nhiều ngày không theo nó.
+
+**H: Bao nhiêu lệnh mỗi ngày?**
+Đ: Hãy định nghĩa một mức tối đa trong kế hoạch. Nhiều lệnh hơn nghĩa là nhiều chi phí hơn và nhiều quyết định hơn khi đã mệt.
+
+**H: Tôi có nên dừng sau các lần thua liên tiếp không?**
+Đ: Nhiều trader đặt một khoảng nghỉ sau một số lần thua cố định. Con số do bạn chọn từ trước và áp dụng không ngoại lệ.
 
 <KeyTakeaways items={[
-  "Áp dụng một tư duy tập trung vào xác suất thống kê và quản lý rủi ro nghiêm ngặt hơn là cái tôi dự đoán.",
-  "Nắm lấy sự vô hiệu hóa nhanh chóng; biết khi nào bạn sai một cách nhanh chóng và chấp nhận khoản lỗ nhỏ mà không do dự.",
-  "Xác định giai đoạn Accumulation (Tích lũy) để vạch ra nơi liquidity đang tích tụ.",
-    "Dùng AMD như danh sách kiểm tra (biên độ, sweep, chuyển cấu trúc, pullback), không phải bằng chứng về ai đang giao dịch.",
-    "Vào lệnh sau cú sweep và sự chuyển cấu trúc đã xác nhận, không phải trong lúc giá giật.",
-  "Điều chỉnh các thông số rủi ro và vị trí đặt Stop Loss của bạn dựa trên mức độ biến động vốn có của tài sản mà bạn đang giao dịch."
+  "Biến tư duy thành quy tắc bằng văn bản: rủi ro cố định, lệnh dừng viết sẵn, cửa sổ đã định, một danh sách kiểm tra và một giới hạn lỗ trong ngày.",
+  "AMD là một danh sách kiểm tra có thể kiểm thử (range, sweep, shift, pullback), không phải bằng chứng về ai đang giao dịch.",
+  "Vào lệnh sau một sự chuyển dịch dựa trên đóng nến và tính lệnh dừng từ cấu trúc cộng vùng đệm ATR; bỏ qua nếu mục tiêu không đủ bù.",
+  "Spread là chi phí cố định: trên lệnh dừng 32 pip nó là khoảng 9% rủi ro, trên lệnh dừng 10 pip là 30%.",
+  "Một cú phá giữ được ngoài range là breakout, không phải sweep; danh sách kiểm tra không bao giờ hoàn tất."
 ]} />
+
+---
+*Tài liệu tham khảo:* Steenbarger, B. (2003). *The Psychology of Trading*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. Các ý tưởng tích lũy/phân phối dựa trên Wyckoff: Pruden, H. (2007). *The Three Skills of Top Trading*. AMD là framework do ICT tự xuất bản và được trích như một nhận định theo framework. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

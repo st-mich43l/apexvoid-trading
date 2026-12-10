@@ -67,6 +67,42 @@ Vàng không trả lãi. Khi lợi suất thực cao, giữ vàng có chi phí c
 3. Xem lịch kinh tế để tìm các số liệu theo lịch làm cả hai dịch chuyển (xem [The Economic Calendar](/gold-context/the-economic-calendar)).
 4. Thực thi dựa trên cấu trúc (xem [Timeframes & MTF](/foundations/timeframes-mtf)). Bối cảnh vĩ mô không cho điểm vào hay stop.
 
+## Ví dụ thực hành
+
+### Ví dụ 1: vì sao DXY chủ yếu là đồng euro (phép tính)
+
+DXY là một rổ có trọng số (euro khoảng 57,6%). Ở xấp xỉ bậc nhất, một biến động phần trăm của chỉ số là tổng có trọng số của biến động phần trăm của từng đồng tiền so với đô la. Nếu EUR/USD giảm 1,00% và năm đồng còn lại đứng yên, DXY tăng khoảng 0,576%. Vì vậy một "đợt tăng của đô la" có thể chủ yếu là một nhịp đi của euro, đó là lý do phản ứng của vàng với DXY có thể khác với phản ứng trước một nhịp của đô la so với đồng tiền khác như yên.
+
+### Ví dụ 2: một cửa sổ trượt đổi dấu (lý tưởng hóa)
+
+Trong một cửa sổ 60 ngày, lợi suất hằng ngày của vàng và DXY có tương quan −0,45. Trong cửa sổ 60 ngày kế tiếp tương quan là +0,10. Một trader coi cửa sổ đầu là quy luật đã tiếp tục short vàng khi DXY mạnh và sai ở cửa sổ thứ hai. Hãy tính cửa sổ trên dữ liệu của chính bạn và coi dấu của nó là tạm thời.
+
+### Ví dụ 3: một phép kiểm tra nhanh hằng ngày (lý tưởng hóa)
+
+DXY trên D1 đã đóng cửa dưới swing low trước đó (cú phá dựa trên giá đóng cửa), lợi suất TIPS 10 năm thấp hơn một tuần trước, và XAU/USD đang giữ trên đáy cao hơn H4 ở 2316.00. Cả ba đều theo hướng hỗ trợ. Việc duy nhất điều này thay đổi là: bỏ qua một ý tưởng short ngược xu hướng và giữ một lệnh long pullback trong danh sách theo dõi. Điểm vào vẫn chờ một trigger trên M15 và stop sau cấu trúc cộng đệm ATR.
+
+<Callout type="trap" title="Coi tương quan vĩ mô là trigger">
+Một con số như "tương quan vàng và DXY là −0,7" mô tả một cửa sổ quá khứ. Nó không canh điểm vào và không đặt stop. KB dùng nhận định vĩ mô để quyết định có tránh một ý tưởng ngược xu hướng hay không, không phải để mở lệnh.
+</Callout>
+
+## Bài liên quan
+
+[Vì sao vàng di chuyển](/gold-context/why-gold-moves) · [Risk-On vs Risk-Off](/gold-context/risk-on-risk-off) · [Lịch kinh tế](/gold-context/the-economic-calendar) · [Quy trình HTF/LTF](/together/htf-ltf-workflow)
+
+## Câu hỏi thường gặp
+
+**H: Tôi nên dùng DXY hay EUR/USD?**
+Đ: Chúng mang gần như cùng thông tin vì euro chiếm ưu thế trong chỉ số. Hãy chọn một và nhất quán.
+
+**H: Tôi nên theo dõi chuỗi lợi suất thực nào?**
+Đ: Lợi suất TIPS 10 năm (FRED DFII10) là lựa chọn phổ biến. Hãy kiểm tra hướng trên D1, không phải từng phút.
+
+**H: Mối liên hệ với lợi suất thực còn đúng không?**
+Đ: Nó suy yếu từ 2022 theo các phân tích được trích dẫn ở trên. Hãy kiểm tra dữ liệu gần đây và coi mối liên hệ là tạm thời.
+
+**H: Tôi có giao dịch vàng theo các mức của DXY không?**
+Đ: Không. Hãy dùng cấu trúc của chính vàng cho điểm vào và stop; DXY là bối cảnh.
+
 <KeyTakeaways 
   items={[
     "Vàng được định giá bằng đô la, nên đô la mạnh hơn có xu hướng ép giá vàng xuống. Đó là một xu hướng, và nó thất bại trong các giai đoạn trú ẩn an toàn.",

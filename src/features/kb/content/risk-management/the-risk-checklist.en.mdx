@@ -1,50 +1,96 @@
 export const frontmatter = { 
   title: 'The Risk Checklist', 
-  description: 'The final gate before execution. If it doesn\'t pass the checklist, it doesn\'t get traded.' 
+  description: 'An eight-gate pre-trade checklist for XAU/USD: context, setup, trigger, news, stop, risk, reward and state. One no means skip.' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # The Risk Checklist
 
-Professional pilots don't rely on memory before takeoff; they use a checklist. Traders must do the same. In the heat of the moment, the brain will justify low-quality setups because it wants action. The checklist is the objective filter that overrides emotional impulse.
+Pilots use checklists because memory fails under pressure. A trader faces the same problem: in the moment, the mind will justify a weak setup because it wants action. The checklist is a written filter that is applied before the order, not after.
 
-<Callout type="note" title="The WAIT Protocol">
-Before looking at the checklist, ask yourself: **WAIT** (Why Am I Trading?). Are you trading because your edge is present, or because you are bored, angry, or trying to make back a recent loss? If the answer is anything other than "my edge is present," close the charts.
+The KB checklist has eight yes/no gates. A trade is taken only if every gate is "yes". Any "no" means skip; it never means "adjust the numbers until it passes".
+
+<Callout type="note" title="The WAIT question">
+Before the checklist, ask: **Why Am I Trading?** If the honest answer is boredom, anger or a wish to recover a loss rather than "my written setup is present", close the chart.
 </Callout>
 
 ## The Pre-Trade Gate
 
-Do not execute the order unless every single box is checked.
-
-1. **Has the setup formed according to my written trading plan?**
-   - No guesswork, no "close enough." It must match the blueprint.
-2. **Is the stop loss placed at a structural invalidation point?**
-   - The stop is placed where the idea is proven wrong, not based on arbitrary dollars or pips.
-3. **Is the total risk exactly at or below my maximum cap (e.g., 1%)?**
-   - Position size has been mathematically calculated based on the stop distance.
-4. **Is the reward-to-risk ratio at least 1:2 to the *first* logical target?**
-   - If you have to hope price breaks major resistance just to get a 1:2, it's a bad trade.
-5. **Am I emotionally neutral?**
-   - If your heart is racing before you even click buy, your position size is too big or you are emotionally compromised.
-
-## The Cost of Breaking Rules
-
-When you skip the checklist, you shift from operating as a casino to operating as a gambler.
-
-<CompareTable 
-  title="Checklist Adherence Outcomes"
-  headers={['Action', 'Outcome (If Win)', 'Outcome (If Loss)']}
+<CompareTable
+  title="Eight gates, all must be yes"
+  headers={['Gate', 'Pass condition', 'If it fails']}
   rows={[
-    ['Followed Checklist', 'Reinforces discipline and edge.', 'Controlled loss. Edge intact.'],
-    ['Skipped Checklist', 'Reinforces bad habits (dangerous).', 'Excessive drawdown, psychological tilt.']
+    ['1. Context', 'Higher-timeframe bias is written down (trend or range, with the protected swing)', 'No trade until the bias is stated'],
+    ['2. Setup', 'Every condition in the written plan is met, not "close enough"', 'Skip'],
+    ['3. Trigger', 'The close-based confirmation has printed, not been anticipated', 'Wait for the close'],
+    ['4. News', 'No Tier-1 release within ±30 minutes ([Trading Around News](/gold-context/trading-around-news))', 'Wait until the window passes'],
+    ['5. Stop', 'At structure plus an ATR buffer, and not tightened to improve the ratio ([ATR-Based Stops](/volatility/atr-based-stops))', 'Skip; do not tighten'],
+    ['6. Risk', 'Risk at or below the cap, including risk already open in other trades', 'Reduce size or skip'],
+    ['7. Reward', 'At least 2R to the first structural target (KB convention)', 'Skip; do not move the target'],
+    ['8. State', 'Not revenge, boredom or fatigue; the daily loss limit is not hit', 'Stop for the day']
   ]}
 />
 
-<KeyTakeaways items={[
-  "Use a hard checklist to eliminate emotional impulsivity before execution.",
-  "Check position sizing, structural stop placement, and expected R:R.",
-  "Winning a trade where you broke your rules is worse than taking a disciplined loss."
+The 2R minimum at gate 7 is a convention that makes a 40% win rate viable on paper. Change it only with your own logged evidence.
+
+## Using It in Four Steps
+
+<StepFlow steps={[
+  "**Print or save the checklist** where you trade, so you do not rebuild it from memory.",
+  "**Answer each gate in writing,** with the actual price or number, not just a tick.",
+  "**Place the order only after gate 8.** If any answer is \"no\", record the skipped setup and the reason.",
+  "**Review weekly:** count skips by gate. The most common failing gate shows where your process leaks."
 ]} />
+
+## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
+
+### Example 1: a trade that passes
+
+Long at 2312.00. Structure low 2307.00; H1 ATR(14) = $4.00, so the buffer is 0.5 × $4.00 = $2.00 and the stop is 2305.00 (70 pips, $7.00). Risk 1% = $100, so lots = 100 ÷ (7.00 × 100) = 0.14 lot, with actual risk 0.14 × 100 × 7.00 = $98.
+
+First structural target 2326.00 gives 14.00 ÷ 7.00 = 2.0R. Gate 7 passes with no room to spare. All eight gates are yes.
+
+### Example 2: a trade that fails gate 7
+
+Same entry and stop, but the first structural target is 2320.00. Reward 8.00 ÷ 7.00 = 1.14R, below 2R. Moving the stop to 2309.00 would give 2.67R, but that stop is 3.00 away, closer than one ATR ($4.00), so ordinary noise can reach it. That is tightening to pass the gate. The checklist answer is skip.
+
+### Example 3: counter-example, a pass that still loses
+
+All gates pass and price hits 2305.00. Loss = $98. The checklist does not predict the result of one trade. It controls the size of the loss and keeps the process the same. Judge the checklist by the quality of decisions over many trades, not by one outcome.
+
+<Callout type="trap" title="Filling the checklist in after the entry">
+A checklist completed after you click buy is a record of your justification, not a filter. Gate answers must be written before the order. If you find yourself bending a pass condition, that is the signal the trade fails.
+</Callout>
+
+## Related Lessons
+
+[Position Sizing](/risk-management/position-sizing) · [Trade Management & Stops](/risk-management/trade-management-and-stops) · [The Wait Protocol](/strategies/the-wait-protocol) · [ATR-Based Stops](/volatility/atr-based-stops) · [Trading Around News](/gold-context/trading-around-news)
+
+## Frequently Asked Questions
+
+**Q: Is eight gates too many?**
+A: Once the plan is written, each gate takes seconds. Gates 1–3 are answered when you identify the setup; 4–8 are checks of the numbers.
+
+**Q: What if I skip a trade that then works?**
+A: That will happen. A skipped trade that works is a cost of the filter; a taken trade that fails the checklist is a cost of the habit. Track both.
+
+**Q: Can I change a gate?**
+A: Yes, in your written plan, after reviewing logged trades, and never in the middle of a session.
+
+**Q: Why 2R at gate 7?**
+A: It is a KB convention that keeps the required win rate near 33% before costs. A different ratio is fine if you have evidence for your own setups.
+
+<KeyTakeaways items={[
+  "The checklist has eight yes/no gates; one \"no\" means skip, not adjust.",
+  "Gate answers are written with real prices before the order is placed.",
+  "A stop tightened to make the ratio pass fails the stop gate; skip instead.",
+  "The 2R minimum is a convention; change it only with your own logged evidence.",
+  "A passing trade can still lose; the checklist controls process and loss size, not outcome."
+]} />
+
+---
+*References:* Gawande, A. (2009). *The Checklist Manifesto*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. Steenbarger, B. (2003). *The Psychology of Trading*. Arithmetic in examples is computed from the stated numbers. Citations written from memory; verify before relying on them.

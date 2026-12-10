@@ -6,6 +6,8 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # The Spring and Upthrust (Liquidity Sweeps)
 
@@ -15,7 +17,7 @@ Modern SMC traders call these events **liquidity sweeps** (or, adding a claim ab
 
 ## The Mechanics of the Trap
 
-Markets need counterparties to move. Wyckoff's teaching, and later SMC, says that a large buyer needs a large amount of sell orders and gets them by pushing price below a major support level. This is the model's explanation (a framework claim).
+Wyckoff's teaching, and later SMC, explain the pattern through order flow: a large buyer needs a large amount of sell orders, and a push below support supplies them. This is the model's explanation (a framework claim). What is verifiable is the order mechanics (stop-losses are orders) and the price outcome.
 
 How would a trader get those sell orders in this account? By pushing the price below a major support level:
 
@@ -43,10 +45,77 @@ Many traders trade variations of the Spring and Upthrust. The setup is simple to
 3.  Wait for price to close back inside the range.
 4.  Enter the trade targeting the opposite side of the range.
 
-<KeyTakeaways 
-  items={[
-    "Springs and Upthrusts are liquidity sweeps designed to trap retail traders.",
-        "A Spring or Upthrust is a break of a range edge that fails and returns inside; Wyckoff explains it through the Composite Operator, a teaching device.",
-        "A rapid rejection back into the range (a close inside) is the confirmation; the KB has no measured success rate."
+## Operational definition and lineage
+
+For the KB, a **Spring** is a wick below the support of a range that closes back inside it, and an **Upthrust** is a wick above the resistance that closes back inside. A **liquidity sweep** is the same shape at any obvious level. The difference is context: Wyckoff defines the event inside a range and a phase (Phase C), SMC applies the word to any pool.
+
+<CompareTable
+  title="Spring/Upthrust versus sweep versus breakout"
+  headers={['', 'Spring / Upthrust', 'Liquidity sweep (SMC)', 'Breakout']}
+  rows={[
+    ['Context', 'Edge of a defined range, Phase C', 'Any obvious pool (swing, PDH/PDL, equal highs)', 'Edge of a range or level'],
+    ['Candle close', 'Back inside the range', 'Back inside the old range', 'Beyond the level, then holds'],
+    ['Intent claim', 'Composite Operator shakeout (teaching device)', 'Stop hunt (framework claim)', 'None'],
+    ['Next step', 'Test, then move to the opposite edge', 'Reaction if confirmed', 'Retest and continuation']
   ]}
 />
+
+<StepFlow steps={[
+  "**Define the range on H1** with at least two touches of each edge, and measure its height in dollars.",
+  "**Wait for a wick through an edge** and note the UTC time and the extreme.",
+  "**Read the close:** back inside is a Spring/Upthrust candidate; beyond that holds is a breakout.",
+  "**Wait for confirmation:** an M5/M15 CHoCH in the direction of the opposite edge.",
+  "**Stop beyond the sweep extreme** plus 0.25 to 0.5 × ATR. **Target** the opposite edge (just inside it).",
+  "**Compute R:** if the target is below your minimum R from that stop, skip. Never tighten the stop."
+]} />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: a Spring, but the range is too small
+
+H1 range 2300.00 to 2312.00 (height $12.00). At 08:20 UTC an M5 candle wicks to 2298.20 and closes at 2301.30, back inside. An M5 bullish CHoCH prints. Entry 2302.50; stop 2298.20 − 1.50 (0.5 × M15 ATR $3.00) = 2296.70; risk $5.80 = 58 pips. The opposite edge, just inside, is 2311.00: reward $8.50 = 1.5R. Below a 2R minimum, so skip. Tightening the stop to 2299.00 to make the numbers work would put it inside the wick the trade relies on.
+
+### Example 2: a wider range that passes the test
+
+H1 range 2300.00 to 2320.00 (height $20.00). Same Spring and entry at 2302.50, stop 2296.70 (risk $5.80). Target 2318.50: reward $16.00 = 2.8R. The trade is acceptable if the plan sets stop and target before entry. Idealized; the outcome of one sample says nothing about frequency.
+
+### Example 3: an Upthrust
+
+Same range. At 13:40 UTC an M5 candle wicks to 2322.40 and closes at 2318.60, back inside. After a bearish M5 CHoCH, short at 2317.50 with a stop at 2322.40 + 1.50 = 2323.90 (risk $6.40 = 64 pips). Target 2301.50: $16.00 = 2.5R.
+
+### Example 4: counter-example, acceptance outside the range
+
+The M5 candle that wicks to 2322.40 closes at 2321.40 and the next two close at 2322.20 and 2323.00. Price accepts above the range. This is a breakout; the short stops out at 2323.90. The read "failed break" was wrong, and the rule that said so was the close.
+
+<Callout type="trap" title="Calling every wick beyond an edge a Spring">
+Wicks happen at most edges. Only the ones that close back inside and then show a confirmed reaction qualify, and even then the KB has no measured success rate for gold. Size for the stop, not for the story.
+</Callout>
+
+## Related lessons
+
+[Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts) · [Accumulation](/wyckoff/accumulation-schematic) · [Distribution](/wyckoff/distribution-schematic) · [Liquidity Sweep (SMC)](/smc/liquidity-sweep) · [ATR-Based Stops](/volatility/atr-based-stops)
+
+## Frequently asked questions
+
+**Q: Are Springs graded by volume?**
+A: Wyckoff teachers distinguish springs by the volume on the break. Spot gold only has tick volume (a count of updates), so the KB does not grade springs by it.
+
+**Q: How far beyond the edge can a Spring go?**
+A: There is no fixed limit. The KB focuses on the close back inside. A deeper wick means a wider stop, which may make the trade fail the R test.
+
+**Q: Is a Spring the same as an SMC sweep?**
+A: It is the same shape in a more specific context. The equivalence is an analogy, not an identity.
+
+**Q: Can the Spring be the first sign of a trend change?**
+A: Sometimes, but many ranges break instead. That is why the KB wants the close, the confirmation and a stop beyond the extreme.
+
+<KeyTakeaways items={[
+  "A Spring is a wick below range support that closes back inside; an Upthrust is the mirror at resistance; a sweep is the same shape at any pool.",
+  "The Composite Operator and stop-hunt explanations are a teaching device and a framework claim; the close-back-inside is what you can observe.",
+  "Trade only with a confirmed reaction, a stop beyond the sweep extreme plus an ATR buffer, and a target set before entry.",
+  "If the range is too narrow for the stop, skip the trade; never tighten the stop.",
+  "Two closes beyond the edge mean acceptance and a breakout, not a failed break."
+]} />
+
+---
+*References:* Wyckoff Stock Market Institute course material. Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Osler, C. (2003). *Journal of Finance* 58(5). Citations written from memory; verify before relying on them.

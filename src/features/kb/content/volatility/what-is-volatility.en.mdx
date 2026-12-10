@@ -1,35 +1,100 @@
-export const frontmatter = { title: 'What is Volatility?', description: 'Understanding market volatility as a measure of price dispersion and its implications for trading.' };
+export const frontmatter = { title: 'What is Volatility?', description: 'What volatility is, how the KB measures it on XAU/USD, what research does and does not say, and how to carry it into stops and size.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # What is Volatility?
 
-Volatility refers to the degree of variation in a trading price series over time. In quantitative terms, it is often measured by the standard deviation of logarithmic returns. For active traders, volatility dictates the potential range of price movement and directly influences risk parameters.
+A candle that spans $2 is normal one hour and a shock the next. Before you choose a stop, a target or a lot size, you need to know how big a "normal" move is right now. That number is volatility.
+
+**Volatility** is the size of price movement over a period, regardless of direction. In research it is usually the standard deviation of logarithmic returns. On a chart the working versions are range-based: the high-to-low range of a candle, or the Average True Range ([ATR](/volatility/atr-explained)). The KB uses ATR(14) on the timeframe you trade, quoted in dollars of price (1 pip = $0.10 on XAU/USD).
 
 <ConceptCard title="Historical vs. Implied Volatility">
-  **Historical Volatility (HV)** measures past price fluctuations over a specific lookback period. It reflects what has already occurred.
-  
-  **Implied Volatility (IV)** is derived from the pricing of options and represents the market's expectation of future volatility. While IV is forward-looking, most direct technical analysis of price action relies on HV metrics.
+  **Historical (realized) volatility** measures past price movement over a lookback window. It is what a chart shows and what ATR measures.
+
+  **Implied volatility** is backed out of option prices and reflects the market's expectation. For gold, the CBOE Gold ETF Volatility Index (GVZ) is a public example. This module uses historical measures only, because that is what you can read on an XAU/USD chart.
 </ConceptCard>
-
-## The Dual Nature of Volatility
-
-Volatility is often mischaracterized simply as "risk." While high volatility environments demand wider stop losses and smaller position sizes—thus representing elevated risk—volatility is also the source of trading opportunity. Without price movement, arbitrage and directional trades cannot yield returns.
 
 <AnnotatedChart chartData={chartRegistry.VOL} />
 
-<Callout type="note">
-  In Gold (XAUUSD), average daily ranges can vary significantly based on macroeconomic environments. Tracking the median daily range over a 14-day and 20-day period provides a baseline for expected intraday movement.
-</Callout>
+## What research says (and what it does not)
 
-<KeyTakeaways 
-  items={[
-    "Volatility measures the dispersion of price returns.",
-    "It presents both risk and opportunity; wider ranges require adjusted parameters.",
-    "Traders must continuously monitor current volatility to calibrate expectations."
+Three findings about volatility are well documented across markets, including FX and gold:
+
+- **Clustering:** large moves tend to follow large moves, and small follow small (Mandelbrot, 1963; Engle, 1982, who built the ARCH model on it; Bollerslev, 1986, GARCH). This is why today's ATR is a reasonable guide to tomorrow's.
+- **Mean reversion of volatility:** it does not stay extreme forever; very high and very low readings tend to drift back toward a longer-run level.
+- **Intraday seasonality:** in FX and similar 24-hour markets, volatility follows a time-of-day pattern tied to session opens and scheduled releases (Andersen and Bollerslev, 1997).
+
+What these findings do *not* give you is direction, or the timing of the next expansion. Volatility is a statement about size, not about which way price will go. The session pattern on spot gold specifically (for example, how much larger the London/New York overlap is than Asia) is something you should measure on your own broker's data; the KB does not publish a figure.
+
+## How to read it on a chart
+
+<StepFlow steps={[
+  "**Pick the timeframe you enter on** (M5, M15 or H1) and add ATR(14).",
+  "**Read the value in dollars**, then in pips (divide by $0.10). Example: ATR $3.00 = 30 pips.",
+  "**Compare it with its own recent average:** ATR(14) divided by the average of ATR(14) over the last 50 bars. At or above 1.25 is expansion, at or below 0.75 is contraction, in between is normal. These thresholds are a KB working convention, not research ([Volatility Regimes](/volatility/volatility-regimes)).",
+  "**Check the clock in UTC:** Asia (00:00 to 07:00 UTC in the KB), the London open, the New York open, and scheduled releases (08:30 New York is 13:30 UTC in winter, 12:30 UTC in summer).",
+  "**Carry the number forward:** it sets your stop buffer ([ATR-Based Stops](/volatility/atr-based-stops)) and your position size ([Volatility and Position Sizing](/volatility/volatility-and-position-size))."
+]} />
+
+<CompareTable
+  title="Four ways to measure movement"
+  headers={['Measure', 'What it captures', 'Gaps included?', 'Gives direction?']}
+  rows={[
+    ['Candle range (high − low)', 'Size of one candle', 'No', 'No'],
+    ['True Range', 'Largest of high − low, |high − prev close|, |low − prev close|', 'Yes', 'No'],
+    ['ATR(14)', 'Smoothed average of True Range over 14 bars', 'Yes', 'No'],
+    ['Standard deviation of returns', 'Dispersion of percentage returns (research standard)', 'Via returns', 'No']
   ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: a normal hour
+
+On M15, ATR(14) is $3.00 (30 pips) and its 50-bar average is $3.10. The ratio is 0.97, so the regime is normal. A pullback entry with structure 2316.00 uses a buffer of 0.5 × $3.00 = $1.50, a stop at 2314.50. The same arithmetic with ATR of $1.50 would give a $0.75 buffer; the ATR value, not a fixed pip count, sets the noise allowance.
+
+### Example 2: expansion around a release
+
+At 13:20 UTC (winter) M5 ATR(14) is $1.20. The release at 13:30 UTC prints a 5-minute candle with a $6.40 range; ATR(14) jumps to about $1.60 (one bar of $6.40 replaces an average bar: (1.20 × 13 + 6.40) / 14 ≈ 1.57). Twenty minutes later it is still elevated, and the ratio to its 50-bar average is above 1.25: expansion. Spreads also widen at such times, which is a second reason the KB keeps trades out of the ±30 minute window ([The Wait Protocol](/strategies/the-wait-protocol)).
+
+### Example 3: counter-example, low volatility read as safety
+
+ATR is at its lowest in two weeks (ratio 0.6) in the Asia session, so a trader sizes up with a tight stop. A headline moves price $8 in one candle and the stop is hit at a worse price than planned. A contraction reading says ranges are small now. It does not say they will stay small, and it does not remove gap and slippage risk.
+
+<Callout type="trap" title="Treating volatility as direction, or as safety">
+Volatility rises in sell-offs and rallies alike; it says nothing about which way price will go. And a calm market is not a safe one: calm periods end, usually without notice. Use the number to size noise and risk, not to predict.
+</Callout>
+
+## Related lessons
+
+[ATR Explained](/volatility/atr-explained) · [ATR-Based Stops](/volatility/atr-based-stops) · [Volatility Regimes](/volatility/volatility-regimes) · [Volatility and Position Sizing](/volatility/volatility-and-position-size) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: Is volatility the same as risk?**
+A: No. Volatility is the size of movement. Risk is the dollar loss you can suffer, which depends on how many lots you hold and how far your stop is. Volatility feeds into both inputs.
+
+**Q: Should I trade more when volatility is high?**
+A: It depends on the strategy. Expansion suits momentum and breakout approaches and punishes mean reversion; contraction does the opposite. Either way, the stop and size must be recomputed from the current ATR.
+
+**Q: Does tick volume measure volatility?**
+A: Not directly. Spot gold has no central volume; the volume on most charts is tick volume (count of price updates), which tends to rise when price moves quickly but is not traded size.
+
+**Q: Which ATR period should I use?**
+A: The KB uses 14 because it is the standard default. Shorter periods react faster and are noisier; longer ones lag. See [ATR Explained](/volatility/atr-explained).
+
+<KeyTakeaways items={[
+  "Volatility is the size of movement, not its direction; the KB reads it as ATR(14) on the entry timeframe, in dollars and pips.",
+  "Clustering and mean reversion of volatility are well documented; the timing and direction of the next expansion are not.",
+  "Compare ATR with its own 50-bar average to call expansion (≥1.25), normal or contraction (≤0.75): a working convention, not research.",
+  "Low volatility is not safety; headlines and releases can expand ranges within one candle.",
+  "Carry the number into stop buffers and position size every time you trade."
+]} />
+
+---
+*References:* Mandelbrot, B. (1963). "The variation of certain speculative prices." *Journal of Business* 36(4). Engle, R. (1982). "Autoregressive conditional heteroscedasticity." *Econometrica* 50(4). Bollerslev, T. (1986). "Generalized autoregressive conditional heteroskedasticity." *Journal of Econometrics* 31(3). Andersen, T. and Bollerslev, T. (1997). "Intraday periodicity and volatility persistence in financial markets." *Journal of Empirical Finance* 4(2-3). Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. Citations written from memory; verify before relying on them.

@@ -1,58 +1,115 @@
 export const frontmatter = { 
   title: 'Quản Lý Giao Dịch & Dừng Lỗ', 
-  description: 'Cách quản lý rủi ro một cách chủ động khi lệnh đang chạy: đặt stop, cơ chế hòa vốn, và chốt lời từng phần.' 
+  description: 'Viết lệnh dừng, mục tiêu và quy tắc hòa vốn trước khi đặt lệnh: đặt dừng, quy tắc scalp của KB, trail theo cấu trúc và cái giá của các lỗi phổ biến.' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Quản Lý Giao Dịch & Dừng Lỗ
 
-Vào lệnh chỉ là 10% công việc. Một khi vị thế đang chạy, trách nhiệm duy nhất của bạn là quản lý rủi ro.
+Điểm vào quyết định lệnh bắt đầu ở đâu; quản lý quyết định bạn giữ được bao nhiêu nhịp đi và một lệnh thất bại tốn bao nhiêu vốn. Kế hoạch quản lý tốt nhất là kế hoạch được viết **trước** khi đặt lệnh, vì các quyết định đưa ra khi lãi hoặc lỗ đang chạy là những quyết định bị cảm xúc bóp méo nhiều nhất.
 
-Quản lý giao dịch chủ động quyết định bạn giữ được bao nhiêu lợi nhuận và bảo vệ được bao nhiêu vốn. Quản lý kém biến các lệnh thắng thành lỗ và để các lệnh thua chảy máu.
+## Định Nghĩa
 
-<Callout type="note" title="Quy Tắc Vàng Về Stop">
-Stop loss ban đầu của bạn phải được đặt tại một mức mà luận điểm của lệnh bị chứng minh sai một cách dứt khoát. Nó không bao giờ nên đặt dựa trên một số tiền đô-la hay số pip tùy tiện.
+- **Lệnh dừng ban đầu:** mức chứng minh ý tưởng giao dịch sai, đặt ngoài cấu trúc cộng vùng đệm ATR (0,25–0,5 × ATR(14) trên khung vào lệnh, quy ước của KB). Xem [Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops).
+- **R:** rủi ro ban đầu. Một lệnh đi thuận một khoảng bằng khoảng cách dừng là +1R.
+- **Hòa vốn (BE):** dời lệnh dừng về giá vào sau khi lệnh đã đi thuận.
+- **Trail:** dời lệnh dừng theo sau cấu trúc mới hình thành khi lệnh tiến triển.
+
+<Callout type="note" title="Quy tắc vàng của lệnh dừng">
+Lệnh dừng ban đầu đặt ở nơi luận điểm bị chứng minh là sai, không phải ở một khoảng cách đô la hay pip tùy ý. Nó không bao giờ bị nới sau khi vào lệnh. Nếu lệnh dừng quá rộng so với mục tiêu, hãy bỏ qua lệnh; không bao giờ siết lệnh dừng để tỷ lệ qua được.
 </Callout>
 
-## Đặt Stop
+## Đặt Lệnh Dừng
 
-Stop loss là lằn ranh tuyệt đối của bạn.
+- **Dừng theo cấu trúc:** ngoài đỉnh hoặc đáy swing đã tạo ra setup. Nếu bị phá, cấu trúc đã gãy.
+- **Dừng theo vùng:** ngoài mép xa của vùng (FVG hoặc order block). Nếu giá đóng cửa xuyên qua mép xa, vùng đã chết ([Thuật Ngữ](/together/glossary)).
 
-- **Stop Cấu Trúc (Structural Stops):** Đặt trên/dưới swing high/low đã tạo ra setup. Nếu mức này bị phá, cấu trúc đã gãy.
-- **Stop Vô Hiệu Hóa (Invalidation Stops):** Đặt phía sau một Điểm Quan Tâm cụ thể (như một FVG hay Order Block). Nếu giá hoàn toàn phớt lờ POI, ý tưởng giao dịch không hợp lệ.
+Cả hai loại đều có vùng đệm ATR để một cái bấc thông thường không quét bạn ra.
 
-Đừng bao giờ nới rộng stop một khi lệnh đang chạy. Nếu lệnh đang thất bại, hãy để nó chạm stop. Xóa sạch nhiều ngày tiến bộ vì bạn "chỉ cần cho nó thêm chỗ" là dấu hiệu của một tay nghiệp dư.
+## Kế Hoạch Quản Lý
 
-## Dời Về Hòa Vốn (Breakeven - BE)
+<StepFlow steps={[
+  "**Trước khi vào lệnh,** viết lệnh dừng, các mục tiêu (bậc thang chuẩn của KB trải từ 1R đến 4R) và điều kiện hòa vốn.",
+  "**Tại mục tiêu đầu tiên,** chốt phần đã định. Với scalp, quy tắc KB là 50% ở 1R, dời dừng về hòa vốn, phần còn lại ở 2R.",
+  "**Chỉ trail theo cấu trúc:** sau một BOS dựa trên đóng nến, dời dừng xuống dưới đáy cao hơn mới (trên đỉnh thấp hơn mới với lệnh bán) trừ vùng đệm ATR.",
+  "**Thoát theo kế hoạch:** tại mục tiêu cuối, tại lệnh dừng, hoặc khi điều kiện vô hiệu được thỏa. Không thêm quy tắc mới giữa chừng."
+]} />
 
-Dời stop về hòa vốn là con dao hai lưỡi. Dời quá sớm dẫn tới bị quét trên một cú hồi trước khi cú đi thật diễn ra. Dời quá muộn có nguy cơ trả lại toàn bộ khoản lỗ 1R trên một lệnh đã lãi sâu.
-
-Một framework tiêu chuẩn để dời về BE:
-1. Chờ giá vượt qua một pool thanh khoản đối lập lớn hoặc điểm cấu trúc nội bộ.
-2. Chỉ dời stop về BE một khi giá đã thiết lập một swing cấu trúc mới bảo vệ điểm vào của bạn.
-
-<CompareTable 
-  title="Các Cách Tiếp Cận Hòa Vốn"
-  headers={['Cách Tiếp Cận', 'Ưu Điểm', 'Nhược Điểm']}
+<CompareTable
+  title="Các cách hòa vốn"
+  headers={['Cách', 'Ưu điểm', 'Nhược điểm']}
   rows={[
-    ['BE Sớm (ví dụ tại 1R)', 'Thoải mái tâm lý cao, ngăn ngày đỏ.', 'Thường xuyên bị quét sớm. Bỏ lỡ các cú chạy.'],
-    ['BE Cấu Trúc', 'Cho lệnh thở qua các cú hồi tự nhiên.', 'Lệnh có thể hồi đáng kể trước khi chạm stop gốc.'],
-    ['Không bao giờ dời về BE', 'Tối đa hóa tỷ lệ chạm mục tiêu đầy đủ.', 'Căng thẳng khi nhìn lãi nổi biến thành lỗ toàn phần.']
+    ['BE sớm (ở 1R)', 'Loại bỏ nguy cơ lỗ đầy đủ khi đã đạt 1R', 'Một nhịp hồi bình thường có thể quét bạn ra trước khi nhịp đi tiếp tục'],
+    ['BE theo cấu trúc (sau khi swing mới hình thành)', 'Cho phép lệnh hồi mà không bị quét', 'Có thể trả lại nhiều lợi nhuận đang mở trước khi dừng được dời'],
+    ['Không BE', 'Không bị cắt bởi nhịp hồi về giá vào', 'Một lệnh đang lãi có thể thành lỗ 1R đầy đủ']
   ]}
 />
 
-## Chốt Lời Từng Phần
+Không hàng nào tốt hơn nói chung. KB không có phép so sánh đã đo trên XAU/USD, nên hãy chọn một quy tắc, viết ra và kiểm tra trên các lệnh đã ghi của bạn.
 
-Chốt lời từng phần (scaling out) bảo toàn vốn và giảm căng thẳng, nhưng làm giảm kỳ vọng toán học tổng thể (vì bạn đang giảm khối lượng trên các lệnh thắng trong khi vẫn giữ khối lượng đầy đủ trên các lệnh thua).
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; tài khoản $10.000; 1 pip = $0,10)
 
-Nếu bạn vật lộn với việc giữ lệnh tới mục tiêu, chốt 20-30% tại mức đối lập lớn đầu tiên có thể mang lại tấm đệm tâm lý cần thiết để giữ phần còn lại.
+Thiết lập: mua tại 2312,00, dừng 2305,00 (cấu trúc 2307,00 trừ vùng đệm $2,00; 70 pip = 7,00), 0,14 lot. 1R = 0,14 × 100 × 7,00 = $98.
+
+### Ví dụ 1: quy tắc scalp (50% ở 1R, dừng về BE, phần còn lại ở 2R)
+
+Mục tiêu 1R = 2319,00; mục tiêu 2R = 2326,00. Chốt 0,07 lot tại 2319,00: 0,07 × 100 × 7,00 = $49. Dời dừng về 2312,00. 0,07 lot còn lại tại 2326,00 lãi 0,07 × 100 × 14,00 = $98. Tổng = $147 = +1,5R.
+
+<CompareTable
+  title="Cùng một lệnh, ba kết quả (kế hoạch chốt từng phần so với giữ toàn bộ tới 2R không BE)"
+  headers={['Kết quả', 'Kế hoạch chốt từng phần (50% ở 1R, BE, phần còn lại ở 2R)', 'Giữ toàn bộ tới 2R, dừng không đổi']}
+  rows={[
+    ['Bị dừng trước 1R', '−1R (−$98)', '−1R (−$98)'],
+    ['Đạt 1R rồi đảo chiều về mức dừng ban đầu', '+0,5R (+$49)', '−1R (−$98)'],
+    ['Đạt 2R', '+1,5R (+$147)', '+2,0R (+$196)']
+  ]}
+/>
+
+Kế hoạch chốt từng phần nhường 0,5R ở kết quả tốt nhất và được thêm 1,5R ở kết quả giữa. Việc nó có giúp ích hay không phụ thuộc mỗi kết quả xảy ra thường xuyên đến đâu, điều bạn phải đo trên các lệnh của chính mình. Chốt từng phần làm giảm kỳ vọng nếu mục tiêu thường được chạm; nó làm tăng kỳ vọng nếu nhiều lệnh đảo chiều sau 1R.
+
+### Ví dụ 2: trail theo cấu trúc
+
+Sau một BOS dựa trên đóng nến, đáy cao hơn mới là 2316,00. Với vùng đệm 0,5 × $4,00 = $2,00, dừng được dời lên 2314,00, khóa lãi 2,00 trên giá vào: 0,14 × 100 × 2,00 = $28, tức +0,29R. Trail chỉ khóa lãi sau khi cấu trúc xác nhận; trail theo mọi đáy hồi biến nó thành một lệnh dừng sát.
+
+### Ví dụ 3: phản ví dụ, hai lỗi phổ biến
+
+**BE quá sớm.** Ở 1R dừng được dời về 2312,00. Một nhịp hồi bình thường về 2311,90 quét bạn ra với kết quả gần bằng không, rồi giá đi tới 2326,00. Cái giá là 2R bị bỏ lỡ.
+
+**Nới lệnh dừng.** Giá giảm về 2305,00 và dừng bị dời xuống 2301,00 "để cho nó chỗ thở". Dừng vẫn bị chạm. Lỗ = 0,14 × 100 × 11,00 = $154, tức 1,57R thay vì 1R. Nới dừng biến khoản lỗ đã định thành khoản lỗ lớn hơn.
+
+<Callout type="trap" title="Dời về hòa vốn ngay khi lãi 1R">
+Hòa vốn cho cảm giác an toàn, nhưng thường đặt dừng đúng chỗ một nhịp hồi bình thường kết thúc. Hãy dời nó theo một sự kiện cấu trúc (một swing mới hình thành) hoặc theo một quy tắc đặt sẵn đã kiểm tra, không phải theo cảm xúc khi thấy lãi.
+</Callout>
+
+## Bài Liên Quan
+
+[Kích Thước Vị Thế](/risk-management/position-sizing) · [Toán Học Hòa Vốn](/risk-management/breakeven-math) · [Vào Lệnh Từng Phần (Scaling In)](/risk-management/scaling-into-a-zone) · [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist) · [Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops)
+
+## Câu Hỏi Thường Gặp
+
+**H: Tôi có nên luôn chốt từng phần không?**
+Đ: Không. Nó giảm phương sai và có thể giảm kỳ vọng. Hãy dùng nếu bạn sẽ đóng lệnh thắng quá sớm, và kiểm tra tác động trên các lệnh của chính bạn.
+
+**H: Tôi có thể dời dừng sau tin tức không?**
+Đ: Lệnh dừng không bị nới vì tin tức. Hãy bỏ qua lệnh hoặc đứng ngoài trước một bản tin Tier-1 ([Giao Dịch Quanh Tin Tức](/gold-context/trading-around-news)).
+
+**H: Với lệnh bán, tôi trail ở đâu?**
+Đ: Trên đỉnh thấp hơn mới hình thành, cộng vùng đệm ATR, sau một BOS dựa trên đóng nến theo hướng giảm.
+
+**H: Nếu lệnh đứng yên và không đi đâu thì sao?**
+Đ: Giới hạn thời gian là một quy tắc hợp lệ nếu được viết sẵn. Nếu dùng, hãy định nghĩa trước (ví dụ đóng nếu không có tiến triển sau một số nến cố định) và giữ nhất quán.
 
 <KeyTakeaways items={[
-  "Đặt stop nơi luận điểm lệnh bị vô hiệu hóa, không phải ở một khoảng cách tùy tiện.",
-  "Đừng bao giờ nới rộng stop loss. Chấp nhận rủi ro đã định trước.",
-  "Chỉ dời stop về hòa vốn khi các cột mốc cấu trúc bị vượt qua, không chỉ vì bạn đang lãi 1R.",
-  "Chốt lời từng phần giảm lo âu nhưng làm giảm kỳ vọng tuyệt đối. Dùng nó một cách chiến lược."
+  "Viết lệnh dừng, mục tiêu và quy tắc hòa vốn trước khi đặt lệnh; quản lý quyết định giữa chừng bị cảm xúc bóp méo.",
+  "Lệnh dừng ban đầu nằm ngoài cấu trúc cộng vùng đệm ATR và không bao giờ bị nới hay siết.",
+  "Chốt từng phần đổi kỳ vọng lấy phương sai thấp hơn; việc nó có giúp hay không phụ thuộc vào tần suất lệnh đảo chiều sau 1R.",
+  "Trail theo cấu trúc đã xác nhận, không phải theo mọi nhịp hồi.",
+  "Hòa vốn là một quy tắc để kiểm tra, không phải phản xạ khi lãi 1R."
 ]} />
+
+---
+*Tài liệu tham khảo:* Elder, A. (2002). *Come Into My Trading Room* (thoát lệnh và dừng lỗ). Tharp, V. K. (2007). *Trade Your Way to Financial Freedom* (bội số R). Wilder, J. W. (1978). *New Concepts in Technical Trading Systems* (ATR). Các phép tính trong ví dụ được tính từ các con số nêu rõ. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

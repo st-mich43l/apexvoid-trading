@@ -6,6 +6,9 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Callout } from '../../../../shared/components/Callout';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { WyckoffPhaseLabeler } from '../../components/WyckoffPhaseLabeler';
 
 # Wyckoff Phases A through E
@@ -22,19 +25,19 @@ Phase A marks the exhaustion of the preceding trend. Supply and demand come into
 ### Phase B: Building the Cause
 Phase B is usually the longest phase. In Wyckoff's model this is where the Composite Operator (a teaching device, not a real entity) builds the core position (accumulating or distributing). The chart shows only the range and its tests, not who is trading.
 *   **Events:** Multiple STs (Secondary Tests) and swings within the range established in Phase A.
-*   **Purpose:** To absorb the floating supply (or demand). Volatility and volume usually contract as Phase B progresses, indicating the absorption is nearing completion.
+*   **Purpose:** In Wyckoff's account, to absorb the floating supply (or demand). Volatility often contracts as Phase B progresses, which is read as the absorption nearing completion; the KB has no measured data on this for gold.
 
 ### Phase C: The Test (The Trap)
 Phase C is the decisive moment of the schematic. It involves a deceptive move to check the remaining supply/demand and trap retail traders.
 *   **Accumulation Event:** The Spring or Shakeout.
 *   **Distribution Event:** The Upthrust (UT) or UTAD.
-*   **Purpose:** To sweep liquidity and ensure the path of least resistance is clear for the upcoming markup/markdown.
+*   **Purpose:** In Wyckoff's account, to test the remaining supply or demand before the move. In modern terms the event is a sweep of the range edge.
 
 ### Phase D: Trend Within the Range
 Phase D is the transition from sideways consolidation to the new directional trend. Price begins to show clear directional intent but is still partly within the boundaries of the original range.
 *   **Accumulation Events:** SOS (Sign of Strength), LPS (Last Point of Support).
 *   **Distribution Events:** SOW (Sign of Weakness), LPSY (Last Point of Supply).
-*   **Purpose:** To confirm the outcome of Phase C. The market is now dominated by the Composite Operator in the direction of the new trend.
+*   **Purpose:** To confirm the outcome of Phase C. Price is now making progress in the new direction while still partly inside the range.
 
 ### Phase E: The Trend Unfolds
 Phase E is the breakout from the trading range and the unfolding of the massive trend (Markup or Markdown).
@@ -46,12 +49,79 @@ Test your knowledge by identifying the correct Wyckoff phases on the chart below
 
 <WyckoffPhaseLabeler />
 
-<KeyTakeaways 
-  items={[
-    "Phase A stops the previous trend.",
-    "Phase B builds the 'Cause' through consolidation and absorption.",
-    "Phase C is the deceptive trap (Spring/UTAD) to grab liquidity.",
-    "Phase D confirms the new trend direction within the range boundaries.",
-    "Phase E is the final breakout and sustained trend."
+## Checkable conditions for each phase
+
+A phase label is a claim about where a range is in its life. The KB asks for a condition you can test and a way to be wrong.
+
+<CompareTable
+  title="Phases A to E as chart conditions (KB conventions)"
+  headers={['Phase', 'Can you call it?', 'Condition', 'It is wrong if']}
+  rows={[
+    ['A', 'After the AR prints', 'A climax bar (range at least 1.5 × ATR(14)) followed by a confirmed swing in the opposite direction', 'The prior trend simply resumes']
+    ,['B', 'While swings stay inside the range', 'At least two swings inside the SC and AR boundaries; no close beyond either', 'A close beyond a boundary']
+    ,['C', 'After the close-based event', 'Wick beyond a boundary that closes back inside (Spring or Upthrust)', 'The close stays beyond the boundary']
+    ,['D', 'After a close beyond the opposite boundary', 'SOS or SOW close, then a backup that holds the broken boundary', 'A close back inside the range']
+    ,['E', 'After the backup holds', 'Price trades away from the range and makes new swing points in that direction', 'Price returns into the range']
   ]}
 />
+
+<StepFlow steps={[
+  "**Say 'range' until Phase A is complete.** A decline with no climax and no AR is still a trend.",
+  "**Stay in Phase B while no boundary has closed beyond:** do not trade the middle; treat the edges as candidate sweep zones.",
+  "**Call Phase C only after the close-based event** (Spring or Upthrust closing back inside).",
+  "**Call Phase D after a close beyond the opposite boundary** and a backup that holds.",
+  "**Trade only the backup** with a stop beyond it plus an ATR buffer; if the stop is too wide for the target, skip."
+]} />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: labeling an accumulation in real time
+
+Using the range from [Accumulation](/wyckoff/accumulation-schematic) (SC low 2290.00, AR high 2312.00):
+
+- **Day 1 to 2:** a decline with a $7.20 climax bar and a rally to 2312.00. Phase A is complete after the AR; before that, the market was only "falling".
+- **Day 2 to 6:** swings between 2292.50 and 2310.50, none closing beyond 2290.00 or 2312.00. Phase B; nothing to trade in the middle.
+- **Day 7:** wick to 2287.50, H1 close 2293.00. Phase C is now valid, and only now.
+- **Day 8:** H1 close 2314.50, then a backup holding 2312.10. Phase D; the trade is the backup entry.
+- **After:** price makes new swing highs above 2314.50: Phase E.
+
+### Example 2: counter-example, the range that never reaches Phase C
+
+The same Phase A and B, but price closes at 2288.80 on day 5 and continues lower. The range was a pause in the downtrend. A trader who had labeled Phase B and bought the lower edge is stopped out. The label was a hypothesis, and the close beyond the boundary was the evidence against it.
+
+### Example 3: counter-example, relabeling to fit
+
+A range fails to reach a SOS and instead breaks down. The trader relabels the same bars as distribution, claiming the original "accumulation" was always distribution. If a label can be changed after the result without any new rule, it has no predictive content. Fix the conditions in advance and accept that some ranges are unclassifiable until they resolve.
+
+<Callout type="trap" title="Skipping Phase B">
+The temptation is to jump from "there is a range" to "Phase C is coming". Without the swings and tests that define Phase B, you are guessing which edge will be tested and which way the break will go. Trading the middle of a range is paying spread for no edge.
+</Callout>
+
+## Related lessons
+
+[Accumulation](/wyckoff/accumulation-schematic) · [Distribution](/wyckoff/distribution-schematic) · [Spring and Upthrust](/wyckoff/the-spring-and-upthrust) · [Volatility Regimes](/volatility/volatility-regimes) · [Mean Reversion](/strategies/mean-reversion)
+
+## Frequently asked questions
+
+**Q: Are the five phases Wyckoff's or a later teacher's?**
+A: The lettered phases A to E come from later Wyckoff instruction (the Wyckoff Stock Market Institute material and teachers such as Pruden) built on Wyckoff's original ideas. The KB uses them as a vocabulary.
+
+**Q: Is Phase B always the longest?**
+A: Often described that way. The KB has no measured durations for gold; do not use duration as evidence.
+
+**Q: Do the phases work on M5?**
+A: The vocabulary can be applied at any scale, but short-timeframe ranges are noisier. The KB marks ranges on H1 and times entries on M15/M5.
+
+**Q: Why trade the backup instead of the Spring?**
+A: Because the backup comes after a close-based confirmation, with a defined stop below it. The Spring is earlier and cheaper but unconfirmed.
+
+<KeyTakeaways items={[
+  "Phases A to E describe where a range is in its life; each needs a checkable condition and a way to be wrong.",
+  "Say 'range' until Phase A is complete; call Phase C only after a close-based Spring or Upthrust.",
+  "Do not trade the middle of a Phase B range; edges are candidate sweep zones.",
+  "Trade the backup in Phase D with a stop beyond it plus an ATR buffer, and skip if the stop is too wide for the target.",
+  "A label that can be changed after the result without a new rule has no predictive content."
+]} />
+
+---
+*References:* Wyckoff Stock Market Institute course material. Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Citations written from memory; verify before relying on them.

@@ -4,6 +4,7 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Risk-On vs. Risk-Off
@@ -18,14 +19,14 @@ In a Risk-On environment, market participants are optimistic about economic grow
   - S&P 500 / Nasdaq in strong uptrends
   - High yield (junk) bond spreads narrowing
   - Yen (JPY) and Swiss Franc (CHF) weakening
-  - **Impact on Gold**: Generally bearish or range-bound. Lack of institutional demand.
+  - **Impact on Gold**: Often weaker or range-bound, as there is less demand for safety. This is a tendency, not a rule.
 </ConceptCard>
 
 ## The Risk-Off Environment
 
 In a Risk-Off environment, fear dictates capital allocation. Whether due to geopolitical conflict, banking contagion, or recessionary fears, investors prioritize return *of* capital over return *on* capital. 
 
-During these phases, gold acts as the ultimate safe haven, often staging aggressive, parabolic rallies that ignore standard technical resistance levels.
+During these phases, gold has often been bid as a safe haven, sometimes with fast rallies. It is not guaranteed: gold has also fallen in liquidity-driven selloffs (see the examples below).
 
 <CompareTable 
   headers={['Asset Class', 'Risk-On Flow', 'Risk-Off Flow']}
@@ -40,13 +41,73 @@ During these phases, gold acts as the ultimate safe haven, often staging aggress
 <AnnotatedChart chartData={chartRegistry.RORO} />
 
 <Callout type="warn">
-  Attempting to short gold during a genuine Risk-Off panic is one of the most dangerous trades possible. Fundamentals override technical resistance during systemic crises.
+  Shorting gold into a genuine Risk-Off panic can be costly: ranges expand, stops slip and counter-trend entries lack structure. Reduce size or skip, rather than assuming resistance will hold.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Risk-On environments favor equities and drain capital from safe havens.",
-    "Risk-Off environments trigger aggressive panic-buying in gold and bonds.",
-    "Monitor the VIX and equity markets to gauge the broader sentiment backdrop."
+## Measuring the regime instead of guessing it
+
+<StepFlow steps={[
+  "**Equities:** is the S&P 500 (or Nasdaq) above its 50-day average and making higher highs on D1? That is risk-on by the KB's rough test.",
+  "**Volatility:** is the VIX rising sharply versus its own recent range? A sharp rise with falling equities is risk-off.",
+  "**Safe-haven flows:** are Treasury yields falling and the yen or Swiss franc strengthening along with it?",
+  "**Gold's own reaction:** is gold rising with those moves or ignoring them? If it ignores them, the sentiment lens is not helping.",
+  "**Write the tone as one line** (risk-on, risk-off, mixed) and treat it as context, not as a trigger."
+]} />
+
+<CompareTable
+  title="Typical flows and caveats"
+  headers={['Asset', 'Risk-on tendency', 'Risk-off tendency', 'Caveat']}
+  rows={[
+    ['Equities', 'Up', 'Down', 'Leads the tone but can reverse intraday'],
+    ['Gold', 'Neutral to weaker', 'Often supported', 'Not every stress episode lifts gold; liquidity crunches can hit it too'],
+    ['Treasuries', 'Yields up', 'Yields down', 'Inflation shocks can push yields up in a risk-off move'],
+    ['VIX', 'Low or falling', 'Spiking', 'Mean-reverts quickly after spikes']
   ]}
 />
+
+## Worked examples (Idealized unless stated)
+
+### Example 1: risk-off supports gold
+
+An equity index falls 3% over two sessions, VIX rises from 15 to 24 and gold, on D1, makes a close-based BOS above the prior swing high at 2338.00 on the second day. The macro tone is supportive and the structure agrees: a pullback long ([Trend-Following Pullback](/strategies/trend-following-pullback)) is on the watchlist, with the usual stop beyond structure plus an ATR buffer. The sentiment context raised attention; the structure supplied the trade.
+
+### Example 2: counter-example, risk-off with gold falling
+
+In March 2020, equities fell sharply and gold also fell for several days as investors sold liquid assets to raise cash, before recovering (widely reported; verify against price history). The risk-off label alone would have implied a gold rally. Short-term stress can hit gold through liquidation even when the long-run safe-haven story holds.
+
+### Example 3: counter-example, shorting into panic
+
+A trader shorts a $15 rally into a "resistance" that held twice. Price closes above it, accelerates $25 higher in an hour, and the stop is hit with slippage. The risk was not that the short was always wrong; it was that the stop-and-size plan was built for a normal regime when the regime had changed. The KB's response is to check the regime (ATR ratio ≥ 1.25) and either skip counter-trend trades or reduce size ([Volatility Regimes](/volatility/volatility-regimes)).
+
+<Callout type="trap" title="Using risk-on or risk-off as a direction call">
+Sentiment tells you the backdrop, not the next candle. A risk-off headline can already be in the price, and gold can fall in the short term even in a genuine risk-off. Use the regime to avoid fighting a strong move and to size down; use structure to enter.
+</Callout>
+
+## Related lessons
+
+[Why Gold Moves](/gold-context/why-gold-moves) · [DXY & Real Yields](/gold-context/dxy-and-real-yields) · [Volatility Regimes](/volatility/volatility-regimes) · [The Economic Calendar](/gold-context/the-economic-calendar) · [No Universal Best Strategy](/strategies/overview-no-universal-best)
+
+## Frequently asked questions
+
+**Q: Is the VIX a gold indicator?**
+A: It measures expected equity volatility, so it reflects stress in equities. Gold's relation to it is loose. Use it as a sentiment gauge, not as a trigger.
+
+**Q: Does gold always rise in a crisis?**
+A: No. Research finds gold acts as a safe haven for stocks in extreme negative shocks, with the effect short-lived (Baur and Lucey, 2010), and it has fallen in liquidity-driven selloffs.
+
+**Q: How do I tell risk-off from a gold-specific move?**
+A: If equities, yields and the VIX do not confirm, the move is likely gold-specific (positioning, central-bank news, dollar). The sentiment lens then adds little.
+
+**Q: Can I trade a risk-off panic?**
+A: Only with the usual structure, stop and target, and with reduced size. The stop may slip, so size for a gap.
+
+<KeyTakeaways items={[
+  "Risk-on and risk-off are tendencies; measure them with equities, VIX and yields rather than guessing.",
+  "Gold is often supported in risk-off but not always; liquidity-driven selloffs can hit it, as in March 2020 (verify).",
+  "Use sentiment as one line of context to avoid fighting strong backdrops and to size down, not as a direction call.",
+  "In a changed regime (ATR ratio ≥ 1.25), counter-trend trades need smaller size or a skip.",
+  "Structure, a stop beyond it plus an ATR buffer, and a target still make the trade."
+]} />
+
+---
+*References:* Baur, D. and Lucey, B. (2010). "Is gold a hedge or a safe haven?" *Financial Review* 45(2). Baur, D. and McDermott, T. (2010). *Journal of Banking & Finance* 34(8). Citations written from memory; verify before relying on them.

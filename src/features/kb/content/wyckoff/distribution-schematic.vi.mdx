@@ -7,6 +7,9 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Callout } from '../../../../shared/components/Callout';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Phân phối Wyckoff (Wyckoff Distribution)
 
@@ -22,15 +25,79 @@ Biên độ phân phối mô tả sự chuyển từ xu hướng tăng sang gi�
 4.  **Kiểm tra Thứ cấp (Secondary Test - ST):** Giá phục hồi trở lại để kiểm tra vùng BC. Thông thường, khối lượng thấp hơn, xác nhận sức mua đang suy yếu.
 5.  **Upthrust (UT) / Upthrust sau Phân phối (UTAD):** Tương đương giảm của Spring. Giá phá lên trên kháng cự của biên độ, kích hoạt buy stop và người mua breakout, rồi quay lại bên trong. Theo cách kể của Wyckoff, Composite Operator dùng lực mua này để bán nốt. Quan sát được: một cú phá đỉnh biên độ thất bại và đóng cửa trở lại bên trong.
 6.  **Dấu hiệu Điểm yếu (Sign of Weakness - SOW):** Một động thái giảm giá mạnh mẽ, khối lượng cao phá vỡ đáy của phạm vi giao dịch (hỗ trợ).
-7.  **Điểm Cung cấp Cuối cùng (Last Point of Supply - LPSY):** Một đợt phục hồi yếu ớt kiểm tra lại hỗ trợ bị phá vỡ với tư cách là một kháng cự mới. Đây là điểm vào lệnh tối ưu cho một vị thế short.
+7.  **Điểm Cung cấp Cuối cùng (Last Point of Supply - LPSY):** Một đợt phục hồi yếu ớt kiểm tra lại hỗ trợ bị phá vỡ với tư cách là một kháng cự mới. Nhiều trader Wyckoff coi đây là điểm vào short rủi ro thấp hơn vì stop có thể đặt ngay trên đỉnh nhịp hồi; đó là một điểm vào ứng viên, không phải sự đảm bảo.
 
 <AnnotatedChart chartData={chartRegistry.WYCKD} />
 
-<KeyTakeaways 
-  items={[
-    "Phân phối là việc chuyển giao tài sản từ những tay to sang những tay yếu (weak hands).",
-    "Cao trào Mua (BC) đánh dấu sự hưng phấn tột độ của nhỏ lẻ.",
-        "UTAD là một cú phá đỉnh biên độ thất bại; Wyckoff đọc đó là lần bán cuối vào người mua breakout (một công cụ giảng dạy).",
-    "LPSY là nơi an toàn nhất để tham gia vào giai đoạn giảm giá (markdown) sau đó."
+## Các phép kiểm tra vận hành cho từng sự kiện
+
+<CompareTable
+  title="Các sự kiện phân phối như điều kiện trên biểu đồ (quy ước KB)"
+  headers={['Sự kiện', 'Điều kiện để gọi tên', 'Bằng chứng là sai']}
+  rows={[
+    ['BC', 'Đỉnh cao nhất của nhịp tăng; biên độ nến ít nhất 1,5 × ATR(14); đóng cửa ở nửa dưới', 'Giá tiếp tục tạo đỉnh cao hơn trên nó'],
+    ['AR', 'Nhịp giảm đầu tiên sau BC tạo swing low đã xác nhận; đáy của nó là sàn range', 'Không có swing low hình thành và nhịp tăng tiếp tục'],
+    ['ST', 'Quay lại vùng BC và giữ dưới đỉnh BC', 'Đóng cửa trên đỉnh BC (range đang bị phá lên)'],
+    ['UT / UTAD', 'Râu trên đỉnh BC/ST và đóng cửa quay lại trong range', 'Đóng cửa trên đỉnh đó và giữ được'],
+    ['SOW', 'Đóng cửa dưới đáy AR (sàn range)', 'Râu dưới nó nhưng đóng cửa quay lại trong range'],
+    ['LPSY', 'Nhịp hồi sau SOW thất bại dưới sàn range đã bị phá', 'Đóng cửa quay lại trên sàn range']
   ]}
 />
+
+<StepFlow steps={[
+  "**Đánh dấu range trên H1:** đỉnh BC và đáy AR; đo chiều cao bằng đô la.",
+  "**Ghi các sự kiện kèm giờ UTC** và bỏ nhãn nào không khớp thứ tự.",
+  "**Chờ các sự kiện dựa trên giá đóng cửa:** một Upthrust đóng cửa quay lại trong range, rồi một Sign of Weakness đóng cửa dưới sàn range.",
+  "**Vào lệnh ở nhịp hồi yếu (LPSY)** với CHoCH giảm M15/M5, không phải ở nến phá xuống.",
+  "**Stop** trên đỉnh LPSY cộng đệm ATR; bỏ qua nếu quá rộng so với mục tiêu.",
+  "**Mục tiêu:** swing low kế tiếp từ cấu trúc lớn hơn, rồi phép chiếu theo chiều cao range (quy ước KB)."
+]} />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: range giảm hiệu quả
+
+H1. Một nhịp tăng kết thúc ở đỉnh Buying Climax 2350.00 (biên độ $7,50, đóng cửa ở nửa dưới). Automatic Reaction tạo đáy 2328.00 (chiều cao range $22,00). Một Secondary Test tạo đỉnh 2348.50, dưới đỉnh BC. Upthrust After Distribution có râu lên 2353.00 và nến H1 đóng cửa ở 2347.50, quay lại bên trong. Lúc 15:00 UTC một nến H1 đóng cửa ở 2326.00, dưới sàn range: Sign of Weakness. Một nhịp hồi lên 2328.60 (Last Point of Supply) thất bại dưới sàn cũ và một CHoCH giảm M15 hình thành.
+
+Vào lệnh 2327.00. Stop 2328.60 cộng 0,5 × ATR M15 ($3,00) = 2330.10, rủi ro $3,10 = 31 pip. Mục tiêu đầu tiên 2316.00, một swing low trước đó, $11,00 = 3,5R. Mục tiêu thứ hai là phép chiếu range 2328.00 trừ 22,00 = 2306.00, $21,00 = 6,8R. Lý tưởng hóa; không phải kết quả đã đo.
+
+### Ví dụ 2: phản ví dụ, Upthrust giữ được
+
+Nến H1 xuyên 2350.00 đóng cửa ở 2354.00 và nến kế tiếp đóng cửa ở 2355.50. Không có sự quay lại bên trong; range đang bị phá lên. Lệnh short ở 2349.00 với stop ở 2352.00 ($3,00) lỗ 1R. Cách đọc phân phối cần giá đóng cửa quay lại bên trong.
+
+### Ví dụ 3: phản ví dụ, quãng nghỉ của xu hướng bị gắn nhãn là phân phối
+
+Sau một nhịp tăng mạnh, một range $10,00 hình thành trong bốn giờ và trader gắn nhãn phân phối vì giá "có vẻ đang tạo đỉnh". Không có nến cao trào kiểu SC và không có Upthrust, phép thử cấu trúc thất bại. Range sau đó bị phá lên. Nhãn đó chỉ là phỏng đoán.
+
+<Callout type="trap" title="Bán ở đỉnh range vì 'chắc chắn đó là phân phối'">
+Nhiều range sau một nhịp tăng chỉ là quãng nghỉ và được giải quyết đi lên. Nếu không có một cú phá thất bại đóng cửa quay lại bên trong và một giá đóng cửa dưới sàn range, nhãn phân phối chỉ là phỏng đoán. Hãy chờ bằng chứng.
+</Callout>
+
+## Bài liên quan
+
+[Tích lũy](/wyckoff/accumulation-schematic) · [Các giai đoạn và sự kiện](/wyckoff/phases-and-events) · [Spring và Upthrust](/wyckoff/the-spring-and-upthrust) · [Stop dựa trên ATR](/volatility/atr-based-stops) · [Sweep, Grab & Stop Hunt](/liquidity/sweeps-grabs-and-stop-hunts)
+
+## Câu hỏi thường gặp
+
+**H: Phân phối có phải là tích lũy lộn ngược không?**
+Đ: Cấu trúc đối xứng trong cách kể của Wyckoff, nhưng KB không có số đo về mức độ thường xuyên hoàn thành của từng mẫu trên vàng.
+
+**H: UT và UTAD khác nhau thế nào?**
+Đ: Trong giảng dạy Wyckoff, UT là một upthrust trong range; UTAD là cái xảy ra muộn, sau khi phân phối đã hình thành, thường theo sau bởi Sign of Weakness. KB coi cả hai là một cú phá thất bại của đỉnh range.
+
+**H: Làm sao phân biệt với cờ tăng (bull flag)?**
+Đ: Cờ là một quãng củng cố ngắn, nông sau một nhịp xung lực ([Momentum Continuation](/strategies/momentum-continuation)). Phân phối là một range rộng hơn với một cao trào, một cú phá thất bại và một giá đóng cửa dưới sàn.
+
+**H: Tôi có cần khối lượng không?**
+Đ: Wyckoff thì có. Vàng giao ngay chỉ có khối lượng tick, nên KB dùng biên độ nến và vị trí đóng cửa.
+
+<KeyTakeaways items={[
+  "Phân phối là range tạo đỉnh sau một nhịp tăng; cách kể 'Composite Operator xả hàng' là công cụ giảng dạy.",
+  "Mỗi sự kiện cần một điều kiện dựa trên giá đóng cửa và một cách để bị sai: BC, AR, ST, UTAD, SOW, LPSY.",
+  "Vào lệnh ở nhịp hồi yếu sau Sign of Weakness với stop trên nó cộng đệm ATR; bỏ qua nếu quá rộng.",
+  "Một Upthrust đóng cửa trên đỉnh range và giữ được nghĩa là range đang bị phá lên.",
+  "Nhiều range sau một nhịp tăng là quãng nghỉ; đừng gắn nhãn phân phối khi chưa có bằng chứng."
+]} />
+
+---
+*Tài liệu tham khảo:* Giáo trình của Wyckoff (Wyckoff Stock Market Institute). Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

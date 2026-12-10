@@ -1,50 +1,90 @@
-export const frontmatter = { title: 'Volatility Regimes', description: 'Identifying and adapting to cycles of volatility expansion and contraction.' };
+export const frontmatter = { title: 'Volatility Regimes', description: 'Label the current volatility regime with an ATR ratio, match tools to it, and avoid treating a squeeze as a directional signal.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Volatility Regimes
 
-Financial markets do not exist in a steady state; they cycle systematically between periods of low volatility (contraction) and high volatility (expansion). Understanding which regime the market is currently in is crucial for selecting the appropriate trading strategy.
+The same setup behaves differently in a quiet market and in a fast one. A regime label tells you which tools fit before you look for a trade.
 
-## Contraction to Expansion
-
-Volatility is cyclical. Extended periods of low volatility almost inevitably lead to violent expansions. This occurs because low volatility environments encourage leverage buildup and tight stop placement. When a catalyst arrives, forced liquidations trigger aggressive directional moves.
-
-<ConceptCard title="Characteristics of Contraction">
-  - Narrow trading ranges
-  - Mean-reverting price action
-  - Low trading volume
-  - Moving averages flattening
-  - Bollinger Bands tightening (the "Squeeze")
-</ConceptCard>
-
-## Adapting Strategy to Regime
-
-A breakout strategy that performs exceptionally well during a transition from contraction to expansion will incur heavy losses during a pure contraction phase (due to false breakouts). Conversely, a mean-reversion strategy excels in contraction but risks ruin during expansion.
+A **volatility regime** is the current state of ATR relative to its own recent average. The KB's working convention, on the timeframe you trade: take ATR(14) and divide it by the average of ATR(14) over the last 50 bars. At or above **1.25** is **expansion**, at or below **0.75** is **contraction**, anything between is **normal**. These cut-offs are a convention chosen for usability; they are not research results.
 
 <AnnotatedChart chartData={chartRegistry.VREG} />
 
-<Callout type="note">
-  When ATR reaches a multi-week low, traders should prepare for expansion by looking for structural breakout opportunities rather than fading the edges of the range.
+## What is known and what is not
+
+Volatility clusters and mean-reverts: quiet spells tend to be followed by more quiet and fast spells by more fast, and extreme readings drift back toward a longer-run level (Engle, 1982; Bollerslev, 1986). So the current regime is a useful guide to the next hour or two.
+
+What is *not* established is that a contraction reliably leads to a violent expansion, or in which direction it will break. The idea that calm builds energy for a move is a popular description, sometimes explained by leverage and stop clustering. Treat it as a framework claim, not a measured rule. Bollinger Bands tightening (the "squeeze", John Bollinger) is a way to see contraction. It does not tell you the direction.
+
+## Reading the regime
+
+<StepFlow steps={[
+  "**Compute the ratio:** ATR(14) ÷ its 50-bar average on the entry timeframe (M15 for most intraday work).",
+  "**Label it:** expansion (≥ 1.25), normal, or contraction (≤ 0.75).",
+  "**Check the clock (UTC):** Asia in the KB is 00:00 to 07:00 UTC; the London window is 07:00 to 10:00 UTC in winter (06:00 to 09:00 in summer); New York is 12:00 to 15:00 UTC in winter (11:00 to 14:00 in summer). Ranges often change at these transitions.",
+  "**Check the calendar:** tier-1 releases (08:30 New York = 13:30 UTC winter, 12:30 UTC summer) can switch the regime within one candle.",
+  "**Pick the toolset** from the table below, then run the normal checklist for that strategy."
+]} />
+
+<CompareTable
+  title="Regimes and what tends to fit (a planning guide, not a measured edge)"
+  headers={['', 'Contraction (≤ 0.75)', 'Normal', 'Expansion (≥ 1.25)']}
+  rows={[
+    ['What you see', 'Narrow candles, flat moving averages, tight Bollinger Bands', 'Ordinary pullbacks and swings', 'Wide candles, displacement, one-sided runs'],
+    ['Fits', '[Mean reversion](/strategies/mean-reversion) at range edges, with a small target', '[Trend-following pullback](/strategies/trend-following-pullback)', '[Momentum continuation](/strategies/momentum-continuation), [breakout and retest](/strategies/breakout-retest)'],
+    ['Struggles', 'Breakout entries (false breaks are common)', 'Nothing in particular', 'Fading extremes; tight stops'],
+    ['Stops and size', 'Stops are small, so check that the spread is a small share of the stop', 'Standard buffer and size', 'Wider stop and smaller size ([sizing](/volatility/volatility-and-position-size))']
+  ]}
+/>
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: contraction, then expansion
+
+M15, 50-bar average ATR(14) is $3.10. At 05:30 UTC (Asia) ATR(14) is $2.00: ratio 0.65, contraction. The range has held 2312.50 to 2321.00 since 00:00 UTC. A mean-reversion fade at the range edge with a small target is within the toolset. At 07:35 UTC an M15 candle with a $5.20 range closes at the top of its range through 2321.00 and ATR(14) rises to $3.50 by 08:15 UTC: ratio 1.13, still normal, then 1.30 at 08:45 UTC: expansion. The fade is off; the toolset moves to breakout-and-retest or momentum.
+
+### Example 2: counter-example, fading a squeeze
+
+The same Asia range, but the trader keeps selling the highs after the ratio has dropped to 0.60 and Bollinger Bands are at their tightest in a week. At 07:40 UTC price breaks to 2326.00 and holds. The fade with a stop at 2322.50 is out for −1R. Contraction told the trader that ranges were small, not that the range would hold. The rule: when a contraction is at its tightest, treat the next break as at least as likely as another bounce, and require a rejection before fading.
+
+### Example 3: counter-example, a false expansion
+
+A single news candle lifts ATR(14) to 1.40 × its average. The next hour is quiet and drifting. Reading the ratio alone says expansion while the market behaves like contraction. Use the regime as one input with the price behavior, and let a spike age out of the average before relabeling.
+
+<Callout type="trap" title="Treating a squeeze as a signal to take a side">
+Contraction says nothing about direction. Entering early on a guess ("it has to go up") swaps a measurable fact for a prediction. Wait for the break to close, then use breakout-and-retest rules.
 </Callout>
 
-<CompareTable 
-  headers={['Low Volatility Regime', 'High Volatility Regime']}
-  rows={[
-    ['Mean reversion strategies preferred', 'Momentum and trend following preferred'],
-    ['Fading range extremes is viable', 'Breakouts yield strong continuation'],
-    ['Tighter stop losses acceptable', 'Wider stops mandatory']
-  ]}
-/>
+## Related lessons
 
-<KeyTakeaways 
-  items={[
-    "Volatility alternates between contraction and expansion.",
-    "Low volatility environments build the energy for future directional moves.",
-    "Strategy selection must align with the current volatility regime."
-  ]}
-/>
+[What is Volatility?](/volatility/what-is-volatility) · [ATR Explained](/volatility/atr-explained) · [Volatility and Position Sizing](/volatility/volatility-and-position-size) · [No Universal Best Strategy](/strategies/overview-no-universal-best) · [Trading Around News](/gold-context/trading-around-news)
+
+## Frequently asked questions
+
+**Q: Are the 1.25 and 0.75 cut-offs from research?**
+A: No. They are round-number conventions so the label is easy to compute and repeat. Change them if you wish, but fix them before looking at trades.
+
+**Q: How long does a regime last?**
+A: There is no fixed duration. Volatility persists, so a label tends to hold for some time, but the KB has no measured figure for gold. Recompute it as bars close.
+
+**Q: Does expansion mean trend?**
+A: No. A wide-ranging choppy market is also expansion. Combine the regime with structure ([BOS/CHoCH](/price-action/bos)) to decide whether it is directional.
+
+**Q: Does tick volume help?**
+A: Spot gold volume is tick volume, a count of price updates. It tends to rise when price moves quickly but is not traded size. Read ATR, not volume.
+
+<KeyTakeaways items={[
+  "A regime is ATR(14) relative to its own 50-bar average: ≥ 1.25 expansion, ≤ 0.75 contraction (KB convention, not research).",
+  "Volatility clusters and mean-reverts; that a contraction reliably leads to a violent expansion, or in which direction, is not established.",
+  "Match tools to the regime: mean reversion fits contraction, momentum and breakout fit expansion, pullbacks fit normal.",
+  "Check the UTC clock and the news calendar; either can change the regime within one candle.",
+  "Never take a side on a squeeze before the break has closed."
+]} />
+
+---
+*References:* Engle, R. (1982), *Econometrica* 50(4). Bollerslev, T. (1986), *Journal of Econometrics* 31(3). Bollinger, J. (2001). *Bollinger on Bollinger Bands*. McGraw-Hill. Andersen, T. and Bollerslev, T. (1997), *Journal of Empirical Finance* 4(2-3). Citations written from memory; verify before relying on them.

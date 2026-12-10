@@ -4,21 +4,22 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { NewsWindowPlanner } from '../../components/NewsWindowPlanner';
 
 # Trading Around News
 
-Trading directly during a Tier 1 news release is analogous to gambling. Slippage, widened spreads, and erratic price action make technical analysis temporarily useless. Professional traders build protocols to trade *around* the news rather than *through* it.
+Trading directly during a Tier 1 news release is dominated by slippage, widened spreads and erratic price action, which makes technical analysis temporarily unreliable. The KB trades *around* the news rather than *through* it.
 
 ## The Slippage Threat
 
-During events like CPI or NFP, liquidity providers pull their limit orders from the book to protect themselves. This creates a liquidity vacuum. If your stop loss is triggered during this vacuum, your broker will execute your market order at the next available price—which could be 50 to 100 pips past your intended stop.
+During events like CPI or NFP, liquidity providers widen quotes or pull their limit orders from the book to protect themselves, which creates a liquidity vacuum. If your stop loss is triggered during this vacuum, your broker will execute your market order at the next available price, which can be well beyond your stop.
 
 <ConceptCard title="The Embargo Window">
   Implement a strict "no-trade" embargo window around major news releases.
-  - **Close or risk-free** all open day trades 15-30 minutes prior to the event.
-  - **Wait** 15-30 minutes after the release before entering new positions to allow spreads to normalize and a clear structure to form.
+  - **Close or reduce** open day trades before the window starts (30 minutes before). Moving to breakeven does not guarantee the fill.
+  - **Wait** until 30 minutes after the release before entering new positions, and confirm the spread has normalized and structure has formed.
 </ConceptCard>
 
 ## News Window Planner
@@ -31,7 +32,7 @@ Use the tool below to visualize the ideal embargo windows for upcoming events.
 
 The best opportunities often arise after the dust has settled.
 
-1. **The Liquidity Sweep Fade**: If news spikes price above a major high but immediately closes back below it as an aggressive pin bar on the 15m chart, it often signals a liquidity grab and a reversal.
+1. **The Liquidity Sweep Fade**: If news spikes price above a major high but an M15 candle closes back below it, treat it as a sweep candidate; require a confirmed reaction before trading it, since many spikes continue.
 2. **The Continuation Pullback**: If news breaks market structure cleanly, wait for a lower-timeframe pullback into a newly formed fair value gap or order block to join the new trend.
 
 <AnnotatedChart chartData={chartRegistry.NEWS} />
@@ -40,10 +41,73 @@ The best opportunities often arise after the dust has settled.
   Never try to predict the outcome of a news event by placing limit orders beforehand. The risk of devastating slippage far outweighs the potential reward.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Slippage during news can render standard stop losses entirely ineffective.",
-    "Implement a strict embargo window around Tier 1 releases.",
-    "Wait for the initial volatility to subside and trade the resulting market structure."
-  ]}
-/>
+## The KB news protocol
+
+The KB uses one rule for every tier-1 release ([list and UTC times](/gold-context/the-economic-calendar)): no new entries and no open discretionary risk inside the window from **30 minutes before to 30 minutes after**. This matches [The Wait Protocol](/strategies/the-wait-protocol). The 30-minute figure is a working convention chosen for simplicity, not a measured spread-normalization time.
+
+<StepFlow steps={[
+  "**Convert the release to UTC** and mark the window (for 13:30 UTC, 13:00 to 14:00 UTC).",
+  "**Before the window:** close open day trades, or reduce size and accept that a stop is not guaranteed.",
+  "**During the window:** no new entries, no pending orders left active, no adjusting stops into the spike.",
+  "**After the window:** check the spread against its normal level. If it is still wide, wait.",
+  "**Read structure on closed M5/M15 candles:** a close-based BOS or sweep, then apply the strategy's normal trigger, stop (beyond structure plus an ATR buffer) and target.",
+  "**Skip** if the stop is too wide for the target; do not tighten it."
+]} />
+
+## Why stops slip
+
+Around tier-1 events, liquidity providers widen quotes or withdraw. A stop order becomes a market order when triggered and fills at the next available price. On spot gold, the fill can be several dollars beyond the stop. How far depends on the broker, the release and the moment; the KB has no measured figure.
+
+## Post-news setups
+
+1. **Sweep reversal:** news spikes price beyond a marked high or low, then an M15 candle closes back inside. Treat it as a sweep candidate ([Sweeps](/liquidity/sweeps-grabs-and-stop-hunts)) and require a confirmed reaction. It is not automatic; many news spikes continue.
+2. **Continuation pullback:** news breaks structure with a close beyond the swing. Wait for a pullback into a newly formed FVG or order block and use the pullback rules of the strategy page ([Trend-Following Pullback](/strategies/trend-following-pullback)).
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: standing aside, then trading structure
+
+NFP at 13:30 UTC (winter). Window 13:00 to 14:00 UTC. At 13:30 price spikes from 2326.00 to 2333.50 and reverses to 2322.50 by 13:40. At 14:05 UTC the M15 candle closes at 2323.10 below the pre-news swing low at 2324.00: a close-based break. Price pulls back into a bearish FVG between 2325.20 and 2326.00 and an M5 rejection holds below 2326.00 at 14:35 UTC.
+
+Entry 2325.60. The structural point is the FVG's distal edge at 2326.00; the buffer is 0.5 × ATR (M15 ATR is $5.00 after the event, so $2.50), so the stop is 2328.50, risk $2.90 = 29 pips. First target 2316.00: $9.60 = 3.3R. The ATR is elevated, so the buffer is larger than usual; the trade is taken only because the target still pays. Idealized.
+
+### Example 2: counter-example, trading the first candle
+
+A trader enters short at 13:31 UTC at 2330.00 on the first reversal candle with a stop at 2333.00. Price spikes to 2333.50 and the stop fills at 2334.20, $4.20 against entry instead of $3.00: 1.4 times planned risk. Even if the idea had worked, the spread at entry was $1.40. The same idea after 14:05 UTC had a spread near normal and no gap.
+
+### Example 3: counter-example, fading the spike that continues
+
+News spikes above the previous day high, and an M15 candle wicks beyond but closes at the highs. A trader shorts as a "sweep" and is stopped out as price continues. A wick beyond a level only qualifies as a sweep if the candle closes back inside; this one did not.
+
+<Callout type="trap" title="Placing limit or stop orders before the news">
+Pending orders around a release can fill into the spike at bad prices, on either side, with no structure to judge them against. Cancel pending orders before the window.
+</Callout>
+
+## Related lessons
+
+[The Economic Calendar](/gold-context/the-economic-calendar) · [The Wait Protocol](/strategies/the-wait-protocol) · [Volatility Regimes](/volatility/volatility-regimes) · [ATR-Based Stops](/volatility/atr-based-stops) · [Breakout and Retest](/strategies/breakout-retest)
+
+## Frequently asked questions
+
+**Q: Can I hold a position through news?**
+A: You can, but the stop is not guaranteed. The KB's default is to be flat or reduced. If you hold, size for a gap, not for the planned stop.
+
+**Q: Is 30 minutes after enough?**
+A: It is a convention. Use the spread as the check: if it is not back near normal, keep waiting.
+
+**Q: Should I fade the first spike?**
+A: Only if it meets the sweep rules (a close back inside) after the window and has a confirmed reaction. Otherwise skip.
+
+**Q: What about scheduled speeches without a number?**
+A: Treat them like releases: mark the window and wait. Text and tone can move price as much as a number.
+
+<KeyTakeaways items={[
+  "No new entries or open discretionary risk from 30 minutes before to 30 minutes after a tier-1 release (a convention).",
+  "Stops are market orders when triggered and can fill several dollars beyond the stop in news.",
+  "After the window, check the spread, read structure on closed M5/M15 candles, then apply the normal trigger, stop and target.",
+  "A news spike is a sweep only if the candle closes back inside; otherwise it may be a continuation.",
+  "Cancel pending orders before the window."
+]} />
+
+---
+*References:* Andersen, T., Bollerslev, T., Diebold, F. and Vega, C. (2003). *American Economic Review* 93(1). Harris, L. (2003). *Trading and Exchanges*. Citations written from memory; verify before relying on them.

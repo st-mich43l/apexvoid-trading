@@ -4,11 +4,12 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # The Economic Calendar
 
-For day traders and swing traders in XAUUSD, the economic calendar is just as important as price action. Major data releases inject massive liquidity and volatility into the market, frequently triggering stop hunts and establishing new directional trends.
+For day traders and swing traders in XAUUSD, the economic calendar is just as important as price action. Major data releases inject volatility and, for a short time, thin liquidity: spreads widen and stops can fill far from their price, which often looks like a stop run followed by a new direction.
 
 ## Tier 1 Data for Gold Traders
 
@@ -17,10 +18,10 @@ Not all news is created equal. Gold is primarily sensitive to US data that influ
 <CompareTable 
   headers={['Data Release', 'Frequency', 'Impact on Gold']}
   rows={[
-    ['Non-Farm Payrolls (NFP)', 'Monthly (1st Friday)', 'Massive volatility. Strong jobs = lower gold.'],
-    ['Consumer Price Index (CPI)', 'Monthly', 'High volatility. Hot inflation = complex reaction depending on Fed.'],
-    ['FOMC Rate Decision', '8 times/year', 'Trend defining. Hawkish tone = lower gold.'],
-    ['Jerome Powell Speeches', 'Variable', 'High volatility. Forward guidance drives pricing.']
+    ['Non-Farm Payrolls (NFP)', 'Monthly (1st Friday)', 'Very high volatility. Strong jobs tend to pressure gold via Fed expectations; the reaction depends on the surprise.'],
+    ['Consumer Price Index (CPI)', 'Monthly', 'High volatility. A hot print has a complex effect depending on what the Fed is expected to do.'],
+    ['FOMC Rate Decision', '8 times/year', 'Can set direction for days. A hawkish tone tends to pressure gold; the reaction depends on the surprise.'],
+    ['Fed chair speeches', 'Variable', 'High volatility. Forward guidance moves rate expectations.']
   ]}
 />
 
@@ -40,10 +41,93 @@ Markets often exhibit specific behaviors leading up to major Tier 1 events:
   The initial 1-minute candle of a major news release often reverses. Spreads are widest and slippage highest at that moment, so a stop can fill far from its price. Wait for a closed M5 or M15 candle before judging direction.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Only Tier 1 US data significantly impacts gold structure.",
-    "Volatility is driven by the deviation between actual data and market consensus.",
-    "Pre-news consolidation usually acts as a liquidity trap."
+## Reading a calendar entry
+
+<CompareTable
+  title="Fields on an economic calendar"
+  headers={['Field', 'Meaning', 'Check']}
+  rows={[
+    ['Time', 'Scheduled release time', 'Which time zone the site shows; convert to UTC'],
+    ['Previous', 'Last release (may have been revised)', 'Whether it was revised'],
+    ['Forecast / consensus', 'Average analyst expectation', 'Source varies by site'],
+    ['Actual', 'The released number', 'Compare with consensus, not with zero'],
+    ['Impact rating', 'The site\'s own high/medium/low label', 'The KB uses its own tier list below']
   ]}
 />
+
+## Tier-1 events in UTC
+
+US releases are scheduled in New York time, so their UTC time shifts with daylight saving. The US changes its clocks on the second Sunday of March and the first Sunday of November; the UK and EU change on the last Sunday of March and October. For a few weeks each year the gap between London and New York differs by an hour, so always convert to UTC explicitly.
+
+<CompareTable
+  title="Tier-1 releases (KB list) and their UTC times"
+  headers={['Event', 'New York time', 'UTC (winter, EST)', 'UTC (summer, EDT)', 'Frequency']}
+  rows={[
+    ['Non-Farm Payrolls', '08:30', '13:30', '12:30', 'Monthly, usually first Friday'],
+    ['Consumer Price Index', '08:30', '13:30', '12:30', 'Monthly'],
+    ['FOMC rate decision (statement)', '14:00', '19:00', '18:00', '8 per year'],
+    ['FOMC press conference', '14:30', '19:30', '18:30', 'After 8 meetings per year'],
+    ['Fed chair speeches', 'Varies', 'Varies', 'Varies', 'Unscheduled or semi-scheduled']
+  ]}
+/>
+
+## Steps for a news week
+
+<StepFlow steps={[
+  "**Sunday:** list the week's tier-1 events and convert them to UTC. Note any two within an hour of each other.",
+  "**Mark the windows:** ±30 minutes around each ([The Wait Protocol](/strategies/the-wait-protocol)).",
+  "**Before each event:** note the consensus and previous values and the nearest structural levels. Do not predict the outcome.",
+  "**After the window:** wait for an M5 or M15 close, then read structure as normal ([Trading Around News](/gold-context/trading-around-news)).",
+  "**Log what happened** (spread, first-candle range, direction after 30 minutes) to build your own data."
+]} />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: surprise versus consensus
+
+NFP consensus is +180,000; the previous release was +200,000. The actual number is +220,000: a +40,000 surprise versus consensus, but +20,000 versus the previous month. The headline reads "strong", yet the market's reaction depends on the surprise, on revisions to earlier months and on what it implies for Fed expectations. The first candle may move one way and the next the other.
+
+### Example 2: a calendar converted
+
+In January (EST), NFP is at 08:30 New York = 13:30 UTC. The KB's no-trade window is 13:00 to 14:00 UTC. The first entry would be after the first M5 or M15 candle closes after 14:00 UTC. In July (EDT) the same release is at 12:30 UTC, with a window of 12:00 to 13:00 UTC, which falls inside the New York killzone (11:00 to 14:00 UTC in summer).
+
+### Example 3: counter-example, trading the absolute number
+
+The consensus for a payrolls print is +250,000 and the actual is +220,000. A trader sees "220,000 is a strong number" and buys the dollar and sells gold before checking consensus. The number missed expectations, and gold rallies $12 in the next ten minutes. Compare the actual with consensus, and with revisions, not with zero.
+
+### Example 4: counter-example, the pre-news range
+
+Price compresses in a $4 range for the hour before the release. At 13:30 UTC it first spikes $5 up and then $9 down in the same five minutes. A trader who placed stop orders on both sides of the range was filled long, then stopped out. A pre-news range does not say which way the break goes, and both sides can be hit.
+
+<Callout type="trap" title="Predicting the number">
+Whether the release will be 'good' or 'bad' for gold is not the edge. Markets price consensus; the reaction depends on surprise and expectations, and the first reaction often reverses. Stay out of the window and trade structure afterwards.
+</Callout>
+
+## Related lessons
+
+[Trading Around News](/gold-context/trading-around-news) · [Why Gold Moves](/gold-context/why-gold-moves) · [DXY & Real Yields](/gold-context/dxy-and-real-yields) · [Volatility Regimes](/volatility/volatility-regimes) · [The Wait Protocol](/strategies/the-wait-protocol)
+
+## Frequently asked questions
+
+**Q: Do all high-impact releases matter for gold?**
+A: The KB tracks the tier-1 list above because they move Fed expectations. Other releases (retail sales, PMIs, jobless claims) can move price too; mark them medium and avoid entries near them if your spread widens.
+
+**Q: Where do I get the schedule?**
+A: From the statistical agencies and the Federal Reserve calendars, or a reputable calendar site. Verify the time zone shown.
+
+**Q: Does NFP always fall on the first Friday?**
+A: Usually, but holidays and schedule changes move it. Check the agency calendar.
+
+**Q: Is there evidence that scheduled announcements move prices?**
+A: Yes, across FX and other markets, announcements are associated with jumps in volatility and prices (Andersen, Bollerslev, Diebold and Vega, 2003). The direction depends on the surprise.
+
+<KeyTakeaways items={[
+  "Use the KB's tier-1 list (NFP, CPI, FOMC decision and press conference, Fed chair speeches) and convert times to UTC; they shift with daylight saving.",
+  "The reaction depends on surprise versus consensus and on revisions and Fed expectations, not on whether the number looks strong.",
+  "Releases inject volatility and thin liquidity, so spreads widen and fills slip; stay out of the ±30 minute window.",
+  "A pre-news range does not indicate the direction of the break; both sides can be hit.",
+  "Log each event to build your own data for gold."
+]} />
+
+---
+*References:* Andersen, T., Bollerslev, T., Diebold, F. and Vega, C. (2003). "Micro effects of macro announcements." *American Economic Review* 93(1). U.S. Bureau of Labor Statistics release calendar; Federal Reserve FOMC calendar. Citations written from memory; verify before relying on them.

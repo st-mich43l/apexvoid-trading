@@ -1,43 +1,105 @@
-export const frontmatter = { title: 'Giải thích Average True Range (ATR)', description: 'Tìm hiểu sâu về chỉ báo ATR và cách nó đo lường biến động thị trường.' };
+export const frontmatter = { title: 'Giải thích Average True Range (ATR)', description: 'Average True Range được tính thế nào, cách đọc theo đô la và pip trên XAU/USD, và điều nó không thể cho bạn biết.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
-# Giải thích Average True Range (ATR)
+# Average True Range (ATR) được giải thích
 
-Average True Range (ATR) là một chỉ báo kỹ thuật được giới thiệu bởi J. Welles Wilder Jr., dùng để đo lường biến động (volatility) thị trường bằng cách phân tách toàn bộ phạm vi (range) giá của tài sản trong khoảng thời gian đó.
+Mọi bài khác trong module này dùng một con số: giá thường di chuyển bao xa mỗi nến ngay lúc này. Average True Range (ATR) là cách chuẩn để có nó.
 
-## Tính toán True Range
+**ATR** là thước đo biến động của J. Welles Wilder Jr., giới thiệu trong *New Concepts in Technical Trading Systems* (1978). Nó lấy trung bình **True Range** của các nến gần đây. Nó đo độ lớn, không bao giờ đo hướng.
 
-Nền tảng của ATR là True Range (TR), tính đến các khoảng trống giá qua đêm (overnight gaps) và các bước giá giới hạn (limit moves) mà một phạm vi High-Low đơn giản có thể bỏ lỡ. TR được xác định là giá trị lớn nhất trong các giá trị sau:
+## Tính True Range
 
-1. Đỉnh (High) hiện tại trừ Đáy (Low) hiện tại
-2. Giá trị tuyệt đối của Đỉnh hiện tại trừ Giá đóng cửa (Close) trước đó
-3. Giá trị tuyệt đối của Đáy hiện tại trừ Giá đóng cửa trước đó
+True Range (TR) mở rộng biên độ đỉnh-đáy thông thường để tính cả khoảng nhảy từ giá đóng cửa trước. Nó là giá trị lớn nhất trong:
 
-<ConceptCard title="Tính toán ATR">
-  ATR là một đường trung bình động hàm mũ (hoặc trung bình động được làm mượt) của True Range trong một số chu kỳ nhất định (thường là 14).
-  
-  `ATR_t = ((ATR_{t-1} * 13) + TR_t) / 14`
+1. Đỉnh hiện tại trừ đáy hiện tại
+2. Giá trị tuyệt đối của đỉnh hiện tại trừ giá đóng cửa trước
+3. Giá trị tuyệt đối của đáy hiện tại trừ giá đóng cửa trước
+
+<ConceptCard title="ATR(14), làm mượt kiểu Wilder">
+  ATR đầu tiên là trung bình đơn giản của 14 giá trị TR đầu tiên. Sau đó:
+
+  `ATR_t = (ATR_(t-1) × 13 + TR_t) / 14`
+
+  Một số nền tảng (ví dụ chỉ báo tích hợp của MetaTrader) lấy trung bình TR bằng đường trung bình động đơn giản, nên hai nền tảng có thể hiển thị giá trị hơi khác nhau trên cùng một biểu đồ. Hãy kiểm tra nền tảng của bạn dùng cách nào, và luôn dùng cùng một cách. (Viết theo trí nhớ; hãy đối chiếu với tài liệu của nền tảng.)
 </ConceptCard>
-
-## Diễn giải các giá trị ATR
-
-ATR mang tính tuyệt đối, không phải tương đối. ATR cao hơn cho thấy biến động cao hơn, trong khi ATR thấp hơn cho thấy biến động thấp hơn. Tuy nhiên, ATR tỷ lệ thuận với giá của tài sản; một tài sản giá $2000 về bản chất sẽ có ATR lớn hơn một tài sản giá $50, giả định phần trăm biến động là tương tự nhau.
 
 <AnnotatedChart chartData={chartRegistry.ATRX} />
 
-<Callout type="warn">
-  ATR là một thước đo của biến động (volatility), không phải hướng đi (direction). Nó sẽ mở rộng trong những đợt bán tháo mạnh (sell-offs) giống hệt như trong những đợt tăng giá mạnh (rallies).
-</Callout>
+## Cách đọc
 
-<KeyTakeaways 
-  items={[
-    "ATR tính đến các khoảng trống giá (gaps) bằng cách kết hợp giá đóng cửa trước đó vào tính toán True Range của nó.",
-    "Nó cung cấp một thước đo tuyệt đối, thô về chuyển động giá dự kiến trên mỗi chu kỳ.",
-    "Chu kỳ nhìn lại (lookback) 14 là tiêu chuẩn, nhưng các nhà giao dịch trong ngày (intraday) có thể điều chỉnh điều này dựa trên khung thời gian (time horizon)."
+<StepFlow steps={[
+  "**Thêm ATR(14)** trên khung thời gian bạn vào lệnh.",
+  "**Đọc giá trị của nến đã đóng gần nhất**, không phải nến đang hình thành: TR của nến đang hình thành vẫn còn tăng.",
+  "**Quy đổi sang đô la và pip:** ATR $3,11 là 31 pip (1 pip = $0,10).",
+  "**So sánh với trung bình gần đây** (ATR(14) ÷ trung bình 50 nến của chính nó) để xếp vào một chế độ ([Chế độ biến động](/volatility/volatility-regimes)).",
+  "**Dùng con số:** đệm cho stop ([Stop dựa trên ATR](/volatility/atr-based-stops)), phép thử displacement (nến có biên độ ít nhất 1,5 × ATR(14) trong định nghĩa ở bảng thuật ngữ), và kích thước vị thế."
+]} />
+
+<CompareTable
+  title="Chọn chu kỳ ATR"
+  headers={['Chu kỳ', 'Phản ứng với', 'Cái giá']}
+  rows={[
+    ['7', 'Một cú tăng đột biến trong vài nến', 'Nhiễu; dao động mạnh sau một nến lớn'],
+    ['14 (mặc định của KB)', '14 nến gần nhất: khoảng 3,5 giờ trên M15, 14 giờ trên H1', 'Cân bằng; là chuẩn phổ biến nên các con số so sánh được giữa các trader'],
+    ['21', 'Mức nền chậm hơn', 'Trễ khi điều kiện thực sự thay đổi']
   ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: một True Range có khoảng nhảy giá
+
+Giá đóng cửa M15 trước là 2338.00. Nến kế tiếp mở ở 2339.50 và giao dịch từ 2339.00 đến 2342.50.
+
+- Đỉnh − đáy = 3,50
+- |Đỉnh − đóng cửa trước| = |2342.50 − 2338.00| = 4,50
+- |Đáy − đóng cửa trước| = |2339.00 − 2338.00| = 1,00
+
+TR = 4,50, lớn hơn biên độ $3,50 của chính nến vì nến mở cao hơn giá đóng cửa trước. Nếu ATR trước đó là 3,00 thì giá trị cập nhật là (3,00 × 13 + 4,50) / 14 = 3,107, khoảng $3,11 hay 31 pip.
+
+### Ví dụ 2: quy đổi giữa các khung thời gian, kèm lưu ý
+
+ATR(14) M15 là $3,00. Một quy tắc ngón tay cái theo bước ngẫu nhiên nói rằng ATR H1 nên gần √4 × 3,00 = $6,00. Dữ liệu thật thường khác: xu hướng làm khung lớn hơn lớn hơn, hồi về trung bình làm nó nhỏ hơn. Hãy coi quy tắc là phép kiểm tra thô và đọc giá trị H1 từ biểu đồ.
+
+### Ví dụ 3: phản ví dụ, một cú tăng đột biến làm phình đệm
+
+Một nến tin tức có TR $9,00 đi vào đường trung bình. Nếu ATR(M5) trước đó là $1,20, giá trị tiếp theo là (1,20 × 13 + 9,00) / 14 = $1,76, và nó duy trì cao khoảng 14 nến trong lúc cú tăng đột biến thoát khỏi cửa sổ. Đệm 0,5 × ATR trở thành $0,88 thay vì $0,60 trong giờ kế tiếp. Vậy đệm rộng hơn mức nhiễu điển hình biện minh sau sự kiện. Phản ứng đúng không phải là thu hẹp stop; nếu stop kết quả quá rộng so với mục tiêu, hãy bỏ qua lệnh.
+
+<Callout type="trap" title="Đọc hướng đi hay 'nguy hiểm' từ ATR">
+ATR tăng nghĩa là biên độ đang lớn lên, theo cả hai hướng. Nó không nói một xu hướng đã bắt đầu hay một cú đảo chiều sắp đến. ATR giảm sau một cú tăng đột biến chỉ đơn giản là cú tăng đó đang rời cửa sổ.
+</Callout>
+
+## Bài liên quan
+
+[Biến động là gì?](/volatility/what-is-volatility) · [Stop dựa trên ATR](/volatility/atr-based-stops) · [Chế độ biến động](/volatility/volatility-regimes) · [Biến động và kích thước vị thế](/volatility/volatility-and-position-size) · [Bảng thuật ngữ](/together/glossary)
+
+## Câu hỏi thường gặp
+
+**H: Vì sao ATR tính cả giá đóng cửa trước?**
+Đ: Vì giá có thể nhảy hoặc có khoảng trống giữa các nến (khoảng trống cuối tuần, định giá lại sau tin tức, lúc chuyển ngày). Biên độ đỉnh-đáy thông thường sẽ bỏ qua phần chuyển động đó.
+
+**H: ATR tính bằng pip, point hay đô la?**
+Đ: Nó tính theo đơn vị giá. Trên XAU/USD đó là đô la. Chia cho $0,10 để ra pip. Một số nền tảng gọi "point" của vàng khác nhau, nên hãy kiểm tra kích thước tick của công cụ.
+
+**H: Tôi có so sánh ATR giữa các công cụ được không?**
+Đ: Không trực tiếp; nó tỷ lệ theo giá. Hãy chia cho giá (ATR %) để so sánh giữa các công cụ.
+
+**H: Vì sao số của tôi khác số của trader khác?**
+Đ: Khác khung thời gian, khác chu kỳ, khác cách lấy trung bình, hoặc khác nguồn giá của broker (vàng giao ngay được báo giá OTC nên các nến hơi khác nhau giữa các broker).
+
+<KeyTakeaways items={[
+  "ATR(14) là trung bình làm mượt của True Range, có tính cả khoảng nhảy từ giá đóng cửa trước; nó đo độ lớn, không phải hướng.",
+  "Quy đổi sang đô la và pip (1 pip = $0,10) và đọc trên khung thời gian bạn vào lệnh.",
+  "Các nền tảng khác nhau về cách lấy trung bình; hãy dùng nhất quán một cách và kiểm tra nền tảng của bạn.",
+  "Một cú tăng đột biến làm phình ATR khoảng 14 nến; nếu stop kết quả quá rộng so với mục tiêu, hãy bỏ qua thay vì siết.",
+  "ATR tăng hay giảm không mang thông tin về hướng."
+]} />
+
+---
+*Tài liệu tham khảo:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. Trend Research. Engle, R. (1982), *Econometrica* 50(4), về tính bền của biến động. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

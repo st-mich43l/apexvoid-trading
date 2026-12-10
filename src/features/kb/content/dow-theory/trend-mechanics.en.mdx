@@ -6,6 +6,10 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { chartRegistry } from '../chartRegistry';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Trend Mechanics (HH, HL, LH, LL)
 
@@ -13,9 +17,9 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 Dow Theory defines an uptrend as a successive series of Higher Highs (HH) and Higher Lows (HL). Conversely, a downtrend is a successive series of Lower Highs (LH) and Lower Lows (LL). 
 </ConceptCard>
 
-Before Dow, traders looked at charts as chaotic, random wiggles. Dow was the first to formalize that prices move in zigzag patterns, and that by identifying the peaks and troughs of these zigzags, one could objectively define the direction of the market.
+Dow's editorials described prices moving in swings, and the Higher High / Higher Low idea comes from that tradition. Identifying the peaks and troughs of those swings gives a rule-based way to name the market's direction, which is the part the KB keeps.
 
-This exact definition is still the foundational core of every modern trading strategy, from basic retail Price Action to advanced Smart Money Concepts.
+A version of this definition underlies most structure-based methods, from Price Action to Smart Money Concepts. The KB sharpens it with close-based rules, below.
 
 ## The Anatomy of an Uptrend
 
@@ -23,7 +27,7 @@ In a healthy bull market, demand outstrips supply.
 - Buyers are aggressive, pushing the price to new extremes (Higher Highs).
 - When buyers take profit, the price pulls back. However, because demand is so strong, eager buyers step in *before* the price can reach the previous low, creating a Higher Low.
 
-**The Golden Rule:** An uptrend remains valid *until* price breaks below the most recent Higher Low. A single lower high is not enough to confirm a trend reversal; you must see a structural lower low.
+**The Golden Rule:** An uptrend remains valid *until a candle closes below the most recent higher low* (the KB's close-based rule). A single lower high is a warning, not a reversal.
 
 ## The Anatomy of a Downtrend
 
@@ -31,10 +35,10 @@ In a bear market, supply overwhelms demand.
 - Sellers are aggressive, dumping the asset and pushing price to new depths (Lower Lows).
 - When short-sellers take profit (buying to cover), the price briefly rallies. However, eager sellers short the asset again *before* it can reach the previous high, creating a Lower High.
 
-**The Golden Rule:** A downtrend remains valid *until* price breaks above the most recent Lower High. 
+**The Golden Rule:** A downtrend remains valid *until a candle closes above the most recent lower high*.
 
 <Callout type="warn" title="The Trap of the Early Reversal">
-Retail traders constantly lose money trying to buy the exact bottom of a downtrend. Until the sequence of Lower Highs is broken, you are fighting the dominant flow of capital. Wait for structural confirmation.
+Buying the exact bottom of a downtrend means trading against the prevailing structure. It needs a defined trigger and a stop, not a guess that the low is in. Until the sequence of Lower Highs is broken by a close, the structure still points down.
 </Callout>
 
 ## The Transition Phase (Consolidation)
@@ -42,20 +46,94 @@ Retail traders constantly lose money trying to buy the exact bottom of a downtre
 Trends do not usually reverse instantly. There is almost always a transitional period where the sequence of HH/HL is broken, but a new sequence of LH/LL has not yet been established. 
 
 This is known as a **Range** or **Consolidation**. 
-In a range, the market prints Equal Highs and Equal Lows. According to Dow Theory, you should not deploy trend-following strategies during this phase. You must wait for the market to breakout and establish a new directional sequence.
+In a range, swing highs and lows stay roughly level (equal highs and lows within a small tolerance). The tradition says not to apply trend-following rules in this phase and to wait for a breakout that establishes a new sequence.
 
 ## Application in Modern Frameworks
 
 Dow's simple definition of trends is the direct ancestor of modern "Market Structure" concepts.
 
-- When an uptrend prints a new Higher High, modern traders call this a **Break of Structure (BOS)**.
-- When an uptrend fails to print a Higher High, and instead prints a Lower Low, modern traders call this a **Change of Character (CHoCH)**.
+- A **Break of Structure (BOS)** is a candle *close* beyond the most recent major swing in the direction of the trend, for example a close above the last swing high in an uptrend.
+- A **Change of Character (CHoCH)** is the first candle *close* against the trend through the protected swing, for example a close below the higher low that produced the last break up.
 
-The terminology has evolved to sound more sophisticated, but the underlying mechanic is exactly the same as what Charles Dow observed in 1899.
+The modern terms are related to Dow's sequence but not identical to it. They add two rules the original wording lacks: a close beyond the level (a wick does not count) and a protected swing. See [BOS](/price-action/bos) and [CHoCH](/price-action/choch).
+
+## Operational Definitions (KB convention)
+
+A trend call has to be repeatable, so the KB fixes the definitions below. They are conventions, not Dow's wording.
+
+- **Swing high / swing low:** a candle whose high (or low) is above (below) the candles on both sides, confirmed after the next candle closes. See the glossary entry for [swing high / swing low](/together/glossary).
+- **Uptrend:** the last two confirmed swing highs and the last two confirmed swing lows are each higher than the one before.
+- **Downtrend:** the last two confirmed swing highs and swing lows are each lower than the one before.
+- **Range:** neither sequence holds, so swings overlap.
+- **Invalidation:** a candle close beyond the most recent protected swing (the latest higher low in an uptrend, the latest lower high in a downtrend).
+
+<CompareTable
+  title="Reading the structure state"
+  headers={['State', 'Swing sequence', 'Still valid until', 'Modern term for the break']}
+  rows={[
+    ['Uptrend', 'Higher highs and higher lows', 'A close below the latest higher low', 'CHoCH (against trend)'],
+    ['Downtrend', 'Lower highs and lower lows', 'A close above the latest lower high', 'CHoCH (against trend)'],
+    ['Range', 'Swings overlap', 'A close outside the range high or low', 'Breakout, then BOS in that direction'],
+    ['New high in an uptrend', 'Close above the last swing high', 'Trend continues', 'BOS (with trend)']
+  ]}
+/>
+
+## Labelling a Trend in Four Steps
+
+<StepFlow steps={[
+  "**Pick the structure timeframe** (for example H1) and mark the confirmed swing highs and lows.",
+  "**Write the last two highs and the last two lows** with their prices.",
+  "**Name the state:** uptrend, downtrend or range, using the definitions above.",
+  "**Mark the protected swing** and its price. A candle close beyond it is the only event that changes the label."
+]} />
+
+<AnnotatedChart chartData={chartRegistry.BOS} />
+
+<AnnotatedChart chartData={chartRegistry.CHoCH} />
+
+## Worked Examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: labelling an uptrend
+
+H1 swing highs: 2325.00, then 2338.00. Swing lows: 2300.00, then 2310.00. Both sequences rise, so the state is an uptrend. The protected swing is the higher low at 2310.00. The label changes only if an H1 candle closes below 2310.00.
+
+### Example 2: a lower high that is only a warning
+
+After 2338.00, price rallies again but turns at 2334.00, a lower high, then falls to 2312.00. The higher low at 2310.00 has held, so the label stays "uptrend". The lower high is a warning that upside momentum slowed, not a reversal.
+
+### Example 3: counter-example, the label flips
+
+Price then closes an H1 candle at 2308.80, below the protected 2310.00 (a close-based CHoCH). The uptrend label is withdrawn. The state is not yet a downtrend: it needs a lower high and a lower low to form. Until then, the honest label is "unconfirmed".
+
+<Callout type="trap" title="Calling a trend reversal on the first lower high">
+A lower high inside an uptrend is common and usually does not end it. Calling the reversal early turns a pullback into a counter-trend trade with a stop beyond the very high that has just failed to break. Wait for the close beyond the protected swing.
+</Callout>
+
+## Related Lessons
+
+[The Six Tenets](/dow-theory/the-six-tenets) · [BOS](/price-action/bos) · [CHoCH](/price-action/choch) · [Trend-Following Pullback](/strategies/trend-following-pullback) · [Wyckoff Phases and Events](/wyckoff/phases-and-events) · [HTF/LTF Workflow](/together/htf-ltf-workflow)
+
+## Frequently Asked Questions
+
+**Q: Which timeframe should I use for the structure?**
+A: The KB default is H1 or H4 for structure and M15 or M5 for entries. Each timeframe has its own trend; an M5 close does not change H1 structure.
+
+**Q: Is an equal high a higher high?**
+A: Within a small tolerance (about 0.1 to 0.25 × ATR(14) in the KB convention) it counts as equal, which is a range signal and a likely liquidity pool, not a trend continuation.
+
+**Q: Can I trade a range using these rules?**
+A: Not with trend rules. The range state says wait for a breakout, or use a range-specific method such as [Support & Resistance](/support-resistance/support-and-resistance).
+
+**Q: What if two timeframes disagree?**
+A: Both are valid for their own scale. The [HTF/LTF Workflow](/together/htf-ltf-workflow) uses the higher timeframe for bias and the lower for the trigger.
 
 <KeyTakeaways items={[
-  "An uptrend is a series of Higher Highs and Higher Lows.",
-  "A downtrend is a series of Lower Highs and Lower Lows.",
-  "A trend remains in effect until the structural sequence is broken.",
-  "Modern terms like \"BOS\" and \"CHoCH\" are just rebranding of Dow's original trend definitions."
+  "An uptrend is a sequence of higher highs and higher lows; a downtrend is the mirror; neither sequence means a range.",
+  "In the KB a trend stays valid until a candle closes beyond the latest protected swing; a wick does not count.",
+  "A lower high in an uptrend is a warning, not a reversal.",
+  "BOS and CHoCH are related to Dow's sequence but add close-based rules and the protected swing.",
+  "Write the last two highs and lows with prices before you name a trend."
 ]} />
+
+---
+*References:* Rhea, R. (1932). *The Dow Theory*. Edwards, R. D. and Magee, J. (1948). *Technical Analysis of Stock Trends*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. KB convention for swings and close-based breaks: see [Glossary](/together/glossary). Citations written from memory; verify before relying on them.

@@ -8,78 +8,110 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { TradeWorkflowSim } from '../../components/TradeWorkflowSim';
 import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { chartRegistry } from '../chartRegistry';
+import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 
-# Quy trình HTF → LTF
+# Quy Trình HTF → LTF
 
 <ConceptCard title="Phân tích Top-Down" icon="🔭">
-Phân tích Top-Down là phương pháp xác định hướng đi tổng thể của thị trường trên Khung thời gian lớn (HTF), tìm kiếm vùng giá trị trên Khung thời gian trung gian (ITF), và thực thi giao dịch trên Khung thời gian nhỏ (LTF).
+Phân tích top-down là xác định hướng ở khung thời gian cao (HTF), tìm vị trí ở khung trung gian, rồi thực thi ở khung thời gian thấp (LTF). Mỗi khung chỉ trả lời một câu hỏi: *hướng nào?*, *ở đâu?*, *bây giờ chưa?*
 </ConceptCard>
 
-Nếu bạn mở biểu đồ 5 phút mà không biết biểu đồ Ngày (Daily) trông như thế nào, bạn đang lái xe bịt mắt. Các khung thời gian nhỏ thường nhiễu, biến động bất thường và đầy tín hiệu giả. Các khung thời gian lớn cho thấy cấu trúc lớn hơn mà các nhịp khung nhỏ nằm bên trong.
+Mở biểu đồ M5 mà không biết H4 và D1 trông thế nào thì bạn đang đọc vài giờ giá mà không có bối cảnh. Khung thời gian thấp nhiều nhiễu hơn, nên nhiều tín hiệu của chúng thất bại hơn. Khung cao cho thấy cấu trúc lớn hơn mà các nhịp đó nằm trong.
 
-Quy trình làm việc HTF → LTF là cách chúng ta điều chỉnh các điểm vào lệnh (entries) vi mô của mình cho phù hợp với dòng vốn vĩ mô.
+Trang này đưa ra quy trình của KB để kết hợp hai bên. Đó là một **quy ước làm việc** với các quy tắc bạn có thể kiểm tra, không phải tuyên bố rằng nó vượt trội các cách khác. Xem thêm [Khung Thời Gian & MTF](/foundations/timeframes-mtf).
 
-## Bộ ba Khung thời gian
+*Nội dung giáo dục, không phải lời khuyên giao dịch.*
 
-Các trader chuyên nghiệp thường sử dụng bộ ba khung thời gian. Các khung thời gian cụ thể phụ thuộc vào phong cách của bạn (Day Trader so với Swing Trader), nhưng mối quan hệ giữa chúng vẫn giữ nguyên.
+## Vai trò của các khung thời gian
 
-1. **Khung thời gian Bias (HTF):** Quyết định hướng đi. Bạn chỉ giao dịch theo hướng này.
-2. **Khung thời gian POI (ITF):** Quyết định vị trí. Bạn sẽ tìm kiếm entry ở đâu?
-3. **Khung thời gian Entry (LTF):** Quyết định thực thi. Chính xác khi nào bạn sẽ vào lệnh (pull the trigger)?
+[Bảng thuật ngữ](/together/glossary) cố định các vai trò dùng xuyên suốt KB: HTF (H4 / D1) đặt thiên hướng (bias), setup được tìm trên M5, M15 và H1, còn M1 chỉ dùng để thực thi.
 
-### Các bộ ba phổ biến
-- **Day Trader:** Daily (Bias) → 1H (POI) → 5m (Entry)
-- **Scalper:** 4H (Bias) → 15m (POI) → 1m (Entry)
-- **Swing Trader:** Weekly (Bias) → Daily (POI) → 4H (Entry)
+<CompareTable
+  title="Vai trò khung thời gian (phương pháp của KB)"
+  headers={["Vai trò", "Câu hỏi nó trả lời", "Khung thời gian", "Kết quả"]}
+  rows={[
+    ["Thiên hướng (bias)", "Hướng nào, và thanh khoản kế tiếp ở đâu?", "D1, H4", "Mua, bán hoặc không giao dịch; vùng mục tiêu"],
+    ["Setup / vị trí", "Vùng nào đáng chờ?", "H1, M15, M5", "Một vùng với mức vô hiệu hóa"],
+    ["Thực thi", "Giá đã phản ứng chưa, và vào chính xác ở đâu?", "M1 (cùng M5 để kích hoạt)", "Giá vào, dừng lỗ, khối lượng"],
+  ]}
+/>
+
+Các phong cách khác dùng bộ ba khác (nhà giao dịch swing có thể dùng W1, D1 và H4). Đó là quy ước, không phải quy tắc, và nằm ngoài phương pháp của KB.
 
 <TradeWorkflowSim />
 
-## Bước 1: Bias HTF (Hướng đi)
+## Bốn bước
 
-Bắt đầu ngày mới của bạn bằng cách nhìn vào HTF (ví dụ: biểu đồ Daily). Mục tiêu duy nhất của bạn ở đây là trả lời hai câu hỏi:
-1. Cấu trúc thị trường hiện tại là gì (Bullish, Bearish, Ranging)?
-2. Đâu là Draw on Liquidity (DOL) chính tiếp theo?
+<StepFlow steps={[
+  "**Thiên hướng (D1, H4).** Cấu trúc đang tạo đỉnh cao hơn và đáy cao hơn, đỉnh thấp hơn và đáy thấp hơn, hay đi ngang? Bể thanh khoản rõ ràng kế tiếp ở đâu? Nếu câu trả lời không rõ, không có lệnh.",
+  "**Vị trí (H1, M15).** Theo hướng của bias, vùng nào nằm ở nửa discount (cho lệnh mua) hoặc premium (cho lệnh bán) của dealing range? Đánh dấu, đặt cảnh báo, và chưa làm gì thêm.",
+  "**Phản ứng (M5).** Khi giá vào vùng, chờ bằng chứng: quét một đáy gần đó, rồi đóng cửa vượt swing ngược chiều, tốt nhất kèm displacement. Chạm vùng không phải phản ứng.",
+  "**Thực thi (M1).** Vào ở nhịp hồi của phản ứng. Đặt dừng lỗ phía ngoài cấu trúc chứng minh ý tưởng sai, cộng đệm ATR, và tính khối lượng từ dừng lỗ. Nếu quá rộng so với mục tiêu, hãy bỏ qua."
+]} />
 
-Nếu biểu đồ Daily đang tạo ra các Đỉnh cao hơn (Higher Highs) và vùng thanh khoản (Liquidity) rõ ràng tiếp theo là một swing high nổi bật phía trên giá hiện tại, bias của bạn là **Bullish**. Trong phần còn lại của ngày, bạn thường chỉ tìm kiếm các setup mua (long setups).
+<AnnotatedChart chartData={chartRegistry.PD} />
 
-## Bước 2: POI ITF (Vị trí)
+Bước vị trí dùng dealing range: [Premium/Discount](/smc/premium-discount-eq). Các phản ứng được định nghĩa ở trang [CHoCH](/price-action/choch) và [Quét Thanh Khoản](/smc/liquidity-sweep), còn cách vào lệnh ở [Vào Lệnh Từng Phần (Scaling In)](/risk-management/scaling-into-a-zone).
 
-Chuyển xuống Khung thời gian trung gian của bạn (ví dụ: biểu đồ 1H). Bây giờ bạn đã biết mình muốn mua, bạn cần tìm *nơi* giá đang ở mức chiết khấu (discount: nửa dưới của vùng giá đang giao dịch; xem [Premium/Discount](/smc/premium-discount-eq)).
+## Khung thời gian thấp làm được gì và không làm được gì
 
-Bạn đang tìm kiếm các Điểm quan tâm (Points of Interest - POI) phù hợp với bias bullish của mình. Đây có thể là:
-- Một Bullish Order Block 1H chưa được kiểm tra (untested).
-- Một Fair Value Gap (FVG) 1H nằm trong vùng Discount.
-- Một cú quét (sweep) thanh khoản tại mức thấp của phiên giao dịch trước đó.
+Khung thấp giúp bạn thấy phản ứng sớm hơn và đặt điểm vào chính xác hơn. Nó **không** dịch chuyển mức chứng minh ý tưởng sai. Mức đó đến từ cấu trúc trên khung setup, còn đệm ATR đến từ nhiễu trên khung vào lệnh. Siết dừng lỗ xuống vài pip vì biểu đồ M1 "cho thấy" một swing nhỏ là cách phổ biến khiến quy trình này hỏng: xem [Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops). Spread cũng quan trọng hơn khi dừng lỗ càng nhỏ.
 
-Đánh dấu các vùng này trên biểu đồ của bạn. **Chưa thực thi lệnh ngay.** Đặt cảnh báo (alerts) tại các vùng này và chờ đợi.
+## Ví dụ minh họa 1: ba lớp đồng thuận (lý tưởng hóa)
+
+*Giá XAU/USD lý tưởng hóa, chọn để phép tính dễ kiểm tra. Không phải dữ liệu thực.*
+
+- **Bias.** D1 và H4 tạo đỉnh cao hơn và đáy cao hơn. Thanh khoản kế tiếp là đỉnh swing H4 tại **2350.00**.
+- **Vị trí.** Dealing range H1 là 2290.00–2350.00, nên điểm cân bằng là 2320.00. Một order block tăng H1 trải từ **2306.00 đến 2311.00**, nằm trong nửa discount. Đã đặt cảnh báo.
+- **Phản ứng.** Trong killzone London ([Killzones & Các Phiên](/ict/killzones-sessions)) giá vào vùng, quét xuống **2304.00** trên M5 rồi đóng cửa trở lại trên 2306.00. Sau đó một nến M5 đóng cửa ở 2310.40, vượt đỉnh thấp hơn gần nhất (CHoCH), để lại một fair value gap 2307.60–2308.80.
+- **Thực thi.** Lệnh chờ tại đỉnh của khoảng trống, **2308.80**. ATR(14) trên M5 là 2.00, nên đệm là 0.5 × 2.00 = 1.00 và dừng lỗ là 2304.00 − 1.00 = **2303.00**.
+
+| Mục | Giá trị | Phép tính |
+|---|---|---|
+| Khoảng dừng lỗ | $5.80 (58 pip) | 2308.80 − 2303.00 |
+| Khối lượng ở mức 1% của $10,000 | 0.17 lot | $100 ÷ ($5.80 × 100) = 0.172, làm tròn xuống; rủi ro thực $98.60 |
+| Mục tiêu đầu tiên | 2326.00 | Đỉnh swing H1 nằm dưới mục tiêu H4 |
+| Lời / lỗ (R) | 2.97R | (2326.00 − 2308.80) ÷ 5.80 = 17.20 ÷ 5.80 |
+
+Lệnh vượt ngưỡng 2R. Đỉnh H4 tại 2350.00 là mục tiêu sau, không phải mục tiêu đầu tiên.
+
+## Ví dụ minh họa 2: có vị trí nhưng không có phản ứng (phản ví dụ)
+
+Cùng bias và cùng vùng, nhưng khi giá vào 2306.00–2311.00 không có cú quét và không có CHoCH. Các nến M5 tiếp tục tạo đáy thấp hơn trong vùng, rồi một nến M5 đóng cửa ở 2305.00 và nến H1 đóng cửa ở 2303.50, vượt đáy của vùng. Order block bị vô hiệu hóa.
+
+Nhà giao dịch đặt lệnh chờ mù tại vùng bị dừng lỗ. Nhà giao dịch chờ phản ứng không có vị thế và chỉ mất cơ hội. Sự bất đối xứng đó là lý do bước 3 tồn tại.
+
+## Ví dụ minh họa 3: các lớp mâu thuẫn nhau
+
+D1 tăng nhưng H4 vừa tạo CHoCH giảm, và setup M15 là lệnh mua. Các khung bias mâu thuẫn, nên bước 1 không có câu trả lời rõ. Quy tắc là chờ H4 phân định, hoặc coi lệnh là một lệnh scalp ngược xu hướng với rủi ro giảm bớt và mục tiêu đầu tiên ở 1R, chứ không bao giờ là lệnh thuận xu hướng với rủi ro đầy đủ. Mua đủ khối lượng chỉ vì "D1 đang tăng" là chọn khung thời gian đồng ý với mình.
 
 <Callout type="trap" title="Cạm bẫy vào lệnh sớm">
-Việc đặt một lệnh limit mù quáng tại một POI ITF là rất nguy hiểm. Một Order Block 1H chỉ là một ý tưởng. Nó có thể giữ được giá, hoặc giá có thể phá vỡ xuyên qua nó. Bạn phải chuyển xuống LTF để tìm sự xác nhận (confirmation).
+Lệnh chờ mù tại vùng H1 coi vùng như một sự thật. Nó là một giả thuyết: giá có thể giữ ở đó hoặc chạy thẳng xuyên qua. Hãy chờ phản ứng trên M5 và thực thi trên M1. Nếu phản ứng không bao giờ đến, bạn đã đúng khi không vào lệnh.
 </Callout>
 
-## Bước 3: Entry LTF (Thực thi)
+## Câu hỏi thường gặp
 
-Khi cảnh báo của bạn kêu và giá đi vào POI 1H của bạn, hãy chuyển xuống Khung thời gian nhỏ của bạn (ví dụ: biểu đồ 5m hoặc 1m).
+**Hỏi: Có thể bỏ khung trung gian không?**
+Đáp: Làm vậy loại bỏ bước vị trí, thứ giúp bạn không giao dịch ở giữa một vùng đi ngang. Vùng trên H1 hoặc M15 là mức tối thiểu.
 
-Bây giờ bạn đang theo dõi hành động giá bên trong "kill box". Bạn không mua chỉ vì giá chạm vào vùng đó. Bạn chờ cấu trúc LTF thay đổi theo hướng có lợi cho bạn.
+**Hỏi: Bao nhiêu khung thời gian là quá nhiều?**
+Đáp: Ba vai trò là đủ. Mỗi biểu đồ thêm vào mang theo những kết luận mâu thuẫn, và không cái nào thay đổi nơi ý tưởng bị vô hiệu hóa.
 
-**Tín hiệu thực thi (The Execution Trigger):**
-1. Chờ đợi một cú quét Thanh khoản (Liquidity Sweep) LTF bên trong POI HTF.
-2. Chờ đợi một Change of Character (CHoCH) LTF với sự dịch chuyển mạnh mẽ (energetic displacement).
-3. Chờ giá hồi lại (pull back) vào Order Block hoặc FVG LTF mới được tạo ra.
-4. Thực thi giao dịch. Đặt Stop Loss của bạn bên dưới swing low LTF.
+**Hỏi: Nếu bias HTF là đi ngang thì sao?**
+Đáp: Khi đó bước bias trả về "không có thiên hướng". Hoặc giao dịch vùng đi ngang bằng phương pháp phù hợp, hoặc đứng ngoài. Xem [Hoàn Khôi Về Mức Trung Bình](/strategies/mean-reversion) và [Giao Thức WAIT](/strategies/the-wait-protocol).
 
-## Sức mạnh của Quy trình này
-
-Tại sao phải nỗ lực qua tất cả các bước này? **Risk to Reward (R:R).**
-
-Nếu bạn giao dịch trực tiếp từ biểu đồ Daily, Stop Loss của bạn có thể cần rộng tới 100 pip. Bằng cách định hình ý tưởng trên biểu đồ Daily, tìm vùng giá trên 1H, và thực thi trên 1m, bạn có thể giảm Stop Loss của mình xuống còn 5 pip.
-
-Khi mức rủi ro 5 pip của bạn bắt được một đợt di chuyển do xu hướng Daily quyết định, tỷ lệ Risk to Reward của bạn sẽ tăng theo cấp số nhân (ví dụ: R:R 1:10 hoặc 1:20). Sự bất đối xứng này chính là cách tạo dựng nên những gia tài.
+**Hỏi: Top-down có đảm bảo tỷ lệ lời/lỗ tốt hơn không?**
+Đáp: Không. Nó có thể cải thiện *vị trí* của điểm vào, nhưng dừng lỗ vẫn do cấu trúc và nhiễu quyết định. Tỷ lệ lời/lỗ phụ thuộc vào cấu trúc kế tiếp cách bao xa, không phụ thuộc khung thời gian bạn bấm nút.
 
 <KeyTakeaways items={[
-  "Không bao giờ thực thi lệnh trên một LTF mà không có bối cảnh của HTF.",
-  "HTF cho bạn hướng đi; ITF cho bạn vị trí; LTF cho bạn sự xác nhận.",
-  "Chờ giá đi đến các POI của bạn. Đừng đuổi theo giá ở giữa một vùng giá đi ngang (range).",
-  "Phân tích Top-Down cho phép đặt các mức Stop Loss cực kỳ chặt chẽ trong các động thái do vĩ mô dẫn dắt, mở khóa tỷ lệ R:R bất đối xứng."
+  "Mỗi khung thời gian có một việc: HTF đặt bias, khung setup đặt vị trí, M5 xác nhận phản ứng và M1 thực thi.",
+  "Đừng vào lệnh khi giá chạm vùng HTF. Hãy chờ phản ứng đã được xác nhận.",
+  "Khung thời gian thấp cải thiện độ chính xác điểm vào nhưng không dịch chuyển mức vô hiệu hóa ý tưởng.",
+  "Nếu dừng lỗ mà cấu trúc và nhiễu đòi hỏi quá rộng so với mục tiêu, hãy bỏ qua lệnh. Không bao giờ siết nó.",
+  "Khi các khung thời gian mâu thuẫn, hãy chờ hoặc giảm rủi ro. Đừng chọn khung đồng ý với mình."
 ]} />
+
+---
+*Tài liệu tham khảo (viết theo trí nhớ; hãy kiểm tra trước khi dựa vào):* Elder, A. (1993). *Trading for a Living* (ý tưởng đa khung "triple screen"). Murphy, J.J. (1999). *Technical Analysis of the Financial Markets*, phần phân tích đa khung thời gian. Các vai trò khung thời gian của KB lấy từ bảng thuật ngữ và là quy ước.

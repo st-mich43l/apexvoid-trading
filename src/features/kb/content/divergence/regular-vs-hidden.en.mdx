@@ -8,6 +8,8 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Callout } from '../../../../shared/components/Callout';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Regular vs. Hidden Divergence
 
@@ -26,23 +28,78 @@ Regular divergence is used to identify the end of a trend. It occurs when price 
 
 Hidden divergence is used to catch pullbacks within an established trend. It signals that the core trend is still strong despite a short-term price retracement.
 
-*   **Bullish Hidden Divergence:** Price makes a Higher Low (HL), but the indicator makes a Lower Low (LL). Found in uptrends, indicating the pullback is exhausted and the uptrend will resume.
-*   **Bearish Hidden Divergence:** Price makes a Lower High (LH), but the indicator makes a Higher High (HH). Found in downtrends, indicating the rally is exhausted and the downtrend will resume.
+*   **Bullish Hidden Divergence:** Price makes a Higher Low (HL), but the indicator makes a Lower Low (LL). Found in uptrends, which some traders read as a pullback losing momentum before the uptrend resumes (a reading, not a guarantee).
+*   **Bearish Hidden Divergence:** Price makes a Lower High (LH), but the indicator makes a Higher High (HH). Found in downtrends, which some traders read as a rally losing momentum before the downtrend resumes (a reading, not a guarantee).
 
-<CompareTable 
-  headers={['Type', 'Price Action', 'Indicator Action', 'Signal']}
+## Same shape, different context
+
+Regular and hidden divergence are measured the same way as in [What is Divergence?](/divergence/what-divergence-is). The only difference is the trend context you assign *before* looking at the oscillator:
+
+- **Regular:** you expect the trend to end; price makes a new extreme and RSI does not confirm it.
+- **Hidden:** you expect the trend to continue; price makes a shallower pullback extreme than the previous one while RSI makes a deeper one.
+
+<StepFlow steps={[
+  "**Set the trend context first** from structure on a higher timeframe (H1 or H4): HH/HL sequence, close-based BOS or CHoCH ([BOS](/price-action/bos)).",
+  "**Mark the last two swings** of the pullback or push on the entry timeframe.",
+  "**Apply the same price and RSI tests:** price beyond the first swing by more than 0.25 × ATR(14), RSI different by at least 2 points.",
+  "**Name it:** against the trend context it is regular, with the trend context it is hidden.",
+  "**Record the context** in your notes so the classification is not changed after the result."
+]} />
+
+<Callout type="trap" title="Choosing 'regular' or 'hidden' after seeing what happened">
+Both patterns come from the same two readings. If you pick the trend context after the outcome, any divergence can be made to fit. Write the context down before the entry.
+</Callout>
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: regular bullish
+
+H1 downtrend. Price makes a swing low at 2304.00 with RSI 24. Later it makes a lower low at 2301.50 (below by $2.50, more than 0.25 × ATR $4.00 = $1.00) with RSI 29. Price is lower and RSI is higher by 5: regular bullish divergence. It says the second drop had weaker momentum. No entry yet; a close-based CHoCH comes first.
+
+### Example 2: hidden bullish
+
+H1 uptrend with a higher low at 2309.50 (RSI 44). A pullback makes a higher low at 2312.00 (above by $2.50) with RSI 38. Price is higher while RSI is lower by 6: hidden bullish divergence. In an uptrend, it describes a pullback whose price held while momentum dipped lower. Entries use the pullback structure and a trigger from [Trend-Following Pullback](/strategies/trend-following-pullback), not the divergence alone.
+
+### Example 3: counter-example, hidden divergence in a trend that ends
+
+The same hidden pattern, but the next H1 candle closes at 2308.80, below the higher low at 2309.50. That is a close-based CHoCH: the uptrend context is gone. The "hidden divergence" was then a first sign of a deeper pullback. The context test (the trend) failed, and the divergence added nothing.
+
+<CompareTable
+  title="Four patterns"
+  headers={['Type', 'Price swing', 'RSI swing', 'Trend context assumed', 'What it says']}
   rows={[
-    ['Regular Bullish', 'Lower Low', 'Higher Low', 'Reversal (Upside)'],
-    ['Regular Bearish', 'Higher High', 'Lower High', 'Reversal (Downside)'],
-    ['Hidden Bullish', 'Higher Low', 'Lower Low', 'Continuation (Upside)'],
-    ['Hidden Bearish', 'Lower High', 'Higher High', 'Continuation (Downside)']
+    ['Regular bullish', 'Lower low', 'Higher low', 'Downtrend', 'Weaker downside momentum'],
+    ['Regular bearish', 'Higher high', 'Lower high', 'Uptrend', 'Weaker upside momentum'],
+    ['Hidden bullish', 'Higher low', 'Lower low', 'Uptrend', 'Pullback with a deeper RSI dip but held price'],
+    ['Hidden bearish', 'Lower high', 'Higher high', 'Downtrend', 'Rally with a stronger RSI push but capped price']
   ]}
 />
 
-<KeyTakeaways 
-  items={[
-    "Regular divergence signals a potential trend reversal.",
-    "Hidden divergence signals a potential trend continuation.",
-    "Hidden divergence is often more reliable because it aligns with the dominant trend."
-  ]}
-/>
+## Related lessons
+
+[What is Divergence?](/divergence/what-divergence-is) · [Trading Divergence Safely](/divergence/trading-divergence-safely) · [Trend-Following Pullback](/strategies/trend-following-pullback) · [Dow Theory Trend Mechanics](/dow-theory/trend-mechanics)
+
+## Frequently asked questions
+
+**Q: Is hidden divergence more reliable than regular?**
+A: Some teachers say so because it trades with the trend. The KB has no measured comparison on XAU/USD, so it does not rank them.
+
+**Q: Why is hidden divergence tied to pullbacks?**
+A: It compares two pullback extremes in a trend. The pullback's price held higher while RSI moved lower, which is common because RSI reacts to the speed of the pullback as well as its depth.
+
+**Q: Which one is safer to trade?**
+A: Neither is a signal. Each needs a close-based structure trigger and a stop beyond the structure plus an ATR buffer ([ATR-Based Stops](/volatility/atr-based-stops)).
+
+**Q: Do I need multiple timeframes?**
+A: Context from H1 or H4 and the divergence on the entry timeframe is the KB's default. See [HTF/LTF Workflow](/together/htf-ltf-workflow).
+
+<KeyTakeaways items={[
+  "Regular and hidden divergence use the same readings; the difference is the trend context you assign before the entry.",
+  "Regular divergence expects the trend to end; hidden expects it to continue.",
+  "Write down the trend context first; picking it after the result makes any divergence fit.",
+  "The KB has no measured evidence that hidden divergence is more reliable on gold.",
+  "Neither type is an entry on its own; each needs a close-based structure trigger."
+]} />
+
+---
+*References:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Brown, C. (1999). *Technical Analysis for the Trading Professional* (RSI ranges and divergence). Citations written from memory; verify before relying on them.

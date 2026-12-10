@@ -1,36 +1,114 @@
 export const frontmatter = { 
   title: 'Role Reversal (S/R Flip)', 
-  description: 'How broken support becomes resistance, and broken resistance becomes support.' 
+  description: 'When a level that has been broken and held beyond changes role, how to tell an accepted flip from a false break, and what is and is not established.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Role Reversal (The S/R Flip)
 
-One of the most reliable and tradable phenomena in technical analysis is the concept of role reversal. When a significant level of support or resistance is broken, its role flips. 
+A level that kept price down can, once price has gone through it and stayed, start to keep price up. Traders watch for that change of role because the retest of the old level gives a nearby, logical place to be wrong.
 
-*   **Broken Resistance becomes Support.**
-*   **Broken Support becomes Resistance.**
+<ConceptCard title="Definition">
+A **role reversal** (S/R flip) is when a support or resistance zone is *broken and accepted*, and later acts in the opposite role: broken resistance acts as support, broken support acts as resistance.
+</ConceptCard>
 
-## The Psychology of the Flip
+*Educational content, not trade advice. Prices on this page are idealized illustrations.*
 
-When price breaks through a strong resistance level, traders who sold short at that resistance are now trapped in losing positions. When price inevitably returns to retest that broken level, those trapped shorts buy to cover their positions at breakeven. Simultaneously, traders who missed the initial breakout buy the retest. This influx of buying pressure turns the old resistance into new support.
+## Why it might happen (and how sure we are)
 
-The inverse psychology applies when support breaks, turning it into resistance.
+Two explanations are commonly given. Both are plausible, and neither is proven for XAU/USD:
+
+- **Positioning:** traders who sold at a resistance now hold losing shorts after a break; some exit near their entry when price returns, which is buying at the old level. Traders who missed the break wait for the retest. The result would be buying near the old resistance.
+- **Memory and attention:** the level is still on every chart. The same traders who watched it as resistance keep watching it, so it still draws orders, now on the other side.
+
+The first story is a framework-style explanation (we cannot see anyone's positions in spot gold). The second only claims that people look at the same places. Treat both as reasons the pattern *can* happen, not as reasons it *will*. What is observable is the sequence: a break, a close beyond the zone, and a retest that does or does not hold.
+
+This is also not a rare, "most reliable" setup. The KB has no source that ranks it above other patterns; many breaks never retest, and some retests fail.
 
 <AnnotatedChart chartData={chartRegistry.SR} />
 
-## Trading the S/R Flip
+## Operational definition
 
-The S/R flip is a staple entry technique for trend-following and breakout traders. Instead of buying a breakout blindly (which can often result in getting caught in a fakeout), waiting for the retest and role reversal provides a structural confirmation and a tight area for stop-loss placement.
+The KB uses a **close-based** definition (the same used for [BOS](/price-action/bos) and [Breakout & Retest](/strategies/breakout-retest)):
 
-<KeyTakeaways 
-  items={[
-    "Support and resistance levels swap roles once broken.",
-    "The psychology of trapped traders and breakout buyers drives this phenomenon.",
-    "Trading the retest (the flip) is generally safer than trading the initial breakout."
+1. **A level exists.** At least two prior reactions at the same zone ([Support & Resistance](/support-resistance/support-and-resistance)).
+2. **It breaks.** A candle on the setup timeframe (M15 or H1) **closes** beyond the zone. A wick through it is not a break.
+3. **It is accepted.** Price holds beyond the zone for several candles without closing back through.
+4. **It is retested.** Price returns into or to the zone from the new side.
+5. **It holds.** The retest produces a rejection (a close back in the break direction). Only then has the level *acted* in its new role.
+
+<StepFlow steps={[
+  "**Level:** two or more reactions at a marked zone.",
+  "**Break:** a close beyond the zone on M15 or H1.",
+  "**Acceptance:** several candles beyond the zone, none closing back through.",
+  "**Retest:** price returns to the zone from the new side.",
+  "**Reaction:** an M5 rejection closing away from the zone. Without this, no flip has been demonstrated.",
+  "**Failure condition:** any close back through the zone cancels the flip."
+]} />
+
+<CompareTable
+  title="Accepted flip versus false break"
+  headers={['Observation', 'Accepted flip', 'False break (flip failed)']}
+  rows={[
+    ['Break candle', 'Closes beyond the zone', 'Wicks beyond, or closes beyond then reverses quickly'],
+    ['After the break', 'Holds beyond for several candles', 'Closes back inside the old range soon after'],
+    ['Retest', 'Slows at the zone, small candles, wicks rejected', 'Large candle closes back through the zone'],
+    ['What it means', 'The zone changed role', 'The break was a sweep of stops; the old level is still intact']
   ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: resistance becomes support
+
+An M15 resistance zone at 2319.50 to 2320.40 has two reactions. An M15 candle closes at 2323.00, above the zone, and the next candles hold above 2320.40. Price then falls back to 2320.60 and an M5 candle wicks to 2319.90, closes at 2322.20. The zone acted as support: a flip.
+
+The trade rules (stop beyond the retest low plus buffer, skip rule, target) are in [Breakout & Retest](/strategies/breakout-retest).
+
+### Example 2: support becomes resistance
+
+An M15 support zone at 2300.00 to 2300.60 has two reactions. A candle closes at 2297.40 and price stays below. It rallies to 2300.30, an M5 candle closes at 2298.10, rejected. The zone now acts as resistance.
+
+### Counter-example: the break that was a sweep
+
+Using Example 1: price wicks to 2322.00 but the M15 candle closes at 2319.80, back inside the zone. That is not a break; it is a sweep of the resistance (see [Liquidity Sweep](/smc/liquidity-sweep)). Trading a "flip" from that candle would be trading a level that never changed role.
+
+<Callout type="trap" title="Calling the first retest a guaranteed flip">
+A retest is a test, not a result. The level has flipped only if the retest produces a rejection. If a candle closes back through the zone, the flip is cancelled and the position should already be out, at the structural stop just beyond the retest.
+</Callout>
+
+## Related lessons
+
+[Support & Resistance](/support-resistance/support-and-resistance) · [Breakout & Retest](/strategies/breakout-retest) · [BOS](/price-action/bos) · [Liquidity Sweep](/smc/liquidity-sweep) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: How long should price stay beyond the zone for it to count as accepted?**
+A: There is no researched number. The KB asks for several candles on the setup timeframe without a close back through. State your own number before the session and keep it.
+
+**Q: Does a flip need a retest to be real?**
+A: The flip has only been *demonstrated* once a retest holds. Many breaks never retest; they simply continue, and then there is nothing to trade by this method.
+
+**Q: Is the flipped zone the same as a flip zone in the playbook?**
+A: This page covers the classical concept. Playbook-specific rules for trading it are separate from this lesson.
+
+**Q: Can a level flip more than once?**
+A: Yes. Each time it breaks and is accepted, its role changes, and it may flip back. A zone that flips repeatedly is usually a sign of a range, not a trend.
+
+<KeyTakeaways items={[
+  "A role reversal means a broken, accepted zone later acts in the opposite role; it is demonstrated only when a retest holds.",
+  "KB definition is close-based: a close beyond the zone, acceptance beyond it, a retest, and a rejection.",
+  "A wick through the zone that closes back is a sweep, not a break.",
+  "The positioning explanation (trapped traders) is a plausible story, not a proven mechanism on spot gold.",
+  "Any close back through the zone cancels the flip; the stop sits just beyond the retest."
+]} />
+
+---
+*References:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*, on support/resistance role reversal. Osler, C. (2003). "Currency orders and exchange rate dynamics." *Journal of Finance* 58(5). Bulkowski, T. (2021). *Encyclopedia of Chart Patterns*, 3rd ed., on throwbacks and pullbacks (equity data; not gold). Citations written from memory; verify before relying on them.

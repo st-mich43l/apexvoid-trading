@@ -4,99 +4,98 @@ export const frontmatter = {
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
-import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
-import { ConfluenceMeter } from '../../components/ConfluenceMeter';
-import { StepFlow, Step } from '../../../../shared/components/StepFlow';
-import { Term, Glossary } from '../../../../shared/components/Term';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
-# Chào mừng đến với Kiến thức Giao dịch ApexVoid
+# Chào Mừng Đến Với ApexVoid Trading Knowledge
 
-Cơ sở kiến thức này là một tài nguyên có cấu trúc, độc lập với framework để học cách giá di chuyển và cách các trader đọc sự di chuyển đó. Nó bao gồm các ý tưởng cốt lõi đằng sau **cấu trúc thị trường (market structure)**, **các mức giá quan trọng (key levels)**, **hành động giá (price action)**, **Order Block**, **SMC**, **ICT concepts** và **sự hợp lưu (confluence)** — mà không cố bán bất kỳ phương pháp đơn lẻ nào như một "câu trả lời tuyệt đối."
+Cơ sở kiến thức này dạy cách đọc giá trên biểu đồ, tập trung vào **XAU/USD (vàng giao ngay)**. Mỗi kỹ thuật được đưa ra cùng một định nghĩa rõ ràng, cách nhận biết trên biểu đồ, các ví dụ minh họa kể cả trường hợp thất bại, và một mức dừng lỗ xác định. Nó không bán bất kỳ phương pháp nào như "đáp án duy nhất" và không đưa ra tuyên bố về hiệu suất.
 
----
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Giao dịch sản phẩm có đòn bẩy tiềm ẩn rủi ro thua lỗ đáng kể.*
 
-## Dành Cho Ai
+## Đây là gì, trong một định nghĩa
 
-<ConceptCard title="Đối tượng mục tiêu" icon="🎯">
-  <p>Tài nguyên này được thiết kế cho các trader muốn <strong>hiểu rõ cơ chế</strong> đằng sau các khái niệm giao dịch thường được thảo luận — chứ không chỉ ghi nhớ các setup.</p>
-  <ul>
-    <li><strong>Trader đang phát triển</strong>, những người đã có kinh nghiệm đọc biểu đồ cơ bản và muốn hiểu sâu hơn về cấu trúc.</li>
-    <li><strong>Trader giàu kinh nghiệm</strong> đang tìm kiếm một tài liệu tham khảo rõ ràng kết nối các framework có sự giao thoa (SMC, ICT, hành động giá cổ điển).</li>
-    <li><strong>Người tự học</strong> thích đọc hơn là xem hàng giờ nội dung video.</li>
-  </ul>
+<ConceptCard title="Tài liệu tham khảo dựa trên quy tắc" icon="🎯">
+Mỗi trang biến một khái niệm thường được thảo luận (cấu trúc thị trường, order block, quét thanh khoản, phân kỳ, v.v.) thành **quy tắc vận hành**: chính xác thì điều gì được tính là mô hình, điều gì xác nhận nó, điều gì vô hiệu hóa nó và nó mang rủi ro gì. Nơi một framework như SMC hay ICT thêm vào lời giải thích không thể kiểm chứng từ biểu đồ, trang sẽ gắn nhãn đó là tuyên bố của framework.
 </ConceptCard>
 
-Đây **không phải** là bài hướng dẫn cho người mới bắt đầu về nến là gì hay cách mở tài khoản môi giới. Tài liệu giả định bạn đã có một số hiểu biết cơ bản về biểu đồ.
+Tài liệu dành cho trader đang phát triển, đã đọc được biểu đồ nến và muốn có định nghĩa chính xác, và cho trader giàu kinh nghiệm muốn một nguồn tham khảo hòa giải các bộ thuật ngữ chồng chéo. Đây không phải hướng dẫn mở tài khoản môi giới.
 
----
+## Thư viện được tổ chức thế nào
 
-## Cách Sử Dụng Cơ Sở Kiến Thức Này
+<CompareTable
+  title="Các module và câu hỏi mỗi module trả lời"
+  headers={["Module", "Câu hỏi nó trả lời", "Bắt đầu với"]}
+  rows={[
+    ["Nền Tảng, Các Mức Quan Trọng, Hành Động Giá Thuần Túy", "Cấu trúc là gì, và các mức tham chiếu nằm ở đâu?", "[Cấu Trúc Thị Trường](/foundations/market-structure)"],
+    ["Hỗ Trợ/Kháng Cự, Order Block, Thanh Khoản, Wyckoff", "Phản ứng xảy ra ở đâu và vì sao trader quan sát những vùng đó?", "[Thanh Khoản Là Gì](/liquidity/what-liquidity-is)"],
+    ["SMC, ICT, Phân Kỳ, Động Lượng, Lý Thuyết Dow", "Các bộ thuật ngữ và dòng dõi của chúng, mỗi phần được gắn nhãn sự thật hay tuyên bố của framework", "[Nguồn gốc Lý thuyết Dow](/dow-theory/origins-history)"],
+    ["Hội Tụ, Chiến Lược, Biến Động", "Cách kết hợp bằng chứng, và phương pháp nào hợp với điều kiện thị trường nào", "[Hội Tụ Là Gì](/confluence/what-is-confluence)"],
+    ["Quản Lý Rủi Ro", "Rủi ro bao nhiêu, và làm sao sống sót qua chuỗi thua", "[Tại Sao Rủi Ro Là Tất Cả](/risk-management/why-risk-is-everything)"],
+    ["Bối Cảnh Vàng, Khóa Học Scalping", "Điều gì làm vàng biến động, và cách scalp mà không giao dịch quá mức", "[Tại Sao Vàng Biến Động](/gold-context/why-gold-moves)"],
+    ["Kết Hợp Lại", "Các framework liên hệ ra sao, quy trình HTF→LTF và bảng thuật ngữ", "[Thuật Ngữ](/together/glossary)"],
+  ]}
+/>
 
-Nội dung được tổ chức thành các phần được đánh số và xây dựng dựa trên nhau:
+## Lộ trình gợi ý
 
-<StepFlow>
-  <Step>
-    <strong>Nền tảng (Phần 1)</strong> — Cấu trúc thị trường, nến & khối lượng (volume), khung thời gian (timeframes) và trực giác về thanh khoản (Liquidity). Hãy bắt đầu từ đây nếu bạn cảm thấy bất kỳ phần nào chưa vững.
-  </Step>
-  <Step>
-    <strong>Các mức giá quan trọng (Phần 2)</strong> — Đỉnh/đáy đảo chiều (Swing highs/lows), PDH/PDL, PWH/PWL, số tròn (round numbers) và các mức giá theo phiên (session levels). Các điểm tham chiếu mà mọi thứ khác xoay quanh.
-  </Step>
-  <Step>
-    <strong>Hành động giá thuần túy (Phần 3)</strong> — BOS, CHoCH, sự dịch chuyển (displacement) và đọc giá không cần chỉ báo. Các kỹ năng độc lập với framework.
-  </Step>
-  <Step>
-    <strong>Order Block (Phần 4)</strong> — Một Order Block (OB) thực sự là gì, cách xác định chúng thủ công, logic giảm thiểu/kiểm tra lại (mitigation/retest) và lọc OB thật khỏi OB giả.
-  </Step>
-  <Step>
-    <strong>SMC (Phần 5)</strong> — Thanh khoản bên mua/bên bán (Buy-side/sell-side Liquidity), quét thanh khoản (sweeps), FVG và các vùng Premium/Discount. Lăng kính Smart Money Concepts.
-  </Step>
-  <Step>
-    <strong>ICT Concepts (Phần 6)</strong> — Killzones, mảng PD (PD arrays), OTE và Judas swings. Các thuật ngữ và mô hình định thời gian (timing models) đặc thù của ICT.
-  </Step>
-  <Step>
-    <strong>Sự hợp lưu (Phần 7)</strong> — Cách kết hợp nhiều yếu tố, đánh giá chất lượng các mức giá và xây dựng niềm tin trước khi vào lệnh.
-  </Step>
-  <Step>
-    <strong>Tổng hợp lại</strong> — Các framework liên quan với nhau như thế nào, quy trình làm việc thực tế từ khung thời gian lớn xuống nhỏ (HTF→LTF) và một bảng chú giải thuật ngữ (Glossary) đầy đủ.
-  </Step>
-</StepFlow>
+<StepFlow steps={[
+  "**Đọc các quy ước.** [Bảng thuật ngữ](/together/glossary) cố định một định nghĩa cho mỗi thuật ngữ, quy ước pip cho vàng và giờ các phiên theo UTC.",
+  "**Học cấu trúc và các mức.** [Cấu Trúc Thị Trường](/foundations/market-structure), rồi [Đỉnh & Đáy Swing](/key-levels/swing-high-low) và [BOS](/price-action/bos).",
+  "**Thêm từng khái niệm vị trí một.** Ví dụ [Order Block](/order-block/what-is-ob) hoặc [Thanh Khoản](/liquidity/what-liquidity-is). Đừng học tất cả cùng lúc.",
+  "**Học rủi ro trước chiến lược.** Đọc [Kích Thước Vị Thế](/risk-management/position-sizing) và [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist) trước khi đọc bất kỳ mô hình vào lệnh nào.",
+  "**Kết hợp bằng một quy trình.** Dùng [quy trình HTF→LTF](/together/htf-ltf-workflow) và phần tổng quan [Chiến Lược](/strategies/overview-no-universal-best), rồi kiểm tra trên dữ liệu của chính bạn."
+]} />
 
-Bạn không cần phải đọc mọi thứ theo thứ tự tuyến tính. Nếu bạn đã hiểu về cấu trúc thị trường, hãy bỏ qua và đến phần giải quyết lỗ hổng kiến thức của bạn. Sử dụng **Bảng chú giải thuật ngữ** (trong phần "Tổng hợp lại") như một tài liệu tham khảo nhanh cho bất kỳ thuật ngữ nào chưa quen thuộc.
+Bạn không cần đọc theo thứ tự. Hãy dùng bảng thuật ngữ bất cứ khi nào gặp thuật ngữ lạ.
 
----
+## Cách đọc một trang
 
-## Tài Liệu Này Là Gì — Và Không Là Gì
+Mỗi trang cốt lõi theo cùng một mẫu: một câu mở đầu ngắn, định nghĩa, giải thích, cách nhận ra mô hình trên biểu đồ, ít nhất hai ví dụ minh họa (một lý tưởng, một thất bại), một cạm bẫy, phần hỏi đáp ngắn và các điểm chính. Một số nhãn lặp lại:
 
-<Callout type="warn" title="Chỉ Dành Cho Mục Đích Giáo Dục">
-  <p>Không có nội dung nào trong cơ sở kiến thức này cấu thành lời khuyên tài chính, tín hiệu giao dịch hay đảm bảo lợi nhuận. Toàn bộ nội dung <strong>hoàn toàn mang tính giáo dục</strong>.</p>
-  <p>Giao dịch luôn đi kèm rủi ro thua lỗ đáng kể. Các mô hình trong quá khứ không đảm bảo kết quả trong tương lai. Bạn hoàn toàn chịu trách nhiệm cho các quyết định giao dịch và quản lý rủi ro của riêng mình.</p>
+| Nhãn | Ý nghĩa |
+|---|---|
+| Ví dụ **lý tưởng hóa** | Giá được chọn để phép tính kiểm tra được. Không phải dữ liệu thực và không phải lịch sử giao dịch. |
+| **Tuyên bố của framework** | Lời giải thích do một framework dạy (ví dụ về dòng lệnh tổ chức) mà không thể xác nhận từ biểu đồ của nhà giao dịch cá nhân. |
+| **Quy ước** | Quy tắc làm việc KB dùng, như bội số ATR cho đệm dừng lỗ. Không phải nghiên cứu và bạn nên tự kiểm tra. |
+| **Đơn vị XAU/USD** | 1 pip = $0.10 và 1 lot = 100 oz. Khối lượng trên vàng giao ngay là tick volume. Giờ các phiên theo UTC, có ghi chú thay đổi giờ mùa hè. |
+
+## Ví dụ minh họa 1: đọc một lệnh lý tưởng hóa
+
+Một trang cho giá vào 2320.60, dừng lỗ 2317.60, mục tiêu 2326.80. Khoảng dừng lỗ là $3.00 (30 pip) và phần lời là $6.20, nên tỷ lệ là 6.20 ÷ 3.00 = **2.07R**. Với rủi ro 1% trên $10,000, khối lượng là $100 ÷ ($3.00 × 100) = 0.33 lot. Điểm của ví dụ là phép tính và thứ tự quyết định (vô hiệu hóa trước, rồi khối lượng, rồi mục tiêu), không phải các mức giá.
+
+## Ví dụ minh họa 2: dùng chính trang đó như một tín hiệu (phản ví dụ)
+
+Một người đọc chép "mua tại 2320.60" vào lệnh thật một tuần sau. Các mức giá chỉ để minh họa, thị trường đã ở chỗ khác, và các điều kiện trên trang (bias, vị trí, phản ứng được xác nhận) chưa bao giờ được kiểm tra. Cách dùng đúng là áp *danh sách kiểm tra* lên biểu đồ thật, không phải lặp lại một con số.
+
+<Callout type="warn" title="Chỉ dành cho mục đích giáo dục">
+Không có gì ở đây là lời khuyên tài chính, tín hiệu giao dịch hay cam kết lợi nhuận. Các mô hình trong quá khứ không dự đoán kết quả tương lai. Bạn chịu trách nhiệm cho quyết định và rủi ro của chính mình.
 </Callout>
 
-Tài nguyên này:
+<Callout type="trap" title="Sưu tầm khái niệm thay vì kiểm tra chúng">
+Rất dễ đọc nhiều tháng và thêm một khái niệm mới mỗi tuần. Kiến thức chỉ hữu ích khi được rút gọn thành quy tắc viết ra và kiểm tra trên biểu đồ của chính bạn. Một bộ quy tắc nhỏ hơn mà bạn thực sự tuân theo tốt hơn một bộ lớn mà bạn không theo.
+</Callout>
 
-- **Có** giải thích rõ ràng các khái niệm bằng định nghĩa, sơ đồ và ví dụ thực tế.
-- **Có** trình bày nhiều framework một cách trung thực, lưu ý những điểm chúng giao thoa và khác biệt.
-- **Không** hứa hẹn bất kỳ tỷ lệ thắng (win rate), lợi thế (edge) hay khả năng sinh lời nào.
-- **Không** xác nhận (endorse) bất kỳ khóa học trả phí, dịch vụ tín hiệu hay chỉ báo độc quyền nào.
-- **Không** tuyên bố rằng bất kỳ framework đơn lẻ nào vượt trội hơn những framework khác.
+## Câu hỏi thường gặp
 
----
+**Hỏi: Tài liệu này chỉ dành cho vàng?**
+Đáp: Các khái niệm như cấu trúc và thanh khoản áp dụng cho mọi thị trường thanh khoản. Các con số, quy ước pip và giờ phiên được viết cho XAU/USD, nên hãy điều chỉnh cho công cụ khác.
 
-## Giọng Điệu & Triết Lý
+**Hỏi: KB có khuyên dùng framework nào không?**
+Đáp: Không. Nó giải thích chỗ SMC, ICT, hành động giá cổ điển và cung cầu trùng nhau và khác nhau. Xem [Sự Liên Kết Các Phương Pháp](/together/how-frameworks-relate).
 
-Mỗi phần đều hướng tới cùng một tiêu chuẩn:
+**Hỏi: Các trích dẫn đến từ đâu?**
+Đáp: Chúng được viết theo trí nhớ và gắn cảnh báo trên từng trang. Hãy kiểm tra mọi trích dẫn trước khi dựa vào.
 
-- **Trung lập.** Các khái niệm được trình bày dựa trên giá trị thực của chúng. Không thổi phồng, không tôn sùng "guru", không trung thành mù quáng với một phương pháp luận duy nhất.
-- **Chính xác.** Các định nghĩa rất rõ ràng. Khi một thuật ngữ có ý nghĩa khác nhau trong các cộng đồng khác nhau, điều đó sẽ được chú thích.
-- **Thực tế.** Lý thuyết kết nối với hành vi biểu đồ có thể quan sát được. Các sơ đồ có chú thích cho thấy khái niệm đó trông như thế nào trong thực tế.
-- **Trung thực về các hạn chế.** Không có khái niệm nào hoạt động 100% thời gian. Các trường hợp thất bại và cạm bẫy phổ biến được thảo luận cùng với các trường hợp lý tưởng.
+**Hỏi: Vì sao ví dụ không dùng biểu đồ thật?**
+Đáp: Giá lý tưởng hóa giúp phép tính kiểm tra được. Biểu đồ thật nhiều nhiễu hơn, và các trường hợp thất bại trên mỗi trang có mặt để cho thấy điều đó.
 
 <KeyTakeaways items={[
-  "**Bắt đầu với Nền tảng** nếu bạn đang xây dựng từ đầu, hoặc chuyển đến phần bạn cần.",
-  "**Các khái niệm giao thoa giữa các framework** — phần \"Tổng hợp lại\" ánh xạ những kết nối này một cách rõ ràng.",
-  "**Đây là giáo dục, không phải lời khuyên.** Áp dụng những gì bạn học theo quyết định và rủi ro của riêng bạn.",
-  "**Sử dụng Bảng chú giải thuật ngữ (Glossary)** bất cứ lúc nào bạn bắt gặp một từ viết tắt hoặc thuật ngữ lạ."
+  "Mỗi trang biến một khái niệm thành quy tắc: định nghĩa, xác nhận, vô hiệu hóa và rủi ro.",
+  "Những lời giải thích của framework không thể kiểm chứng từ biểu đồ được gắn nhãn là tuyên bố của framework.",
+  "Đọc bảng thuật ngữ trước: nó cố định một định nghĩa cho mỗi thuật ngữ và các quy ước XAU/USD.",
+  "Ví dụ là lý tưởng hóa. Hãy dùng danh sách kiểm tra trên biểu đồ thật, không dùng các con số.",
+  "Đây là giáo dục, không phải lời khuyên. Kiểm tra mọi thứ trên dữ liệu của bạn và chỉ rủi ro số tiền bạn có thể chấp nhận mất."
 ]} />

@@ -6,17 +6,19 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { ConfluenceMeter } from '../../components/ConfluenceMeter';
 
 # Hội Tụ Là Gì & Tại Sao Nó Quan Trọng
 
 <ConceptCard title="Hội Tụ (Confluence)" icon="🔗">
-Sự hội tụ xảy ra khi hai hoặc nhiều yếu tố kỹ thuật hoặc cơ bản khác biệt đồng điệu tại cùng một vùng giá và thời gian, làm tăng đáng kể xác suất thành công của một giao dịch.
+Sự hội tụ xảy ra khi hai hoặc nhiều yếu tố độc lập đồng điệu tại cùng một vùng giá và thời gian. Ý tưởng là sự đồng thuận giữa các loại thông tin khác nhau là bằng chứng mạnh hơn một tín hiệu đơn lẻ. Mạnh hơn bao nhiêu thì KB chưa đo.
 </ConceptCard>
 
 Nếu bạn đã giao dịch trong một thời gian dài, bạn đã biết rằng không có chỉ báo "Chén Thánh". Một Order Block sẽ thất bại. Một Fair Value Gap sẽ bị bỏ qua. Một đường xu hướng sẽ bị phá vỡ.
 
-Thị trường được thúc đẩy bởi thanh khoản (Liquidity) và xác suất, không phải sự chắc chắn. Hội tụ là phương pháp xếp chồng các xác suất này có lợi cho bạn để khi bạn *thực sự* vào lệnh, bạn đang tham gia vào một kịch bản mà tỷ lệ thành công vượt xa rủi ro.
+Kết quả luôn không chắc chắn dù là setup nào. Hội tụ là cách đòi hỏi nhiều hơn một lý do trước khi bạn đặt tiền vào rủi ro, để ít setup yếu lọt qua hơn. Nó không làm một lệnh chắc chắn, và KB không có tỷ lệ thắng đã đo cho các setup xếp chồng.
 
 ## 1. Cấu Tạo Của Sự Hội Tụ
 
@@ -27,7 +29,7 @@ Hội tụ không chỉ là việc ném năm chỉ báo lên biểu đồ. Sự 
 3. **Thời Gian/Phiên:** Đây có phải là phiên mà vàng được giao dịch sôi động không (xem [Killzone & Phiên](/ict/killzones-sessions), giờ theo UTC)?
 4. **Cấu Trúc Cục Bộ:** Khung thời gian nhỏ có xác nhận định kiến của khung thời gian lớn không?
 
-Khi những yếu tố này đồng điệu, bạn không còn phỏng đoán nữa; bạn đang thực thi một giả thuyết xác suất cao.
+Khi những yếu tố này đồng điệu, bạn có một giả thuyết được nêu rõ với nhiều lý do đứng sau. Nó vẫn có thể sai.
 
 <ConfluenceMeter />
 
@@ -67,17 +69,93 @@ Khi giao dịch với hội tụ, bạn chờ cho đến khi nhiều quan sát �
 
 ## 4. Trò Chơi Chờ Đợi
 
-Bởi vì sự hội tụ xác suất cao đòi hỏi sự đồng điệu của nhiều yếu tố độc lập, các thiết lập này không xảy ra mỗi ngày trên một tài sản duy nhất.
+Bởi vì KB đòi hỏi nhiều lý do độc lập, các setup đủ điều kiện không xuất hiện mỗi ngày trên một tài sản duy nhất.
 
 <Callout type="tip" title="Kiên Nhẫn Là Chiến Lược">
-Phần khó nhất của giao dịch hội tụ là chờ đợi. Bạn phải chấp nhận rằng bạn sẽ bỏ qua hàng tá giao dịch tầm thường để bắt được một thiết lập A+.
+Phần khó nhất là chờ đợi. Một bộ lọc chặt hơn nghĩa là ít lệnh hơn. Đó là mục đích của nó và cũng là cái giá của nó.
 </Callout>
 
 Giao dịch là một trò chơi của sự kiên nhẫn, được đánh dấu bằng những khoảnh khắc thực thi chính xác. Nếu bạn yêu cầu tối thiểu 3 điểm hội tụ độc lập trước khi rủi ro vốn, bạn sẽ vào ít lệnh hơn và bỏ qua nhiều lệnh yếu. Bao nhiêu thì không biết và tùy từng trader; không có phần trăm nào được nêu ở đây.
 
-<KeyTakeaways items={[
-  "Hội tụ là sự đồng điệu của các yếu tố kỹ thuật độc lập (Thời Gian, Giá, Cấu Trúc).",
-  "Đừng nhầm lẫn sự dư thừa (nhiều chỉ báo làm cùng một việc) với hội tụ thực sự.",
-  "Hội tụ nghĩa là nhiều quan sát độc lập cùng chỉ một hướng; thông tin trùng lặp chỉ tính một lần.",
-  "Các thiết lập hội tụ cao rất hiếm; cần có sự kiên nhẫn để chờ chúng hình thành."
+## Định Nghĩa Thao Tác (quy ước của KB)
+
+Một yếu tố chỉ được tính vào hội tụ nếu thỏa ba điều kiện: quan sát được trên biểu đồ bằng một quy tắc trong [Thuật Ngữ](/together/glossary), thuộc một nhóm chưa được tính, và được nhận diện trước khi vào lệnh. KB chia các yếu tố thành năm nhóm.
+
+<CompareTable
+  title="Năm nhóm, mỗi nhóm chỉ tính một lần"
+  headers={['Nhóm', 'Ví dụ', 'Chỉ tính một lần dù…']}
+  rows={[
+    ['**Bối cảnh**', 'Xu hướng khung lớn, thiên hướng, swing được bảo vệ', 'nhiều công cụ khung lớn cùng đồng ý'],
+    ['**Vị trí**', 'Order block, FVG, vùng S/R, vùng thanh khoản, premium hoặc discount', 'một order block và một FVG xuất phát từ cùng một displacement'],
+    ['**Thời gian**', 'Killzone hoặc cửa sổ phiên (UTC)', 'hai định nghĩa phiên chồng lên nhau'],
+    ['**Kích hoạt**', 'CHoCH hoặc BOS dựa trên đóng nến kèm displacement trên khung vào lệnh', 'cú phá và nến displacement là cùng một sự kiện'],
+    ['**Động lượng**', 'RSI, MACD, stochastic', 'tất cả dao động đều nói cùng một điều']
+  ]}
+/>
+
+Độc lập ở đây nghĩa là các *loại thông tin* khác nhau, không phải độc lập thống kê: hầu hết yếu tố trên biểu đồ đều được tính từ cùng các mức giá. Quy tắc theo nhóm là cách thực tế để tránh một tín hiệu bị đếm nhiều lần.
+
+## Đếm Hội Tụ Trong Bốn Bước
+
+<StepFlow steps={[
+  "**Liệt kê các yếu tố bạn thấy** cùng giá hoặc thời điểm của chúng.",
+  "**Gán mỗi yếu tố vào một nhóm** từ bảng trên.",
+  "**Gộp các bản trùng:** hai yếu tố cùng nhóm chỉ tính một.",
+  "**So số đếm** với mức tối thiểu trong kế hoạch bằng văn bản trước khi nhìn vào nến vào lệnh."
 ]} />
+
+## Nhiều Yếu Tố Hơn Chưa Chắc Tốt Hơn
+
+Mỗi điều kiện thêm vào làm giảm số lệnh đủ điều kiện. Nếu điều kiện được thêm sau khi xem kết quả quá khứ, chúng có thể khớp với mẫu đó một cách ngẫu nhiên (overfitting) và thất bại trên dữ liệu mới. Hãy chọn danh sách yếu tố từ trước, và đừng thêm một yếu tố chỉ vì nó sẽ lọc bỏ một lệnh thua trong quá khứ.
+
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD)
+
+### Ví dụ 1: bốn nhóm độc lập
+
+- **Bối cảnh:** xu hướng tăng H4 với đáy swing được bảo vệ tại 2296,00.
+- **Vị trí:** bullish order block H1 tại 2308,00–2311,00.
+- **Thời gian:** 07:40 UTC, trong killzone London (07:00–10:00 UTC vào mùa đông bán cầu bắc).
+- **Kích hoạt:** một CHoCH dựa trên đóng nến trên M5, nến có biên độ $2,40, so với ATR(14) M5 là $1,20 (ngưỡng 1,5 × 1,20 = $1,80), đóng gần đỉnh.
+
+Có bốn nhóm. Đây là một ứng viên cho giao dịch theo kế hoạch, không phải một lệnh chắc thắng.
+
+### Ví dụ 2: năm chỉ báo, một nhóm
+
+RSI(14) ở 27, một MACD cắt lên và stochastic quay lên từ 15, với giá tại một order block. Ba dao động là một nhóm (động lượng); block là nhóm thứ hai (vị trí). Số đếm là hai, không phải bốn. Dưới mức tối thiểu ba nhóm, đây là một lệnh bỏ qua.
+
+### Ví dụ 3: phản ví dụ, đủ số đếm mà vẫn thua
+
+Setup trong ví dụ 1 vào lệnh tại 2311,20 với dừng lỗ 2306,50 và bị dừng với −1R. Bốn nhóm độc lập đồng ý mà lệnh vẫn thua. Hội tụ giảm bớt các setup yếu; nó không loại bỏ khoản lỗ. Một lỗi liên quan là đếm order block và một FVG từ cùng một displacement thành hai yếu tố vị trí, sẽ làm điểm phồng lên thành năm.
+
+<Callout type="trap" title="Thêm yếu tố sau khi đã thấy kết quả">
+"Lẽ ra tôi nên đòi cả xu hướng 15 phút" là một ghi chú hợp lý cho buổi xem lại kế hoạch, và là lý do tồi để đổi quy tắc giữa phiên. Chỉ đổi danh sách yếu tố bằng văn bản, giữa các phiên, dựa trên nhiều lệnh chứ không phải lệnh vừa rồi.
+</Callout>
+
+## Bài Liên Quan
+
+[Xếp Chồng Các Yếu Tố: Thời Gian, Giá & Cấu Trúc](/confluence/stacking-factors) · [Chấm Điểm Các Mức](/confluence/grading-levels) · [Killzones & Các Phiên](/ict/killzones-sessions) · [Hội Tụ Chỉ Báo](/scalping-masterclass/indicator-confluence-system) · [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist)
+
+## Câu Hỏi Thường Gặp
+
+**H: Tôi cần bao nhiêu yếu tố?**
+Đ: Rubric làm việc của KB dùng các nhóm và một mức tối thiểu bằng văn bản (xem [Chấm Điểm Các Mức](/confluence/grading-levels)). Không có con số đã đo nào là tốt nhất.
+
+**H: Một chỉ báo có thể là một yếu tố không?**
+Đ: Có, với tư cách nhóm động lượng. Nó chỉ tính một lần dù bạn thêm bao nhiêu dao động.
+
+**H: Hội tụ nhiều hơn có nghĩa tỷ lệ thắng cao hơn không?**
+Đ: KB không có phép đo nào cho thấy điều đó. Nó có nghĩa là ít lệnh hơn, và tác động lên kết quả cần được kiểm tra trên nhật ký của bạn.
+
+**H: Một bản tin kinh tế có phải một yếu tố không?**
+Đ: Nó là lý do để đứng ngoài, không phải yếu tố hội tụ. Xem [Giao Dịch Quanh Tin Tức](/gold-context/trading-around-news).
+
+<KeyTakeaways items={[
+  "Hội tụ nghĩa là các loại thông tin độc lập đồng ý; các bản trùng cùng nhóm chỉ tính một.",
+  "KB đếm năm nhóm: bối cảnh, vị trí, thời gian, kích hoạt và động lượng.",
+  "Nhiều yếu tố hơn nghĩa là ít lệnh hơn và rủi ro overfitting cao hơn; hãy cố định danh sách từ trước.",
+  "Một số đếm đầy đủ vẫn có thể thua; hội tụ lọc setup yếu, không loại bỏ khoản lỗ.",
+  "KB không có tỷ lệ thắng đã đo cho các setup xếp chồng."
+]} />
+
+---
+*Tài liệu tham khảo:* Aronson, D. (2007). *Evidence-Based Technical Analysis* (thiên lệch khai thác dữ liệu). Bailey, D., Borwein, J., López de Prado, M. và Zhu, Q. (2014). "Pseudo-Mathematics and Financial Charlatanism", *Notices of the AMS* 61(5) (overfitting khi backtest). Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

@@ -6,6 +6,8 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Kết Nối Với Các Framework Hiện Đại
 
@@ -15,43 +17,120 @@ Nhiều phương pháp phân tích kỹ thuật hiện đại, từ price action
 
 Trader mới gặp nhiều hệ tư tưởng cạnh tranh, và một số người dạy tuyên bố có "thuật toán bí mật" hoặc "dấu chân tổ chức". Những tuyên bố đó không thể kiểm chứng từ dữ liệu công khai.
 
-Để xuyên qua nhiễu, bạn phải hiểu rằng phần lớn giáo dục giao dịch hiện đại đơn giản là sự đổi thương hiệu và tinh chỉnh các nguyên tắc Lý Thuyết Dow được thiết lập hơn một thế kỷ trước.
+Để xuyên qua nhiễu, sẽ hữu ích nếu biết từ vựng đến từ đâu. Nhiều tài liệu giảng dạy hiện đại dùng lại và tinh chỉnh các ý tưởng của truyền thống Dow (xu hướng là chuỗi swing, các giai đoạn, xác nhận), nhưng cũng thêm các nhận định riêng. KB tách hai phần này ra.
 
 ## Sự Tiến Hóa Của Thuật Ngữ
 
-Các framework hiện đại đã tinh chỉnh thành công các ý tưởng của Dow, thêm sự cụ thể và ánh xạ chúng vào các khung thời gian nhỏ hơn, nhưng cơ chế cốt lõi vẫn giống hệt. Hãy truy vết dòng dõi.
+Các framework hiện đại thêm độ cụ thể và ánh xạ các ý tưởng xuống khung thời gian nhỏ hơn. Một phần logic cốt lõi là chung, một phần là mới. Đây là dòng dõi, với các khác biệt được đánh dấu.
 
 ### 1. Cấu Trúc Thị Trường (BOS & CHoCH)
 - **Lý Thuyết Dow:** Một xu hướng tăng là một chuỗi các Đỉnh Cao Hơn và Đáy Cao Hơn. Một xu hướng được giả định còn hiệu lực cho tới khi nó bị phá dứt khoát bởi một Đáy Thấp Hơn.
-- **SMC / ICT:** Khi một Đỉnh Cao Hơn được tạo, nó được gọi là "Break of Structure" (BOS). Khi chuỗi thất bại và in một Đáy Thấp Hơn, nó được gọi là "Change of Character" (CHoCH) hay "Market Structure Shift" (MSS).
-- *Thực Tế:* Các thuật ngữ hiện đại đơn giản đặt tên cụ thể cho chính các đỉnh và đáy mà Dow quan sát năm 1899.
+- **SMC / ICT:** **Break of Structure (BOS)** là một nến đóng cửa vượt swing lớn gần nhất theo hướng của xu hướng. **Change of Character (CHoCH)**, còn gọi là Market Structure Shift (MSS), là nến đóng cửa đầu tiên ngược xu hướng xuyên qua swing được bảo vệ.
+- *Mối quan hệ:* các thuật ngữ hiện đại chung chuỗi swing của Dow, nhưng thêm quy tắc dựa trên đóng nến và quy tắc swing được bảo vệ mà cách diễn đạt của Dow không nêu. Chúng có liên quan, không giống hệt.
 
 ### 2. Các Giai Đoạn Thị Trường (Tích Lũy & Phân Phối)
 - **Lý Thuyết Dow:** Thị trường đi qua ba giai đoạn: tích lũy, công chúng tham gia và phân phối. Theo cách kể lại sau này, smart money mua đáy và bán đỉnh.
 - **Lý Thuyết Wyckoff:** Richard Wyckoff mở rộng các giai đoạn của Dow thành các sơ đồ chi tiết, tạo các nhãn cụ thể (Spring, Upthrust) cho các giai đoạn Tích Lũy và Phân Phối.
-- **ICT:** Mô hình "AMD" (Accumulation, Manipulation, Distribution). ICT áp dụng ý tưởng giai đoạn kiểu Dow/Wyckoff vào một phiên đơn lẻ (ví dụ Á tích lũy, London thao túng, New York phân phối). Đây là tuyên bố của framework; xem [Killzone & Phiên Giao Dịch](/ict/killzones-sessions).
+- **ICT:** Mô hình "AMD" (Accumulation, Manipulation, Distribution). ICT áp dụng ý tưởng giai đoạn kiểu Dow/Wyckoff vào một phiên đơn lẻ (ví dụ Á tích lũy, London thao túng, New York phân phối). Đây là tuyên bố của framework; xem [Killzones & Các Phiên](/ict/killzones-sessions).
 
 ### 3. Sự Chiết Khấu Thông Tin
 - **Lý Thuyết Dow:** Thị trường chiết khấu mọi thứ. Giá là chân lý duy nhất.
 - **Price Action Hiện Đại:** Biểu đồ trần. Vứt bỏ mọi chỉ báo trễ (RSI, MACD) và giao dịch thuần túy dựa trên cách giá tương tác với các mức cấu trúc.
 
 <Callout type="tip" title="Vì Sao Phải Đổi Thương Hiệu?">
-Đổi thương hiệu là cần thiết cho marketing, nhưng nó cũng cho phép trader giao tiếp chính xác hơn. Nói "Biểu đồ 15m in một CHoCH" nhanh hơn nhiều so với nói "Biểu đồ 15m phá chuỗi các đáy cao hơn của nó bằng cách in một đáy thấp hơn".
+Từ vựng chung giúp trader giao tiếp chính xác. "M15 in một CHoCH" ngắn hơn "M15 đóng cửa dưới đáy cao hơn gần nhất". Rủi ro là cùng một từ có thể mang các quy tắc hơi khác nhau với các người dạy khác nhau, nên hãy dùng định nghĩa trong từ điển của KB.
 </Callout>
 
 ## Nơi Các Framework Hiện Đại Cải Thiện Trên Dow
 
-Nếu các framework hiện đại chỉ là Lý Thuyết Dow cải trang, tại sao phải học chúng? Vì các framework hiện đại đã giải quyết điểm yếu lớn nhất của Dow: **Độ Chi Tiết (Granularity)**.
+Nếu các framework hiện đại chung ý tưởng với Lý Thuyết Dow, tại sao phải học chúng? Vì chúng giải quyết một giới hạn của bản gốc: **độ chi tiết**.
 
-Lý Thuyết Dow được thiết kế cho dự báo vĩ mô trên biểu đồ Ngày và Tuần. Nó cung cấp *Hướng Đi* (Xu Hướng) nhưng cung cấp hướng dẫn rất kém về *Vị Trí* (Điểm Vào).
+Lý Thuyết Dow được thiết kế cho dự báo vĩ mô trên biểu đồ Ngày và Tuần. Nó cho một *hướng* (xu hướng) và rất ít về *vị trí* (vào lệnh ở đâu). Các phương pháp cung cầu, Order Block và Fair Value Gap cố gắng cung cấp vị trí bằng cách đánh dấu các vùng nơi giá có thể phản ứng. KB không chứng minh các vùng đó có thêm lợi thế trên vàng; mỗi cái là một nhận định theo framework cho tới khi bạn kiểm tra trên nhật ký của chính mình.
 
-Các framework hiện đại như Supply & Demand và SMC giới thiệu khái niệm **Order Block** và **Fair Value Gap**. Các khái niệm này cung cấp các vùng chính xác đến từng pixel nơi một trader có thể dự đoán Đáy Cao Hơn tiếp theo hình thành.
+KB kết hợp hai lớp: các quy tắc cấu trúc kiểu Dow để gọi tên hướng, và các phương pháp vùng để đề xuất vị trí vào lệnh, mỗi lớp đều có lệnh dừng sau cấu trúc. Sự kết hợp đó là một lựa chọn quy trình, không phải một lợi thế đã chứng minh ([Sự Liên Kết Các Phương Pháp](/together/how-frameworks-relate)).
 
-Bằng cách kết hợp các luật cấu trúc của Lý Thuyết Dow (để xác định hướng) với cơ chế vào lệnh chính xác của SMC (để xác định vị trí), trader hiện đại đạt được các tỷ lệ Risk-to-Reward mà Charles Dow không bao giờ có thể tưởng tượng.
+## Dòng Dõi Trong Một Bảng
+
+<CompareTable
+  title="Một ý tưởng, nhiều từ vựng"
+  headers={['Ý tưởng', 'Truyền thống Dow', 'Wyckoff', 'SMC / ICT', 'Thuật ngữ KB']}
+  rows={[
+    ['Xu hướng', 'Đỉnh cao hơn và đáy cao hơn', 'Markup hoặc markdown', 'Cấu trúc tăng hoặc giảm', 'Xu hướng tăng / giảm'],
+    ['Tiếp diễn', 'Đỉnh mới xác nhận xu hướng', 'Giai đoạn xu hướng tiếp tục', 'BOS', 'BOS (dựa trên đóng nến)'],
+    ['Dấu hiệu đầu tiên của thay đổi', 'Phá swing gần nhất', 'Dấu hiệu yếu hoặc mạnh', 'CHoCH / MSS', 'CHoCH (đóng cửa xuyên swing được bảo vệ)'],
+    ['Các giai đoạn', 'Tích lũy, tham gia, phân phối', 'Các sơ đồ chi tiết (spring, upthrust)', 'AMD (nhận định theo framework)', 'Giai đoạn (chỉ hình dạng quan sát được)'],
+    ['Hành động ở đâu', 'Không nêu', 'Các sự kiện trong range', 'Order Block, FVG', 'Vùng cộng điều kiện kích hoạt dựa trên đóng nến']
+  ]}
+/>
+
+## Dịch Giữa Các Từ Vựng
+
+<StepFlow steps={[
+  "**Bắt đầu từ các sự kiện giá,** không phải nhãn: swing nào bị phá, bằng bấc hay bằng nến đóng, theo hướng nào.",
+  "**Áp dụng định nghĩa của KB** cho từng thuật ngữ từ [Thuật Ngữ](/together/glossary).",
+  "**Đánh dấu phần được thêm vào:** nếu một người dạy thêm một động cơ (smart money, thuật toán), hãy gán nhãn nhận định theo framework.",
+  "**Kiểm tra hành động:** hai từ vựng chỉ tương đương nếu dẫn tới cùng một lệnh và cùng một điều kiện vô hiệu."
+]} />
+
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: một biểu đồ, ba từ vựng
+
+Đáy swing H1 2300,00 và 2310,00, đỉnh swing 2325,00 và 2338,00. Sau đó một nến H1 đóng cửa tại 2339,50, trên 2338,00.
+
+| Từ vựng | Cách đọc |
+|---|---|
+| Truyền thống Dow | Một đỉnh cao hơn mới cùng với đáy cao hơn: xu hướng tăng được xác nhận. |
+| SMC / ICT | Một BOS (đóng cửa trên đỉnh swing); swing được bảo vệ là 2310,00. |
+| KB | Xu hướng tăng; BOS tại 2339,50; điều kiện vô hiệu là một nến đóng dưới 2310,00. |
+
+Cả ba mô tả cùng một sự kiện và dẫn tới cùng một điều kiện vô hiệu, vì vậy các từ vựng thay thế được cho nhau ở đây.
+
+### Ví dụ 2: khi các từ vựng khác nhau
+
+Thay vào đó giá bật lên 2341,00 nhưng nến H1 đóng cửa tại 2336,50, quay lại dưới 2338,00.
+
+| Từ vựng | Cách đọc |
+|---|---|
+| Truyền thống Dow | Không có nến đóng trên đỉnh, nên không có đỉnh mới: chưa có gì thay đổi. |
+| SMC / ICT | Một cú quét thanh khoản phía trên đỉnh; một số người dạy coi đó là setup bán. |
+| KB | Không phải BOS (quy tắc dựa trên đóng nến). Là một cú quét ([Quét, Lấy & Săn Dừng Lỗ](/liquidity/sweeps-grabs-and-stop-hunts)); lệnh bán cần điều kiện kích hoạt riêng, ví dụ một CHoCH. |
+
+Ở đây các từ vựng dẫn tới hành động khác nhau. Sự khác biệt là một quy tắc (đóng cửa so với bấc), không phải một cái nhãn.
+
+### Ví dụ 3: phản ví dụ, mượn uy tín từ một framework khác
+
+Một trader nói: "Đây là đỉnh Dow, nên order block SMC bên dưới sẽ giữ." Cấu trúc kiểu Dow không nói gì về các vùng, và một vùng không cho thông tin gì về xu hướng. Mỗi phương pháp trả lời một câu hỏi khác nhau, và kết hợp chúng không làm nhận định nào mạnh hơn. Lệnh vẫn cần lệnh dừng và điều kiện vô hiệu riêng.
+
+<Callout type="trap" title="Cho rằng cùng một từ là cùng một quy tắc">
+"BOS", "order block" và "tích lũy" được các người dạy khác nhau định nghĩa khác nhau. Trước khi dùng một quy tắc từ khóa học, video hay sách, hãy tìm hiểu nó dùng nến đóng hay bấc, tham chiếu khung thời gian nào và điều gì vô hiệu hóa nó. Nếu bạn không tìm ra, bạn chưa có một quy tắc.
+</Callout>
+
+## Bài Liên Quan
+
+[Nguồn Gốc & Lịch Sử](/dow-theory/origins-history) · [Cơ Chế Xu Hướng](/dow-theory/trend-mechanics) · [Sự Liên Kết Các Phương Pháp](/together/how-frameworks-relate) · [Thuật Ngữ](/together/glossary) · [Killzones & Các Phiên](/ict/killzones-sessions) · [Giai Đoạn & Sự Kiện Wyckoff](/wyckoff/phases-and-events)
+
+## Câu Hỏi Thường Gặp
+
+**H: SMC có chỉ là Lý Thuyết Dow đổi tên không?**
+Đ: Không. Chúng chung ý tưởng chuỗi swing, nhưng SMC thêm quy tắc BOS và CHoCH dựa trên đóng nến, các khái niệm vùng (Order Block, FVG) và các nhận định về động cơ của thuật toán. Một số trong đó là nhận định theo framework.
+
+**H: Wyckoff có xây dựng trên Dow không?**
+Đ: Wyckoff thừa nhận ảnh hưởng của Dow và mở rộng ý tưởng giai đoạn thành các sơ đồ chi tiết. Xem [Wyckoff Là Ai và Ba Quy Luật](/wyckoff/who-was-wyckoff-and-the-three-laws) để biết cách KB trình bày.
+
+**H: Mô hình AMD của ICT có phải là các giai đoạn của Dow áp dụng cho một ngày không?**
+Đ: Nó giống một ý tưởng giai đoạn áp dụng cho một phiên, nhưng đó là nhận định theo framework của ICT. Nhiều ngày không theo nó. Xem [Killzones & Các Phiên](/ict/killzones-sessions).
+
+**H: Tôi nên dùng framework nào?**
+Đ: Cái mà bạn có thể phát biểu, kiểm tra và vô hiệu hóa các quy tắc của nó. Mặc định của KB là cấu trúc cho hướng và vùng cho vị trí, mỗi lớp có lệnh dừng sau cấu trúc.
 
 <KeyTakeaways items={[
-  "Các phương pháp luận giao dịch hiện đại là hậu duệ trực tiếp của Lý Thuyết Dow.",
-  "BOS và CHoCH là các thuật ngữ hiện đại cho Đỉnh Cao Hơn và Đáy Thấp Hơn của Dow.",
-  "Chu kỳ \"AMD\" của ICT là một ứng dụng vi mô của các giai đoạn thị trường vĩ mô của Dow.",
-  "Các framework hiện đại cải thiện trên Dow bằng cách cung cấp cơ chế vào lệnh chính xác (Order Block, FVG) thay vì chỉ thiên hướng định hướng."
+  "Nhiều phương pháp hiện đại chung ý tưởng với truyền thống Dow, nhưng cũng thêm các quy tắc và nhận định riêng.",
+  "BOS và CHoCH có liên quan tới chuỗi swing của Dow và thêm quy tắc dựa trên đóng nến và swing được bảo vệ.",
+  "Luôn đánh dấu những gì người dạy thêm vào, như động cơ smart money hay thuật toán, là nhận định theo framework.",
+  "Hai từ vựng chỉ tương đương nếu cho cùng hành động và cùng điều kiện vô hiệu.",
+  "Các phương pháp vùng giải quyết vị trí; việc chúng có thêm lợi thế trên vàng hay không chưa được KB kiểm chứng."
 ]} />
+
+---
+*Tài liệu tham khảo:* Rhea, R. (1932). *The Dow Theory*. Wyckoff, R. D., tài liệu khóa học (thập niên 1930) như được tóm tắt trong Pruden, H. (2007), *The Three Skills of Top Trading*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Tài liệu ICT/SMC do người dạy tự xuất bản (không qua bình duyệt) và được trích như một nhận định theo framework. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

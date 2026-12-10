@@ -1,39 +1,109 @@
 export const frontmatter = { 
   title: 'Evaluating Zone Quality', 
-  description: 'How to determine which supply and demand zones are most likely to hold.' 
+  description: 'A transparent rubric for grading supply and demand zones: departure strength, structure break, freshness, base size and confluence, with the limits of what that grading proves.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { LevelStrengthRater } from '../../components/LevelStrengthRater';
 
 # Evaluating Zone Quality
 
-Not all supply and demand zones are created equal. Marking every zone that forms on a chart gives too many candidates. The KB grades a zone before trading it; the factors below are rules of thumb from supply/demand teaching, not measured statistics.
+Marking every zone gives too many candidates. Grading turns "this looks good" into a short list of questions you can answer the same way each time.
 
-## Key Factors for Zone Strength
+<ConceptCard title="Definition">
+A **zone grade** is a score from a fixed checklist applied to a zone *before* you look at the trigger. It ranks setups by how many of your criteria they meet. It does **not** measure the probability that a zone holds.
+</ConceptCard>
 
-1.  **Strength of the Move (Imbalance):** How aggressively did price leave the zone? A large, near-vertical departure (see [Displacement](/price-action/displacement-imbalance): at least 1.5×ATR(14)) is read by supply/demand theory as unfilled orders left behind. That reading is an explanation, not something the chart proves. Sluggish departures are weaker evidence.
-2.  **Break of Structure (BOS / CHoCH):** Did the move originating from the zone break a significant structural level? A zone that causes a major structural break is significantly stronger than one that just creates a minor swing.
-3.  **Freshness:** Is this the first time price is returning to the zone? The KB prefers the first return to a zone. The theory says later tests consume the resting orders and weaken the zone; this is widely taught but untested here.
-4.  **Time at Base:** How long did price consolidate before the impulsive move? A short base (one to a few candles) gives a tighter zone and so a tighter stop. Long, messy bases give wide, ambiguous zones. The KB treats this as a practical, not a statistical, preference.
-5.  **Liquidity Engineering:** Is there obvious liquidity (like equal lows or a trendline) sitting just *before* the zone? If so, price may sweep it on the way into your zone. This can help or hurt: a zone that sits beyond obvious liquidity is more likely to be reached, but a sweep that also closes through the zone's distal edge ends the zone.
+*Educational content, not trade advice. The rubric is a KB working example, not an industry standard, and no hit-rate is claimed for any grade.*
 
-<Callout type="tip">
-Always align your zones with the higher timeframe trend. Taking a 5-minute supply zone trade during a daily bullish trend is a recipe for getting stopped out.
-</Callout>
+## What the grade is for, and what it is not
 
-### Practice: Rating Zones
+Grading helps you (1) reject weak zones, (2) size your attention, and (3) stay consistent. It does not prove that an "A" zone wins more often than a "C" zone: the KB has no data on that. Treat the grade as a filter on *your* process, then check it against your own journal ([Expectancy](/risk-management/expectancy)).
 
-Use the interactive component below to rate the strength of different market levels based on the criteria above.
+## The criteria
+
+1. **Departure strength.** Did price leave with a displacement (range ≥ 1.5 × ATR(14), close near the extreme; see [Displacement](/price-action/displacement-imbalance))? A large, one-sided departure is better evidence than a slow drift. The "unfilled orders" explanation is theory; the observable fact is the size of the move.
+2. **Structure break.** Did the departure break a significant swing ([BOS](/price-action/bos))? A zone that produced a major break outranks one that produced a minor swing.
+3. **Freshness.** Is this the first return? The KB prefers the first return; the theory says each touch consumes resting orders, though that is untested here. A zone touched more than twice is treated as spent.
+4. **Base size.** A short base (one to a few candles) gives a tighter zone and a tighter stop. A long, messy base gives a wide, ambiguous zone. This is a practical preference.
+5. **Liquidity and confluence.** Is there liquidity just before the zone (equal lows, a trendline) that price may sweep on its way in? Does the zone coincide with an *independent* factor: a round number, a session or daily extreme, an HTF level? Two labels on the same candle count once ([Confluence](/confluence/what-is-confluence)).
+6. **HTF alignment.** A zone with the HTF bias (a demand zone in an HTF uptrend) ranks above a counter-trend zone.
+
+<StepFlow steps={[
+  "**Departure:** at least 1.5 × ATR(14) and a near-extreme close; otherwise discard.",
+  "**Structure:** did it break a swing?",
+  "**Freshness:** first return scores best; more than two touches is spent.",
+  "**Base:** narrow band, a few candles.",
+  "**Confluence:** at least one independent extra factor.",
+  "**HTF:** with the bias, not against it."
+]} />
+
+<CompareTable
+  title="Example grading rubric (KB working example)"
+  headers={['Criterion', 'Meets (1 point)', 'Does not meet (0)']}
+  rows={[
+    ['Displacement departure', 'Range ≥ 1.5 × ATR(14), near-extreme close', 'Slow or small departure'],
+    ['Broke a swing', 'Yes', 'No'],
+    ['Fresh (first return)', 'Yes', 'Any prior touch'],
+    ['Compact base', '≤ 3 candles', 'Longer or ragged base'],
+    ['Independent confluence', 'At least one', 'None'],
+    ['HTF aligned', 'Yes', 'Counter-trend']
+  ]}
+/>
+
+Total 5 to 6: **A**; 4: **B**; 2 to 3: **C**; 0 to 1: skip. The cut-offs are conventions chosen for the exercise, not a validated scale.
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+ATR(14) on M15 is $3.00, so a displacement needs a range of at least $4.50.
+
+### Example 1: an A grade
+
+A demand zone from a two-candle base at 2304.90 to 2307.00. The departure candle ranges $9.60 and closes at its high, breaking a swing. This is the first return. The zone sits just under a round number at 2300.00 and follows an H1 uptrend. Score: departure 1, swing 1, fresh 1, compact 1, confluence 1 (round number), HTF 1 = 6. **A.**
+
+### Example 2: a C grade
+
+A supply zone from a five-candle ragged base at 2338.00 to 2341.50, departure range $4.60 (just above the $4.50 test), no swing broken, second touch, no confluence, against the H1 uptrend. Score: departure 1, swing 0, fresh 0 (second touch), compact 0, confluence 0, HTF 0 = 1. **Skip.** The zone is on the chart, and the rubric is what keeps it from being traded on impulse.
+
+### Counter-example: the high grade that lost
+
+A zone grades A and price rejects it, then comes back and closes beyond the distal edge. The grade measured *how well the zone satisfied the checklist*, not whether it would hold. Accepting this is the reason the stop sits just beyond the distal edge.
 
 <LevelStrengthRater />
 
-<KeyTakeaways 
-  items={[
-    "Grade zones based on the strength of departure, structural breaks, and freshness.",
-    "The first test of a zone is the most reliable.",
-    "Higher timeframe context dictates the validity of lower timeframe zones."
-  ]}
-/>
+<Callout type="trap" title="Treating the grade as a probability">
+"A" does not mean "high probability". A rubric organizes your attention; it does not turn a hypothesis into a statistic. If you size positions up for an A grade, you are betting that the checklist predicts, which you have not tested. Keep size set by risk (see [Position Sizing](/risk-management/position-sizing)), not by grade.
+</Callout>
+
+## Related lessons
+
+[Supply & Demand Zones](/support-resistance/supply-and-demand-zones) · [Support & Resistance](/support-resistance/support-and-resistance) · [What is Confluence](/confluence/what-is-confluence) · [Grading Levels](/confluence/grading-levels) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: Why "more than two touches means spent"?**
+A: It is a KB convention drawn from the theory that touches consume resting orders. The evidence for it is thin, which is why the page asks you to verify it against your own journal.
+
+**Q: Can I use my own criteria?**
+A: Yes, if you write them down and apply them the same way each time. A rubric you change after seeing a trade's outcome is not a rubric.
+
+**Q: What about a zone from the Daily chart?**
+A: HTF zones carry more weight in the HTF-alignment criterion and tend to be wider, so check that the stop still pays at your target. If not, skip rather than tighten.
+
+**Q: Does a B grade trade?**
+A: That is a policy decision. Decide before the session which grades you act on, and apply it.
+
+<KeyTakeaways items={[
+  "A zone grade ranks setups against a fixed checklist; it is not a probability of success.",
+  "Criteria: departure strength, structure break, freshness, base size, independent confluence, HTF alignment.",
+  "Cut-offs (A, B, C) are conventions for the exercise, not a validated scale.",
+  "A high grade can still lose; the stop beyond the distal edge handles that.",
+  "Set position size by risk, not by grade."
+]} />
+
+---
+*References:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). The grading rubric is the KB's own working example. Citations written from memory; verify before relying on them.

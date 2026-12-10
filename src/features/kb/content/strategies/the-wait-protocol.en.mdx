@@ -1,44 +1,155 @@
-export const frontmatter = { title: 'The Wait Protocol', description: 'The discipline layer. When to protect capital and stand aside.' };
+export const frontmatter = { title: 'The Wait Protocol (Standing Aside)', description: 'A rule set for when not to trade: unreadable structure, event windows, off-hours and a pre-set loss limit, with the cost of waiting stated honestly.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { StrategyPicker } from '../../components/StrategyPicker';
 
-# The Wait Protocol
+# The Wait Protocol (Standing Aside)
 
-The most destructive lie in trading is that you must be in a position to be a trader. In reality, professional trading is 10% execution and 90% waiting. Cash is a valid, active position. 
+Most accounts are not hurt by the trades a method takes when its conditions are met. They are hurt by the trades taken when the conditions are not. Staying out is a decision with a rule behind it, not an absence of one.
 
-The Wait Protocol is not a strategy for making money; it is the ultimate strategy for **keeping** it.
+**The Wait Protocol** is a fixed set of conditions under which you take no new trade. It is not a strategy that makes money; it is a filter that stops the other strategies from running in the wrong environment.
 
-## When to Stand Aside
+*Educational content, not trade advice. Example prices and numbers are idealized.*
 
-You must invoke The Wait Protocol under the following conditions:
+## 1. Thesis
 
-### 1. Choppy / Unreadable Price Action
-If you look at a chart and cannot immediately identify the regime (Trend or Range) within 5 seconds, the market is choppy. In chop, price overlaps heavily, there is no momentum, and moving averages flatten and cross repeatedly. Your edge here is zero.
+Two arguments support standing aside, and one cost has to be weighed against them.
 
-### 2. High-Impact News Events
-Trading directly into CPI, FOMC, or Non-Farm Payrolls is gambling, not trading. Spreads widen, slippage is extreme, and price can jump past levels because quoted liquidity thins around the release. Wait for the dust to settle and the real trend to emerge post-news.
+- **Frequency has a price.** Barber and Odean (2000, "Trading is hazardous to your wealth") studied tens of thousands of retail brokerage accounts and found that the more an account traded, the lower its net return, mainly through costs and poor timing. That is equity data, but the cost logic carries to spreads and slippage on gold.
+- **Drawdowns are asymmetric.** A loss of L% needs a gain of L/(1 − L) to recover. See the table below and [Drawdown Recovery](/risk-management/drawdown-recovery).
+- **The cost of waiting is real.** Every rule that keeps you out will sometimes keep you out of a good trade. The protocol is worth it only if the filtered periods are, on balance, worse than the average period. The KB has no data that proves this for any specific rule; the logic is that spreads, slippage and structure noise are objectively worse in those windows.
 
-### 3. Emotional Compromise
-If you have just suffered a severe loss, or strung together 3-4 consecutive losses, your objective judgment is compromised. The urge to "revenge trade" will surface. The Wait Protocol mandates a hard stop for the session.
+<CompareTable
+  title="Loss versus the gain needed to recover"
+  headers={['Loss', 'Gain needed to get back to even']}
+  rows={[
+    ['10%', '11.1%'],
+    ['20%', '25.0%'],
+    ['30%', '42.9%'],
+    ['50%', '100%'],
+  ]}
+/>
 
-<Callout type="warn" title="The Mathematical Reality of Drawdowns">
-If you lose 50% of your capital in choppy markets because you couldn't sit on your hands, you don't need a 50% gain to recover—you need a 100% gain just to get back to breakeven. Preserving capital is mathematically more important than making it.
+## 2. Market condition (when the protocol applies)
+
+| Condition | How to recognize it | Why it is filtered |
+|---|---|---|
+| Unreadable structure | You cannot mark the last three swings on the setup timeframe without them overlapping; no recent displacement | None of the KB's strategies has a defined edge here |
+| Event window | Within 30 minutes before and after a scheduled tier-1 US release (see below) | Spreads widen, slippage rises, and price can jump past levels |
+| Off-hours | Late New York, and the middle of the Asia session, unless a range plan applies (times in UTC) | Thin liquidity; setups have less follow-through room |
+| Pre-set loss limit hit | The daily loss limit you wrote down in advance has been reached | Judgment under stress is the weakest part of the process |
+| Pre-set recovery gap | The prior trade was a loss and you feel an urge to "make it back" | See the trap below |
+
+Typical tier-1 release times for gold (UTC; they shift with US daylight saving): the 08:30 New York data (NFP, CPI) is 13:30 UTC in winter and 12:30 UTC in summer; FOMC statements at 14:00 New York are 19:00 and 18:00 UTC. Check the calendar each week; see [The Economic Calendar](/gold-context/the-economic-calendar).
+
+## 3. Context (HTF)
+
+The protocol does not need HTF analysis, but one HTF check matters: **do not trade into a known event** even if the HTF structure is perfect. A flawless structure does not protect the stop from a spread that widens by several multiples.
+
+## 4. Setup (the trigger conditions)
+
+Write the protocol down before the session in terms you cannot argue with:
+
+1. **Structure test:** mark the last three swings on M15. If any two overlap, or the swing sequence is not higher highs/higher lows (or the mirror), declare the regime unreadable.
+2. **Event test:** list today's tier-1 events in UTC and mark ±30 minutes around each.
+3. **Time test:** note the session you are in. If it is outside your plan, stand aside.
+4. **Loss test:** write down a daily loss limit before you start (for example, two full stop-outs or a fixed percentage of the account). The figure is a personal policy, not a researched number: what matters is that it was set in advance and is non-negotiable.
+
+## 5. Trigger
+
+The protocol triggers when **any one** of the conditions above is true. It is a veto: it does not need confirmation and it overrides every setup.
+
+## 6. Action (instead of an entry)
+
+- No new entries. Place nothing pending that could fill into the window.
+- Existing positions: decide beforehand whether to close, trim or move to breakeven before an event. Holding through a tier-1 release is a deliberate choice, not a default.
+- Use the time: mark levels, review yesterday's trades, plan the post-event setup.
+
+## 7. Stop (and the limit that works like one)
+
+There is no price stop because there is no position. The equivalent is the **daily loss limit**: once reached, the session is over. This is the only way a protocol protects against the failure that costs the most, which is trading after being stopped out.
+
+## 8. Targets and management (what "done waiting" looks like)
+
+You exit the protocol when the condition clears *and* a normal setup appears:
+
+- After an event, wait for the structure to re-form: a closed M15 candle that holds beyond the event range, then follow the usual trend-pullback or breakout-retest rules ([Trend-Following Pullback](/strategies/trend-following-pullback), [Breakout & Retest](/strategies/breakout-retest)).
+- After a loss limit, return on the next session, not the same hour.
+
+## 9. Invalidation and when to *not* apply the protocol
+
+The protocol itself can be misused. Do not invoke it:
+
+- as a reason never to trade because "something might happen";
+- to skip a setup that meets every rule and is outside every filter simply because the last trade lost;
+- after the fact, to justify not having taken a trade.
+
+If you skip more than your rules require, you have an extra rule: write it down and test it, or remove it.
+
+## 10. Worked examples (idealized XAU/USD)
+
+### Scenario A: waiting through a release, then trading the aftermath
+
+At 12:00 UTC, a US CPI release is scheduled for 12:30 UTC (summer time). Gold sits at 2330.00 in a tight range. The protocol triggers at 12:00. No new entries. Price spikes to 2342.00 on the release, then falls back to 2334.00, a $8.00 (80-pip) whipsaw. At 13:00 UTC, an M15 candle closes at 2336.00, the first candle that holds above the pre-release high of 2335.50 (idealized). The waiting period is over, and a normal [Breakout & Retest](/strategies/breakout-retest) plan applies: wait for a retest and an M5 rejection, with the usual stop and skip rule.
+
+### Scenario B: unreadable chop
+
+On M15 the last four swings all fall between 2310.00 and 2314.00 and overlap. There has been no displacement for three hours. The structure test fails, so no strategy applies. Nothing is placed. If the range later resolves with a close and a retest, the other strategies re-enter the picture.
+
+### Scenario C: the cost of waiting (a failed protocol call)
+
+An H1 trend with a clean pullback sets up at 11:20 UTC. A tier-1 release is at 12:30 UTC, so the event rule does not apply until 12:00 (±30 minutes). The trader skips the setup anyway "to be safe". The trade would have reached Target 1 by 11:50 UTC, before the window opened. This is the cost of an over-wide interpretation: the rule says 30 minutes, not "the morning". If the rule is too narrow for your tolerance, change the rule and write it down; do not stretch it case by case.
+
+<StrategyPicker 
+  scenario="You took a full stop-out on gold at 09:10 UTC and your written daily limit is two stop-outs. At 09:50 UTC a clean setup meeting every rule appears, outside any event window. What does the protocol say?"
+  options={[
+    { id: 'a', text: 'Take it: the setup is valid and the limit is not yet reached', isCorrect: true, feedback: 'Correct. One stop-out against a two-stop limit; every rule is met and no filter is active. Skipping it would be an extra, unwritten rule.' },
+    { id: 'b', text: 'Skip it: the last trade lost, so wait for tomorrow', isCorrect: false, feedback: 'Incorrect. That is an unwritten rule. If you want one, write and test it; otherwise follow the plan.' },
+    { id: 'c', text: 'Take it with double size to recover the loss', isCorrect: false, feedback: 'Incorrect. Increasing size to recover is exactly the behavior the protocol exists to prevent.' }
+  ]}
+/>
+
+## 11. Pre-trade checklist (run before every entry)
+
+<StepFlow steps={[
+  "**Structure:** I can mark the last three swings without overlap, or a defined range with two touches per edge.",
+  "**Strategy fit:** the setup belongs to the regime I am in (see the [Overview](/strategies/overview-no-universal-best)).",
+  "**Events:** no tier-1 release within 30 minutes either way (UTC checked against the calendar).",
+  "**Session:** the time is inside my plan.",
+  "**Loss limit:** the daily limit I wrote down has not been reached.",
+  "**State:** I am not entering to recover a loss or because I am bored.",
+  "**Stop and target:** the structural stop is not too wide for the target; if it is, I skip rather than tighten.",
+  "**Risk:** size from the stop; total within 2%."
+]} />
+
+<Callout type="trap" title="Revenge trading and the 'one more' trade">
+After a loss, judgment is at its weakest and the pull to "make it back" is strongest. Increasing size or lowering standards to do so is how a −2% day becomes a −10% day. The loss limit is written in advance for exactly this moment, because you will not set it well while it is happening.
 </Callout>
 
-## The Discipline Checklist
+## Frequently asked questions
 
-Before taking any trade, run it through this filter:
-- [ ] Is the current market regime clear and obvious?
-- [ ] Is my chosen strategy appropriate for this regime?
-- [ ] Is there a tier-1 setup presenting itself right now?
-- [ ] Are we clear of major macroeconomic news?
-- [ ] Am I calm, objective, and trading the plan (not my PnL)?
+**Q: Isn't sitting out just fear?**
+A: It is when the rule is vague. A written rule with a clear trigger (an event window, a swing-overlap test, a loss limit) is the opposite: it replaces a feeling with a test.
 
-If the answer to *any* of these is NO, invoke The Wait Protocol.
+**Q: Should I close positions before the news?**
+A: Decide before the session. Holding through an event is allowed if it is the plan and the size accounts for wider spreads and slippage; holding because you forgot is not.
+
+**Q: How long after the news should I wait?**
+A: The KB's working rule is 30 minutes each side, and then a closed M15 candle beyond the event range. The 30 minutes is a convention, not a researched window.
+
+**Q: What if I am never in a trade?**
+A: Review the filters. If they remove nearly every setup, they are too wide; test each one against your journal.
 
 <KeyTakeaways items={[
-  "Cash is a position. Often, it is the best position.",
-  "Never force a trade when the market is not offering a clear edge.",
-  "Protecting capital during sub-optimal conditions is what allows you to capitalize when the perfect setup arrives."
+  "Standing aside is a rule with a trigger, not a mood. Write the triggers down before the session.",
+  "Retail trading frequency has been associated with lower net returns (Barber and Odean, 2000); drawdown recovery is asymmetric (50% loss needs a 100% gain).",
+  "Filters: unreadable structure, ±30 minutes around tier-1 releases, off-plan sessions (UTC), and a pre-set daily loss limit.",
+  "The protocol has a cost: it will skip some good trades. Stretching it case by case is the failure mode.",
+  "Exit the protocol only when the condition clears and a normal setup appears."
 ]} />
+
+---
+*References:* Barber, B., Odean, T. (2000). "Trading is hazardous to your wealth: the common stock investment performance of individual investors." *Journal of Finance* 55(2). Drawdown arithmetic: L/(1 − L). Release times follow the US data calendar and shift with US daylight saving. Citations written from memory; verify before relying on them.

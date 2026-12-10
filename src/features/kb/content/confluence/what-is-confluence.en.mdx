@@ -6,17 +6,19 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { ConfluenceMeter } from '../../components/ConfluenceMeter';
 
 # What Confluence Is & Why It Matters
 
 <ConceptCard title="Confluence" icon="🔗">
-Confluence occurs when two or more distinct technical or fundamental factors align at the same price zone and time, significantly increasing the probability of a successful trade.
+Confluence occurs when two or more independent factors agree at the same price zone and time. The idea is that agreement between different kinds of information is stronger evidence than one signal alone. How much stronger is not measured in the KB.
 </ConceptCard>
 
 If you've been trading for any length of time, you already know that there is no "Holy Grail" indicator. An Order Block will fail. A Fair Value Gap will be ignored. A trendline will break. 
 
-The market is driven by liquidity and probabilities, not certainties. Confluence is the method of stacking these probabilities in your favor so that when you *do* take a trade, you are participating in a scenario where the odds of success far outweigh the risk.
+Outcomes are uncertain whatever the setup. Confluence is a way of requiring more than one reason before you risk money, so fewer weak setups pass. It does not make a trade certain, and the KB has no measured win rate for stacked setups.
 
 ## 1. The Anatomy of Confluence
 
@@ -27,7 +29,7 @@ Confluence is not just throwing five indicators on a chart. True confluence comb
 3. **Time/Session:** Is it a session where gold is actively traded (see [Killzones & Sessions](/ict/killzones-sessions), times in UTC)?
 4. **Local Structure:** Has the lower timeframe confirmed the higher timeframe bias?
 
-When these align, you are no longer guessing; you are executing a high-probability hypothesis.
+When these align, you have a stated hypothesis with several reasons behind it. It can still be wrong.
 
 <ConfluenceMeter />
 
@@ -67,17 +69,93 @@ When you trade with confluence, you are waiting until several independent observ
 
 ## 4. The Waiting Game
 
-Because high-probability confluence requires the alignment of multiple, independent factors, these setups do not happen every day on a single asset. 
+Because the KB asks for several independent reasons, qualifying setups do not appear every day on a single asset.
 
 <Callout type="tip" title="Patience is the Strategy">
-The hardest part of trading confluence is the waiting. You must accept that you will pass on dozens of mediocre trades to catch the one A+ setup.
+The hardest part is waiting. A stricter filter means fewer trades. That is its purpose and its cost.
 </Callout>
 
 Trading is a game of patience, punctuated by moments of precise execution. If you demand a minimum of 3 independent points of confluence before risking capital, you will take fewer trades and skip many weak ones. How many is unknown and depends on the trader; no percentage is claimed here.
 
-<KeyTakeaways items={[
-  "Confluence is the alignment of independent technical factors (Time, Price, Structure).",
-  "Do not confuse redundancy (multiple indicators doing the same thing) with true confluence.",
-  "Confluence means several independent observations agree; duplicates of the same information count once.",
-  "High-confluence setups are rare; patience is required to wait for them to form."
+## Operational Definition (KB convention)
+
+A factor counts toward confluence only if it meets three conditions: it can be observed on the chart by a rule in the [Glossary](/together/glossary), it belongs to a category not already counted, and it was identified before entry. The KB groups factors into five categories.
+
+<CompareTable
+  title="Five categories, each counted once"
+  headers={['Category', 'Examples', 'Counts once even if…']}
+  rows={[
+    ['**Context**', 'Higher-timeframe trend, bias, protected swing', 'several higher-timeframe tools agree'],
+    ['**Location**', 'Order block, FVG, S/R zone, liquidity pool, premium or discount', 'an order block and an FVG come from the same displacement'],
+    ['**Time**', 'Killzone or session window (UTC)', 'two session definitions overlap'],
+    ['**Trigger**', 'Close-based CHoCH or BOS with displacement on the entry timeframe', 'the break and the displacement candle are the same event'],
+    ['**Momentum**', 'RSI, MACD, stochastic', 'all oscillators say the same thing']
+  ]}
+/>
+
+Independence here means different *kinds of information*, not statistical independence: most chart factors are derived from the same prices. The category rule is a practical way to stop one signal being counted several times.
+
+## Counting Confluence in Four Steps
+
+<StepFlow steps={[
+  "**List the factors you see** with their prices or times.",
+  "**Assign each to a category** from the table above.",
+  "**Merge duplicates:** two factors from the same category count once.",
+  "**Compare the count** with the minimum in your written plan before looking at the entry candle."
 ]} />
+
+## More Factors Is Not Always Better
+
+Each added condition reduces the number of trades that qualify. If conditions are added after looking at past results, they can fit that sample by chance (overfitting) and fail on new data. Choose the factor list in advance, and do not add a factor because a past losing trade would have been filtered out by it.
+
+## Worked Examples (Idealized XAU/USD)
+
+### Example 1: four independent categories
+
+- **Context:** H4 uptrend with a protected swing low at 2296.00.
+- **Location:** H1 bullish order block at 2308.00–2311.00.
+- **Time:** 07:40 UTC, inside the London killzone (07:00–10:00 UTC in northern winter).
+- **Trigger:** an M5 close-based CHoCH on a candle with a $2.40 range, against an M5 ATR(14) of $1.20 (threshold 1.5 × 1.20 = $1.80), closing near its high.
+
+Four categories are present. This is a candidate for a trade under the plan, not a guaranteed one.
+
+### Example 2: five indicators, one category
+
+RSI(14) at 27, a bullish MACD cross and the stochastic turning up from 15, with price at an order block. The three oscillators are one category (momentum); the block is a second (location). The count is two, not four. Below a three-category minimum this is a skip.
+
+### Example 3: counter-example, a full count that still loses
+
+The setup in example 1 enters at 2311.20 with a stop at 2306.50 and is stopped out for −1R. Four independent categories agreed and the trade still lost. Confluence reduces weak setups; it does not remove losses. A related error would have been to count the order block and an FVG from the same displacement as two location factors, which would have inflated the grade to five.
+
+<Callout type="trap" title="Adding a factor after seeing the outcome">
+"I should have required the 15-minute trend too" is a fair note for the plan review, and a bad reason to change the rule in the middle of a session. Change the factor list only in writing, between sessions, using several trades and not the last one.
+</Callout>
+
+## Related Lessons
+
+[Stacking Factors: Time, Price & Structure](/confluence/stacking-factors) · [Grading Levels](/confluence/grading-levels) · [Killzones & Sessions](/ict/killzones-sessions) · [Indicator Confluence](/scalping-masterclass/indicator-confluence-system) · [The Risk Checklist](/risk-management/the-risk-checklist)
+
+## Frequently Asked Questions
+
+**Q: How many factors do I need?**
+A: The KB working rubric uses categories and a written minimum (see [Grading Levels](/confluence/grading-levels)). There is no measured number that is best.
+
+**Q: Can an indicator be a factor?**
+A: Yes, as the momentum category. It counts once however many oscillators you add.
+
+**Q: Does more confluence mean a higher win rate?**
+A: The KB has no measurement showing that. It does mean fewer trades, and the effect on results should be checked on your own log.
+
+**Q: Is a news release a factor?**
+A: It is a reason to stand aside, not a confluence factor. See [Trading Around News](/gold-context/trading-around-news).
+
+<KeyTakeaways items={[
+  "Confluence means independent kinds of information agree; duplicates from the same category count once.",
+  "The KB counts five categories: context, location, time, trigger and momentum.",
+  "More factors means fewer trades and a higher risk of overfitting; fix the list in advance.",
+  "A full count can still lose; confluence filters weak setups, it does not remove losses.",
+  "The KB has no measured win rate for stacked setups."
+]} />
+
+---
+*References:* Aronson, D. (2007). *Evidence-Based Technical Analysis* (data-mining bias). Bailey, D., Borwein, J., López de Prado, M. and Zhu, Q. (2014). "Pseudo-Mathematics and Financial Charlatanism", *Notices of the AMS* 61(5) (backtest overfitting). Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Citations written from memory; verify before relying on them.

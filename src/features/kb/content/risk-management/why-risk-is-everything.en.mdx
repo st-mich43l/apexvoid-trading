@@ -1,40 +1,98 @@
 export const frontmatter = { 
   title: 'Why Risk is Everything', 
-  description: 'The foundation of professional trading isn\'t predicting the next move—it\'s surviving long enough for your edge to play out.' 
+  description: 'Risk is the amount you lose if your stop is hit. Why sizing and survival matter more than predicting the next move, with checkable numbers.' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Why Risk is Everything
 
-Most amateur traders spend 90% of their time looking for the perfect entry pattern, the magical indicator, or the ultimate bias. They spend 10% (or less) of their time on risk management. 
+Much trading education spends its time on entries: patterns, indicators and bias. Sizing and exits get less attention, even though they decide how much a wrong trade costs. That is an observation about common habits, not a measured split.
 
-Professional traders invert this. They know that edge is fragile and markets are random in the short term. The only thing you can control is your risk.
+You cannot control whether a given trade wins. You can control how much it costs when it loses. That is what risk management does.
 
-<Callout type="warn" title="The Gambler's Fallacy">
-A strategy with a 60% win rate can still blow up your account if your losses are too large. Win rate means nothing without proper risk management.
+## Definition
+
+In this KB, **risk** on a trade is the amount you lose if the stop is hit: position size × stop distance × contract value. On XAU/USD, 1 lot = 100 oz and 1 pip = $0.10, so 0.10 lot with a 5.00 stop (50 pips) risks 0.10 × 100 × 5.00 = $50.
+
+**Risk management** is the set of written rules that cap that number per trade, per day and for the account as a whole. See [Position Sizing](/risk-management/position-sizing) for the calculation.
+
+<Callout type="warn" title="A high win rate does not protect you">
+Win rate alone says nothing about profit. Take a 60% win rate with an average win of 0.5R and an average loss of 1R. Expectancy per trade = 0.60 × 0.5 − 0.40 × 1.0 = −0.10R. The strategy wins most trades and still loses money. See [Expectancy](/risk-management/expectancy).
 </Callout>
 
 ## Survival Comes First
 
-The first goal of trading isn't to make money. The first goal is to **not lose your chips**. If you lose your chips, you can't play the game anymore. 
+The first job is to stay in the game. A loss has to be recovered from a smaller balance, so the gain needed grows faster than the loss. The required gain is loss ÷ (1 − loss).
 
-Consider this:
-- If you lose 10% of your account, you need an 11% gain to get back to breakeven.
-- If you lose 20%, you need a 25% gain.
-- If you lose 50%, you need a **100% gain** just to get back to where you started.
+<CompareTable
+  title="Gain needed to recover from a drawdown"
+  headers={['Drawdown', 'Gain needed to get back to the start', 'Example on $10,000']}
+  rows={[
+    ['10%', '11.1%', '$9,000 needs +$1,000'],
+    ['20%', '25.0%', '$8,000 needs +$2,000'],
+    ['30%', '42.9%', '$7,000 needs +$3,000'],
+    ['50%', '100%', '$5,000 needs +$5,000'],
+    ['75%', '300%', '$2,500 needs +$7,500']
+  ]}
+/>
 
-Drawdowns grow exponentially harder to recover from. This is the mathematical reason why risking 1-2% per trade is an industry standard for professional speculators.
+The curve is steep rather than exponential: each extra point of drawdown costs more than the last to recover. This is why many risk guides suggest limiting a single trade to 1–2% of equity. That range is a widely taught convention, not a law. See [Drawdown Recovery](/risk-management/drawdown-recovery).
 
-## The Illusion of Certainty
+## The Three Layers of a Risk Plan
 
-When a setup looks "perfect," the temptation is to size up. This is a trap. 
+<StepFlow steps={[
+  "**Per trade:** a fixed percentage of equity, converted to lots from the stop distance ([Position Sizing](/risk-management/position-sizing)).",
+  "**Per day:** a loss limit chosen in advance. When it is hit, you stop. The KB does not prescribe the number; write yours down before the session.",
+  "**Per account:** the drawdown at which you stop trading and review. Losing streaks are a statistical certainty over a long record ([Risk of Ruin & Streaks](/risk-management/risk-of-ruin-and-streaks))."
+]} />
 
-There is no certainty in trading. Every trade is just a probability. A "perfect" setup can fail because of a sudden news event, a large order moving the price, or just random noise. If you risk 10% on a "sure thing" and it fails, the emotional damage will often lead to revenge trading and a blown account.
+## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
+
+### Example 1: sizing from the stop
+
+Risk 1% = $100. Stop distance 5.00 (50 pips). Lots = 100 ÷ (5.00 × 100) = 0.20 lot. If the stop is hit, the loss is 0.20 × 100 × 5.00 = $100, which is 1% of the account. Recovery needs $100 ÷ $9,900 = 1.01%.
+
+### Example 2: sizing up on a "perfect" setup
+
+The same trade sized at 10% risks $1,000. A stop-out leaves $9,000 and needs +11.1% to recover. The setup did not change; the cost of being wrong rose tenfold. Nothing on the chart tells you which trade is the loser in advance.
+
+### Example 3: counter-example, the plan that was not kept
+
+A trader plans 1% risk (0.20 lot, stop at 5.00). The trade goes against them and they widen the stop to 8.00 "to give it room". The stop is hit anyway. Loss = 0.20 × 100 × 8.00 = $160, or 1.6% instead of 1%. A risk cap only works if the stop stays where the size was calculated. The KB rule is that a stop is never widened ([Trade Management & Stops](/risk-management/trade-management-and-stops)).
+
+<Callout type="trap" title="Sizing up because a setup feels certain">
+The feeling of certainty comes from the trader, not from the market. A confident setup can fail to a news release, a large order or ordinary noise. Size is set by the stop distance and the risk cap, and confidence is not an input. If you want to take only your best setups, take fewer of them at the same size.
+</Callout>
+
+## Related Lessons
+
+[Position Sizing](/risk-management/position-sizing) · [Expectancy](/risk-management/expectancy) · [Drawdown Recovery](/risk-management/drawdown-recovery) · [Risk of Ruin & Streaks](/risk-management/risk-of-ruin-and-streaks) · [The Risk Checklist](/risk-management/the-risk-checklist)
+
+## Frequently Asked Questions
+
+**Q: Is 1% the right number for everyone?**
+A: No. 1–2% is a common convention. The right number depends on your stop width, how many trades you run at once and how large a drawdown you can tolerate. Test it with the streak table in [Risk of Ruin & Streaks](/risk-management/risk-of-ruin-and-streaks).
+
+**Q: Can good risk management fix a strategy with no edge?**
+A: No. It slows the loss; it cannot create a profit. A strategy with negative expectancy still loses at 0.5% risk, only more slowly.
+
+**Q: Why not risk more when I am confident?**
+A: Confidence is not a measured probability. Using it to set size turns your mood into a risk parameter.
+
+**Q: Should risk be the same on every trade?**
+A: Keeping it constant is the simplest rule and the one the KB uses. Variable sizing needs a tested reason and a written rule.
 
 <KeyTakeaways items={[
-  "Risk management is the only thing you have absolute control over.",
-  "Drawdowns are mathematically punishing; avoiding large losses is more important than catching large wins.",
-  "Never size up just because a setup feels 'perfect'. Every trade is just a probability."
+  "Risk on a trade is position size × stop distance × contract value; it is the loss if the stop is hit.",
+  "Win rate alone says nothing: 60% wins at 0.5R against 1R losses is −0.10R per trade.",
+  "The gain needed to recover is loss ÷ (1 − loss): 50% down needs +100%.",
+  "A risk plan has three layers: per trade, per day, per account. Write all three before you trade.",
+  "A cap only works if the stop is kept where the size was calculated; widening it breaks the cap."
 ]} />
+
+---
+*References:* Vince, R. (1992). *The Mathematics of Money Management*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom* (2nd ed.). Elder, A. (2002). *Come Into My Trading Room* (the 2% and 6% rules). Percentages in the tables are computed from the stated formulas. Citations written from memory; verify before relying on them.

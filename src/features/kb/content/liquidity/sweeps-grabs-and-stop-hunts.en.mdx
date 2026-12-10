@@ -7,6 +7,8 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { SweepSpotter } from '../../components/SweepSpotter';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
@@ -44,10 +46,69 @@ A sweep of Buy-side Liquidity (BSL) at the top of a range resembles what Wyckoff
 A sweep on a 15-minute chart will look like a long wick. However, if you zoom into a 1-minute chart, that same sweep might look like a trend with multiple candle bodies closing above the level before reversing. Always confirm sweeps on the timeframe where you identified the liquidity pool.
 </Callout>
 
-<KeyTakeaways items={[
-        "A sweep is a wick beyond a level with a close back inside the range; stop hunt adds a claim about intent (framework claim).",
-        "The signature of a sweep is a wick rejecting a key level with a close back inside.",
-        "A sweep of SSL resembles a Wyckoff Spring (an analogy, not an identity).",
-        "A sweep of BSL resembles a Wyckoff Upthrust (an analogy, not an identity)."
-  ]} 
+## Operational definition and the sweep-versus-break test
+
+The KB uses one test for every sweep, on the timeframe where the level was marked (M15 or H1 for most XAU/USD work):
+
+<StepFlow steps={[
+  "**Mark the level** (swing, equal highs/lows, PDH/PDL or session extreme) before the event, with its time in UTC.",
+  "**Wait for a candle to trade beyond it.** A wick of any size counts as the touch; do nothing yet.",
+  "**Read the close of that candle (and the next one).** Closed back inside the old range: sweep candidate. Closed beyond and the next candle also holds beyond: break.",
+  "**Require a confirmed reaction** for a sweep trade: a close-based CHoCH on M5 or M15 in the opposite direction.",
+  "**Set the stop beyond the sweep extreme plus an ATR buffer.** If that stop is too wide for the nearest target, skip the trade; never tighten it."
+]} />
+
+<CompareTable
+  title="Sweep versus break (BOS)"
+  headers={['', 'Sweep', 'Break (BOS / acceptance)']}
+  rows={[
+    ['Candle close vs level', 'Back inside the old range', 'Beyond the level'],
+    ['Next candle', 'Stays inside or moves away from the level', 'Holds beyond, often retests the level from the other side'],
+    ['Typical read', 'Reversal candidate, needs a confirmed reaction', 'Continuation; the old level may flip ([Role Reversal](/support-resistance/role-reversal-flip))'],
+    ['How it fails', 'Price closes beyond the sweep extreme (the "sweep" was a break)', 'Price closes back through the level (a false break)'],
+    ['Intent claim', 'Hunt or grab implies intent (framework claim)', 'None']
+  ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: sweep of the Asia high at the London open
+
+The Asia range (00:00 to 07:00 UTC) high is 2321.00. At 07:45 UTC an M5 candle wicks to 2322.10 and closes at 2319.80. The next candle opens at 2319.60. Price took the high and closed back inside. At 08:00 UTC an M5 candle closes at 2318.40 below the minor swing low at 2318.90 (bearish CHoCH). Short at 2318.20, stop above the sweep high at 2322.10 plus a $0.70 ATR buffer, 2322.80 (risk $4.60 = 46 pips). First target the Asia low at 2312.50 ($5.70, about 1.2R: too small to be the only target; the second target is the previous day low at 2308.00, about 2.2R). The trade is acceptable only if the plan sets the stop and the target before entry. In this idealized sample the first target was reached; that is one sample, not a rate.
+
+### Example 2: counter-example, the sweep that became a break
+
+Same setup, but the M5 candle at 07:45 UTC closes at 2322.40 and the next candle holds above 2321.00. This is a break of the Asia high. A short at the retest of 2321.00 with a stop at 2322.80 is a trade against an accepted break. The stop is hit if price closes beyond the "sweep" extreme, which is the rule that tells you the sweep read was wrong. Respect it; do not widen the stop.
+
+<Callout type="trap" title="Entering on the wick instead of the close">
+Selling at the high while the wick is still forming looks like a sweep entry and is often just a breakout in progress. The wick does not become a sweep until the candle closes back inside. Wait for the close, then wait for the confirmed reaction.
+</Callout>
+
+## Related lessons
+
+[What Liquidity Is](/liquidity/what-liquidity-is) · [Buy-side vs Sell-side](/liquidity/buy-side-vs-sell-side) · [Inducement](/liquidity/inducement-and-becoming-liquidity) · [Liquidity Sweep (SMC)](/smc/liquidity-sweep) · [Wyckoff Spring and Upthrust](/wyckoff/the-spring-and-upthrust)
+
+## Frequently asked questions
+
+**Q: Are "sweep", "grab" and "stop hunt" different patterns?**
+A: Not in the KB. All three name the same observable pattern. Teachers use them to hint at intent, which a chart cannot show.
+
+**Q: How reliable is a sweep as a reversal signal?**
+A: The KB has no measured figure for XAU/USD. Many sweeps are followed by a break of structure instead of a reversal, which is why a confirmed reaction is required.
+
+**Q: Does the wick size matter?**
+A: A longer wick is more visible, but the close matters more. A small wick that closes back inside and a large one that closes beyond tell opposite stories.
+
+**Q: Why confirm on the same timeframe?**
+A: On a smaller timeframe a sweep can look like several candles closing beyond the level before returning, so the same event reads as a break. Judge it on the timeframe where the level was marked.
+
+<KeyTakeaways items={[
+  "A sweep is a wick beyond a marked level with a close back inside; 'stop hunt' adds an intent claim (framework claim).",
+  "Read the close, then the next candle: back inside suggests a sweep, beyond and holding is a break.",
+  "A sweep trade needs a confirmed reaction (close-based CHoCH), a stop beyond the sweep extreme plus an ATR buffer, and a target set before entry.",
+  "If the stop is too wide for the target, skip the trade. If price closes beyond the sweep extreme, the sweep read was wrong.",
+  "The Wyckoff Spring and Upthrust are analogies for the same shape, not identical concepts."
+]} />
+
+---
+*References:* Wyckoff, R. (Spring, Upthrust and shakeout concepts). Osler, C. (2003). *Journal of Finance* 58(5). ICT/SMC teaching on liquidity sweeps (framework claims). Citations written from memory; verify before relying on them.

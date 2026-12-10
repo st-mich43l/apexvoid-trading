@@ -6,11 +6,13 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Origins & History
 
 <ConceptCard title="A Posthumous Theory" icon="📜">
-Charles H. Dow never published a book called "Dow Theory" nor intended to create a strict trading system. His ideas were distilled posthumously from his 252 editorials in *The Wall Street Journal* (1899–1902) by his successors.
+Charles H. Dow never published a book called "Dow Theory" nor intended to create a strict trading system. His ideas were distilled posthumously from his editorials in *The Wall Street Journal* (1899–1902; sources quote roughly 250) by his successors.
 </ConceptCard>
 
 Before moving averages, RSI, Order Blocks, or Fair Value Gaps existed, there was Charles Dow. If you want to master modern technical analysis, you must understand the foundation upon which it was built. 
@@ -37,30 +39,100 @@ Following Dow's death, his successor at *The Wall Street Journal*, William Peter
 
 In 1922, Hamilton published ***The Stock Market Barometer***. This was the first attempt to synthesize Dow’s fragmented editorial insights into a cohesive framework. Hamilton demonstrated how the two market averages could forecast business conditions, explicitly referring to the market as a "barometer" that discounted all future events.
 
-Hamilton was the first to prove that Dow's observations could be used as a practical forecasting tool, though it still lacked a rigid set of rules.
+Hamilton popularized the idea that the averages carry forecasting information. Whether that forecasting held up is contested: his October 1929 editorial "A Turn in the Tide" is often cited as a successful call, but one call is an anecdote, not a test. A formal re-examination of his record exists (see the references), and this page does not claim a result.
 
 ## 3. Robert Rhea (1932)
 
-If Hamilton proved the concepts worked, Robert Rhea transformed them into a rigorous, systematic methodology.
+Where Hamilton wrote essays, Robert Rhea organized the ideas into a more systematic set of rules.
 
-In 1932, while confined to his bed by illness, Rhea published ***The Dow Theory***. He meticulously studied all 252 editorials by Dow and Hamilton, codifying their fragmented ideas into clear, actionable rules for investors. 
+In 1932, while confined to his bed by illness, Rhea published ***The Dow Theory***. He studied the editorials of Dow and Hamilton closely and organized their scattered ideas into clearer rules for investors.
 
 <Callout type="tip" title="The Architect of the Tenets">
-The famous "Six Tenets" of Dow Theory—the structural rules taught to every technical analyst today—were formulated and categorized by Robert Rhea, not Charles Dow himself. Rhea shifted the focus slightly from macroeconomic forecasting toward practical stock market speculation.
+The "Six Tenets" taught today are a later textbook summary of ideas found in the writing of Dow, Hamilton and Rhea. The exact list and wording differ by author, and Dow himself never published a numbered list. Rhea is the main source of the systematization, which also shifted the emphasis from macroeconomic forecasting toward stock market speculation.
 </Callout>
 
-Rhea's work allowed traders to look at a chart, apply a set of objective rules, and determine exactly what phase of the market cycle they were in.
+Rhea's rules give a trader a checklist for classifying a chart (trend direction, phase, confirmation). The classification still needs judgment, and two analysts can label the same chart differently.
 
 ## 4. Richard Russell & Modern Continuations
 
-The lineage of Dow Theory continued through practitioners like Richard Russell, who wrote the *Dow Theory Letters* for decades (1958 - 2015). Russell adapted the theory to post-war modern markets, proving its durability through massive technological shifts, world wars, and the birth of algorithmic trading.
+The lineage of Dow Theory continued through practitioners like Richard Russell, who wrote the *Dow Theory Letters* for decades (1958–2015). His letters show the ideas stayed in use through many market regimes. Continued use is not evidence that they work.
 
-Today, the theory forms the DNA of almost every trend-following system in existence. Concepts like "Break of Structure" and "Market Phases" are direct descendants of the work done by Dow, Hamilton, and Rhea over a century ago.
+Ideas such as "a trend persists until a swing is broken" and "markets move in phases" can be traced to this lineage. Whether SMC and ICT authors drew on Dow directly is not documented, so the KB treats the link as **shared ideas**, not proven descent.
+
+## Who Wrote What
+
+The label on a claim matters more than the name attached to it. Sort every "Dow says…" statement into one of three levels before you rely on it.
+
+<CompareTable
+  title="Four authors, four different jobs"
+  headers={['Author', 'Period', 'What they produced', 'Level of the claim']}
+  rows={[
+    ['**Charles Dow**', '1899–1902', 'Editorials describing price swings and two averages', 'Observation (original)'],
+    ['**William P. Hamilton**', 'to 1929', 'Editorials and *The Stock Market Barometer* (1922)', 'Interpretation and forecasting calls'],
+    ['**Robert Rhea**', '1932', '*The Dow Theory*, a structured set of rules', 'Systematization (later framework)'],
+    ['**Textbook summaries**', '20th century on', 'The numbered "Six Tenets" and "three phases" lists', 'Convention (wording varies by author)']
+  ]}
+/>
+
+## The Timeline in Five Steps
+
+<StepFlow steps={[
+  "**1899–1902, Dow:** writes editorials noting that prices move in swings and that the Industrial and Rail averages tend to move together.",
+  "**1902 onward:** the label \"Dow's Theory\" appears after his death. Dow himself did not use it as the name of a system.",
+  "**1922, Hamilton:** *The Stock Market Barometer* ties the averages to business conditions.",
+  "**1932, Rhea:** *The Dow Theory* organizes the ideas into rules.",
+  "**Later:** textbooks compress those rules into numbered tenets; modern frameworks reuse parts of them, such as the trend definition in [Trend Mechanics](/dow-theory/trend-mechanics)."
+]} />
+
+## Worked Examples (claim audits)
+
+These are source-labelling exercises, not trades. The method is the same each time: find the level of the claim, then decide how much weight it gets.
+
+### Example 1: a claim that is partly later retelling
+
+Claim: "Dow taught that smart money buys the bottom and sells the top."
+
+1. The phases (accumulation, participation, distribution) are part of the Dow tradition.
+2. The "smart money" explanation of who buys and sells is the later Wyckoff/SMC retelling, a framework claim ([Wyckoff](/wyckoff/who-was-wyckoff-and-the-three-laws)).
+3. Label: the phases are tradition, the motive is a **framework claim**. You can trade the observable phase structure without accepting the motive.
+
+### Example 2: a counter-example, one famous call treated as proof
+
+Claim: "Hamilton's 1929 editorial proves Dow Theory predicts crashes."
+
+1. One correct call is one observation. It says nothing about how many calls he made that were wrong or ignored.
+2. A fair test needs the full list of signals, the exit rules and a comparison with a simple benchmark. A formal study of that kind exists (see the references); read its conclusions yourself rather than relying on this page.
+3. Label: **anecdote**. It is a reason to be curious, not a reason to trade size.
+
+<Callout type="trap" title="Attributing a modern rule to Dow">
+"Dow said…" is a common way to lend authority to a rule nobody can trace. If a rule has a precise threshold (a percentage, a number of days, a candle count), it was almost certainly added by a later author or by the KB. Ask for the source before you adopt it.
+</Callout>
+
+## Related Lessons
+
+[The Six Tenets](/dow-theory/the-six-tenets) · [Trend Mechanics](/dow-theory/trend-mechanics) · [Criticisms & Limitations](/dow-theory/criticisms-limitations) · [Connection to Modern Frameworks](/dow-theory/connection-to-modern-frameworks) · [How Frameworks Relate](/together/how-frameworks-relate)
+
+## Frequently Asked Questions
+
+**Q: Did Dow call it "Dow Theory"?**
+A: No. The name came after his death, and the formal rules came from Hamilton and mostly from Rhea. This is why the KB separates Dow's own observations from later systematization.
+
+**Q: Do the original editorials apply to gold?**
+A: Dow wrote about U.S. stock averages. Reading swing structure on XAU/USD borrows his trend definition; the Industrials-and-Rails confirmation rule has no direct gold equivalent, so the KB does not apply it to gold.
+
+**Q: Is it worth reading Rhea or Hamilton in the original?**
+A: It is useful for a source-checking habit, not required for trading. You can use the trend definition in [Trend Mechanics](/dow-theory/trend-mechanics) without it.
+
+**Q: Why does the KB spend time on attribution?**
+A: A rule you can trace is a rule you can test. A rule credited to a famous name but with no source is a framework claim at best.
 
 <KeyTakeaways items={[
-  "Charles Dow did not invent a formal trading system; he wrote observational editorials.",
-  "Dow used his indices as economic barometers, not day-trading tools.",
-  "William Peter Hamilton (1922) proved the predictive power of Dow's market averages.",
-  "Robert Rhea (1932) formally codified the \"Six Tenets\" in his book *The Dow Theory*.",
-  "Every modern technical framework (SMC, Price Action, ICT) is built upon this foundation."
+  "Dow wrote observational editorials (1899–1902); the name \"Dow Theory\" and the formal rules came later.",
+  "Hamilton popularized the barometer idea; his record is contested and one famous call is an anecdote, not a test.",
+  "Rhea (1932) organized the ideas; the numbered \"Six Tenets\" are a later textbook summary and the list varies by author.",
+  "Many modern ideas share roots with Dow's trend and phase language; the KB treats that as shared ideas, not proven descent.",
+  "Sort every \"Dow says…\" claim into observation, systematization or convention before you use it."
 ]} />
+
+---
+*References:* Hamilton, W. P. (1922). *The Stock Market Barometer*. Rhea, R. (1932). *The Dow Theory*. Nelson, S. A. (1902/1903). *The ABC of Stock Speculation* (early use of "Dow's Theory"). Brown, S. J., Goetzmann, W. N. and Kumar, A. (1998). "The Dow Theory: William Peter Hamilton's Track Record Reconsidered", *Journal of Finance* 53(4). Edwards, R. D. and Magee, J. (1948). *Technical Analysis of Stock Trends*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Citations written from memory; verify before relying on them.

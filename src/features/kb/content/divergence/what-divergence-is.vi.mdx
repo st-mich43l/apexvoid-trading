@@ -8,6 +8,8 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Phân kỳ là gì?
 
@@ -27,11 +29,77 @@ Trong một xu hướng lành mạnh, giá và động lượng nên đồng thu
 Phân kỳ không phải là một tín hiệu độc lập. Nó chỉ đơn giản chỉ ra sự mất đi động lượng, chứ không phải là sự đảo chiều ngay lập tức. Luôn tìm kiếm sự phá vỡ cấu trúc giá (như Change of Character - CHoCH) để xác nhận sự đảo chiều.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Phân kỳ là sự bất đồng giữa giá và một chỉ báo động lượng.",
-    "Nó báo hiệu rằng xu hướng hiện tại đang suy yếu.",
-    "Nó là một chỉ báo dẫn dắt (leading indicator), thường xuất hiện trước khi hành động giá đảo chiều.",
-    "Không sử dụng phân kỳ một cách đơn lẻ; hãy kết hợp nó với cấu trúc thị trường."
+## Định nghĩa vận hành
+
+**Phân kỳ (Divergence)** là sự bất đồng giữa hướng của hai swing giá liên tiếp và hướng của một chỉ báo dao động đo tại cùng các swing đó. KB dùng RSI(14) trên khung thời gian bạn giao dịch (Wilder, 1978) và các quy tắc làm việc sau, là các quy ước:
+
+- **Swing:** đỉnh hoặc đáy fractal 3 nến, cách nhau ít nhất 5 và nhiều nhất khoảng 30 nến.
+- **Điều kiện giá:** swing thứ hai vượt swing thứ nhất hơn 0,25 × ATR(14). Nếu không, hai swing là bằng nhau, không phải đỉnh hay đáy mới.
+- **Điều kiện chỉ báo:** RSI tại swing thứ hai thấp hơn (với đỉnh) hoặc cao hơn (với đáy) so với swing thứ nhất ít nhất 2 điểm.
+
+Nói đơn giản: RSI được xây từ kích thước trung bình của các nến đóng cửa tăng và giảm gần đây. RSI thấp hơn ở mức giá cao hơn nghĩa là cú đẩy thứ hai tiến được nhờ các nến đóng cửa tăng nhỏ hơn hoặc ít hơn cú đẩy thứ nhất. Nó mô tả động lượng trên mỗi nến; nó không nói nhịp đi đã kết thúc.
+
+<StepFlow steps={[
+  "**Đánh dấu hai swing** (ví dụ hai đỉnh swing) trên khung thời gian vào lệnh kèm giờ UTC.",
+  "**Đọc giá tại mỗi swing** và xác nhận swing thứ hai vượt swing thứ nhất hơn 0,25 × ATR(14).",
+  "**Đọc RSI(14) tại cùng hai nến** và so sánh.",
+  "**Phân loại:** giá cao hơn với RSI thấp hơn là phân kỳ giảm; giá thấp hơn với RSI cao hơn là phân kỳ tăng ([Thường vs Ẩn](/divergence/regular-vs-hidden)).",
+  "**Chưa giao dịch.** Phân kỳ là lý do để quan sát; điểm vào cần một cú phá cấu trúc ([Giao dịch phân kỳ an toàn](/divergence/trading-divergence-safely))."
+]} />
+
+<CompareTable
+  title="Mỗi số đọc nói gì và không nói gì"
+  headers={['Số đọc', 'Nó nói gì', 'Nó không nói gì']}
+  rows={[
+    ['Giá HH, RSI LH', 'Cú đẩy thứ hai có động lượng gần đây yếu hơn', 'Rằng giá sẽ giảm, hay khi nào'],
+    ['Giá LL, RSI HL', 'Cú giảm thứ hai có động lượng gần đây yếu hơn', 'Rằng giá sẽ tăng, hay khi nào'],
+    ['Không phân kỳ', 'Động lượng đang xác nhận giá', 'Rằng xu hướng sẽ tiếp tục']
   ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: phân kỳ giảm trên M15
+
+ATR(14) trên M15 là $3,00, nên dung sai là $0,75. Một swing high hình thành ở 2331.00 với RSI 72 lúc 09:15 UTC. Mười một nến sau, swing high thứ hai hình thành ở 2333.40 với RSI 64 lúc 12:00 UTC. Giá cao hơn $2,40 (hơn $0,75), RSI thấp hơn 8: phân kỳ giảm. Điều kiện được thỏa. Đó là một ghi chú trên biểu đồ, không phải một lệnh.
+
+### Ví dụ 2: phản ví dụ, phân kỳ chồng lên nhau
+
+Giá tạo các đỉnh 2331.00, 2333.40, 2336.80 và 2340.20 với RSI 72, 64, 58 và 52. Mỗi cặp đều phân kỳ; thị trường vẫn tăng. Một trader bán ngay phân kỳ đầu tiên bị quét stop ba lần liên tiếp. Một xu hướng mạnh có thể giữ RSI giảm ở các đỉnh liên tiếp rất lâu. Phân kỳ đo động lượng suy yếu trong khi giá vẫn tiến.
+
+### Ví dụ 3: phản ví dụ, không có phân kỳ thật
+
+Các đỉnh 2331.00 và 2331.30 với RSI 72 và 70. Giá chỉ cao hơn $0,30, nhỏ hơn dung sai $0,75, nên đây là đỉnh bằng nhau, không phải đỉnh cao hơn. RSI khác nhau do nhiễu. Đừng gọi đó là phân kỳ.
+
+<Callout type="trap" title="Coi phân kỳ là tín hiệu dẫn dắt">
+Phân kỳ có thể xuất hiện trước một cú đảo chiều và cũng có thể xuất hiện nhiều lần mà không có đảo chiều nào. Nghiên cứu về các quy tắc kỹ thuật dựa trên chỉ báo dao động nhìn chung có kết quả trái chiều (khảo sát Park và Irwin, 2007). Hãy dùng nó để chuẩn bị, và chờ cấu trúc xác nhận.
+</Callout>
+
+## Bài liên quan
+
+[Thường vs Ẩn](/divergence/regular-vs-hidden) · [Giao dịch phân kỳ an toàn](/divergence/trading-divergence-safely) · [CHoCH](/price-action/choch) · [Biến động và ATR](/volatility/atr-explained) · [Bảng thuật ngữ](/together/glossary)
+
+## Câu hỏi thường gặp
+
+**H: Tôi nên dùng chỉ báo dao động nào?**
+Đ: KB dùng RSI(14) vì phổ biến và có thang cố định 0 đến 100. Người khác dùng MACD histogram và stochastic; các quy tắc trên có thể điều chỉnh nhưng KB chưa so sánh chúng trên vàng.
+
+**H: Khung thời gian nào?**
+Đ: Khung bạn vào lệnh. Phân kỳ trên M5 là ghi chú yếu hơn cùng mẫu hình trên H1 vì nó phản ánh ít nến bằng chứng hơn, nhưng KB không có số so sánh đã đo.
+
+**H: Vì sao RSI có thể ở vùng quá mua trong xu hướng?**
+Đ: Vì RSI là tỷ số giữa mức tăng trung bình và mức giảm trung bình. Trong xu hướng bền, các nến giảm vẫn nhỏ nên RSI giữ cao. Quá mua tự nó không phải tín hiệu bán.
+
+**H: Khối lượng tick có thay đổi gì không?**
+Đ: Không ở đây. RSI chỉ dùng giá đóng cửa, nên việc thiếu khối lượng trên vàng giao ngay không ảnh hưởng đến công cụ này.
+
+<KeyTakeaways items={[
+  "Phân kỳ là sự bất đồng giữa hai swing giá liên tiếp và RSI tại các swing đó; nó mô tả động lượng yếu hơn trên mỗi nến.",
+  "Dùng quy tắc vận hành: swing 3 nến, giá vượt swing đầu hơn 0,25 × ATR(14), RSI thấp hơn hoặc cao hơn ít nhất 2 điểm.",
+  "Phân kỳ có thể lặp lại nhiều lần trong xu hướng mạnh; nó là lý do để quan sát, không phải điểm vào.",
+  "Bằng chứng về các quy tắc chỉ báo dao động còn trái chiều; KB không có tỷ lệ trúng đã đo trên XAU/USD.",
+  "Chờ một cú phá cấu trúc dựa trên giá đóng cửa trước khi hành động."
+]} />
+
+---
+*Tài liệu tham khảo:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems* (RSI). Murphy, J. (1999). *Technical Analysis of the Financial Markets*. NYIF. Park, C.-H. và Irwin, S. (2007). "What do we know about the profitability of technical analysis?" *Journal of Economic Surveys* 21(4). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

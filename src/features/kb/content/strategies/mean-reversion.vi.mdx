@@ -1,51 +1,162 @@
-export const frontmatter = { title: 'Hoàn nguyên về Mức trung bình (Mean-Reversion)', description: 'Đánh ngược các vùng cực hạn khi thị trường bị mắc kẹt trong một phạm vi.' };
+export const frontmatter = { title: 'Hồi quy về Trung bình (Mean Reversion)', description: 'Đánh ngược một cú thăm dò cạnh vùng đi ngang mà đóng cửa quay lại bên trong, nhắm vào giữa vùng, với stop cứng khi vùng bị phá.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
-import { StrategyPicker } from '../../components/StrategyPicker';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { StrategyPicker } from '../../components/StrategyPicker';
 
-# Hoàn nguyên về Mức trung bình (Mean-Reversion)
+# Hồi quy về Trung bình (Mean Reversion): đánh ngược ở biên
+
+Trong thị trường đi ngang, các lệnh theo xu hướng bị cắt từng chút một qua các stop nhỏ trong khi giá liên tục quay về giữa. Hồi quy về trung bình giao dịch phía ngược lại: bán ở đỉnh vùng, mua ở đáy vùng, nhắm vào giữa.
+
+**Hồi quy về trung bình** (ở đây) nghĩa là đánh ngược một cú thăm dò vượt cạnh một vùng đi ngang đã xác định mà đóng cửa quay lại bên trong, và nhắm vào điểm giữa của vùng.
 
 <AnnotatedChart chartData={chartRegistry.MR} />
 
-Khi thị trường đang trong chế độ đi ngang (ranging), các chiến lược theo xu hướng (trend-following) sẽ làm hao mòn tài khoản của bạn qua hàng ngàn vết cắt nhỏ. Trong một phạm vi, các cú phá vỡ (breakouts) sẽ thất bại, và giá liên tục bật trở lại mức trung bình (the mean).
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Giá là minh họa lý tưởng hóa; không có tuyên bố nào về hiệu suất.*
 
-Giao dịch Mean-reversion là nghệ thuật bán tại kháng cự và mua tại hỗ trợ, với kỳ vọng rằng các ranh giới sẽ được giữ vững.
+## 1. Luận điểm (Thesis)
 
-## Cấu phẫu của một Phạm vi (Range)
+Sự đảo chiều ngắn hạn được ghi nhận ở một số thị trường: Lo và MacKinlay (1988) bác bỏ bước đi ngẫu nhiên thuần túy ở các chỉ số chứng khoán Mỹ, và Jegadeesh (1990) tìm thấy sự đảo chiều theo tháng ở từng cổ phiếu. Đó là kết quả trên cổ phiếu, theo ngày và tháng. **Không có gì trong KB cho thấy việc đánh ngược biên vùng đi ngang trong ngày trên XAU/USD có lợi thế**, nên luận điểm chỉ mang tính điều kiện: *nếu* thị trường bị kẹp giữa hai mức đã được bảo vệ hơn một lần, thì lần đóng cửa quay lại bên trong sau một cú thăm dò là bằng chứng rằng cú phá không được chấp nhận, và giữa vùng là mục tiêu gần nhất.
 
-Phạm vi xảy ra khi người mua và người bán đạt đến một trạng thái cân bằng tạm thời.
-- **Kháng cự (Resistance):** Trần nhà nơi người bán liên tục tham gia.
-- **Hỗ trợ (Support):** Sàn nhà nơi người mua liên tục tham gia.
-- **Mức trung bình (The Mean):** Điểm giữa của phạm vi, thường hoạt động như một thỏi nam châm hút giá.
+Giả định mà nó dựa vào là vùng đi ngang giữ được. Nó thất bại đúng lúc quan trọng nhất: khi vùng bị phá, lệnh đánh ngược nằm sai phía của một cú chạy. Chiến lược được xây quanh điều đó, với stop cứng và thoát nhanh.
 
-<Callout type="note" title="Hiệu ứng Dây thun">
-Hãy coi giá trong một phạm vi giống như một dải dây thun. Càng bị kéo dãn xa khỏi mức trung bình về phía các vùng cực hạn (hỗ trợ hoặc kháng cự), lực bật ngược trở lại tâm càng mạnh.
+## 2. Điều kiện thị trường
+
+| | Hoạt động | Thất bại |
+|---|---|---|
+| Cấu trúc | Vùng đi ngang có ít nhất hai lần chạm mỗi cạnh | Xu hướng; chỉ một lần chạm mỗi cạnh |
+| Biến động | Co lại hoặc ổn định, ATR không mở rộng | Bứt ra khỏi nén (squeeze); tin tức |
+| Thời gian | Giai đoạn yên tĩnh: cuối phiên Á, trước London, các lúc lặng giữa phiên | Mở cửa London, mở cửa New York, dữ liệu đã lên lịch (giờ UTC) |
+
+Vùng đi ngang trên vàng thường là vùng của phiên Á (vùng Á của KB: 00:00 đến 07:00 UTC). London hay thăm dò vùng này; đó là lãnh thổ của [Đỉnh/Đáy Phiên](/key-levels/session-high-low) và [Judas Swing](/ict/judas-swing).
+
+## 3. Bối cảnh (HTF)
+
+Vùng đi ngang nên nằm trong bức tranh H1 hoặc H4 không có xu hướng mạnh theo hướng nào. Một vùng hình thành *ngược* xu hướng HTF mạnh (thực chất là một lá cờ) nhiều khả năng sẽ phá theo hướng xu hướng, nên đánh ngược ở cạnh ngược xu hướng là phía yếu hơn. Hãy đọc [Pullback theo xu hướng](/strategies/trend-following-pullback) trước khi đánh ngược bất cứ thứ gì trông như một nhịp nghỉ trong xu hướng.
+
+## 4. Thiết lập (Setup)
+
+Định nghĩa vận hành, trên **M15 hoặc H1**:
+
+1. Hai lần chạm trở lên ở vùng cao và hai lần trở lên ở vùng thấp, trong một dải tương tự (vùng đi ngang rộng ít nhất vài ATR để lệnh đánh ngược có chỗ chạy).
+2. Đánh dấu **các cạnh là vùng**, và đánh dấu **điểm giữa (mean)** của vùng đi ngang.
+3. Không giao dịch ở một phần ba giữa. Vùng nhiễu này không cho stop tốt cũng không cho mục tiêu tốt.
+
+## 5. Tín hiệu / xác nhận
+
+Tín hiệu là **một cú thăm dò đóng cửa quay lại bên trong**: một nến M5 có râu vượt cạnh và **đóng cửa quay lại trong** vùng (một cú [quét thanh khoản](/smc/liquidity-sweep) ở cạnh). Râu nến mà không đóng cửa quay lại thì chưa phải xác nhận; nến đóng cửa vượt cạnh là một nỗ lực breakout, nên hãy đứng ngoài. M1 chỉ dùng để thực thi lệnh.
+
+## 6. Điểm vào (Entry)
+
+Vào lệnh khi nến M5 xác nhận đóng cửa, hoặc dùng lệnh giới hạn gần cạnh phía trong. Có thể chia lệnh trong vùng cạnh (xem [Vào lệnh từng phần](/risk-management/scaling-into-a-zone)), với tổng rủi ro cố định từ trước.
+
+## 7. Stop
+
+Điểm vô hiệu theo cấu trúc là **cực trị của cú thăm dò**: trên đỉnh thăm dò với lệnh bán, dưới đáy thăm dò với lệnh mua. Cộng một khoảng đệm nhiễu từ ATR (xem [Stop dựa trên ATR](/volatility/atr-based-stops)). Stop *nằm trong* cú thăm dò chỉ là một phỏng đoán rộng hơn vẻ ngoài của nó.
+
+<Callout type="warn" title="Quy tắc bỏ lệnh">
+Nếu stop đó quá rộng so với việc mức giữa trả đủ lợi nhuận tối thiểu, hãy **bỏ lệnh**. Đừng siết stop về sát nến vào lệnh: stop nằm trong cú thăm dò sẽ bị chạm khi cạnh bị kiểm tra lần thứ hai.
 </Callout>
 
-## Kế hoạch Chiến lược
+## 8. Mục tiêu và quản lý lệnh
 
-1. **Xác định Chế độ:** Xác nhận thị trường đang đi ngang. Bạn cần ít nhất hai lần chạm đỉnh và hai lần chạm đáy để xác định một phạm vi hợp lệ.
-2. **Thiết lập (The Setup):** Chờ giá tiếp cận các ranh giới cực hạn. Không giao dịch ở giữa phạm vi (vùng chop zone).
-3. **Tín hiệu Kích hoạt (The Trigger):** Tìm kiếm sự cạn kiệt tại các vùng cực hạn. Điều này thường trông giống như một râu nến dài đâm xuyên qua ranh giới và ngay lập tức thất bại (một sự sai lệch - deviation hoặc quét thanh khoản - liquidity sweep).
-4. **Thực thi (Execution):** Vào lệnh short tại kháng cự hoặc long tại hỗ trợ *sau khi* cây nến cạn kiệt đóng cửa.
-5. **Mục tiêu (Targets):** 
-   - Mục tiêu 1 (Hung hăng - Aggressive): Điểm giữa (mức trung bình) của phạm vi.
-   - Mục tiêu 2 (Chạy dài - Runner): Điểm cực hạn đối diện của phạm vi.
-6. **Dừng lỗ (Stop Loss):** Đặt Stop Loss ngay bên ngoài ranh giới cực hạn. Nếu phạm vi bị phá vỡ, bạn phải thoát lệnh ngay lập tức.
+1. **Mục tiêu 1:** điểm giữa của vùng. Chốt khoảng một nửa. Dời stop về hòa vốn sau khi lệnh này khớp, không trước đó.
+2. **Mục tiêu 2:** vùng ngay bên trong cạnh đối diện (không phải chính cạnh, nơi có lệnh chờ của phía kia).
+3. Nếu giá chững ở mức giữa và các nến M5 quay ngược lại, hãy thoát; luận điểm là "về giữa", không phải "đi hết qua bên kia".
 
-<StrategyPicker 
-  scenario="Giá đã dao động giữa $100 và $120 trong ba tuần. Nó vừa tăng vọt lên $121 khi có tin tức, nhưng ngay lập tức bị đập mạnh xuống đóng cửa giờ ở mức $119, để lại một râu nến trên khổng lồ. Bạn sẽ làm gì?"
-  options={[
-    { id: 'a', text: 'Vào lệnh Long (Breakout)', isCorrect: false, feedback: 'Không chính xác. Cú breakout đã thất bại, cho thấy người bán đang bảo vệ phạm vi.' },
-    { id: 'b', text: 'Vào lệnh Short (Mean Reversion)', isCorrect: true, feedback: 'Chính xác! Đây là một cú quét thanh khoản kinh điển và thất bại tại kháng cự của phạm vi. Xác suất ủng hộ một bước di chuyển quay trở lại mức trung bình.' }
+## 9. Vô hiệu và khi không nên giao dịch
+
+- Một nến **đóng cửa ngoài vùng** (trên vùng cao hoặc dưới vùng thấp). Vùng đã kết thúc; xem [Breakout & Retest](/strategies/breakout-retest).
+- Một squeeze biến động được giải quyết: ATR tăng mạnh ở phía breakout.
+- Trong 30 phút quanh tin lớn, hoặc ở thời điểm mở cửa London và New York (giờ UTC).
+- Chỉ có một lần chạm ở mỗi cạnh (đó là một mức, không phải vùng đi ngang).
+- Cấu trúc HTF vừa bị phá với displacement.
+
+<CompareTable
+  title="Cú thăm dò vùng hay breakout?"
+  headers={['Quan sát', 'Thăm dò thất bại (đánh ngược hợp lệ)', 'Nỗ lực breakout (đứng ngoài)']}
+  rows={[
+    ['Giá đóng cửa', 'Đóng cửa quay lại trong vùng', 'Đóng cửa vượt cạnh'],
+    ['Đặc điểm nến', 'Râu dài, thân nhỏ', 'Thân displacement lớn'],
+    ['Diễn biến sau đó', 'Các nến tiếp theo trôi về phía mức giữa', 'Các nến tiếp theo giữ bên ngoài cạnh hoặc retest từ bên ngoài'],
+    ['Hành vi trước đó', 'Vài lần chạm yên ắng', 'Squeeze thắt lại, ATR tăng']
   ]}
 />
 
-<KeyTakeaways items={[
-  "Chỉ triển khai chiến lược này trong các thị trường đi ngang đã được xác lập.",
-  "Không bao giờ khởi xướng giao dịch ở giữa phạm vi.",
-  "Một cú quét ranh giới theo sau là một sự từ chối nhanh chóng là tín hiệu vào lệnh mạnh mẽ nhất."
+## 10. Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+Một vùng đi ngang M15 giữ giữa **2300.00 và 2320.00** trong vài giờ, mỗi cạnh chạm hai lần. Mức giữa là **2310.00**.
+
+### Đánh ngược lệnh bán (ở đỉnh)
+
+1. Giá chạy lên và một nến M5 có râu tới 2322.00 rồi đóng cửa ở 2318.50, quay lại trong vùng. Đó là tín hiệu.
+2. Vào lệnh 2318.50. Stop 2323.00: đỉnh thăm dò (2322.00) cộng $1,00. Rủi ro = $4,50 = 45 pip.
+3. Mục tiêu 1: mức giữa 2310.00, $8,50 = 85 pip, khoảng 1,9R. Đóng một nửa ở đó và dời stop về 2318.50.
+4. Mục tiêu 2: 2301.00, ngay bên trong cạnh thấp, $17,50 = 175 pip, khoảng 3,9R.
+
+### Đánh ngược lệnh mua (ở đáy)
+
+1. Một nến M5 có râu tới 2298.50, dưới cạnh thấp, và đóng cửa ở 2301.50.
+2. Vào lệnh 2301.50. Stop 2297.50: đáy thăm dò cộng $1,00. Rủi ro = $4,00 = 40 pip.
+3. Mục tiêu 1: mức giữa 2310.00, $8,50 = 85 pip, khoảng 2,1R. Mục tiêu 2: 2318.00, $16,50 = 165 pip, khoảng 4,1R.
+
+### Ví dụ thất bại (vùng đi ngang bị phá)
+
+Lấy lệnh bán ở trên. Sau khi vào ở 2318.50, các nến M5 kế tiếp giữ gần 2320.00, rồi một nến M15 đóng cửa ở 2324.00, trên vùng. Stop 2323.00 bị chạm với kết quả **−1R** ($4,50, 45 pip). Sau đó giá retest 2320.00 từ phía trên và giữ được: vùng đi ngang trở thành hỗ trợ, tức thiết lập [Breakout & Retest](/strategies/breakout-retest) theo chiều ngược lại.
+
+Khoản lỗ là chi phí có sẵn của chiến lược. Đánh ngược vùng đi ngang sẽ nằm sai phía trong mọi cú breakout, nên stop là thứ giúp chiến lược sống sót. Dời nó đi để "chờ vùng quay lại" biến −1R thành khoản lỗ không giới hạn.
+
+<StrategyPicker 
+  scenario="Vàng giao dịch giữa 2300 và 2320 trong nhiều giờ, mỗi cạnh chạm hai lần. Một nến M5 vọt lên 2322 không có tin tức và đóng cửa ở 2318.50, quay lại trong vùng. Cách nào phù hợp?"
+  options={[
+    { id: 'a', text: 'Mua breakout phía trên 2320', isCorrect: false, feedback: 'Sai. Nến đóng cửa quay lại trong vùng; cú phá không được chấp nhận.' },
+    { id: 'b', text: 'Đánh ngược bán, stop trên 2322 cộng khoảng đệm, nhắm mức giữa', isCorrect: true, feedback: 'Đúng. Thăm dò đóng cửa quay lại trong vùng đã xác định: lệnh đánh ngược có điểm vô hiệu rõ (đỉnh thăm dò) và mục tiêu gần (mức giữa). Bỏ lệnh nếu stop quá rộng so với mục tiêu.' },
+    { id: 'c', text: 'Bán với stop ở 2319 để rủi ro nhỏ', isCorrect: false, feedback: 'Sai. Stop nằm trong cú thăm dò không theo cấu trúc. Nếu stop quá rộng so với mục tiêu, hãy bỏ lệnh thay vì siết lại.' }
+  ]}
+/>
+
+## 11. Danh sách kiểm tra trước lệnh
+
+<StepFlow steps={[
+  "**Vùng đi ngang:** ít nhất hai lần chạm mỗi cạnh, đánh dấu thành vùng, và đánh dấu mức giữa.",
+  "**HTF:** không có xu hướng HTF mạnh chống lại lệnh đánh ngược, và không có cú phá cấu trúc HTF mới.",
+  "**Vị trí:** giá ở một cạnh, không ở một phần ba giữa.",
+  "**Tín hiệu:** một nến M5 đã thăm dò vượt cạnh và đóng cửa quay lại bên trong.",
+  "**Stop:** nằm ngoài cực trị thăm dò cộng khoảng đệm ATR; mức giữa vẫn trả đủ lợi nhuận tối thiểu.",
+  "**Biến động:** ATR đi ngang hoặc giảm, không có squeeze đang được giải quyết.",
+  "**Lịch:** không trong 30 phút quanh tin lớn, không ở lúc mở cửa London hoặc New York.",
+  "**Rủi ro:** tổng rủi ro trong 2%; chuẩn bị thoát −1R nếu một nến đóng cửa ngoài vùng."
 ]} />
+
+<Callout type="trap" title="Đánh ngược một xu hướng vì nó trông 'căng quá'">
+"Căng quá" không phải tín hiệu. Trong xu hướng, "cực trị" cứ tiếp tục kéo dài và mỗi lệnh đánh ngược là một khoản lỗ mới. Chiến lược đòi hỏi một vùng đi ngang *đã xác định* và một cú thăm dò đóng cửa quay lại bên trong; không có chúng, bạn chỉ đang đoán đỉnh đáy.
+</Callout>
+
+## Câu hỏi thường gặp
+
+**H: Bao nhiêu lần chạm thì thành một vùng đi ngang?**
+Đ: Theo định nghĩa của KB, ít nhất hai lần mỗi phía. Ít hơn thì bạn có các mức, không phải vùng đi ngang.
+
+**H: Tôi có nên nhắm cạnh đối diện không?**
+Đ: Mục tiêu 2 có thể đặt ở đó, nhưng dừng trước cạnh, và coi mức giữa là mục tiêu chính. Lệnh càng kéo dài, càng dễ bị một cú breakout bắt gặp.
+
+**H: Đây có giống lệnh vào theo liquidity sweep không?**
+Đ: Tín hiệu là cùng một sự kiện quan sát được (râu vượt mức, đóng cửa quay lại trong). Ở đây nó được giao dịch như đánh ngược vùng đi ngang với mức giữa làm mục tiêu; lời giải thích ý đồ của ICT/SMC là khẳng định của khung lý thuyết và không bắt buộc (xem [Liquidity Sweep](/smc/liquidity-sweep)).
+
+**H: Nếu vùng đi ngang hẹp thì sao?**
+Đ: Vùng hẹp cho mục tiêu nhỏ, nên quy tắc bỏ lệnh thường sẽ loại nó sau khi tính spread và khoảng đệm ATR.
+
+<KeyTakeaways items={[
+  "Hồi quy về trung bình cần một vùng đi ngang đã xác định: ít nhất hai lần chạm mỗi cạnh, và một mức giữa được đánh dấu.",
+  "Tín hiệu là cú thăm dò đóng cửa quay lại bên trong; đóng cửa vượt cạnh là breakout và nghĩa là đứng ngoài.",
+  "Stop nằm ngoài cực trị thăm dò cộng khoảng đệm; nếu mức giữa không trả đủ, hãy bỏ lệnh.",
+  "Chốt một nửa ở mức giữa rồi dời stop về hòa vốn. Hãy chấp nhận thỉnh thoảng bị −1R khi vùng bị phá.",
+  "Không nguồn nào ở đây cho thấy lợi thế của việc đánh ngược vùng đi ngang XAU trong ngày; bằng chứng được dẫn là về sự đảo chiều trên cổ phiếu."
+]} />
+
+---
+*Tài liệu tham khảo:* Lo, A.W., MacKinlay, A.C. (1988). "Stock market prices do not follow random walks." *Review of Financial Studies* 1(1). Jegadeesh, N. (1990). "Evidence of predictable behavior of security returns." *Journal of Finance* 45(3). Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

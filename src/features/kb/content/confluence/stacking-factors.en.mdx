@@ -6,14 +6,16 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Stacking Factors: Time, Price & Structure
 
-<ConceptCard title="The Holy Trinity of Trading" icon="🏛️">
+<ConceptCard title="Three Groups of Reasons" icon="🏛️">
 A useful way to check a setup is to ask for reasons in three groups: **Time** (when you trade), **Price** (where you trade) and **Structure** (what price does when it gets there). If one group is missing, the setup has fewer independent reasons behind it. This is a checklist, not a measured probability: the KB has no data on how much each group improves results.
 </ConceptCard>
 
-When discussing confluence, traders often mistakenly stack elements from only one category (e.g., stacking multiple price levels like Fibonacci, Support, and Pivot Points). True confluence requires stacking across the three fundamental pillars of the market.
+Traders often stack elements from only one category (for example several price levels such as Fibonacci, support and pivot points). The KB asks for factors across three groups.
 
 ## Pillar 1: Time (The When)
 
@@ -50,9 +52,9 @@ Structure is the final confirmation. You have the right time, you are at the rig
 
 ## Bringing It Together: The A+ Setup
 
-Let's look at an example of stacking these three pillars to create an airtight trade thesis.
+An idealized example of stacking the three groups follows. It is illustrative, not a recorded trade.
 
-1. **(Time) London Killzone:** At 08:15 UTC (winter; 07:15 UTC in summer), activity picks up.
+1. **(Time) London killzone:** 08:15 UTC, inside the 07:00–10:00 UTC window (northern-hemisphere winter; one hour earlier in summer), when activity picks up.
 2. **(Price) Key Level:** Price trades down into a 4H Bullish Order Block that sits in deep Discount.
 3. **(Structure) Sweep & Shift:** Price sweeps the Asian Session Lows (liquidity grab), violently displaces upward creating a 5-minute CHoCH, and leaves a fresh FVG.
 
@@ -62,9 +64,72 @@ In this scenario you are not buying only because "support held." You have a time
 Never anticipate the third group. Many traders identify Time and Price correctly but enter *before* the structural shift occurs. Waiting for the close-based CHoCH and displacement is your insurance policy against that.
 </Callout>
 
-<KeyTakeaways items={[
-  "True confluence stacks factors across Time, Price, and Structure.",
-    "Time: activity is concentrated in specific windows, in UTC.",
-  "Price dictates the zones of inefficiency and liquidity.",
-    "Structure provides the confirmation: a close-based shift after a sweep, with displacement."
+## The Three Groups at a Glance
+
+<CompareTable
+  title="Time, Price, Structure: what each answers and how to observe it"
+  headers={['Group', 'Question it answers', 'How the KB observes it', 'Common duplicate to avoid']}
+  rows={[
+    ['**Time**', 'When is the move more likely to have activity?', 'Inside a killzone or session window in UTC', 'Counting both "London open" and "killzone" as two'],
+    ['**Price**', 'Where is a reaction expected?', 'An unmitigated zone or level from the glossary definitions', 'Counting an order block and an FVG from one displacement as two'],
+    ['**Structure**', 'What did price do when it got there?', 'A close-based CHoCH or BOS with displacement, often after a sweep', 'Counting the sweep and the CHoCH candle as two']
+  ]}
+/>
+
+## Stacking in Order
+
+<StepFlow steps={[
+  "**Time first:** check the UTC clock and the session before you analyze the chart.",
+  "**Price second:** identify the zone or level in advance and place an alert there.",
+  "**Structure last:** wait for the close-based shift at that level. Do not enter before it.",
+  "**Write the three reasons** with prices and times before the order."
 ]} />
+
+## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
+
+### Example 1: all three groups present
+
+At 07:50 UTC price trades down into an unmitigated H1 bullish order block at 2308.00–2311.00 and sweeps the Asia low at 2307.50 before closing back inside. An M5 candle then closes above the last lower high with a $2.40 range (against 1.5 × M5 ATR of $1.80), a close-based CHoCH. Entry 2312.00, stop 2305.00 (the sweep low 2307.50 less a $2.50 buffer), a risk of 7.00 (70 pips).
+
+Risk 1% = $100, so lots = 100 ÷ (7.00 × 100) = 0.14 lot. The first structural target 2326.00 gives 2.0R. Time, price and structure each have an observable reason.
+
+### Example 2: one group missing
+
+The same zone and the same CHoCH, but at 18:30 UTC, outside the killzones. Time has no reason behind it. Under the KB working rubric this scores one category lower ([Grading Levels](/confluence/grading-levels)). Whether to take it depends on the grade your written plan allows; do not argue the time factor back in.
+
+### Example 3: counter-example, entering before structure
+
+Price reaches the order block at 07:50 UTC and the trader buys at 2311.00 without waiting for the CHoCH. Price continues down through the zone and closes below its far edge at 2307.80, so the zone is dead. The stop is hit for the planned loss. Time and price were right and structure had not confirmed. This is what the third group is for.
+
+<Callout type="trap" title="Stacking inside one group">
+Five price levels at the same place (a Fibonacci level, a pivot, a round number, an order block and an FVG) are one *Price* reason repeated. Check that all three groups have at least one reason of their own before counting anything else.
+</Callout>
+
+## Related Lessons
+
+[What Is Confluence](/confluence/what-is-confluence) · [Grading Levels](/confluence/grading-levels) · [Killzones & Sessions](/ict/killzones-sessions) · [CHoCH](/price-action/choch) · [The Risk Checklist](/risk-management/the-risk-checklist)
+
+## Frequently Asked Questions
+
+**Q: Do I have to trade only inside killzones?**
+A: No. The time group is a checklist item, not a ban. Setups outside the windows score lower under the KB rubric, and the KB has no measured data on the difference.
+
+**Q: What if structure confirms but price is not at a zone?**
+A: Then the Price group is empty. A CHoCH in the middle of nowhere has no level behind it and a stop that is hard to justify.
+
+**Q: Are ICT macro windows part of the Time group?**
+A: They are optional. They come from ICT's own teaching and are a framework claim; test them on your own data.
+
+**Q: How long should I wait for structure?**
+A: Define a time limit in your plan (for example, cancel the idea if no confirmation forms within a set number of candles) and apply it consistently.
+
+<KeyTakeaways items={[
+  "Stack reasons across three groups: Time (when), Price (where), Structure (what price does).",
+  "Several levels in the same group are one reason repeated, not three.",
+  "Check Time and Price in advance; enter only after Structure confirms with a close.",
+  "A missing group lowers the grade; it does not make the setup invalid by itself.",
+  "Write the three reasons with prices and times before the order."
+]} />
+
+---
+*References:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Osler, C. (2000). "Support for Resistance: Technical Analysis and Intraday Exchange Rates", *FRBNY Economic Policy Review* 6(2) (levels). Andersen, T. and Bollerslev, T. (1997). "Intraday periodicity and volatility persistence in financial markets", *Journal of Empirical Finance* 4 (intraday patterns). ICT/SMC material is educator-published and is cited as a framework claim. Citations written from memory; verify before relying on them.

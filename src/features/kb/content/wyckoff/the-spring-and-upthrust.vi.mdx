@@ -6,6 +6,8 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Spring và Upthrust (Các cú quét thanh khoản)
 
@@ -15,7 +17,7 @@ Các trader SMC hiện đại gọi các sự kiện này là **liquidity sweep*
 
 ## Cơ chế của Cái Bẫy
 
-Thị trường cần đối ứng để di chuyển. Giảng dạy của Wyckoff, và sau đó SMC, nói rằng người mua lớn cần nhiều lệnh bán và có được chúng bằng cách đẩy giá xuống dưới một mức hỗ trợ lớn. Đây là lời giải thích của mô hình (tuyên bố của framework).
+Giảng dạy của Wyckoff, và sau đó SMC, giải thích mẫu hình qua dòng lệnh: một người mua lớn cần nhiều lệnh bán, và một cú đẩy xuống dưới hỗ trợ cung cấp chúng. Đây là lời giải thích của mô hình (khẳng định của framework). Điều kiểm chứng được là cơ chế lệnh (stop-loss là lệnh) và kết quả giá.
 
 Theo cách kể này, trader lấy những lệnh bán đó bằng cách nào? Bằng cách đẩy giá xuống dưới một mức hỗ trợ lớn:
 
@@ -43,10 +45,77 @@ Nhiều trader giao dịch các biến thể của Spring và Upthrust. Thiết 
 3.  Chờ giá đóng cửa trở lại vào bên trong phạm vi.
 4.  Vào lệnh hướng tới mục tiêu là phía đối diện của phạm vi.
 
-<KeyTakeaways 
-  items={[
-    "Spring và Upthrust là các cú quét thanh khoản được thiết kế để bẫy các nhà giao dịch nhỏ lẻ.",
-        "Spring hoặc Upthrust là một cú phá mép biên độ thất bại và quay lại bên trong; Wyckoff giải thích qua Composite Operator, một công cụ giảng dạy.",
-        "Một sự từ chối nhanh quay lại biên độ (đóng cửa bên trong) là sự xác nhận; KB không có tỷ lệ thành công đo lường."
+## Định nghĩa vận hành và dòng dõi
+
+Với KB, **Spring** là một cái râu dưới hỗ trợ của range đóng cửa quay lại bên trong, và **Upthrust** là râu trên kháng cự đóng cửa quay lại bên trong. Một **liquidity sweep** là cùng hình dạng đó ở bất kỳ mức hiển nhiên nào. Khác biệt nằm ở bối cảnh: Wyckoff định nghĩa sự kiện bên trong một range và một giai đoạn (Giai đoạn C), SMC dùng từ này cho mọi vùng thanh khoản.
+
+<CompareTable
+  title="Spring/Upthrust so với sweep so với breakout"
+  headers={['', 'Spring / Upthrust', 'Liquidity sweep (SMC)', 'Breakout']}
+  rows={[
+    ['Bối cảnh', 'Mép của range đã xác định, Giai đoạn C', 'Bất kỳ vùng hiển nhiên nào (swing, PDH/PDL, đỉnh bằng nhau)', 'Mép của range hoặc một mức'],
+    ['Giá đóng cửa của nến', 'Quay lại bên trong range', 'Quay lại trong range cũ', 'Vượt qua mức, rồi giữ được'],
+    ['Khẳng định về ý đồ', 'Composite Operator rũ bỏ (công cụ giảng dạy)', 'Stop hunt (khẳng định của framework)', 'Không có'],
+    ['Bước kế tiếp', 'Kiểm tra, rồi đi về mép đối diện', 'Phản ứng nếu được xác nhận', 'Retest và tiếp diễn']
   ]}
 />
+
+<StepFlow steps={[
+  "**Xác định range trên H1** với ít nhất hai lần chạm mỗi mép, và đo chiều cao bằng đô la.",
+  "**Chờ một cái râu xuyên qua mép** và ghi giờ UTC cùng cực trị.",
+  "**Đọc giá đóng cửa:** quay lại bên trong là ứng viên Spring/Upthrust; vượt và giữ là breakout.",
+  "**Chờ xác nhận:** một CHoCH M5/M15 theo hướng về mép đối diện.",
+  "**Stop sau cực trị của cú sweep** cộng 0,25 đến 0,5 × ATR. **Mục tiêu** là mép đối diện (ngay bên trong).",
+  "**Tính R:** nếu mục tiêu thấp hơn R tối thiểu của bạn tính từ stop đó, bỏ qua. Không bao giờ siết stop."
+]} />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: một Spring, nhưng range quá nhỏ
+
+Range H1 từ 2300.00 đến 2312.00 (cao $12,00). Lúc 08:20 UTC một nến M5 có râu xuống 2298.20 và đóng cửa ở 2301.30, quay lại bên trong. Một CHoCH tăng M5 hình thành. Vào lệnh 2302.50; stop 2298.20 − 1,50 (0,5 × ATR M15 $3,00) = 2296.70; rủi ro $5,80 = 58 pip. Mép đối diện, ngay bên trong, là 2311.00: lợi nhuận $8,50 = 1,5R. Thấp hơn mức tối thiểu 2R, nên bỏ qua. Siết stop xuống 2299.00 cho số liệu khớp sẽ đặt nó bên trong cái râu mà lệnh dựa vào.
+
+### Ví dụ 2: một range rộng hơn vượt qua phép thử
+
+Range H1 từ 2300.00 đến 2320.00 (cao $20,00). Cùng Spring và điểm vào 2302.50, stop 2296.70 (rủi ro $5,80). Mục tiêu 2318.50: lợi nhuận $16,00 = 2,8R. Lệnh chấp nhận được nếu kế hoạch đặt stop và mục tiêu trước khi vào. Lý tưởng hóa; kết quả của một mẫu không nói gì về tần suất.
+
+### Ví dụ 3: một Upthrust
+
+Cùng range. Lúc 13:40 UTC một nến M5 có râu lên 2322.40 và đóng cửa ở 2318.60, quay lại bên trong. Sau một CHoCH giảm M5, short ở 2317.50 với stop ở 2322.40 + 1,50 = 2323.90 (rủi ro $6,40 = 64 pip). Mục tiêu 2301.50: $16,00 = 2,5R.
+
+### Ví dụ 4: phản ví dụ, chấp nhận giá bên ngoài range
+
+Nến M5 có râu lên 2322.40 đóng cửa ở 2321.40 và hai nến tiếp theo đóng cửa ở 2322.20 và 2323.00. Giá được chấp nhận phía trên range. Đây là breakout; lệnh short dính stop ở 2323.90. Cách đọc "phá thất bại" là sai, và quy tắc cho biết điều đó là giá đóng cửa.
+
+<Callout type="trap" title="Gọi mọi cái râu vượt mép là Spring">
+Râu xuất hiện ở hầu hết các mép. Chỉ những cái đóng cửa quay lại bên trong và sau đó cho thấy một phản ứng đã xác nhận mới đủ điều kiện, và ngay cả khi đó KB cũng không có tỷ lệ thành công đã đo cho vàng. Hãy tính khối lượng theo stop, không theo câu chuyện.
+</Callout>
+
+## Bài liên quan
+
+[Sweep, Grab & Stop Hunt](/liquidity/sweeps-grabs-and-stop-hunts) · [Tích lũy](/wyckoff/accumulation-schematic) · [Phân phối](/wyckoff/distribution-schematic) · [Liquidity Sweep (SMC)](/smc/liquidity-sweep) · [Stop dựa trên ATR](/volatility/atr-based-stops)
+
+## Câu hỏi thường gặp
+
+**H: Spring có được xếp hạng theo khối lượng không?**
+Đ: Các giáo viên Wyckoff phân biệt spring theo khối lượng ở cú phá. Vàng giao ngay chỉ có khối lượng tick (số lần cập nhật), nên KB không xếp hạng spring theo nó.
+
+**H: Một Spring có thể đi xa mép bao nhiêu?**
+Đ: Không có giới hạn cố định. KB tập trung vào giá đóng cửa quay lại bên trong. Râu sâu hơn nghĩa là stop rộng hơn, có thể làm lệnh trượt phép thử R.
+
+**H: Spring có giống một cú sweep của SMC không?**
+Đ: Nó là cùng hình dạng trong bối cảnh cụ thể hơn. Sự tương đương là phép so sánh, không phải đồng nhất.
+
+**H: Spring có thể là dấu hiệu đầu tiên của đổi xu hướng không?**
+Đ: Đôi khi, nhưng nhiều range bị phá thay vào đó. Đó là lý do KB muốn có giá đóng cửa, sự xác nhận và stop sau cực trị.
+
+<KeyTakeaways items={[
+  "Spring là râu dưới hỗ trợ range đóng cửa quay lại bên trong; Upthrust là hình ảnh đối xứng ở kháng cự; sweep là cùng hình dạng ở bất kỳ vùng thanh khoản nào.",
+  "Các lời giải thích Composite Operator và stop hunt là công cụ giảng dạy và khẳng định của framework; điều quan sát được là giá đóng cửa quay lại bên trong.",
+  "Chỉ giao dịch khi có phản ứng đã xác nhận, stop sau cực trị sweep cộng đệm ATR, và mục tiêu đặt trước khi vào.",
+  "Nếu range quá hẹp so với stop, bỏ qua lệnh; không bao giờ siết stop.",
+  "Hai giá đóng cửa vượt mép nghĩa là sự chấp nhận và một breakout, không phải cú phá thất bại."
+]} />
+
+---
+*Tài liệu tham khảo:* Tài liệu giáo trình của Wyckoff Stock Market Institute. Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Osler, C. (2003). *Journal of Finance* 58(5). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

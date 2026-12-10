@@ -1,71 +1,114 @@
 export const frontmatter = {
   title: 'Các Cấp Độ Đánh Giá: Thiết Lập A+, B, và C',
-  description: 'Cách đánh giá khách quan các thiết lập của bạn để loại bỏ cảm xúc và tiêu chuẩn hóa quá trình thực thi.'
+  description: 'Rubric năm tiêu chí bằng văn bản để chấm setup A+, B và C, cách mức điểm gắn với hành động, và khi nào việc nhân rủi ro theo mức điểm là hợp lý.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { ConfluenceMeter } from '../../components/ConfluenceMeter';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 
-# Các Cấp Độ Đánh Giá: Thiết Lập A+, B, và C
+# Chấm Điểm Các Mức: Setup A+, B và C
 
-<ConceptCard title="Thực Thi Có Hệ Thống" icon="📋">
-Các nhà giao dịch chuyên nghiệp không đối xử với mọi thiết lập (setup) như nhau. Bằng cách đánh giá các thiết lập dựa trên sự hiện diện của các yếu tố hội tụ (confluence), bạn có thể chủ động điều chỉnh rủi ro và tránh thực hiện những giao dịch kém chất lượng chỉ vì nhàm chán.
+<ConceptCard title="Một rubric bằng văn bản để chọn setup" icon="📋">
+Một điểm số là kết quả từ một danh sách kiểm tra cố định, được viết trước lệnh. Nó xếp hạng các setup để việc lựa chọn lặp lại được. Nó không dự đoán kết quả của bất kỳ lệnh đơn lẻ nào.
 </ConceptCard>
 
-Một trong những thách thức lớn nhất trong giao dịch là tính chủ quan của việc đọc biểu đồ. Những gì có vẻ như là một thiết lập tuyệt vời vào thứ Hai có thể trông tồi tệ vào thứ Sáu nếu bạn đã có một tuần giao dịch không tốt.
+Việc đọc biểu đồ mang tính chủ quan: cùng một setup có thể trông tốt vào thứ Hai và tệ vào thứ Sáu sau một tuần xấu. Một rubric chuyển quyết định từ cảm giác sang một phép đếm. Nó cũng cho bạn một bản ghi để xem lại.
 
-Để loại bỏ cảm xúc, chúng ta phải chuyển từ cảm nhận chủ quan sang đánh giá khách quan. Điều này được thực hiện bằng cách tạo ra một bảng tiêu chí các yếu tố hội tụ và chấm điểm mỗi giao dịch trước khi vào lệnh.
+## Rubric (ví dụ làm việc của KB)
 
-## 1. Bảng Tiêu Chí Đánh Giá
+Rubric này là một ví dụ làm việc của KB, không phải tiêu chuẩn ngành. Mỗi tiêu chí là có hoặc không, và câu trả lời phải dựa trên một mức giá hoặc thời điểm bạn viết ra được.
 
-Một bảng tiêu chí chấm điểm sẽ đưa ra một danh sách kiểm tra (checklist) bắt buộc để một thiết lập được coi là hợp lệ. Đây là ví dụ làm việc của KB, không phải chuẩn ngành. Dưới đây là một ví dụ về bảng tiêu chí khách quan dựa trên các trụ cột Thời gian (Time), Giá (Price), và Cấu trúc (Structure).
+<CompareTable
+  title="Năm tiêu chí có/không"
+  headers={['#', 'Tiêu chí', 'Có nghĩa là']}
+  rows={[
+    ['1', 'Đồng hướng khung lớn', 'Hướng lệnh khớp với cấu trúc H4 hoặc Ngày (dựa trên đóng nến)'],
+    ['2', 'Thời gian', 'Điểm vào hình thành trong killzone hoặc phiên hoạt động (UTC)'],
+    ['3', 'Vị trí', 'Tại một vùng, mức khung lớn chưa mitigate hoặc vùng thanh khoản đã bị quét'],
+    ['4', 'Premium / discount', 'Lệnh mua dưới 50% của dealing range, lệnh bán trên mức đó'],
+    ['5', 'Xác nhận', 'CHoCH dựa trên đóng nến kèm displacement trên khung vào lệnh']
+  ]}
+/>
 
-**Danh Sách Kiểm Tra Chính:**
-1. **Sự Đồng Thuận HTF:** Giao dịch có cùng hướng với xu hướng Khung thời gian lớn (Daily/4H) không?
-2. **Thời Gian:** Thiết lập có đang hình thành trong một Killzone (London/NY) không?
-3. **Vị Trí:** Thiết lập có đang hình thành tại một POI HTF (Order Block, FVG, hoặc quét Liquidity quan trọng) không?
-4. **Discount/Premium:** Chúng ta đang mua ở vùng discount hay bán ở vùng premium?
-5. **Xác Nhận:** Khung thời gian nhỏ (LTF) có tạo ra một CHoCH rõ ràng với sự dịch chuyển mạnh (displacement) không?
+Tiêu chí 5 là bắt buộc. Nếu không có điều kiện kích hoạt đã xác nhận, setup bị giới hạn ở mức C, bất kể bốn tiêu chí còn lại nói gì.
 
 <ConfluenceMeter />
 
-## 2. Xác Định Các Cấp Độ
+Công cụ ở trên đếm các *nhóm* thông tin ([Hội Tụ Là Gì](/confluence/what-is-confluence)); rubric ở trên là danh sách kiểm tra điểm vào. Dùng công cụ để luyện phát hiện các bản trùng, và dùng rubric để chấm một lệnh.
 
-Dựa trên danh sách kiểm tra ở trên, chúng ta có thể phân loại các giao dịch thành ba cấp độ.
+## Các Mức Điểm
 
-### Thiết Lập A+ (5/5 Yếu Tố)
-Thiết lập A+ là thiết lập đáp ứng mọi mục trong checklist: thuận xu hướng HTF, trong killzone hoặc phiên sôi động (giờ theo UTC), phản ứng tại một mức HTF quan trọng ở vùng discount (với lệnh long), có xác nhận ở khung thời gian nhỏ. Thiết lập A+ vẫn có thể thua; điểm số chỉ xếp hạng setup, không dự đoán kết quả.
-- **Hành động:** Phân bổ rủi ro tối đa (ví dụ: 1% đến 2% tài khoản).
-- **Tần suất:** Hiếm. Bạn có thể chỉ thấy 1 hoặc 2 thiết lập như vậy mỗi tuần cho mỗi tài sản.
+<CompareTable
+  title="Điểm, mức, hành động"
+  headers={['Điểm', 'Mức', 'Hành động trong kế hoạch mặc định của KB']}
+  rows={[
+    ['5 trên 5', 'A+', 'Vào lệnh, với rủi ro chuẩn'],
+    ['3–4 trên 5, có tiêu chí 5', 'B', 'Chỉ vào nếu kế hoạch bằng văn bản của bạn cho phép B; nếu không thì bỏ qua'],
+    ['0–2 trên 5, hoặc không có tiêu chí 5', 'C', 'Bỏ qua']
+  ]}
+/>
 
-### Thiết Lập B (3-4/5 Yếu Tố)
-Đây là nguồn sống cơ bản của bạn. Thiết lập này có xác suất rất cao, nhưng có thể thiếu một yếu tố. Ví dụ: thiết lập hình thành hoàn hảo trong NY Killzone với xác nhận LTF tuyệt vời, nhưng bạn đang giao dịch ngược xu hướng so với biểu đồ Ngày (một cú hồi).
-- **Hành động:** Phân bổ rủi ro giảm (ví dụ: 0.5% tài khoản).
-- **Tần suất:** Phổ biến. Bạn có khả năng thấy vài thiết lập như vậy mỗi tuần.
+Một tiêu chí thiếu cho bạn biết cần xem xét điều gì. Một setup B thiếu đồng hướng khung lớn là lệnh ngược xu hướng, một canh bạc khác với lệnh thiếu killzone. KB không đưa ra nhận định nào về tần suất của từng mức điểm.
 
-### Thiết Lập C (1-2/5 Yếu Tố)
-Đây là những giao dịch làm cạn kiệt tài khoản. Một thiết lập C thường xảy ra khi bạn đang nhàm chán. Ví dụ: bạn thấy một CHoCH trên biểu đồ 1 phút giữa thời gian nghỉ trưa ảm đạm, không ở gần bất kỳ điểm quan tâm (POI) HTF nào.
-- **Hành động:** KHÔNG GIAO DỊCH. Bỏ qua hoàn toàn.
-- **Tần suất:** Thật không may, những điều này xảy ra cả ngày, mỗi ngày, nhử mồi những nhà giao dịch thiếu kiên nhẫn.
+## Rủi Ro Có Nên Đổi Theo Mức Điểm Không?
 
-<Callout type="trap" title="Giao Dịch Do Nhàm Chán">
-Thiết lập nguy hiểm nhất là thiết lập C mà bạn lừa dối bản thân tin rằng nó là thiết lập B vì bạn đã không thực hiện giao dịch nào trong ba ngày. Nếu bạn phải căng mắt ra mới thấy sự hội tụ, thì thực sự giao dịch đó không tồn tại.
+Có hai lựa chọn hợp lý.
+
+- **Rủi ro cố định (mặc định của KB).** Mọi setup được phép giao dịch (A+ và, nếu kế hoạch cho phép, B) rủi ro cùng một phần trăm. Mức điểm chỉ quyết định có giao dịch hay không.
+- **Rủi ro theo mức điểm.** Rủi ro được nhân theo mức điểm, ví dụ 1% cho A+ và 0,5% cho B. Các con số này là minh họa, không phải khuyến nghị. Chỉ làm vậy sau khi nhật ký của bạn cho thấy các mức điểm cho R trung bình khác nhau, và với đủ số lệnh mỗi mức để sự khác biệt không phải nhiễu.
+
+Nhân rủi ro theo một mức điểm chưa được kiểm chứng là đặt cược rằng mức điểm đó có tác dụng. Nếu các mức điểm không khác nhau về kết quả, bạn đã giảm kích thước ở những lệnh tốt như các lệnh khác.
+
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; tài khoản $10.000; 1 pip = $0,10)
+
+### Ví dụ 1: một setup A+
+
+Mua tại 2312,00. (1) Xu hướng tăng H4, dựa trên đóng nến. (2) 07:50 UTC, trong killzone London. (3) Bullish order block H1 chưa mitigate tại 2308,00–2311,00, đáy phiên Á đã bị quét. (4) Dealing range 2300,00–2330,00, điểm cân bằng 2315,00; điểm vào 2312,00 nằm trong discount. (5) CHoCH dựa trên đóng nến kèm displacement trên M5. Điểm 5 trên 5.
+
+Dừng 2305,00 (70 pip). Với rủi ro cố định 1%: $100 ÷ (7,00 × 100) = 0,14 lot (thực tế $98). Với 0,5% theo mức B: $50 ÷ 700 = 0,07 lot (thực tế $49).
+
+### Ví dụ 2: một setup B
+
+Cùng vị trí, thời gian và điều kiện kích hoạt, nhưng xu hướng Ngày giảm, nên tiêu chí 1 là không. Điểm 4 trên 5 có tiêu chí 5. Đó là lệnh hồi ngược xu hướng và xếp hạng B. Theo kế hoạch mặc định, nó chỉ được vào nếu kế hoạch của bạn nói các lệnh B được phép, và các quy tắc dừng lỗ và mục tiêu không đổi.
+
+### Ví dụ 3: phản ví dụ, lạm phát điểm
+
+Vào lệnh 2316,00 sau một CHoCH lúc 10:30 UTC. (1) Có, H4 tăng. (2) 10:30 UTC nằm ngoài cả hai killzone: không. (3) Không có vùng: không. (4) Dealing range 2300,00–2330,00 có điểm cân bằng 2315,00, nên 2316,00 là premium với một lệnh mua: không. (5) Có. Điểm trung thực là 2 trên 5, một C.
+
+Một trader đã ba ngày không giao dịch làm tròn tiêu chí 2 và 4 lên thành có và chấm 4, một B. Các mức giá được viết ra làm sự làm tròn lộ rõ: 2316,00 cao hơn 2315,00.
+
+<Callout type="trap" title="Lệnh vì chán">
+Setup đắt nhất là setup C mà bạn chấm thành B vì nhiều ngày không có gì kích hoạt. Nếu bạn phải biện luận cho một tiêu chí, hãy trả lời "không". Một A+ cũng có thể thua; mức điểm xếp hạng các setup và không đảm bảo kết quả.
 </Callout>
 
-## 3. Quản Lý Rủi Ro Động
+## Bài Liên Quan
 
-Đánh giá các thiết lập của bạn không chỉ là để lọc ra những giao dịch tồi tệ; nó gắn liền chặt chẽ với quản lý rủi ro.
+[Hội Tụ Là Gì](/confluence/what-is-confluence) · [Xếp Chồng Các Yếu Tố](/confluence/stacking-factors) · [Kích Thước Vị Thế](/risk-management/position-sizing) · [Danh Sách Kiểm Tra Rủi Ro](/risk-management/the-risk-checklist) · [Premium / Discount / EQ](/smc/premium-discount-eq)
 
-Nếu bạn rủi ro 1% cho một thiết lập A+ và 1% cho một thiết lập C, phân bổ rủi ro của bạn đã bị hỏng về cơ bản. Bạn đang rủi ro cùng một lượng vốn cho một setup yếu cũng như cho một setup mạnh.
+## Câu Hỏi Thường Gặp
 
-Bằng cách gắn rủi ro mỗi giao dịch trực tiếp với cấp độ của thiết lập, bạn đảm bảo rằng vốn của mình được tập trung nhiều nhất vào lợi thế mạnh nhất của mình.
+**H: Tôi có nên giao dịch các setup B không?**
+Đ: Chỉ khi kế hoạch bằng văn bản của bạn nói vậy. KB không có phép so sánh đã đo giữa kết quả A+ và B trên vàng, nên hãy bắt đầu bằng việc ghi cả hai và so sánh sau khi đủ số lệnh.
+
+**H: Tôi có thể đổi rubric không?**
+Đ: Có, bằng văn bản, giữa các phiên, dựa trên kết quả đã ghi. Đừng đổi giữa chừng một phiên.
+
+**H: Vì sao tiêu chí 5 bắt buộc?**
+Đ: Vì vào lệnh trước khi có sự chuyển dịch là đón đầu. Xem [Giao Thức WAIT](/strategies/the-wait-protocol).
+
+**H: Năm tiêu chí có phải con số đúng không?**
+Đ: Đó là một ví dụ làm việc. Nhiều tiêu chí hơn nghĩa là ít lệnh đủ điều kiện hơn, nên chỉ thêm một tiêu chí khi có lý do bạn nêu được từ trước.
 
 <KeyTakeaways items={[
-  "Bạn phải tạo ra một danh sách kiểm tra khách quan để loại bỏ cảm xúc khỏi việc chọn giao dịch.",
-  "Các thiết lập A+ sở hữu tất cả các yếu tố hội tụ; phân bổ rủi ro tối đa.",
-  "Các thiết lập B có thể giao dịch nhưng thiếu một yếu tố nhỏ; giảm rủi ro.",
-  "Các thiết lập C thiếu các trụ cột chính như Thời Gian hoặc Vị Trí HTF; không giao dịch chúng.",
-  "Phân bổ rủi ro động dựa trên cấp độ thiết lập bảo vệ vốn của bạn khỏi các biến động xác suất thấp."
+  "Một mức điểm là điểm số từ danh sách có/không viết sẵn; nó xếp hạng setup và không dự đoán kết quả.",
+  "Tiêu chí 5, điều kiện kích hoạt dựa trên đóng nến đã xác nhận, là bắt buộc; thiếu nó setup là C.",
+  "Hãy viết mức giá hoặc thời điểm đứng sau mỗi câu trả lời; các con số viết ra làm lộ lạm phát điểm.",
+  "Mặc định của KB giữ rủi ro cố định và chỉ dùng mức điểm để quyết định có giao dịch hay không; chỉ nhân rủi ro theo mức điểm khi nhật ký của bạn ủng hộ.",
+  "Setup A+ vẫn có thể thua; KB không đưa ra nhận định nào về tần suất của từng mức điểm."
 ]} />
+
+---
+*Tài liệu tham khảo:* Tharp, V. K. (2007). *Trade Your Way to Financial Freedom* (định cỡ vị thế và bội số R). Aronson, D. (2007). *Evidence-Based Technical Analysis* (kiểm tra quy tắc trước khi dựa vào chúng). Rubric là một ví dụ làm việc của KB, không phải tiêu chuẩn đã công bố. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

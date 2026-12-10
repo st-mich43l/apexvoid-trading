@@ -6,6 +6,8 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Connection to Modern Frameworks
 
@@ -15,16 +17,16 @@ Many modern technical methods, from basic price action to Smart Money Concepts (
 
 New traders meet many competing ideologies, and some teachers claim "secret algorithms" or "institutional footprints." Those claims are not verifiable from public data.
 
-To clear through the noise, you must understand that the vast majority of modern trading education is simply the rebranding and refinement of Dow Theory principles established over a century ago. 
+To cut through the noise, it helps to know where the vocabulary came from. Many modern teaching materials reuse and refine ideas from the Dow tradition (trend as a swing sequence, phases, confirmation), but they also add claims of their own. The KB separates the two.
 
 ## The Evolution of Terminology
 
-Modern frameworks have successfully refined Dow's ideas, adding specificity and mapping them to lower timeframes, but the core mechanics remain identical. Let's trace the lineage.
+Modern frameworks add specificity and map the ideas to lower timeframes. Some of the core logic is shared and some is new. Here is the lineage, with the differences marked.
 
 ### 1. Market Structure (BOS & CHoCH)
 - **Dow Theory:** An uptrend is a series of Higher Highs and Higher Lows. A trend is assumed in effect until it is definitively broken by a Lower Low.
-- **SMC / ICT:** When a Higher High is formed, it is called a "Break of Structure" (BOS). When the sequence fails and prints a Lower Low, it is called a "Change of Character" (CHoCH) or "Market Structure Shift" (MSS). 
-- *The Reality:* The modern terms simply give specific names to the exact peaks and troughs Dow observed in 1899.
+- **SMC / ICT:** A **Break of Structure (BOS)** is a close beyond the latest major swing in the direction of the trend. A **Change of Character (CHoCH)**, also called a Market Structure Shift (MSS), is the first close against the trend through the protected swing.
+- *The relationship:* the modern terms share Dow's swing sequence, but they add a close-based rule and a protected-swing rule that Dow's wording does not state. They are related, not identical.
 
 ### 2. Market Phases (Accumulation & Distribution)
 - **Dow Theory:** Markets move in three phases: accumulation, public participation and distribution. In the later retelling, smart money buys the bottom and sells the top.
@@ -36,22 +38,99 @@ Modern frameworks have successfully refined Dow's ideas, adding specificity and 
 - **Modern Price Action:** Naked charting. Throw away all lagging indicators (RSI, MACD) and trade purely based on how price interacts with structural levels.
 
 <Callout type="tip" title="Why the Rebranding?">
-Rebranding is necessary for marketing, but it also allows traders to communicate more precisely. Saying "The 15m chart printed a CHoCH" is much faster than saying "The 15m chart broke its sequence of higher lows by printing a lower low."
+Shared vocabulary helps traders communicate precisely. "The M15 printed a CHoCH" is shorter than "M15 closed below its last higher low". The risk is that the same word means slightly different rules to different teachers, so use the KB glossary definitions.
 </Callout>
 
 ## Where Modern Frameworks Improved on Dow
 
-If modern frameworks are just Dow Theory in disguise, why learn them? Because modern frameworks have solved Dow's biggest weakness: **Granularity**.
+If modern frameworks share ideas with Dow Theory, why learn them? Because they address a limit of the original: **granularity**.
 
-Dow Theory was designed for macro forecasting on Daily and Weekly charts. It provided the *Direction* (The Trend) but offered very poor guidance on *Location* (The Entry).
+Dow Theory was designed for macro forecasting on Daily and Weekly charts. It gave a *direction* (the trend) and little on *location* (where to enter). Supply and demand, Order Block and Fair Value Gap methods try to supply location by marking zones where price may react. Whether those zones add edge on gold is not shown by the KB; each is a framework claim until you test it on your own logs.
 
-Modern frameworks like Supply & Demand and SMC introduced the concept of **Order Blocks** and **Fair Value Gaps**. These concepts provide exact, pixel-perfect zones where a trader can anticipate the next Higher Low to form. 
+The KB combines the two layers: Dow-style structure rules to name the direction, and zone methods to propose an entry location, each with a stop beyond structure. That combination is a workflow choice, not a proven advantage ([How Frameworks Relate](/together/how-frameworks-relate)).
 
-By combining the structural rules of Dow Theory (to determine direction) with the precise entry mechanics of SMC (to determine location), modern traders achieve Risk-to-Reward ratios that Charles Dow could never have imagined.
+## Lineage at a Glance
+
+<CompareTable
+  title="One idea, several vocabularies"
+  headers={['Idea', 'Dow tradition', 'Wyckoff', 'SMC / ICT', 'KB term']}
+  rows={[
+    ['Trend', 'Higher highs and higher lows', 'Markup or markdown', 'Bullish or bearish structure', 'Uptrend / downtrend'],
+    ['Continuation', 'New high confirms the trend', 'Trend phase continues', 'BOS', 'BOS (close-based)'],
+    ['First sign of change', 'Break of the last swing', 'Sign of weakness or strength', 'CHoCH / MSS', 'CHoCH (close through protected swing)'],
+    ['Phases', 'Accumulation, participation, distribution', 'Detailed schematics (springs, upthrusts)', 'AMD (framework claim)', 'Phases (observable shape only)'],
+    ['Where to act', 'Not specified', 'Events inside the range', 'Order Blocks, FVGs', 'Zone plus close-based trigger']
+  ]}
+/>
+
+## Translating Between Vocabularies
+
+<StepFlow steps={[
+  "**Start from the price events,** not the label: which swing was broken, by a wick or a close, in which direction.",
+  "**Apply the KB definition** of each term from the [Glossary](/together/glossary).",
+  "**Mark what is added:** if a teacher adds a motive (smart money, algorithms), label it a framework claim.",
+  "**Check the action:** two vocabularies agree only if they lead to the same trade and the same invalidation."
+]} />
+
+## Worked Examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: one chart, three vocabularies
+
+H1 swing lows 2300.00 and 2310.00, swing highs 2325.00 and 2338.00. An H1 candle then closes at 2339.50, above 2338.00.
+
+| Vocabulary | Reading |
+|---|---|
+| Dow tradition | A new higher high with a higher low: the uptrend is confirmed. |
+| SMC / ICT | A BOS (close above the swing high); the protected swing is 2310.00. |
+| KB | Uptrend; BOS at 2339.50; invalidation is a close below 2310.00. |
+
+All three describe the same event and lead to the same invalidation, which is why the vocabularies are interchangeable here.
+
+### Example 2: where the vocabularies diverge
+
+Price instead spikes to 2341.00 but the H1 candle closes at 2336.50, back below 2338.00.
+
+| Vocabulary | Reading |
+|---|---|
+| Dow tradition | No close above the high, so no new high: nothing has changed yet. |
+| SMC / ICT | A liquidity sweep above the high; some teachers treat it as a short setup. |
+| KB | Not a BOS (close-based rule). A sweep ([Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts)); a short needs its own trigger, such as a CHoCH. |
+
+Here the vocabularies lead to different actions. The difference is a rule (close versus wick), not a label.
+
+### Example 3: counter-example, borrowing authority from a different framework
+
+A trader says: "It is a Dow top, so the SMC order block below will hold." Dow-style structure says nothing about zones, and a zone gives no information about the trend. Each method answers a different question, and combining them does not make either claim stronger. The trade still needs its own stop and invalidation.
+
+<Callout type="trap" title="Assuming the same word means the same rule">
+"BOS", "order block" and "accumulation" are defined differently by different teachers. Before using a rule from a course, video or book, find out whether it uses a close or a wick, which timeframe it refers to and what invalidates it. If you cannot find those, you do not yet have a rule.
+</Callout>
+
+## Related Lessons
+
+[Origins & History](/dow-theory/origins-history) · [Trend Mechanics](/dow-theory/trend-mechanics) · [How Frameworks Relate](/together/how-frameworks-relate) · [Glossary](/together/glossary) · [Killzones & Sessions](/ict/killzones-sessions) · [Wyckoff Phases and Events](/wyckoff/phases-and-events)
+
+## Frequently Asked Questions
+
+**Q: Is SMC just Dow Theory renamed?**
+A: No. They share the swing-sequence idea, but SMC adds close-based BOS and CHoCH rules, zone concepts (Order Blocks, FVGs) and motive claims about algorithms. Some of those are framework claims.
+
+**Q: Did Wyckoff build on Dow?**
+A: Wyckoff acknowledged Dow's influence and extended the phase idea into detailed schematics. See [Who Was Wyckoff](/wyckoff/who-was-wyckoff-and-the-three-laws) for the KB's treatment.
+
+**Q: Is ICT's AMD model Dow's phases applied to one day?**
+A: It resembles a phase idea applied to a session, but that is ICT's framework claim. Many days do not follow it. See [Killzones & Sessions](/ict/killzones-sessions).
+
+**Q: Which framework should I use?**
+A: The one whose rules you can state, test and invalidate. The KB's default is structure for direction and zones for location, each with a stop beyond structure.
 
 <KeyTakeaways items={[
-  "Modern trading methodologies are direct descendants of Dow Theory.",
-  "BOS and CHoCH are modern terms for Dow's Higher Highs and Lower Lows.",
-  "ICT's \"AMD\" cycle is a micro-application of Dow's macro market phases.",
-  "Modern frameworks improved upon Dow by providing precise entry mechanics (Order Blocks, FVGs) rather than just directional bias."
+  "Many modern methods share ideas with the Dow tradition, but they also add rules and claims of their own.",
+  "BOS and CHoCH are related to Dow's swing sequence and add the close-based and protected-swing rules.",
+  "Always mark what a teacher adds, such as smart money or algorithm motives, as a framework claim.",
+  "Two vocabularies are equivalent only if they give the same action and the same invalidation.",
+  "Zone methods address location; whether they add edge on gold is untested in the KB."
 ]} />
+
+---
+*References:* Rhea, R. (1932). *The Dow Theory*. Wyckoff, R. D., course materials (1930s) as summarized in Pruden, H. (2007), *The Three Skills of Top Trading*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. ICT/SMC material is educator-published (not peer reviewed) and is cited as a framework claim. Citations written from memory; verify before relying on them.

@@ -1,71 +1,114 @@
 export const frontmatter = {
   title: 'Grading Levels: A+, B, and C Setups',
-  description: 'How to objectively score your setups to eliminate emotion and standardize your execution.'
+  description: 'A written five-criterion rubric for grading setups A+, B and C, how grades map to actions, and when scaling risk by grade is justified.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { ConfluenceMeter } from '../../components/ConfluenceMeter';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Grading Levels: A+, B, and C Setups
 
-<ConceptCard title="Systematic Execution" icon="📋">
-Professional traders do not treat every setup equally. By grading setups based on the presence of confluence factors, you can dynamically adjust your risk and avoid taking subpar trades out of boredom.
+<ConceptCard title="A written rubric for setup selection" icon="📋">
+A grade is a score from a fixed checklist, written before the trade. It ranks setups so that selection is repeatable. It does not predict the outcome of any single trade.
 </ConceptCard>
 
-One of the greatest challenges in trading is the subjective nature of chart reading. What looks like a great setup on Monday might look terrible on Friday if you've had a bad week. 
+Chart reading is subjective: the same setup can look good on Monday and poor on Friday after a bad week. A rubric moves the decision from feeling to a count. It also gives you a record that you can review.
 
-To eliminate emotion, we must move from subjective feelings to objective grading. This is done by creating a rubric of confluence factors and scoring each trade before entry.
+## The Rubric (KB working example)
 
-## 1. The Grading Rubric
+This rubric is a KB working example, not an industry standard. Each criterion is yes or no, and the answer must rest on a price or time you can write down.
 
-A grading rubric assigns a required checklist for a setup to be considered valid. This is a KB working example, not an industry standard. Here is an example of an objective rubric based on the Time, Price, and Structure pillars.
+<CompareTable
+  title="Five yes/no criteria"
+  headers={['#', 'Criterion', 'Yes means']}
+  rows={[
+    ['1', 'HTF alignment', 'Trade direction matches the H4 or Daily structure (close-based)'],
+    ['2', 'Time', 'Entry forms inside a killzone or active session (UTC)'],
+    ['3', 'Location', 'At an unmitigated HTF zone, level or swept liquidity pool'],
+    ['4', 'Premium / discount', 'Longs below 50% of the dealing range, shorts above it'],
+    ['5', 'Confirmation', 'Close-based CHoCH with displacement on the entry timeframe']
+  ]}
+/>
 
-**The Master Checklist:**
-1. **HTF Alignment:** Is the trade in the direction of the Daily/4H trend?
-2. **Time:** Is the entry forming during a Killzone (London/NY)?
-3. **Location:** Is the setup forming at a HTF POI (Order Block, FVG, or major Liquidity Sweep)?
-4. **Discount/Premium:** Are we buying in a discount or selling in a premium?
-5. **Confirmation:** Did the LTF produce a clear CHoCH with displacement?
+Criterion 5 is mandatory. Without a confirmed trigger the setup is capped at C, whatever the other four say.
 
 <ConfluenceMeter />
 
-## 2. Defining the Grades
+The meter above counts *categories* of information ([What Is Confluence](/confluence/what-is-confluence)); the rubric above is the entry checklist. Use the meter to practice spotting duplicates, and the rubric to grade a trade.
 
-Based on the checklist above, we can categorize trades into three tiers.
+## The Grades
 
-### The A+ Setup (5/5 Factors)
-The A+ setup is the one where every item on the checklist is met: with the HTF trend, inside a killzone or active session (times in UTC), reacting at a major higher-timeframe level in discount (for longs), with a lower-timeframe confirmation. Even A+ setups lose; the grade ranks setups, it does not predict outcomes.
-- **Action:** Full risk allocation (e.g., 1% to 2% of account).
-- **Frequency:** Rare. You might only see 1 or 2 of these per week per asset.
+<CompareTable
+  title="Score to grade to action"
+  headers={['Score', 'Grade', 'Action in the KB default plan']}
+  rows={[
+    ['5 of 5', 'A+', 'Take it, at the standard risk'],
+    ['3–4 of 5, with criterion 5', 'B', 'Take it only if your written plan allows B; otherwise skip'],
+    ['0–2 of 5, or no criterion 5', 'C', 'Skip']
+  ]}
+/>
 
-### The B Setup (3-4/5 Factors)
-This is your bread and butter. The setup is highly probable, but perhaps one factor is missing. For example, the setup forms perfectly during the NY Killzone with great LTF confirmation, but you are trading counter-trend to the Daily chart (a retracement play).
-- **Action:** Reduced risk allocation (e.g., 0.5% of account).
-- **Frequency:** Common. You will likely see several of these per week.
+A missing criterion tells you what to examine. A B setup that lacks HTF alignment is a counter-trend trade, a different bet from one that lacks the killzone. The KB makes no claim about how often each grade occurs.
 
-### The C Setup (1-2/5 Factors)
-These are the trades that drain accounts. A C setup usually happens when you are bored. For example, you see a CHoCH on the 1-minute chart in the middle of the lunchtime lull, nowhere near a HTF point of interest.
-- **Action:** DO NOT TRADE. Skip entirely.
-- **Frequency:** Unfortunately, these happen all day, every day, baiting impatient traders.
+## Should Risk Change with Grade?
 
-<Callout type="trap" title="The Boredom Trade">
-The most dangerous setup is the C setup that you trick yourself into believing is a B setup because you haven't taken a trade in three days. If you have to squint to see the confluence, the trade isn't there.
+There are two defensible choices.
+
+- **Fixed risk (KB default).** Every tradeable setup (A+ and, if your plan allows, B) risks the same percentage. Grade only decides whether to trade.
+- **Graded risk.** Risk is scaled by grade, for example 1% for A+ and 0.5% for B. These figures are an illustration, not a recommendation. Do this only after your own log shows that the grades produce different average R, and with enough trades per grade that the difference is not noise.
+
+Scaling risk by an unvalidated grade is a bet that the grade works. If the grades do not differ in results, you have reduced size on trades that were as good as the others.
+
+## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
+
+### Example 1: an A+ setup
+
+Long at 2312.00. (1) H4 uptrend, close-based. (2) 07:50 UTC, inside the London killzone. (3) Unmitigated H1 bullish order block at 2308.00–2311.00, with the Asia low swept. (4) Dealing range 2300.00–2330.00, equilibrium 2315.00; entry at 2312.00 is in discount. (5) M5 close-based CHoCH with displacement. Score 5 of 5.
+
+Stop 2305.00 (70 pips). At fixed 1% risk: $100 ÷ (7.00 × 100) = 0.14 lot (actual $98). At a graded 0.5% for a B setup: $50 ÷ 700 = 0.07 lot (actual $49).
+
+### Example 2: a B setup
+
+The same location, time and trigger, but the Daily trend is down, so criterion 1 is no. Score 4 of 5 with criterion 5. It is a counter-trend retracement play and grades B. Under the default plan it is taken only if your plan says B trades are allowed, and the stop and target rules do not change.
+
+### Example 3: counter-example, grade inflation
+
+Entry 2316.00 after a CHoCH at 10:30 UTC. (1) Yes, H4 up. (2) 10:30 UTC is outside both killzones: no. (3) No zone: no. (4) Dealing range 2300.00–2330.00 has equilibrium 2315.00, so 2316.00 is premium for a long: no. (5) Yes. The honest score is 2 of 5, a C.
+
+A trader who has not traded for three days rounds criteria 2 and 4 up to yes and scores 4, a B. Written prices make the rounding visible: 2316.00 is above 2315.00.
+
+<Callout type="trap" title="The boredom trade">
+The most expensive setup is the C that you grade as a B because nothing has triggered in days. If you have to argue for a criterion, answer it "no". An A+ can also lose; the grade ranks setups and does not guarantee an outcome.
 </Callout>
 
-## 3. Dynamic Risk Management
+## Related Lessons
 
-Grading your setups isn't just about filtering out bad trades; it's intrinsically tied to risk management. 
+[What Is Confluence](/confluence/what-is-confluence) · [Stacking Factors](/confluence/stacking-factors) · [Position Sizing](/risk-management/position-sizing) · [The Risk Checklist](/risk-management/the-risk-checklist) · [Premium / Discount / EQ](/smc/premium-discount-eq)
 
-If you risk 1% on an A+ setup and 1% on a C setup, your risk distribution is fundamentally broken. You are risking the same amount of capital on a weak setup as you are on a strong one. 
+## Frequently Asked Questions
 
-By tying your risk per trade directly to the grade of the setup, you ensure that your capital is heavily weighted toward your strongest edge.
+**Q: Should I trade B setups?**
+A: Only if your written plan says so. The KB has no measured comparison of A+ and B results on gold, so start by logging both and compare after enough trades.
+
+**Q: Can I change the rubric?**
+A: Yes, in writing, between sessions, based on logged results. Do not change it in the middle of a session.
+
+**Q: Why is criterion 5 mandatory?**
+A: Because entering before the shift is anticipating. See the [Wait Protocol](/strategies/the-wait-protocol).
+
+**Q: Is five criteria the right number?**
+A: It is a working example. More criteria mean fewer qualifying trades, so add one only for a reason you can state in advance.
 
 <KeyTakeaways items={[
-  "You must create an objective checklist to remove emotion from your trade selection.",
-  "A+ setups possess all confluence factors; risk full allocation.",
-  "B setups are playable but lack a minor factor; reduce risk.",
-  "C setups lack major pillars like Time or HTF Location; do not trade them.",
-  "Dynamic risk allocation based on setup grade protects your capital from low-probability variance."
+  "A grade is a score from a written yes/no checklist; it ranks setups and does not predict outcomes.",
+  "Criterion 5, a confirmed close-based trigger, is mandatory; without it the setup is a C.",
+  "Write the price or time behind each answer; written numbers expose grade inflation.",
+  "The KB default keeps risk fixed and uses the grade only to decide whether to trade; scale risk by grade only after your own log supports it.",
+  "A+ setups can lose; the KB makes no claim about how often each grade occurs."
 ]} />
+
+---
+*References:* Tharp, V. K. (2007). *Trade Your Way to Financial Freedom* (position sizing and R-multiples). Aronson, D. (2007). *Evidence-Based Technical Analysis* (testing rules before relying on them). The rubric is a KB working example, not a published standard. Citations written from memory; verify before relying on them.
