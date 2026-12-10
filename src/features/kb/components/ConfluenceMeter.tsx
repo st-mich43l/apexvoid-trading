@@ -13,9 +13,9 @@ const factors: Factor[] = [
   { id: 'htf-trend', label: 'HTF Trend Alignment', type: 'trend', description: 'Trading in the direction of the higher timeframe trend.' },
   { id: 'market-structure', label: 'Market Structure Shift', type: 'structure', description: 'Local break of structure or CHoCH.' },
   { id: 'fvg', label: 'Fair Value Gap (FVG)', type: 'momentum', description: 'Imbalance in price delivery.' },
-  { id: 'ob', label: 'Order Block (OB)', type: 'momentum', description: 'Institutional footprint before displacement.' },
-  { id: 'sweep', label: 'Liquidity Sweep', type: 'liquidity', description: 'Stop hunt of previous session/day highs or lows.' },
-  { id: 'session', label: 'Killzone / Session Open', type: 'time', description: 'Trading during high-volume algorithmic windows.' },
+  { id: 'ob', label: 'Order Block (OB)', type: 'momentum', description: 'Last opposite candle before a displacement that breaks structure (KB definition).' },
+  { id: 'sweep', label: 'Liquidity Sweep', type: 'liquidity', description: 'Price trades through a previous session/day high or low and closes back inside.' },
+  { id: 'session', label: 'Killzone / Session Open', type: 'time', description: 'Inside a high-activity window (times in UTC; see Killzones & Sessions).' },
   { id: 'ote', label: 'Optimal Trade Entry (OTE)', type: 'structure', description: 'Pullback into the 62-79% Fibonacci retracement.' }
 ];
 
@@ -42,18 +42,18 @@ export function ConfluenceMeter() {
   let grade = 'C';
   let gradeColor = 'text-warn border-warn';
   let barColor = 'bg-warn';
-  let message = 'Low probability. Needs more structural and time confluence.';
+  let message = 'One category. Under the KB rubric this is a skip.';
 
   if (uniqueCategories >= 4) {
     grade = 'A';
     gradeColor = 'text-ok border-ok';
     barColor = 'bg-ok';
-    message = 'High probability setup! Strong multi-factor alignment.';
+    message = 'Four or more independent categories agree. The grade ranks the setup; it does not predict the outcome.';
   } else if (uniqueCategories >= 2) {
     grade = 'B';
     gradeColor = 'text-accent border-accent';
     barColor = 'bg-accent';
-    message = 'Playable setup, but consider waiting for deeper confluence.';
+    message = 'Two or three categories agree. Take it only if your written plan allows this grade.';
   }
 
   if (selected.length === 0) {
@@ -70,14 +70,15 @@ export function ConfluenceMeter() {
       <div className="flex flex-col md:flex-row gap-8">
         {/* Left side: Toggles */}
         <div className="flex-1">
-          <h3 className="text-lg font-bold text-text mb-4 mt-0">Technical Factors</h3>
-          <div className="space-y-2">
+          <h3 className="text-lg font-bold text-text mb-4 mt-0">Factors (grouped by category of information)</h3>
+          <div className="space-y-2" role="group" aria-label="Select the factors present in your setup">
             {factors.map(factor => {
               const isSelected = selected.includes(factor.id);
               return (
                 <button
                   key={factor.id}
                   onClick={() => toggleFactor(factor.id)}
+                  aria-pressed={isSelected}
                   className={`w-full text-left p-3 rounded-md border transition-colors flex items-center justify-between
                     ${isSelected ? 'bg-accent/10 border-accent/50' : 'bg-bg-base border-border hover:border-text-muted'}
                   `}
@@ -105,8 +106,8 @@ export function ConfluenceMeter() {
 
         {/* Right side: Meter */}
         <div className="flex-1 flex flex-col justify-center">
-          <div className="bg-bg-base rounded-xl p-6 border border-border text-center">
-            <h4 className="text-sm font-semibold text-text-muted uppercase tracking-wider mb-4 mt-0">Trade Quality</h4>
+          <div className="bg-bg-base rounded-xl p-6 border border-border text-center" role="status" aria-live="polite">
+            <h4 className="text-sm font-semibold text-text-muted uppercase tracking-wider mb-4 mt-0">Setup grade (KB working rubric)</h4>
             
             <div className="flex justify-center mb-6">
               <div className={`w-24 h-24 flex items-center justify-center text-4xl font-bold border-4 rounded-full transition-colors duration-300 ${gradeColor}`}>
@@ -127,7 +128,7 @@ export function ConfluenceMeter() {
 
             {isRedundant && (
               <div className="bg-warn/10 border border-warn/30 text-warn text-sm p-3 rounded-md text-left">
-                <strong>⚠️ Redundancy Warning:</strong> You have selected multiple factors of the same category ({redundantTypes.join(', ')}). E.g. A FVG and an OB are both momentum concepts; they don't count as independent confluence.
+                <strong>⚠️ Redundancy Warning:</strong> You have selected multiple factors of the same category ({redundantTypes.join(', ')}). For example, an FVG and an OB both come from the same displacement, so they count once.
               </div>
             )}
           </div>
