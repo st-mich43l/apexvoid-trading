@@ -4,6 +4,7 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Risk-On vs. Risk-Off
@@ -18,14 +19,14 @@ Trong môi trường Risk-On, những người tham gia thị trường lạc qu
   - S&P 500 / Nasdaq trong xu hướng tăng mạnh
   - Chênh lệch lợi suất trái phiếu rác (high yield bond spreads) thu hẹp
   - Đồng Yên (JPY) và Franc Thụy Sĩ (CHF) suy yếu
-  - **Tác động lên Vàng**: Thường là giảm giá (bearish) hoặc đi ngang. Thiếu lực cầu từ các tổ chức.
+  - **Tác động lên Vàng**: Thường yếu hơn hoặc đi ngang, vì nhu cầu về sự an toàn ít hơn. Đây là một xu hướng, không phải quy tắc.
 </ConceptCard>
 
 ## Môi trường Risk-Off
 
 Trong môi trường Risk-Off, sự sợ hãi quyết định việc phân bổ vốn. Cho dù do xung đột địa chính trị, sự lây lan trong hệ thống ngân hàng hay nỗi lo suy thoái, các nhà đầu tư ưu tiên việc hoàn vốn (return *of* capital) hơn là lợi tức trên vốn (return *on* capital). 
 
-Trong các giai đoạn này, vàng đóng vai trò là hầm trú ẩn an toàn tuyệt đối, thường tạo ra các đợt tăng giá mạnh, theo đường parabol và phớt lờ các mức kháng cự kỹ thuật tiêu chuẩn.
+Trong các giai đoạn này, vàng thường được mua như một nơi trú ẩn, đôi khi với các đợt tăng nhanh. Điều đó không được đảm bảo: vàng cũng đã giảm trong các đợt bán tháo do thanh khoản (xem các ví dụ bên dưới).
 
 <CompareTable 
   headers={['Loại tài sản', 'Dòng tiền Risk-On', 'Dòng tiền Risk-Off']}
@@ -40,13 +41,73 @@ Trong các giai đoạn này, vàng đóng vai trò là hầm trú ẩn an toàn
 <AnnotatedChart chartData={chartRegistry.RORO} />
 
 <Callout type="warn">
-  Việc cố gắng bán khống (short) vàng trong một đợt hoảng loạn Risk-Off thực sự là một trong những giao dịch nguy hiểm nhất có thể làm. Các yếu tố cơ bản sẽ vượt qua kháng cự kỹ thuật trong các cuộc khủng hoảng hệ thống.
+  Short vàng vào một cơn hoảng loạn Risk-Off thật có thể tốn kém: biên độ mở rộng, stop bị trượt và các lệnh ngược xu hướng thiếu cấu trúc. Hãy giảm khối lượng hoặc bỏ qua, thay vì giả định kháng cự sẽ giữ.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Môi trường Risk-On ưu ái cổ phiếu và rút vốn khỏi các tài sản trú ẩn an toàn.",
-    "Môi trường Risk-Off kích hoạt việc mua hoảng loạn mạnh mẽ đối với vàng và trái phiếu.",
-    "Theo dõi chỉ số VIX và thị trường cổ phiếu để đánh giá bối cảnh tâm lý rộng lớn hơn."
+## Đo chế độ thay vì đoán
+
+<StepFlow steps={[
+  "**Chứng khoán:** S&P 500 (hoặc Nasdaq) có nằm trên đường trung bình 50 ngày và tạo đỉnh cao hơn trên D1 không? Theo phép thử thô của KB, đó là risk-on.",
+  "**Biến động:** VIX có tăng mạnh so với biên độ gần đây của chính nó không? Tăng mạnh cùng với chứng khoán giảm là risk-off.",
+  "**Dòng tiền trú ẩn:** lợi suất trái phiếu Mỹ có giảm và đồng yên hoặc franc Thụy Sĩ có mạnh lên cùng lúc không?",
+  "**Phản ứng của chính vàng:** vàng có tăng cùng các chuyển động đó hay phớt lờ chúng? Nếu phớt lờ, lăng kính tâm lý không giúp ích.",
+  "**Viết sắc thái thành một dòng** (risk-on, risk-off, lẫn lộn) và coi nó là bối cảnh, không phải trigger."
+]} />
+
+<CompareTable
+  title="Dòng tiền điển hình và lưu ý"
+  headers={['Tài sản', 'Xu hướng risk-on', 'Xu hướng risk-off', 'Lưu ý']}
+  rows={[
+    ['Cổ phiếu', 'Tăng', 'Giảm', 'Dẫn dắt sắc thái nhưng có thể đảo chiều trong ngày'],
+    ['Vàng', 'Trung lập đến yếu hơn', 'Thường được hỗ trợ', 'Không phải đợt căng thẳng nào cũng nâng vàng; khủng hoảng thanh khoản cũng có thể đánh vào vàng'],
+    ['Trái phiếu Mỹ', 'Lợi suất tăng', 'Lợi suất giảm', 'Cú sốc lạm phát có thể đẩy lợi suất tăng trong một nhịp risk-off'],
+    ['VIX', 'Thấp hoặc đang giảm', 'Tăng vọt', 'Hồi về trung bình nhanh sau các cú tăng vọt']
   ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa trừ khi nêu rõ)
+
+### Ví dụ 1: risk-off hỗ trợ vàng
+
+Một chỉ số chứng khoán giảm 3% trong hai phiên, VIX tăng từ 15 lên 24 và vàng, trên D1, tạo một BOS dựa trên giá đóng cửa trên swing high trước đó ở 2338.00 vào ngày thứ hai. Sắc thái vĩ mô hỗ trợ và cấu trúc đồng ý: một lệnh long pullback ([Pullback theo xu hướng](/strategies/trend-following-pullback)) nằm trong danh sách theo dõi, với stop thông thường sau cấu trúc cộng đệm ATR. Bối cảnh tâm lý làm tăng sự chú ý; cấu trúc cung cấp lệnh.
+
+### Ví dụ 2: phản ví dụ, risk-off mà vàng giảm
+
+Vào tháng 3 năm 2020, chứng khoán giảm mạnh và vàng cũng giảm trong vài ngày khi nhà đầu tư bán các tài sản thanh khoản để lấy tiền mặt, rồi phục hồi (được báo cáo rộng rãi; hãy đối chiếu với lịch sử giá). Chỉ riêng nhãn risk-off sẽ ngụ ý vàng tăng. Căng thẳng ngắn hạn có thể đánh vào vàng qua thanh lý ngay cả khi câu chuyện trú ẩn dài hạn vẫn đúng.
+
+### Ví dụ 3: phản ví dụ, short vào cơn hoảng loạn
+
+Một trader short một nhịp tăng $15 vào một "kháng cự" đã giữ hai lần. Giá đóng cửa trên nó, tăng tốc thêm $25 trong một giờ, và stop bị chạm kèm trượt giá. Rủi ro không phải là lệnh short lúc nào cũng sai; mà là kế hoạch stop và khối lượng được xây cho chế độ bình thường khi chế độ đã đổi. Phản ứng của KB là kiểm tra chế độ (tỷ lệ ATR ≥ 1,25) và hoặc bỏ qua các lệnh ngược xu hướng hoặc giảm khối lượng ([Chế độ biến động](/volatility/volatility-regimes)).
+
+<Callout type="trap" title="Dùng risk-on hay risk-off như một nhận định hướng đi">
+Tâm lý cho bạn biết nền, không phải nến kế tiếp. Một tiêu đề risk-off có thể đã nằm trong giá, và vàng có thể giảm ngắn hạn ngay cả trong risk-off thật. Hãy dùng chế độ để tránh đi ngược một nhịp mạnh và để giảm khối lượng; dùng cấu trúc để vào lệnh.
+</Callout>
+
+## Bài liên quan
+
+[Vì sao vàng di chuyển](/gold-context/why-gold-moves) · [DXY & Lợi suất thực](/gold-context/dxy-and-real-yields) · [Chế độ biến động](/volatility/volatility-regimes) · [Lịch kinh tế](/gold-context/the-economic-calendar) · [Không có chiến lược tốt nhất](/strategies/overview-no-universal-best)
+
+## Câu hỏi thường gặp
+
+**H: VIX có phải là chỉ báo cho vàng không?**
+Đ: Nó đo biến động kỳ vọng của chứng khoán, nên phản ánh căng thẳng trên chứng khoán. Mối quan hệ của vàng với nó khá lỏng. Hãy dùng nó như thước đo tâm lý, không phải trigger.
+
+**H: Vàng có luôn tăng trong khủng hoảng không?**
+Đ: Không. Nghiên cứu cho thấy vàng đóng vai trò trú ẩn đối với cổ phiếu trong các cú sốc tiêu cực cực đoan, với hiệu ứng ngắn hạn (Baur và Lucey, 2010), và nó đã giảm trong các đợt bán tháo do thanh khoản.
+
+**H: Làm sao phân biệt risk-off với một nhịp đi riêng của vàng?**
+Đ: Nếu chứng khoán, lợi suất và VIX không xác nhận, nhịp đi nhiều khả năng là riêng của vàng (vị thế, tin ngân hàng trung ương, đô la). Khi đó lăng kính tâm lý ít giúp được.
+
+**H: Tôi có thể giao dịch trong cơn hoảng loạn risk-off không?**
+Đ: Chỉ với cấu trúc, stop và mục tiêu thông thường, và với khối lượng giảm. Stop có thể bị trượt, nên hãy tính khối lượng cho một khoảng trống giá.
+
+<KeyTakeaways items={[
+  "Risk-on và risk-off là các xu hướng; hãy đo chúng bằng chứng khoán, VIX và lợi suất thay vì đoán.",
+  "Vàng thường được hỗ trợ trong risk-off nhưng không phải lúc nào cũng vậy; các đợt bán tháo do thanh khoản có thể đánh vào vàng, như tháng 3 năm 2020 (hãy kiểm tra lại).",
+  "Dùng tâm lý như một dòng bối cảnh để tránh đi ngược nền mạnh và giảm khối lượng, không phải như một nhận định hướng.",
+  "Khi chế độ đã đổi (tỷ lệ ATR ≥ 1,25), các lệnh ngược xu hướng cần khối lượng nhỏ hơn hoặc bỏ qua.",
+  "Cấu trúc, một stop sau nó cộng đệm ATR, và một mục tiêu vẫn là thứ tạo ra lệnh."
+]} />
+
+---
+*Tài liệu tham khảo:* Baur, D. và Lucey, B. (2010). "Is gold a hedge or a safe haven?" *Financial Review* 45(2). Baur, D. và McDermott, T. (2010). *Journal of Banking & Finance* 34(8). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

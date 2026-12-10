@@ -4,21 +4,22 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { NewsWindowPlanner } from '../../components/NewsWindowPlanner';
 
 # Giao dịch Quanh Tin tức
 
-Giao dịch trực tiếp trong thời gian phát hành tin tức Cấp 1 (Tier 1) tương tự như đánh bạc. Trượt giá (slippage), chênh lệch giá (spreads) mở rộng và hành động giá thất thường làm cho phân tích kỹ thuật tạm thời vô dụng. Các nhà giao dịch chuyên nghiệp xây dựng các quy tắc để giao dịch *xung quanh* tin tức chứ không phải *xuyên suốt* tin tức.
+Giao dịch trực tiếp trong thời gian phát hành tin tức Cấp 1 (Tier 1) bị chi phối bởi trượt giá (slippage), spread mở rộng và hành động giá thất thường, khiến phân tích kỹ thuật tạm thời kém tin cậy. KB giao dịch *xung quanh* tin tức chứ không phải *xuyên suốt* tin tức.
 
 ## Mối đe dọa Trượt giá (Slippage)
 
-Trong các sự kiện như CPI hay NFP, các nhà cung cấp thanh khoản (liquidity providers) rút các lệnh giới hạn (limit orders) của họ khỏi sổ lệnh để tự bảo vệ. Điều này tạo ra một khoảng trống thanh khoản. Nếu stop loss của bạn bị kích hoạt trong khoảng trống này, nhà môi giới của bạn sẽ khớp lệnh thị trường của bạn ở mức giá có sẵn tiếp theo—có thể cách stop loss dự kiến của bạn từ 50 đến 100 pips.
+Trong các sự kiện như CPI hay NFP, các nhà cung cấp thanh khoản (liquidity providers) nới giá hoặc rút các lệnh giới hạn (limit orders) của họ khỏi sổ lệnh để tự bảo vệ, tạo ra một khoảng trống thanh khoản. Nếu stop loss của bạn bị kích hoạt trong khoảng trống này, nhà môi giới sẽ khớp lệnh thị trường của bạn ở mức giá có sẵn kế tiếp, có thể cách stop rất xa.
 
 <ConceptCard title="Khung thời gian Cấm vận (Embargo Window)">
   Thực hiện một khoảng thời gian "không giao dịch" nghiêm ngặt xung quanh các đợt phát hành tin tức lớn.
-  - **Đóng hoặc đưa về risk-free** tất cả các giao dịch trong ngày đang mở 15-30 phút trước sự kiện.
-  - **Chờ đợi** 15-30 phút sau khi phát hành trước khi vào các vị thế mới để cho phép chênh lệch giá bình thường hóa và một cấu trúc rõ ràng hình thành.
+  - **Đóng hoặc giảm** các giao dịch trong ngày đang mở trước khi cửa sổ bắt đầu (30 phút trước). Dời stop về hòa vốn không đảm bảo mức khớp.
+  - **Chờ** đến 30 phút sau bản tin trước khi vào vị thế mới, và xác nhận spread đã bình thường hóa và cấu trúc đã hình thành.
 </ConceptCard>
 
 ## Công cụ Lập kế hoạch Khung thời gian Tin tức
@@ -31,7 +32,7 @@ Sử dụng công cụ bên dưới để hình dung các khung thời gian cấ
 
 Những cơ hội tốt nhất thường xuất hiện sau khi bụi đã lắng xuống.
 
-1. **Giao dịch ngược đợt Quét Thanh khoản (The Liquidity Sweep Fade)**: Nếu tin tức đẩy giá vượt qua một mức đỉnh chính (major high) nhưng ngay lập tức đóng cửa dưới mức đó dưới dạng một nến pin bar mạnh trên khung 15 phút, nó thường báo hiệu một đợt quét thanh khoản (liquidity grab) và một sự đảo chiều.
+1. **Giao dịch ngược đợt Quét Thanh khoản (The Liquidity Sweep Fade)**: Nếu tin tức đẩy giá vượt một đỉnh chính nhưng một nến M15 đóng cửa quay lại dưới mức đó, hãy coi là ứng viên sweep; yêu cầu phản ứng đã xác nhận trước khi giao dịch, vì nhiều cú giật tiếp diễn.
 2. **Pullback Tiếp diễn (The Continuation Pullback)**: Nếu tin tức phá vỡ cấu trúc thị trường một cách rõ ràng, hãy chờ đợi một nhịp pullback ở khung thời gian nhỏ hơn vào một fair value gap hoặc order block mới hình thành để tham gia vào xu hướng mới.
 
 <AnnotatedChart chartData={chartRegistry.NEWS} />
@@ -40,10 +41,73 @@ Những cơ hội tốt nhất thường xuất hiện sau khi bụi đã lắng
   Không bao giờ cố gắng dự đoán kết quả của một sự kiện tin tức bằng cách đặt các lệnh giới hạn (limit orders) từ trước. Rủi ro trượt giá tàn khốc lớn hơn nhiều so với phần thưởng tiềm năng.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Trượt giá trong thời gian có tin tức có thể làm cho các mức stop loss tiêu chuẩn hoàn toàn vô hiệu.",
-    "Thực hiện một khung thời gian cấm vận nghiêm ngặt xung quanh các đợt phát hành Cấp 1.",
-    "Chờ đợi sự biến động ban đầu lắng xuống và giao dịch theo cấu trúc thị trường hình thành sau đó."
-  ]}
-/>
+## Giao thức tin tức của KB
+
+KB dùng một quy tắc cho mọi bản tin cấp 1 ([danh sách và giờ UTC](/gold-context/the-economic-calendar)): không vào lệnh mới và không giữ rủi ro tùy ý đang mở trong cửa sổ từ **30 phút trước đến 30 phút sau**. Điều này khớp với [Giao thức chờ đợi](/strategies/the-wait-protocol). Con số 30 phút là quy ước làm việc chọn cho đơn giản, không phải thời gian bình thường hóa spread đã đo.
+
+<StepFlow steps={[
+  "**Quy đổi bản tin sang UTC** và đánh dấu cửa sổ (với 13:30 UTC, là 13:00 đến 14:00 UTC).",
+  "**Trước cửa sổ:** đóng các lệnh trong ngày đang mở, hoặc giảm khối lượng và chấp nhận rằng stop không được đảm bảo.",
+  "**Trong cửa sổ:** không vào lệnh mới, không để lệnh chờ nào còn hiệu lực, không chỉnh stop vào cú giật.",
+  "**Sau cửa sổ:** kiểm tra spread so với mức bình thường. Nếu vẫn rộng, hãy chờ.",
+  "**Đọc cấu trúc trên các nến M5/M15 đã đóng cửa:** BOS hoặc sweep dựa trên giá đóng cửa, rồi áp dụng trigger thông thường của chiến lược, stop (sau cấu trúc cộng đệm ATR) và mục tiêu.",
+  "**Bỏ qua** nếu stop quá rộng so với mục tiêu; không siết nó."
+]} />
+
+## Vì sao stop bị trượt
+
+Quanh các sự kiện cấp 1, các nhà cung cấp thanh khoản nới giá hoặc rút lui. Một lệnh stop trở thành lệnh thị trường khi được kích hoạt và khớp ở mức giá có sẵn kế tiếp. Trên vàng giao ngay, mức khớp có thể cách stop vài đô la. Xa bao nhiêu phụ thuộc vào broker, bản tin và thời điểm; KB không có con số đã đo.
+
+## Các thiết lập sau tin
+
+1. **Đảo chiều sau sweep:** tin đẩy giá vượt một đỉnh hoặc đáy đã đánh dấu, rồi một nến M15 đóng cửa quay lại bên trong. Coi đó là ứng viên sweep ([Sweep](/liquidity/sweeps-grabs-and-stop-hunts)) và yêu cầu phản ứng đã xác nhận. Nó không tự động; nhiều cú giật do tin tiếp diễn.
+2. **Pullback tiếp diễn:** tin phá cấu trúc với giá đóng cửa vượt swing. Chờ một nhịp lùi vào FVG hoặc order block mới hình thành và dùng các quy tắc pullback của trang chiến lược ([Pullback theo xu hướng](/strategies/trend-following-pullback)).
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: đứng ngoài, rồi giao dịch cấu trúc
+
+NFP lúc 13:30 UTC (mùa đông). Cửa sổ 13:00 đến 14:00 UTC. Lúc 13:30 giá giật từ 2326.00 lên 2333.50 rồi đảo chiều xuống 2322.50 lúc 13:40. Lúc 14:05 UTC nến M15 đóng cửa ở 2323.10 dưới swing low trước tin 2324.00: một cú phá dựa trên giá đóng cửa. Giá lùi vào một FVG giảm giữa 2325.20 và 2326.00 và một sự từ chối M5 giữ dưới 2326.00 lúc 14:35 UTC.
+
+Vào lệnh 2325.60; điểm cấu trúc là cạnh distal của FVG 2326.00 cộng đệm 0,5 × ATR (ATR M15 là $5,00 sau sự kiện, nên $2,50) = 2328.50, rủi ro $2,90 = 29 pip. Mục tiêu đầu 2316.00: $9,60 = 3,3R. ATR đang cao, nên đệm lớn hơn bình thường; lệnh chỉ được vào vì mục tiêu vẫn trả đủ. Lý tưởng hóa.
+
+### Ví dụ 2: phản ví dụ, giao dịch ở nến đầu tiên
+
+Một trader short lúc 13:31 UTC ở 2330.00 trên nến đảo chiều đầu tiên với stop ở 2333.00. Giá giật lên 2333.50 và stop khớp ở 2334.20, lệch $4,20 so với điểm vào thay vì $3,00: gấp 1,4 lần rủi ro dự kiến. Dù ý tưởng đúng, spread lúc vào là $1,40. Cùng ý tưởng đó sau 14:05 UTC có spread gần bình thường và không có khoảng trống giá.
+
+### Ví dụ 3: phản ví dụ, đánh ngược cú giật nhưng nó tiếp diễn
+
+Tin đẩy giá vượt đỉnh ngày hôm trước, và một nến M15 có râu vượt nhưng đóng cửa ở đỉnh. Một trader short như một "sweep" và bị quét stop khi giá tiếp tục. Một râu vượt mức chỉ đủ điều kiện là sweep nếu nến đóng cửa quay lại bên trong; nến này thì không.
+
+<Callout type="trap" title="Đặt lệnh chờ trước tin">
+Lệnh chờ quanh một bản tin có thể khớp trong cú giật ở giá xấu, ở cả hai phía, mà không có cấu trúc nào để đánh giá. Hãy hủy lệnh chờ trước cửa sổ.
+</Callout>
+
+## Bài liên quan
+
+[Lịch kinh tế](/gold-context/the-economic-calendar) · [Giao thức chờ đợi](/strategies/the-wait-protocol) · [Chế độ biến động](/volatility/volatility-regimes) · [Stop dựa trên ATR](/volatility/atr-based-stops) · [Breakout và Retest](/strategies/breakout-retest)
+
+## Câu hỏi thường gặp
+
+**H: Tôi có thể giữ vị thế qua tin không?**
+Đ: Có thể, nhưng stop không được đảm bảo. Mặc định của KB là đứng ngoài hoặc giảm khối lượng. Nếu giữ, hãy tính khối lượng cho một khoảng trống giá, không phải cho stop đã định.
+
+**H: 30 phút sau tin có đủ không?**
+Đ: Đó là quy ước. Hãy dùng spread làm phép kiểm tra: nếu nó chưa về gần mức bình thường, hãy tiếp tục chờ.
+
+**H: Tôi có nên đánh ngược cú giật đầu tiên không?**
+Đ: Chỉ khi nó đạt các quy tắc sweep (giá đóng cửa quay lại bên trong) sau cửa sổ và có phản ứng đã xác nhận. Nếu không, bỏ qua.
+
+**H: Còn các bài phát biểu có lịch nhưng không có con số?**
+Đ: Coi như bản tin: đánh dấu cửa sổ và chờ. Lời lẽ và giọng điệu có thể làm giá chuyển động mạnh như một con số.
+
+<KeyTakeaways items={[
+  "Không vào lệnh mới hoặc giữ rủi ro tùy ý đang mở từ 30 phút trước đến 30 phút sau một bản tin cấp 1 (một quy ước).",
+  "Stop là lệnh thị trường khi được kích hoạt và có thể khớp cách stop vài đô la trong tin tức.",
+  "Sau cửa sổ, kiểm tra spread, đọc cấu trúc trên các nến M5/M15 đã đóng cửa, rồi áp dụng trigger, stop và mục tiêu thông thường.",
+  "Một cú giật do tin chỉ là sweep nếu nến đóng cửa quay lại bên trong; nếu không, nó có thể là tiếp diễn.",
+  "Hủy các lệnh chờ trước cửa sổ."
+]} />
+
+---
+*Tài liệu tham khảo:* Andersen, T., Bollerslev, T., Diebold, F. và Vega, C. (2003). *American Economic Review* 93(1). Harris, L. (2003). *Trading and Exchanges*. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

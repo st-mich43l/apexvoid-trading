@@ -4,6 +4,7 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Why Gold Moves
@@ -32,10 +33,71 @@ A common misconception is that gold always rises when inflation rises. Rising in
   Intraday technical traders don't need to forecast macroeconomics, but understanding *why* a major structural level is breaking helps distinguish a false breakout from a fundamental trend shift.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Gold moves inversely to the US Dollar and Real Interest Rates.",
-    "It acts as a safe-haven asset during times of geopolitical or financial stress.",
-    "Inflation only supports gold if nominal interest rates fail to keep pace."
+## What each driver claims, and what you can check
+
+<CompareTable
+  title="Gold drivers: mechanism, observable and caveat"
+  headers={['Driver', 'Textbook mechanism', 'What you can observe', 'Caveat']}
+  rows={[
+    ['US dollar', 'Gold is priced in USD, so a stronger dollar raises the price for non-USD buyers', 'XAUUSD against DXY over a window you choose', 'Unstable; both can move on the same Fed news'],
+    ['Real yields', 'Opportunity cost of a non-yielding asset (nominal yield minus expected inflation)', '10-year TIPS yield or nominal minus breakeven', 'Link weakened from 2022 ([DXY & Real Yields](/gold-context/dxy-and-real-yields))'],
+    ['Risk sentiment', 'Safe haven in stress', 'VIX, equity drawdowns, credit spreads', 'Evidence supports a short-lived safe-haven effect for extreme shocks, not in every crisis'],
+    ['Official-sector demand', 'Central-bank buying as a structural bid', 'World Gold Council quarterly data', 'Slow-moving; not an intraday signal'],
+    ['Inflation expectations', 'Hedge against purchasing-power loss', 'Breakeven inflation', 'Weak at short horizons; mixed over long ones']
   ]}
 />
+
+<StepFlow steps={[
+  "**Check the calendar** for tier-1 releases today (times in UTC, see [The Economic Calendar](/gold-context/the-economic-calendar)).",
+  "**Note direction, not level:** has DXY and the 10-year real yield been rising or falling over the last week on D1?",
+  "**Note the risk tone:** equities and VIX, one line.",
+  "**Write one line of context:** supportive, opposing or mixed for gold. This is a note, not a signal.",
+  "**Let structure decide the entry.** If context opposes your idea, you may skip counter-trend trades, but you still need a structural trigger, a stop and a target for any trade you take."
+]} />
+
+## Worked examples (arithmetic is exact; market levels are idealized)
+
+### Example 1: real yields are nominal minus expected inflation
+
+The 10-year nominal yield is 4.20% and 10-year breakeven inflation is 2.30%, so the real yield is 1.90%. A week later the nominal yield is 4.40% and breakeven is 2.45%: real = 1.95%. The nominal yield rose 20 basis points, but the real yield rose only 5, because most of the rise was higher inflation expectations. A trader who watched only the nominal yield would have overstated the pressure on gold under this theory.
+
+### Example 2: why a stronger dollar lowers the foreign-currency price of gold... or raises it
+
+XAUUSD is 2330.00 and EURUSD is 1.0800, so gold costs 2330.00 / 1.0800 = 2157.41 euros. If EURUSD falls to 1.0600 (stronger dollar) with gold unchanged in USD, the euro price is 2198.11 (+1.9%): more expensive for a euro buyer. If EURUSD rises to 1.1000 with gold flat in USD, it is 2118.18 euros (−1.8%). This is the arithmetic behind "a weaker dollar supports gold", and it only holds if the USD price does not change in response.
+
+### Example 3: counter-example, the story fails
+
+A trader sees real yields rising, DXY rising, and sells gold on the macro story. Price rises $30 over three days. Since 2022 there have been stretches where gold rose while real yields were high, with official-sector buying and geopolitical demand often cited. The macro context stayed "opposing" while price kept rising. Context describes the backdrop; the trade needs structure, a stop and a target.
+
+<Callout type="trap" title="Explaining price after the fact">
+Every move can be matched with a story afterwards ("yields rose, so gold fell"; "gold rose, so it was safe-haven demand"). A driver is useful only if you wrote down what it implied *before* the move and checked. Otherwise it is narrative.
+</Callout>
+
+## Related lessons
+
+[DXY & Real Yields](/gold-context/dxy-and-real-yields) · [The Economic Calendar](/gold-context/the-economic-calendar) · [Risk-On vs Risk-Off](/gold-context/risk-on-risk-off) · [Trading Around News](/gold-context/trading-around-news) · [HTF/LTF Workflow](/together/htf-ltf-workflow)
+
+## Frequently asked questions
+
+**Q: Is gold a good inflation hedge?**
+A: Evidence is mixed. Over long horizons gold has kept purchasing power in some periods and not in others, and at short horizons the relationship with inflation surprises is weak (Erb and Harvey, 2013).
+
+**Q: Is gold a safe haven?**
+A: Research finds that gold can act as a safe haven in extreme stock-market shocks, with the effect lasting only a short time (Baur and Lucey, 2010; Baur and McDermott, 2010). It is not guaranteed in every crisis.
+
+**Q: Should I trade DXY instead of gold?**
+A: DXY is a separate instrument with its own structure. It can be context for gold; it does not replace gold's own levels.
+
+**Q: How much does fundamental context matter intraday?**
+A: Mostly around scheduled releases. The KB has no measured weight for it, so it uses context to avoid fighting a strong backdrop and to plan event windows.
+
+<KeyTakeaways items={[
+  "Gold's drivers (dollar, real yields, risk sentiment, official demand, inflation expectations) are tendencies; their weights change.",
+  "Check direction over a window, not the level; real yield is nominal minus expected inflation, so check both parts.",
+  "Treat macro context as a one-line note; structure, stop and target decide the trade.",
+  "Safe-haven behavior is short-lived and not guaranteed; real-yield link weakened from 2022.",
+  "A driver explains a move only if you wrote down its implication beforehand."
+]} />
+
+---
+*References:* Erb, C. and Harvey, C. (2013). "The golden dilemma." *Financial Analysts Journal* 69(4). Baur, D. and Lucey, B. (2010). "Is gold a hedge or a safe haven?" *Financial Review* 45(2). Baur, D. and McDermott, T. (2010). "Is gold a safe haven? International evidence." *Journal of Banking & Finance* 34(8). World Gold Council, *Gold Demand Trends* (quarterly). Citations written from memory; verify before relying on them.

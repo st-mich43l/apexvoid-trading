@@ -4,6 +4,7 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 
 # Tại sao Vàng di chuyển
@@ -32,10 +33,71 @@ Một quan niệm sai lầm phổ biến là vàng luôn tăng khi lạm phát t
   Các nhà giao dịch kỹ thuật trong ngày (intraday) không cần phải dự báo kinh tế vĩ mô, nhưng việc hiểu *tại sao* một mức cấu trúc chính bị phá vỡ giúp phân biệt một cú breakout giả (false breakout) với một sự thay đổi xu hướng cơ bản.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Vàng di chuyển ngược chiều với Đồng Đô la Mỹ và Lãi suất thực.",
-    "Nó hoạt động như một tài sản trú ẩn an toàn trong thời kỳ căng thẳng địa chính trị hoặc tài chính.",
-    "Lạm phát chỉ hỗ trợ vàng nếu lãi suất danh nghĩa không theo kịp."
+## Mỗi động lực khẳng định gì, và bạn có thể kiểm tra gì
+
+<CompareTable
+  title="Các động lực của vàng: cơ chế, thứ quan sát được và lưu ý"
+  headers={['Động lực', 'Cơ chế trong sách giáo khoa', 'Bạn quan sát được gì', 'Lưu ý']}
+  rows={[
+    ['Đô la Mỹ', 'Vàng được định giá bằng USD, nên đô la mạnh hơn làm giá cao hơn với người mua không dùng USD', 'XAUUSD so với DXY trong một cửa sổ bạn chọn', 'Không ổn định; cả hai có thể chuyển động theo cùng tin của Fed'],
+    ['Lợi suất thực', 'Chi phí cơ hội của một tài sản không sinh lời (lợi suất danh nghĩa trừ lạm phát kỳ vọng)', 'Lợi suất TIPS 10 năm hoặc danh nghĩa trừ breakeven', 'Mối liên hệ suy yếu từ 2022 ([DXY & Lợi suất thực](/gold-context/dxy-and-real-yields))'],
+    ['Tâm lý rủi ro', 'Nơi trú ẩn khi căng thẳng', 'VIX, mức sụt giảm của chứng khoán, chênh lệch tín dụng', 'Bằng chứng ủng hộ hiệu ứng trú ẩn ngắn hạn với các cú sốc cực đoan, không phải ở mọi cuộc khủng hoảng'],
+    ['Cầu từ khu vực chính thức', 'Ngân hàng trung ương mua như một lực cầu cấu trúc', 'Dữ liệu hàng quý của World Gold Council', 'Chậm; không phải tín hiệu trong ngày'],
+    ['Kỳ vọng lạm phát', 'Phòng ngừa mất sức mua', 'Lạm phát breakeven', 'Yếu ở chân trời ngắn; trái chiều ở chân trời dài']
   ]}
 />
+
+<StepFlow steps={[
+  "**Kiểm tra lịch** các bản tin cấp 1 hôm nay (giờ theo UTC, xem [Lịch kinh tế](/gold-context/the-economic-calendar)).",
+  "**Ghi hướng, không ghi mức:** DXY và lợi suất thực 10 năm đã tăng hay giảm trong tuần qua trên D1?",
+  "**Ghi sắc thái rủi ro:** chứng khoán và VIX, một dòng.",
+  "**Viết một dòng bối cảnh:** hỗ trợ, đối nghịch hoặc lẫn lộn đối với vàng. Đó là một ghi chú, không phải tín hiệu.",
+  "**Để cấu trúc quyết định điểm vào.** Nếu bối cảnh đối nghịch với ý tưởng của bạn, bạn có thể bỏ qua các lệnh ngược xu hướng, nhưng mọi lệnh bạn vào vẫn cần trigger cấu trúc, stop và mục tiêu."
+]} />
+
+## Ví dụ thực hành (phép tính chính xác; mức thị trường là lý tưởng hóa)
+
+### Ví dụ 1: lợi suất thực là danh nghĩa trừ lạm phát kỳ vọng
+
+Lợi suất danh nghĩa 10 năm là 4,20% và lạm phát breakeven 10 năm là 2,30%, nên lợi suất thực là 1,90%. Một tuần sau lợi suất danh nghĩa là 4,40% và breakeven là 2,45%: thực = 1,95%. Lợi suất danh nghĩa tăng 20 điểm cơ bản, nhưng lợi suất thực chỉ tăng 5, vì phần lớn mức tăng là do kỳ vọng lạm phát cao hơn. Một trader chỉ nhìn lợi suất danh nghĩa sẽ đánh giá quá mức áp lực lên vàng theo lý thuyết này.
+
+### Ví dụ 2: vì sao đô la mạnh hơn làm giá vàng bằng ngoại tệ tăng, và ngược lại
+
+XAUUSD là 2330.00 và EURUSD là 1.0800, nên vàng giá 2330.00 / 1.0800 = 2157,41 euro. Nếu EURUSD giảm xuống 1.0600 (đô la mạnh hơn) với vàng không đổi tính bằng USD, giá euro là 2198,11 (+1,9%): đắt hơn với người mua bằng euro. Nếu EURUSD tăng lên 1.1000 với vàng đi ngang bằng USD, giá là 2118,18 euro (−1,8%). Đó là phép tính đằng sau "đô la yếu hơn hỗ trợ vàng", và nó chỉ đúng nếu giá USD không thay đổi để đáp lại.
+
+### Ví dụ 3: phản ví dụ, câu chuyện thất bại
+
+Một trader thấy lợi suất thực tăng, DXY tăng, và bán vàng theo câu chuyện vĩ mô. Giá tăng $30 trong ba ngày. Từ 2022 đã có những giai đoạn vàng tăng trong khi lợi suất thực cao, với cầu từ khu vực chính thức và cầu địa chính trị thường được nhắc tới. Bối cảnh vĩ mô vẫn "đối nghịch" trong khi giá tiếp tục tăng. Bối cảnh mô tả nền; lệnh cần cấu trúc, stop và mục tiêu.
+
+<Callout type="trap" title="Giải thích giá sau sự việc">
+Mọi nhịp đi đều có thể được ghép với một câu chuyện sau đó ("lợi suất tăng nên vàng giảm"; "vàng tăng nên đó là cầu trú ẩn"). Một động lực chỉ hữu ích nếu bạn đã ghi ra điều nó hàm ý *trước* nhịp đi và kiểm tra. Nếu không, đó chỉ là kể chuyện.
+</Callout>
+
+## Bài liên quan
+
+[DXY & Lợi suất thực](/gold-context/dxy-and-real-yields) · [Lịch kinh tế](/gold-context/the-economic-calendar) · [Risk-On vs Risk-Off](/gold-context/risk-on-risk-off) · [Giao dịch quanh tin tức](/gold-context/trading-around-news) · [Quy trình HTF/LTF](/together/htf-ltf-workflow)
+
+## Câu hỏi thường gặp
+
+**H: Vàng có phải là công cụ phòng ngừa lạm phát tốt không?**
+Đ: Bằng chứng trái chiều. Ở chân trời dài, vàng giữ được sức mua trong một số giai đoạn và không trong những giai đoạn khác, và ở chân trời ngắn mối quan hệ với bất ngờ lạm phát yếu (Erb và Harvey, 2013).
+
+**H: Vàng có phải là nơi trú ẩn an toàn không?**
+Đ: Nghiên cứu cho thấy vàng có thể đóng vai trò trú ẩn trong các cú sốc cực đoan của thị trường chứng khoán, với hiệu ứng chỉ kéo dài ngắn (Baur và Lucey, 2010; Baur và McDermott, 2010). Nó không được đảm bảo trong mọi cuộc khủng hoảng.
+
+**H: Tôi có nên giao dịch DXY thay vì vàng không?**
+Đ: DXY là một công cụ riêng với cấu trúc riêng. Nó có thể là bối cảnh cho vàng; nó không thay thế các mức của chính vàng.
+
+**H: Bối cảnh cơ bản quan trọng đến đâu trong ngày?**
+Đ: Chủ yếu quanh các bản tin định kỳ. KB không có trọng số đã đo cho nó, nên dùng bối cảnh để tránh đi ngược một nền mạnh và để lên kế hoạch cho các cửa sổ sự kiện.
+
+<KeyTakeaways items={[
+  "Các động lực của vàng (đô la, lợi suất thực, tâm lý rủi ro, cầu chính thức, kỳ vọng lạm phát) là các xu hướng; trọng số của chúng thay đổi.",
+  "Kiểm tra hướng trong một cửa sổ, không phải mức; lợi suất thực là danh nghĩa trừ lạm phát kỳ vọng, nên hãy kiểm tra cả hai phần.",
+  "Coi bối cảnh vĩ mô là ghi chú một dòng; cấu trúc, stop và mục tiêu quyết định lệnh.",
+  "Hành vi trú ẩn là ngắn hạn và không được đảm bảo; mối liên hệ với lợi suất thực suy yếu từ 2022.",
+  "Một động lực chỉ giải thích được nhịp đi nếu bạn đã ghi ra hàm ý của nó từ trước."
+]} />
+
+---
+*Tài liệu tham khảo:* Erb, C. và Harvey, C. (2013). "The golden dilemma." *Financial Analysts Journal* 69(4). Baur, D. và Lucey, B. (2010). "Is gold a hedge or a safe haven?" *Financial Review* 45(2). Baur, D. và McDermott, T. (2010). "Is gold a safe haven? International evidence." *Journal of Banking & Finance* 34(8). World Gold Council, *Gold Demand Trends* (hàng quý). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.
