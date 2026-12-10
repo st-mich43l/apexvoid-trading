@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Price Action & Market Structure', 
-  description: 'Reading the deep narrative behind M1/M5 candlesticks and understanding granular structural shifts to dominate the micro-timeframes.' 
+  description: 'Reading M1/M5 candles and structure with checkable rules: candle definitions, impulse versus correction, close-based breaks versus sweeps, and why spread punishes tiny stops.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,77 +8,113 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { chartRegistry } from '../chartRegistry';
 
 # Price Action & Market Structure
 
-Price action is the purest, most unfiltered form of market data available. Before indicators print a signal, before moving averages cross, the price has already moved. For a scalper operating on the 1-minute (M1) and 5-minute (M5) timeframes, mastering price action and market structure is not optional—it is the absolute foundation of your edge. 
+Price action is the record of traded prices before any indicator is calculated from it. Indicators are derived from price, so they lag it. For a scalper on M1 and M5, reading candles and structure is the base of the method.
 
-By reading the narrative behind every candlestick and meticulously mapping out the micro-structural shifts, a scalper can determine precisely who is in control of the market, where the liquidity lies, and when a reversal is statistically probable.
+Mapping swings and reading candles lets you state who has been in control, where liquidity is likely to rest (equal highs and lows, session extremes) and what would show a reversal. None of that is certain, and every claim below comes with a rule you can check on a chart.
 
-## The Micro-Battle Within the Candlestick
+## What a Candle Tells You
 
-Every single candlestick on a chart represents a violent, real-time struggle between buyers (bulls) and sellers (bears) over a specific time period. On an M1 chart, this battle occurs in 60-second intervals. The anatomy of a candle—its body, its upper wick, its lower wick, and where it opens and closes—tells a detailed story of rejection, continuation, exhaustion, or indecision.
+Each candle summarizes one period: open, high, low and close. Its shape shows where price was accepted or rejected in that period.
 
-Understanding candlestick anatomy goes beyond memorizing names like "Doji" or "Hammer." It requires you to visualize the order flow that created the candle.
+- **The body** is the distance from open to close. A large body with small wicks means price moved one way through most of the period. For example, an M5 candle that opens at 2310.00 and closes at 2313.00 with almost no wicks moved $3.00 (30 pips) in one direction.
+- **The wicks** mark prices that were reached and rejected within the period. "Trapped traders" is a common explanation for a long wick; the candle itself does not prove it.
 
-- **The Body:** The distance between the open and close. A large, full body indicates strong conviction and momentum from one side. If an M5 candle opens at 1.1000 and closes at 1.1020 with almost no wicks, it means buyers were in absolute, uncontested control for those 5 minutes.
-- **The Wicks:** The wicks represent the extremes of the battle. A long wick indicates a price level that was tested but ultimately rejected. This is a footprint of trapped traders. 
-
-<ConceptCard title="Key Reversal & Momentum Candles for Scalping">
-  - **The Pin Bar (Hammer / Shooting Star):** A candle with a small body and an exceptionally long wick on one side. Price drops quickly, then buyers push it back up to close near the open. The result is a long lower wick (Hammer), which shows rejection of the lower prices within that candle. It is evidence of rejection, not a signal by itself: it needs context (see the note below). The inverse is a Shooting Star.
-  - **The Engulfing Candle:** A powerful momentum shift. If a small M1 bearish candle is immediately followed by a massive M1 bullish candle that completely eclipses the previous one, it signifies a sudden, violent transfer of power to the buyers.
-  - **The Indecision Doji:** A candle where the open and close are virtually identical, with wicks on both sides. On an M1 chart, a doji means little by itself: it can precede a breakout or just more chop. Judge it by the candle that follows and by where it forms.
-</ConceptCard>
-
-## Sóng (Market Swings): Impulse vs. Correction
-
-The market never moves in a perfectly straight line, not even on the micro-timeframes. It breathes. It moves in waves or swings (Sóng). Understanding the alternating nature of these swings is critical for timing your entries with millimeter precision.
-
-### 1. Impulse Swings
-Impulse swings are the strong, aggressive, violent moves in the direction of the underlying trend. They are characterized by large momentum candles, very little overlapping price action, and a rapid change in price. Tick volume on spot gold usually rises in these candles, but tick volume counts price updates, not contracts traded, so treat it as a rough activity gauge only.
-*Example:* Price explodes from $100.00 to $105.00 in just three consecutive 5-minute bullish candles. This is a massive display of buyer dominance.
-
-### 2. Correction (Pullback) Swings
-Correction swings are the slow, sluggish, weak moves against the primary trend. They represent profit-taking from the impulse move and a lack of conviction from the counter-trend participants. Corrections typically feature smaller, choppy candles, wicks in both directions, and heavy overlapping price action as the market grinds slowly back to a value area.
-*Example:* Following the impulse to $105.00, the price takes 12 separate 5-minute candles to slowly bleed back down to $102.50. The fact that it took 15 minutes to go up $5, but 60 minutes to go down $2.50, tells you that the bears have no real power. The underlying trend remains bullish.
-
-Scalpers do not trade the middle of an impulse; they wait for the sluggish correction to exhaust itself at a logical support level, and they enter just as the next violent impulse swing begins.
-
-## Mapping Market Structure
-
-Market structure is the framework that gives context to candlestick patterns. It is defined by the ongoing sequence of swing highs and swing lows. If you cannot correctly map market structure, you are trading blind.
-
-- **Uptrend (Bullish Structure):** The market is making a staircase pattern upwards, characterized by Higher Highs (HH) and Higher Lows (HL). The rule of an uptrend is simple: As long as the most recent Higher Low (HL) remains unbroken, the buyers are completely in control. You should only be looking for long setups at pullback areas.
-- **Downtrend (Bearish Structure):** The market is stair-stepping downwards, characterized by Lower Lows (LL) and Lower Highs (LH). As long as the most recent Lower High (LH) is defended, sellers dominate the tape. You should only be looking to short rallies.
-
-<AnnotatedChart 
-  title="Mapping M5 Market Structure"
-  description="Notice the clear sequence of Higher Highs and Higher Lows. The uptrend remains valid until the final Higher Low is breached by a decisive candle body close."
-  showSwingHL={true} 
+<CompareTable
+  title="Candle patterns: textbook definition and what to require"
+  headers={['Candle', 'Textbook definition (used as a convention)', 'What it needs before it counts']}
+  rows={[
+    ['**Pin bar** (hammer / shooting star)', 'One wick at least twice the body, body near the opposite end', 'A structural level behind it and a confirming close'],
+    ['**Engulfing**', 'Body fully covers the previous candle\'s body in the opposite direction', 'Location at structure; a close beyond the previous swing'],
+    ['**Doji**', 'Open and close nearly equal, wicks on both sides', 'Nothing by itself: judge by the next candle and the location']
+  ]}
 />
 
-## True Structure Breaks (BOS) vs. Liquidity Sweeps
+Candle patterns are evidence of rejection or momentum, not signals. They gain meaning only at a level (Nison, 1991, describes the patterns; the KB adds the location rule).
 
-This is perhaps the most crucial distinction a scalper must master. On the M1 and M5 timeframes, the market will constantly attempt to trick you into believing the structure has shifted.
+## Swings: Impulse versus Correction
 
-In an uptrend, a close below the last Higher Low (HL) is a **CHoCH** on this site (a close through the protected swing against the trend; see [CHoCH](/price-action/choch)). A **BOS** is the opposite: a close beyond a swing *in* the trend's direction ([BOS](/price-action/bos)). Either way, the KB requires a candle *close* beyond the level, not a wick. A close below accepts the lower price, at least for now.
+Price moves in swings. An **impulse** is a fast move with large candles and little overlap. A **correction** is a slower move against it, with smaller overlapping candles and wicks on both sides. Tick volume on spot gold counts price updates, not contracts, so use it only as a rough activity gauge.
 
-A **Liquidity Sweep (Fake-out)** occurs when the price temporarily drops below the last Higher Low (HL) merely to trigger stop losses, but it immediately rejects and closes back above the level, leaving behind a long wick. 
+*Idealized example:* price rises from 2310.00 to 2315.00 in three M5 candles ($5.00 against an M5 ATR(14) of $1.60, about 3.1 ATR). It then takes twelve M5 candles (60 minutes) to fall back to 2312.50. Fifteen minutes up $5.00 and sixty minutes down $2.50 suggests weaker selling than buying. That is a reading, not a guarantee.
 
-*Step-by-Step Scenario (Idealized):*
-1. The market is in an M5 uptrend. The last Higher Low is at 4500.00.
-2. Price pulls back to 4498.00. Some traders read the level as broken and sell.
-3. Within the same 5-minute candle, price reverses and the candle closes back up at 4502.00.
-4. The result: a long lower wick piercing 4500.00 (a $2.00 = 20-pip excursion) with a close back above it. The structure did not break on a close basis; the KB calls this a sweep. The uptrend is intact for now, and the candle gives a defined invalidation (a close below 4498.00) for a long. It is a candidate setup, not a guaranteed one.
+Scalpers usually avoid entering in the middle of an impulse. They wait for a correction to reach a defined level and for the next impulse to show itself with a close beyond a swing.
 
-<Callout type="note" title="Context is King">
-  A single candlestick pattern, no matter how perfect it looks, is utterly meaningless in isolation. A beautiful Bullish Hammer means nothing if it forms randomly in the middle of a consolidation. It must be traded in the context of market structure—for example, a Bullish Hammer forming immediately after a Liquidity Sweep of a Higher Low (HL) in an established, strong uptrend.
+## Mapping Structure
+
+Structure is the sequence of swing highs and lows ([Trend Mechanics](/dow-theory/trend-mechanics)).
+
+- **Uptrend:** higher highs and higher lows. The label stands until a candle closes below the latest higher low.
+- **Downtrend:** lower highs and lower lows. The label stands until a candle closes above the latest lower high.
+
+<AnnotatedChart chartData={chartRegistry.BOS} />
+
+## Break of Structure or Liquidity Sweep?
+
+On M1 and M5 many wicks pierce a level. In an uptrend, a candle *close* below the last higher low is a **CHoCH** on this site, and a close beyond a swing *in* the trend direction is a **BOS** ([CHoCH](/price-action/choch), [BOS](/price-action/bos)). A wick through the level that closes back inside is a **sweep** ([Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts)).
+
+<AnnotatedChart chartData={chartRegistry.SWEEP} />
+
+<StepFlow steps={[
+  "**Mark the last protected swing** on the structure timeframe.",
+  "**Wait for the candle to close.** A wick is information; a close is the event.",
+  "**Classify:** close beyond the level against the trend is a CHoCH; wick through with a close back inside is a sweep.",
+  "**Act only on the plan:** a sweep gives a defined invalidation for a trade in the trend direction; a CHoCH withdraws the trend label."
+]} />
+
+## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
+
+### Example 1: a sweep inside an M5 uptrend
+
+The last higher low is 2310.00. Price pulls back to 2308.00 and the M5 candle closes at 2312.00. That is a wick of $2.00 (20 pips) below the level with a close back above it: a sweep, and structure is intact.
+
+Entry long at 2312.00. Stop = 2308.00 − 0.5 × $1.60 = 2307.20, a risk of 4.80 (48 pips). Risk 1% = $100, so lots = 100 ÷ (4.80 × 100) = 0.208, rounded down to 0.20 lot (actual $96). Target: the prior swing high at 2321.60, a reward of 9.60 = 2.0R.
+
+### Example 2: the same pullback that closes below
+
+The candle closes at 2309.40, below 2310.00. That is a close-based CHoCH. The uptrend label is withdrawn and the long setup is off. If a long was already open, the stop at 2307.20 is still the plan; it is not moved lower.
+
+### Example 3: counter-example, a pin bar with no location
+
+A perfect pin bar forms in the middle of a quiet range, with no swing, zone or session level nearby. It has the shape and none of the context. The KB treats it as no setup. A sequence of such "perfect" candles in a range is a common source of small repeated losses.
+
+<Callout type="trap" title="Trading the candle name instead of the location">
+Naming a candle "hammer" or "engulfing" feels like a signal. The same candle at a protected swing and in the middle of a range have very different meanings. Check the location first, then the candle, then the close.
 </Callout>
 
+## Why Small Stops Cost More
+
+Spread is a fixed cost. With an assumed spread of 3 pips ($0.30), a 48-pip stop ($4.80) pays about 6% of the risk in spread. A 10-pip stop ($1.00) pays 30%. The KB sets the stop from structure plus an ATR buffer and skips the trade if the stop is too wide for the target ([ATR-Based Stops](/volatility/atr-based-stops)); it does not shrink the stop to fit.
+
+## Related Lessons
+
+[Chart Patterns](/scalping-masterclass/chart-patterns-for-scalping) · [BOS](/price-action/bos) · [CHoCH](/price-action/choch) · [Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts) · [Trend Mechanics](/dow-theory/trend-mechanics)
+
+## Frequently Asked Questions
+
+**Q: Which timeframe should I map structure on?**
+A: Map it on M15 or H1 and use M5 or M1 for the trigger. An M1 close does not change H1 structure.
+
+**Q: Are wicks ever a valid break?**
+A: Some traders accept a wick break. The KB uses closes because it filters spikes, at the cost of confirming later.
+
+**Q: Is tick volume useful on M1?**
+A: Only as a rough activity gauge; spot gold has no central volume.
+
+**Q: How many candles should a correction last?**
+A: There is no measured rule. Compare it with the impulse and see whether it holds a protected swing.
+
 <KeyTakeaways items={[
-  "Analyze every candlestick to determine the real-time balance of power between buyers and sellers.",
-  "Differentiate between aggressive, rapid Impulse swings and slow, choppy Correction swings.",
-  "Map the market meticulously using HH/HL for uptrends and LH/LL for downtrends.",
-  "Require a decisive candle body close to confirm a true Break of Structure (BOS).",
-  "Treat wicks that pierce structural levels but close back inside as Liquidity Sweeps—prime scalping opportunities."
+  "A candle summarizes one period; its shape shows acceptance or rejection, and it needs a location to mean anything.",
+  "Define structure by swings and require a candle close, not a wick, to change the trend label.",
+  "A wick through a level that closes back inside is a sweep; a close beyond it against the trend is a CHoCH.",
+  "Spread is a fixed cost, so very small stops lose a large share of R to it; skip the trade instead of tightening the stop.",
+  "Idealized examples show the arithmetic only; none of them is a measured result."
 ]} />
+
+---
+*References:* Nison, S. (1991). *Japanese Candlestick Charting Techniques*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Osler, C. (2000). "Support for Resistance: Technical Analysis and Intraday Exchange Rates", *FRBNY Economic Policy Review* 6(2). Citations written from memory; verify before relying on them.

@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'The Scalper Mindset & AMD Cycle', 
-  description: 'The psychological demands of micro-timeframes, and the AMD (Accumulation, Manipulation, Distribution) model as ICT teaches it, labelled as a framework rather than established fact.' 
+  description: 'Turn scalping psychology into written rules, and treat ICT\'s AMD model as a testable checklist (range, sweep, shift, pullback) with gold examples and skip rules.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -9,84 +9,104 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # The Scalper Mindset & AMD Cycle
 
-Successful scalping is not merely about executing fast trades; it requires a distinct psychological approach and a profound understanding of market mechanics on the micro-scale. Scalpers operate primarily on the 1-minute (M1) and 5-minute (M5) timeframes, making rapid-fire decisions based on immediate price action, order flow, and liquidity shifts, rather than long-term economic fundamentals. 
+A **scalp**, in the KB, is a trade held for minutes: the setup is read on M5 or M15 and executed on M1 or M5. Feedback arrives fast, so errors repeat fast. That is why the psychology of scalping is best handled as written rules, not as attitude.
 
-To thrive in this high-octane environment, a trader must rebuild their relationship with the market and accept that short-term price is noisy. The lower the timeframe, the more intense the psychological pressure. Your ability to stay emotionally detached while executing your plan consistently is what separates a disciplined scalper from an impulsive one.
+The KB scalp defaults are: stop from structure plus an ATR buffer; take 50% off at 1R, move the stop to breakeven, and aim for 2R on the rest ([Trade Management & Stops](/risk-management/trade-management-and-stops)).
 
-## The Psychology of the Micro-Timeframe
+## Mindset as Written Rules
 
-The cornerstone of a scalper's mindset is a total, uncompromising focus on probabilities rather than predictions. When you are trading the M1 chart, attempting to guess where the market will be in three hours is completely irrelevant. Your objective is simply to identify the next high-probability price delivery algorithm over the next 5 to 15 minutes.
+An intention to "stay disciplined" fails under pressure. A written rule does not need willpower at the moment of the trade.
 
-### 1. Probabilities Over Predictions
-Retail traders often fall into the trap of needing to be "right." They analyze the market, form a bias, and then rigidly hold onto that bias even when the M1 price action clearly invalidates it. Professional scalpers, on the other hand, do not care about being right; they care about executing setups that possess a statistical edge over a large sample size of trades. Every individual trade is just a single data point in a much larger series. A loss is not a reflection of your analytical skills; it is simply a business expense in the pursuit of probabilistic gains. Accept that losses are inevitable, pre-define your risk before you click the mouse, and manage it with ruthless discipline.
+<CompareTable
+  title="Attitude, and the rule that enforces it"
+  headers={['Attitude', 'Written rule']}
+  rows={[
+    ['**Probabilities, not predictions**', 'Fixed risk per trade; judge results over a batch of trades chosen in advance, not by the last trade'],
+    ['**Fast invalidation**', 'Stop and invalidation written before entry; the stop is never widened'],
+    ['**Avoid noise**', 'Trade only inside planned windows in UTC; stand aside ±30 minutes around Tier-1 releases ([Trading Around News](/gold-context/trading-around-news))'],
+    ['**No hesitation**', 'Run the [Risk Checklist](/risk-management/the-risk-checklist) before the order, so the click itself is mechanical'],
+    ['**Handle losses**', 'A daily loss limit chosen in advance; when it is hit, the session ends']
+  ]}
+/>
 
-### 2. Fast Invalidation
-One of the greatest advantages of scalping the M1 and M5 timeframes is fast invalidation. When you take a trade, you will know very quickly if you are right or wrong. Unlike swing trading, where you might endure days of drawdown waiting for a setup to play out, a scalper is in and out. If the setup fails, you take your small, predefined loss and immediately reset your mental state to look for the next opportunity. You cannot afford to marry a bias. If the market structure shifts from bullish to bearish in a matter of minutes, your bias must shift with it instantaneously.
+Lower timeframes do contain more erratic ticks. Calling that noise "information about trapped traders" is an interpretation, not a fact. Restricting yourself to planned windows reduces exposure to thin, spiky hours; the KB has no measured figure for how much.
 
-### 3. Avoiding the Noise
-The M1 timeframe is often described as "noisy." While it is true that lower timeframes contain more erratic ticks, this noise is actually the granular building blocks of higher timeframe structure. To a trained eye, it is not noise; it is highly detailed information about where liquidity resides and who is trapped. The key to avoiding true noise is trading only during high-probability windows (such as the New York or London session opens) when institutional volume is present to drive the market cleanly.
-
-<ConceptCard title="The Void of Emotion">
-  As a scalper, hesitation is your greatest enemy. When your setup appears on the M1 chart, you must execute without a second thought. There is no time to double-guess your analysis or seek external validation. This requires a "void of emotion," where you become an operator simply pressing buttons according to a predefined, backtested set of rules.
-</ConceptCard>
+## The AMD Model (an ICT Framework)
 
 <FrameworkClaim
   observable="A tight range, a sweep beyond it with a close back inside, a structural shift and a pullback are all observable and testable."
   claim="That large participants deliberately build the range, run the stops and then distribute. This is ICT's AMD story, traced to Wyckoff, and it is not documented in public XAU/USD data."
 />
 
-## The AMD Model (an ICT Framework)
+ICT teaches Accumulation, Manipulation, Distribution (AMD) as a recurring footprint. The KB treats it as a **checklist you can test**: range, sweep, shift, pullback. It does not tell you who is behind the move, and many ranges simply break and continue. See [Killzones & Sessions](/ict/killzones-sessions).
 
-ICT teaches that large participants leave a repeating three-phase footprint on the chart: Accumulation, Manipulation, Distribution (AMD). The reasoning is that they cannot enter or exit large positions at once without moving the market against themselves, so they must create liquidity first. That reasoning is a framework claim (it traces to Wyckoff's accumulation/distribution), and the KB treats AMD as a pattern checklist you can test, not as proof of who is trading. See [Killzones & Sessions](/ict/killzones-sessions).
+<StepFlow steps={[
+  "**Accumulation (range):** mark the Asia range (00:00–07:00 UTC in the KB convention) high and low.",
+  "**Manipulation (sweep):** wait for price to trade beyond one side and close back inside.",
+  "**Shift:** wait for a close-based CHoCH with displacement on M5 in the opposite direction.",
+  "**Distribution (entry):** enter on the first pullback, with a stop beyond the sweep extreme plus an ATR buffer."
+]} />
 
-Used as a checklist on M1 and M5, AMD gives you a sequence to wait for (range, sweep, shift, pullback). It does not tell you who is behind the move, and many ranges simply break and continue.
-
-### 1. Accumulation (A)
-The Accumulation phase, in the model, is where large participants build positions. On the M1 or M5 chart it appears as a tight sideways range between a defined ceiling (resistance) and floor (support).
-
-During this phase traders who try range breakouts are often stopped out as price snaps back inside. For a scalper it is a period of observation rather than action: you are waiting for a sweep and a confirmed reaction. There is no measured rule that a longer range produces a bigger move; treat that idea as folklore until you have tested it.
-
-*Example (idealized, not market data):* EUR/USD trades in a tight 5-pip range between 1.0500 and 1.0505 for two hours in the Asian session. Many traders place stops just outside the range (above 1.0505 and below 1.0500), so a pool of stops sits there.
-
-### 2. Manipulation (M)
-The Manipulation phase, often referred to as the "Judas Swing" or a liquidity grab, is the most deceptive and aggressive part of the cycle. Suddenly, price breaks out of the accumulation range. 
-
-In ICT's account, if the larger move is up, price first spikes *lower*. This downward spike breaks the range support (for example from 1.0500 to 1.0492) and, in the model, does two things:
-1. It triggers the stop losses of traders who went long during the range (those stops are sell orders).
-2. It attracts breakout traders into shorts (more sell orders).
-
-In the model, large participants buy into this selling. As a scalper, this is the phase where you must be alert. You are looking for price to sweep a key level, reject it immediately (such as a large M1 bullish engulfing candle or a long lower wick) and close back inside the range, which is a sweep under the KB definition.
-
-### 3. Distribution (D)
-After the sweep, the model says the real move begins: price expands in the intended direction. This is the Distribution phase.
-
-In our example, after the manipulative spike down to 1.0492, the price suddenly violently reverses, smashing through the accumulation range, blowing past 1.0505, and trending steadily up to 1.0530 over the next 30 minutes. 
-
-This is where a scalper trades. You are not trying to catch the exact low of the sweep. You wait for the sweep to end, confirm the structural shift on M1 (a close-based CHoCH), then enter on the first pullback, with a stop beyond the structure plus an ATR-based buffer. No success rate is claimed.
-
-<AnnotatedChart 
-  title="The AMD Cycle on a 5-Minute Chart"
-  description="Observe the tight consolidation (Accumulation), the sudden fake-out breaking the lows to grab liquidity (Manipulation), and the aggressive trend that follows (Distribution)."
+<AnnotatedChart
+  title="The AMD checklist on a 5-minute chart (schematic)"
+  description="Schematic only: a tight range, a sweep beyond it, then an expansion. Real charts vary, and many ranges simply break and continue."
 />
 
-## Adapting to Extreme Volatility
+## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
 
-Scalping requires an intimate understanding of the asset you are trading. Not all instruments move the same way. Currency pairs like EUR/USD or GBP/USD may offer smooth, systematic AMD cycles. However, assets like Gold (XAU/USD) or indices like the NASDAQ 100 present a different beast entirely.
+Asia range: high 2321.00, low 2318.00 (30 pips). M5 ATR(14) = $1.60, so displacement needs a range of at least 1.5 × 1.60 = $2.40.
 
-<Callout type="warn" title="Scalping Gold (XAUUSD)">
-  Gold is volatile and respects technical levels, which makes it a favorite for scalpers, but its fast moves demand strict risk management. Around news or illiquid hours a spike of several dollars (tens of pips, with 1 pip = $0.10) can occur within seconds, so hard predetermined stops matter and you must never move a stop further away as price approaches it.
+### Example 1: the checklist completes
+
+At 07:25 UTC price sweeps the low to 2316.80 and an M5 candle closes back inside at 2318.60. A later M5 candle closes at 2319.60 above the last lower high (2319.40) with a $2.60 range: a close-based CHoCH with displacement. Entry long at 2319.20 on the pullback.
+
+Stop = 2316.80 − 0.5 × 1.60 = 2316.00, a risk of 3.20 (32 pips). Risk 1% = $100, so lots = 100 ÷ (3.20 × 100) = 0.31 lot. The previous-day high at 2326.00 is 6.80 away, or 2.13R. Under the scalp rule, half comes off at 1R (2322.40) and the rest targets 2R (2325.60): in R terms, 0.5 × 1 + 0.5 × 2 = +1.5R if both targets are reached. Spread of $0.30 is about 9% of the 3.20 risk.
+
+### Example 2: the same setup, a target that is too close
+
+If the only target is the Asia high at 2321.00, the reward is 1.80 against a risk of 3.20, which is 0.56R. The trade is skipped. The stop is not tightened to make 0.56R look like 2R.
+
+### Example 3: counter-example, a break that is not a sweep
+
+Price closes an M5 candle at 2317.70, below the range low, and the next candle closes lower. There is no close back inside and no CHoCH, so the checklist never completes. The move was a breakout, not a sweep. An early long "because the low was swept" would have been stopped out.
+
+<Callout type="warn" title="Scalping gold (XAU/USD)">
+Gold is volatile around news and in thin hours; a spike of several dollars (tens of pips) can arrive within seconds. Use hard stops and never move a stop further away. A 5-pip ($0.50) stop sits inside ordinary M1 noise and can be taken out by spread alone.
 </Callout>
 
-To scalp volatile assets, size the stop from structure and use ATR (Average True Range) for the buffer. If the resulting stop is too wide for your target, reject the trade; do not compress the stop. A 5-pip ($0.50) stop on gold sits inside ordinary M1 noise and will often be hit by a spread widening alone.
+<Callout type="trap" title="Trading more to recover a loss">
+After a loss the urge is to find another trade quickly. Scalping makes that easy because setups seem to appear every few minutes. The daily loss limit exists to stop this; once it is hit, close the platform.
+</Callout>
+
+## Related Lessons
+
+[Price Action & Market Structure](/scalping-masterclass/price-action-and-structure) · [Chart Patterns](/scalping-masterclass/chart-patterns-for-scalping) · [Killzones & Sessions](/ict/killzones-sessions) · [The Risk Checklist](/risk-management/the-risk-checklist) · [ATR-Based Stops](/volatility/atr-based-stops)
+
+## Frequently Asked Questions
+
+**Q: Is scalping suitable for everyone?**
+A: It demands fast decisions and tolerates little cost: spread and slippage are a large share of a small stop. Many traders find slower timeframes easier to execute. The KB makes no claim that scalping outperforms them.
+
+**Q: Is AMD a reliable daily cycle?**
+A: Not by evidence in the KB. It is a pattern to test, and many days do not follow it.
+
+**Q: How many trades per day?**
+A: Define a maximum in your plan. More trades mean more cost and more decisions made when tired.
+
+**Q: Should I stop after consecutive losses?**
+A: Many traders set a pause after a fixed number of losses. The number is yours to choose in advance and apply without exception.
 
 <KeyTakeaways items={[
-  "Adopt a mindset centered on statistical probability and rigorous risk management over predictive ego.",
-  "Embrace fast invalidation; know when you are wrong quickly and take the small loss without hesitation.",
-  "Identify the Accumulation phase to map out where liquidity is building up.",
-    "Use AMD as a checklist (range, sweep, shift, pullback), not as proof of who is trading.",
-    "Enter after the sweep and a confirmed structural shift, not during the spike.",
-  "Adjust your risk parameters and stop-loss placement based on the inherent volatility of the asset you are trading."
+  "Turn mindset into written rules: fixed risk, written stop, planned windows, a checklist and a daily loss limit.",
+  "AMD is a testable checklist (range, sweep, shift, pullback), not proof of who is trading.",
+  "Enter after a close-based shift and size the stop from structure plus an ATR buffer; skip if the target does not pay.",
+  "Spread is a fixed cost: on a 32-pip stop it is about 9% of risk, on a 10-pip stop 30%.",
+  "A break that holds beyond the range is a breakout, not a sweep; the checklist never completes."
 ]} />
+
+---
+*References:* Steenbarger, B. (2003). *The Psychology of Trading*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. Wyckoff-based accumulation/distribution ideas: Pruden, H. (2007). *The Three Skills of Top Trading*. AMD is ICT's educator-published framework and is cited as a framework claim. Citations written from memory; verify before relying on them.

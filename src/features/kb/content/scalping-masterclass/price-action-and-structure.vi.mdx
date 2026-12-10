@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Hành động Giá & Cấu trúc Thị trường', 
-  description: 'Đọc câu chuyện sâu sắc phía sau các thân nến M1/M5 và hiểu sự thay đổi cấu trúc chi tiết để thống trị các khung thời gian siêu nhỏ.' 
+  description: 'Đọc nến và cấu trúc M1/M5 bằng các quy tắc kiểm tra được: định nghĩa nến, sóng đẩy và sóng điều chỉnh, phá vỡ dựa trên đóng nến và cú quét, và vì sao spread làm lệnh dừng quá nhỏ tốn kém.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,77 +8,113 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { chartRegistry } from '../chartRegistry';
 
-# Hành động Giá & Cấu trúc Thị trường
+# Hành Động Giá & Cấu Trúc Thị Trường
 
-Hành động giá (price action) là dạng dữ liệu thị trường thuần túy nhất, không bị lọc bỏ nhất hiện có. Trước khi các chỉ báo in ra tín hiệu, trước khi các đường trung bình động giao nhau, giá đã di chuyển rồi. Đối với một scalper hoạt động trên khung thời gian 1 phút (M1) và 5 phút (M5), việc nắm vững hành động giá và cấu trúc thị trường không phải là một lựa chọn—nó là nền tảng tuyệt đối cho lợi thế của bạn.
+Hành động giá là bản ghi các mức giá đã giao dịch trước khi bất kỳ chỉ báo nào được tính từ nó. Chỉ báo được suy ra từ giá, nên chúng chậm hơn giá. Với scalper trên M1 và M5, đọc nến và cấu trúc là nền tảng của phương pháp.
 
-Bằng cách đọc câu chuyện đằng sau mỗi cây nến và vạch ra tỉ mỉ những thay đổi cấu trúc vi mô, một scalper có thể xác định chính xác ai đang kiểm soát thị trường, nơi liquidity nằm ở đâu, và khi nào một sự đảo chiều có xác suất xảy ra về mặt thống kê.
+Vẽ các swing và đọc nến cho phép bạn nêu ai đã kiểm soát, thanh khoản có khả năng nằm ở đâu (đỉnh và đáy bằng nhau, cực trị của phiên) và điều gì sẽ cho thấy một cú đảo chiều. Không điều nào trong đó là chắc chắn, và mọi nhận định dưới đây đều đi kèm một quy tắc bạn kiểm tra được trên biểu đồ.
 
-## Cuộc chiến Vi mô Bên trong Cây nến
+## Một Cây Nến Cho Bạn Biết Gì
 
-Mỗi cây nến đơn lẻ trên biểu đồ đại diện cho một cuộc đấu tranh bạo lực, thời gian thực giữa người mua (phe bò) và người bán (phe gấu) trong một khoảng thời gian cụ thể. Trên biểu đồ M1, trận chiến này diễn ra trong khoảng thời gian 60 giây. Cấu trúc của một cây nến—thân của nó, bóng trên, bóng dưới, và nơi nó mở cửa và đóng cửa—kể một câu chuyện chi tiết về sự từ chối, sự tiếp diễn, sự cạn kiệt, hoặc sự lưỡng lự.
+Mỗi cây nến tóm tắt một khoảng thời gian: giá mở, cao nhất, thấp nhất và đóng. Hình dạng của nó cho thấy giá được chấp nhận hay bị từ chối ở đâu trong khoảng thời gian đó.
 
-Hiểu cấu trúc nến vượt xa việc ghi nhớ các tên gọi như "Doji" hoặc "Hammer". Nó đòi hỏi bạn phải hình dung luồng lệnh (order flow) đã tạo ra cây nến.
+- **Thân nến** là khoảng cách từ giá mở đến giá đóng. Thân lớn với bóng nhỏ nghĩa là giá đi một chiều gần hết khoảng thời gian. Ví dụ, một nến M5 mở ở 2310,00 và đóng ở 2313,00 gần như không có bóng đã đi $3,00 (30 pip) theo một hướng.
+- **Bóng nến** đánh dấu các mức giá đã chạm tới rồi bị từ chối trong khoảng thời gian đó. "Trader bị kẹt" là cách giải thích phổ biến cho một cái bóng dài; bản thân cây nến không chứng minh điều đó.
 
-- **Thân nến (The Body):** Khoảng cách giữa giá mở cửa và giá đóng cửa. Một thân nến lớn, đầy đặn cho thấy niềm tin và động lượng mạnh mẽ từ một phía. Nếu một nến M5 mở cửa ở mức 1.1000 và đóng cửa ở mức 1.1020 gần như không có bóng nến, điều đó có nghĩa là người mua đã kiểm soát hoàn toàn, không thể tranh cãi trong 5 phút đó.
-- **Bóng nến (The Wicks):** Các bóng nến đại diện cho những điểm cực trị của trận chiến. Một bóng nến dài chỉ ra một mức giá đã được kiểm tra nhưng cuối cùng bị từ chối. Đây là dấu chân của những nhà giao dịch bị mắc kẹt.
-
-<ConceptCard title="Các Nến Đảo chiều & Động lượng Quan trọng cho Scalping">
-  - **Nến Pin Bar (Hammer / Shooting Star):** Một cây nến với thân nhỏ và bóng nến cực kỳ dài ở một bên. Giá giảm nhanh, rồi người mua đẩy giá trở lại để đóng cửa gần mức mở cửa. Kết quả là một bóng dưới dài (Hammer), cho thấy các mức giá thấp bị từ chối trong cây nến đó. Đây là bằng chứng về sự từ chối, chưa phải tín hiệu độc lập: nó cần bối cảnh (xem ghi chú bên dưới). Ngược lại là nến Shooting Star.
-  - **Nến Engulfing (Nhấn chìm):** Một sự thay đổi động lượng mạnh mẽ. Nếu một nến giảm M1 nhỏ ngay lập tức được theo sau bởi một nến tăng M1 khổng lồ hoàn toàn che lấp nến trước đó, nó biểu thị một sự chuyển giao quyền lực đột ngột, dữ dội cho người mua.
-  - **Nến Doji Lưỡng lự:** Một cây nến nơi giá mở cửa và đóng cửa gần như giống hệt nhau, với bóng nến ở cả hai bên. Trên biểu đồ M1, một cây doji tự nó ít có ý nghĩa: nó có thể đứng trước một cú breakout hoặc chỉ là thêm nhiễu. Hãy đánh giá nó qua cây nến kế tiếp và vị trí nó hình thành.
-</ConceptCard>
-
-## Sóng (Market Swings): Sóng đẩy (Impulse) vs. Sóng điều chỉnh (Correction)
-
-Thị trường không bao giờ di chuyển theo một đường thẳng tắp hoàn hảo, kể cả trên các khung thời gian siêu nhỏ. Nó thở. Nó di chuyển theo các sóng (swings). Hiểu được bản chất luân phiên của những con sóng này là rất quan trọng để định thời điểm vào lệnh của bạn với độ chính xác đến từng milimet.
-
-### 1. Sóng Đẩy (Impulse Swings)
-Sóng đẩy là những động thái mạnh mẽ, hung hãn, bạo lực theo hướng của xu hướng cơ bản. Chúng được đặc trưng bởi các nến động lượng lớn, rất ít hành động giá chồng chéo, và sự thay đổi giá nhanh chóng. Tick volume trên vàng giao ngay thường tăng ở các nến này, nhưng tick volume đếm số lần cập nhật giá, không phải số hợp đồng khớp, nên chỉ coi là thước đo thô về mức độ hoạt động.
-*Ví dụ:* Giá bùng nổ từ $100.00 lên $105.00 chỉ trong ba nến tăng 5 phút liên tiếp. Đây là một sự phô diễn sức mạnh to lớn của sự thống trị từ người mua.
-
-### 2. Sóng Điều chỉnh (Correction Swings / Pullback)
-Sóng điều chỉnh là những động thái chậm chạp, ì ạch, yếu ớt chống lại xu hướng chính. Chúng đại diện cho việc chốt lời từ nhịp sóng đẩy và sự thiếu niềm tin từ những người tham gia giao dịch ngược xu hướng. Sự điều chỉnh thường có các nến nhỏ hơn, lộn xộn, bóng nến ở cả hai hướng, và hành động giá chồng chéo nặng nề khi thị trường từ từ quay trở lại một vùng giá trị.
-*Ví dụ:* Sau nhịp sóng đẩy lên $105.00, giá mất 12 cây nến 5 phút riêng biệt để từ từ giảm trở lại $102.50. Thực tế là mất 15 phút để tăng $5, nhưng 60 phút để giảm $2.50, nói cho bạn biết rằng phe bán không có sức mạnh thực sự. Xu hướng cơ bản vẫn là tăng.
-
-Các scalper không giao dịch ở giữa một sóng đẩy; họ chờ đợi sự điều chỉnh chậm chạp cạn kiệt tại một mức hỗ trợ hợp lý, và họ vào lệnh ngay khi sóng đẩy dữ dội tiếp theo bắt đầu.
-
-## Lập bản đồ Cấu trúc Thị trường
-
-Cấu trúc thị trường là khuôn khổ cung cấp bối cảnh cho các mô hình nến. Nó được xác định bởi chuỗi liên tục của các swing high và swing low. Nếu bạn không thể vạch ra đúng cấu trúc thị trường, bạn đang giao dịch mù quáng.
-
-- **Xu hướng tăng (Bullish Structure):** Thị trường đang tạo ra một mô hình bậc thang đi lên, được đặc trưng bởi các Đỉnh Cao hơn (Higher Highs - HH) và Đáy Cao hơn (Higher Lows - HL). Quy tắc của một xu hướng tăng rất đơn giản: Chừng nào Đáy Cao hơn (HL) gần nhất chưa bị phá vỡ, người mua vẫn hoàn toàn kiểm soát. Bạn chỉ nên tìm kiếm các setup long tại các vùng pullback.
-- **Xu hướng giảm (Bearish Structure):** Thị trường đang đi theo bậc thang đi xuống, được đặc trưng bởi các Đáy Thấp hơn (Lower Lows - LL) và Đỉnh Thấp hơn (Lower Highs - LH). Chừng nào Đỉnh Thấp hơn (LH) gần nhất được bảo vệ, người bán vẫn thống trị thị trường. Bạn chỉ nên tìm kiếm các nhịp hồi để short.
-
-<AnnotatedChart 
-  title="Lập bản đồ Cấu trúc Thị trường M5"
-  description="Lưu ý chuỗi rõ ràng của các Đỉnh Cao hơn (HH) và Đáy Cao hơn (HL). Xu hướng tăng vẫn hợp lệ cho đến khi Đáy Cao hơn (HL) cuối cùng bị vi phạm bởi một nến đóng cửa dứt khoát."
-  showSwingHL={true} 
+<CompareTable
+  title="Các nến: định nghĩa trong sách và điều kiện cần có"
+  headers={['Nến', 'Định nghĩa trong sách (dùng làm quy ước)', 'Cần gì trước khi được tính']}
+  rows={[
+    ['**Pin bar** (hammer / shooting star)', 'Một bóng dài ít nhất gấp đôi thân, thân gần đầu đối diện', 'Một mức cấu trúc phía sau và một nến đóng xác nhận'],
+    ['**Engulfing (nhấn chìm)**', 'Thân phủ trọn thân của nến trước theo hướng ngược lại', 'Vị trí tại cấu trúc; một nến đóng vượt swing trước'],
+    ['**Doji**', 'Giá mở và đóng gần bằng nhau, có bóng hai phía', 'Tự nó không có gì: đánh giá theo nến kế tiếp và vị trí']
+  ]}
 />
 
-## Phá vỡ Cấu trúc Thực sự (BOS) vs. Quét Thanh khoản (Liquidity Sweeps)
+Các mô hình nến là bằng chứng của sự từ chối hoặc động lượng, không phải tín hiệu. Chúng chỉ có ý nghĩa tại một mức giá (Nison, 1991, mô tả các mô hình; KB thêm quy tắc về vị trí).
 
-Đây có lẽ là sự phân biệt quan trọng nhất mà một scalper phải nắm vững. Trên các khung thời gian M1 và M5, thị trường sẽ liên tục cố gắng đánh lừa bạn tin rằng cấu trúc đã thay đổi.
+## Swing: Sóng Đẩy và Sóng Điều Chỉnh
 
-Trong xu hướng tăng, một lần đóng cửa dưới Đáy Cao hơn (HL) gần nhất là **CHoCH** trên trang này (đóng cửa xuyên swing được bảo vệ, ngược chiều xu hướng; xem [CHoCH](/price-action/choch)). **BOS** thì ngược lại: đóng cửa vượt một swing *theo* hướng xu hướng ([BOS](/price-action/bos)). Dù là loại nào, KB đều yêu cầu nến *đóng cửa* vượt mức, không phải chỉ râu nến. Đóng cửa bên dưới nghĩa là mức giá thấp hơn đã được chấp nhận, ít nhất là tạm thời.
+Giá đi theo các swing. **Sóng đẩy (impulse)** là nhịp nhanh với nến lớn và ít chồng lấn. **Sóng điều chỉnh (correction)** là nhịp chậm hơn ngược lại, với nến nhỏ chồng lấn và bóng hai phía. Tick volume trên vàng giao ngay đếm số lần cập nhật giá, không phải số hợp đồng, nên chỉ dùng như một thước đo thô về mức hoạt động.
 
-Một cú **Quét Thanh khoản (Liquidity Sweep / Fake-out)** xảy ra khi giá tạm thời giảm xuống dưới Đáy Cao hơn (HL) gần nhất chỉ để kích hoạt các lệnh stop loss, nhưng ngay lập tức từ chối và đóng cửa trở lại phía trên mức đó, để lại một bóng nến dài.
+*Ví dụ lý tưởng hóa:* giá tăng từ 2310,00 lên 2315,00 trong ba nến M5 ($5,00 so với ATR(14) M5 là $1,60, khoảng 3,1 ATR). Sau đó mất mười hai nến M5 (60 phút) để rơi về 2312,50. Mười lăm phút tăng $5,00 và sáu mươi phút giảm $2,50 gợi ý lực bán yếu hơn lực mua. Đó là một cách đọc, không phải một bảo đảm.
 
-*Kịch bản Từng bước (Lý tưởng hóa):*
-1. Thị trường đang trong xu hướng tăng M5. Đáy Cao hơn (HL) gần nhất ở mức 4500.00.
-2. Giá pullback về 4498.00. Một số trader coi mức này đã bị phá và bán ra.
-3. Trong cùng cây nến 5 phút đó, giá đảo chiều và nến đóng cửa ngược trở lên ở 4502.00.
-4. Kết quả: một bóng nến dưới dài đâm xuyên qua 4500.00 (biên độ $2,00 = 20 pip) với lần đóng cửa ngược lên trên mức đó. Xét theo giá đóng cửa, cấu trúc không bị phá; KB gọi đây là một cú sweep. Xu hướng tăng tạm thời còn nguyên, và cây nến cho một điểm vô hiệu rõ ràng (đóng cửa dưới 4498.00) cho lệnh long. Đây là một setup ứng viên, không phải setup chắc chắn.
+Scalper thường tránh vào lệnh giữa chừng một sóng đẩy. Họ chờ sóng điều chỉnh tới một mức xác định và sóng đẩy kế tiếp lộ diện bằng một nến đóng vượt một swing.
 
-<Callout type="note" title="Bối cảnh là Vua">
-  Một mô hình nến đơn lẻ, dù nó trông hoàn hảo đến đâu, hoàn toàn vô nghĩa nếu đứng một mình. Một nến Bullish Hammer đẹp đẽ chẳng có ý nghĩa gì nếu nó hình thành một cách ngẫu nhiên ở giữa một vùng giá đi ngang. Nó phải được giao dịch trong bối cảnh cấu trúc thị trường—ví dụ, một nến Bullish Hammer hình thành ngay sau một cú Liquidity Sweep của một Đáy Cao hơn (HL) trong một xu hướng tăng mạnh, đã được thiết lập.
+## Vẽ Cấu Trúc
+
+Cấu trúc là chuỗi các đỉnh và đáy swing ([Cơ Chế Xu Hướng](/dow-theory/trend-mechanics)).
+
+- **Xu hướng tăng:** đỉnh cao hơn và đáy cao hơn. Nhãn còn hiệu lực cho tới khi một nến đóng cửa dưới đáy cao hơn mới nhất.
+- **Xu hướng giảm:** đỉnh thấp hơn và đáy thấp hơn. Nhãn còn hiệu lực cho tới khi một nến đóng cửa trên đỉnh thấp hơn mới nhất.
+
+<AnnotatedChart chartData={chartRegistry.BOS} />
+
+## Phá Vỡ Cấu Trúc Hay Quét Thanh Khoản?
+
+Trên M1 và M5 nhiều bóng nến đâm xuyên một mức. Trong xu hướng tăng, một nến *đóng cửa* dưới đáy cao hơn gần nhất là **CHoCH** trên trang này, và một nến đóng vượt một swing *theo* hướng xu hướng là **BOS** ([CHoCH](/price-action/choch), [BOS](/price-action/bos)). Một bóng nến xuyên qua mức mà đóng cửa trở lại bên trong là một **cú quét (sweep)** ([Quét, Lấy & Săn Dừng Lỗ](/liquidity/sweeps-grabs-and-stop-hunts)).
+
+<AnnotatedChart chartData={chartRegistry.SWEEP} />
+
+<StepFlow steps={[
+  "**Đánh dấu swing được bảo vệ gần nhất** trên khung cấu trúc.",
+  "**Chờ nến đóng cửa.** Bóng nến là thông tin; giá đóng cửa mới là sự kiện.",
+  "**Phân loại:** đóng cửa vượt mức ngược xu hướng là CHoCH; bóng xuyên qua rồi đóng trở lại bên trong là cú quét.",
+  "**Chỉ hành động theo kế hoạch:** một cú quét cho điều kiện vô hiệu xác định cho lệnh thuận xu hướng; một CHoCH rút lại nhãn xu hướng."
+]} />
+
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; tài khoản $10.000; 1 pip = $0,10)
+
+### Ví dụ 1: một cú quét trong xu hướng tăng M5
+
+Đáy cao hơn gần nhất là 2310,00. Giá hồi về 2308,00 và nến M5 đóng cửa tại 2312,00. Đó là một bóng $2,00 (20 pip) dưới mức với giá đóng cửa trở lại phía trên: một cú quét, và cấu trúc còn nguyên.
+
+Mua tại 2312,00. Lệnh dừng = 2308,00 − 0,5 × $1,60 = 2307,20, rủi ro 4,80 (48 pip). Rủi ro 1% = $100, nên lot = 100 ÷ (4,80 × 100) = 0,208, làm tròn xuống 0,20 lot (thực tế $96). Mục tiêu: đỉnh swing trước tại 2321,60, lợi nhuận 9,60 = 2,0R.
+
+### Ví dụ 2: cùng nhịp hồi nhưng đóng cửa phía dưới
+
+Nến đóng cửa tại 2309,40, dưới 2310,00. Đó là một CHoCH dựa trên đóng nến. Nhãn xu hướng tăng bị rút lại và setup mua bị hủy. Nếu lệnh mua đã mở, lệnh dừng tại 2307,20 vẫn là kế hoạch; nó không bị dời xuống thấp hơn.
+
+### Ví dụ 3: phản ví dụ, pin bar không có vị trí
+
+Một pin bar hoàn hảo hình thành giữa một range yên ắng, không có swing, vùng hay mức phiên nào gần đó. Nó có hình dạng mà không có bối cảnh. KB coi đó là không có setup. Một chuỗi các cây nến "hoàn hảo" như vậy trong range là nguồn phổ biến của các khoản lỗ nhỏ lặp lại.
+
+<Callout type="trap" title="Giao dịch theo tên cây nến thay vì vị trí">
+Gọi một cây nến là "hammer" hay "engulfing" tạo cảm giác như một tín hiệu. Cùng một cây nến tại một swing được bảo vệ và giữa một range có ý nghĩa rất khác nhau. Hãy kiểm tra vị trí trước, rồi cây nến, rồi giá đóng cửa.
 </Callout>
 
+## Vì Sao Lệnh Dừng Quá Nhỏ Tốn Kém Hơn
+
+Spread là chi phí cố định. Với spread giả định 3 pip ($0,30), lệnh dừng 48 pip ($4,80) trả khoảng 6% rủi ro cho spread. Lệnh dừng 10 pip ($1,00) trả 30%. KB đặt lệnh dừng từ cấu trúc cộng vùng đệm ATR và bỏ qua lệnh nếu lệnh dừng quá rộng so với mục tiêu ([Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops)); nó không thu nhỏ lệnh dừng cho vừa.
+
+## Bài Liên Quan
+
+[Các Mô Hình Biểu Đồ](/scalping-masterclass/chart-patterns-for-scalping) · [BOS](/price-action/bos) · [CHoCH](/price-action/choch) · [Quét, Lấy & Săn Dừng Lỗ](/liquidity/sweeps-grabs-and-stop-hunts) · [Cơ Chế Xu Hướng](/dow-theory/trend-mechanics)
+
+## Câu Hỏi Thường Gặp
+
+**H: Tôi nên vẽ cấu trúc trên khung nào?**
+Đ: Vẽ trên M15 hoặc H1 và dùng M5 hoặc M1 cho điều kiện kích hoạt. Một nến đóng M1 không đổi cấu trúc H1.
+
+**H: Bóng nến có bao giờ là một cú phá hợp lệ không?**
+Đ: Một số trader chấp nhận cú phá bằng bóng. KB dùng giá đóng cửa vì nó lọc các cú giật, với cái giá là xác nhận muộn hơn.
+
+**H: Tick volume có hữu ích trên M1 không?**
+Đ: Chỉ như một thước đo thô về hoạt động; vàng giao ngay không có khối lượng trung tâm.
+
+**H: Một sóng điều chỉnh nên kéo dài bao nhiêu nến?**
+Đ: Không có quy tắc đã đo. Hãy so nó với sóng đẩy và xem nó có giữ được swing được bảo vệ không.
+
 <KeyTakeaways items={[
-  "Phân tích mọi cây nến để xác định sự cân bằng quyền lực trong thời gian thực giữa người mua và người bán.",
-  "Phân biệt giữa các sóng Đẩy mạnh mẽ, nhanh chóng và các sóng Điều chỉnh chậm chạp, lộn xộn.",
-  "Vạch ra cấu trúc thị trường một cách tỉ mỉ sử dụng HH/HL cho xu hướng tăng và LH/LL cho xu hướng giảm.",
-  "Yêu cầu một nến đóng cửa dứt khoát để xác nhận một sự Phá vỡ Cấu trúc (BOS) thực sự.",
-  "Hãy coi những bóng nến đâm xuyên qua các mức cấu trúc nhưng đóng cửa trở lại bên trong là các cú Liquidity Sweeps—những cơ hội scalping tuyệt vời."
+  "Một cây nến tóm tắt một khoảng thời gian; hình dạng cho thấy sự chấp nhận hay từ chối, và nó cần một vị trí để có ý nghĩa.",
+  "Định nghĩa cấu trúc bằng các swing và đòi hỏi nến đóng cửa, không phải bóng nến, để đổi nhãn xu hướng.",
+  "Bóng xuyên qua một mức rồi đóng cửa trở lại bên trong là cú quét; đóng cửa vượt mức ngược xu hướng là CHoCH.",
+  "Spread là chi phí cố định, nên lệnh dừng rất nhỏ mất phần lớn R vào đó; hãy bỏ qua lệnh thay vì siết lệnh dừng.",
+  "Các ví dụ lý tưởng hóa chỉ cho thấy phép tính; không cái nào là kết quả đã đo."
 ]} />
+
+---
+*Tài liệu tham khảo:* Nison, S. (1991). *Japanese Candlestick Charting Techniques*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Osler, C. (2000). "Support for Resistance: Technical Analysis and Intraday Exchange Rates", *FRBNY Economic Policy Review* 6(2). Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.
