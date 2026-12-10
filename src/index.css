@@ -104,7 +104,7 @@
 .surface-card-flat { border: 1px solid var(--av-border); border-radius: var(--radius-card); background: var(--av-surface); }
 .focus-ring:focus-visible { outline: 2px solid var(--av-accent); outline-offset: 4px; }
 .apexvoid-logo { --av-logo-size: 40px; display: inline-flex; flex: 0 0 auto; align-items: center; gap: calc(var(--av-logo-size) * .24); color: var(--av-text); white-space: nowrap; }
-.apexvoid-logo-mark { display: block; width: var(--av-logo-size); height: var(--av-logo-size); flex: 0 0 auto; object-fit: contain; }
+.apexvoid-logo-mark { display: block; width: calc(var(--av-logo-size) * 888 / 524); height: var(--av-logo-size); flex: 0 0 auto; object-fit: contain; }
 .apexvoid-logo-wordmark { display: flex; flex-direction: column; justify-content: center; gap: 3px; font-family: "Geist Sans", "Be Vietnam Pro", sans-serif; line-height: 1; }
 .apexvoid-logo-name { color: var(--av-text); font-size: calc(var(--av-logo-size) * .51); font-weight: 600; letter-spacing: -.045em; }
 .apexvoid-logo-product { color: var(--av-muted); font-size: calc(var(--av-logo-size) * .235); font-weight: 500; letter-spacing: .17em; }

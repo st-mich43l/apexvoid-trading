@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed (AVT-2.2)
+- Synchronized the exact reference-shaped black-hole vectors from the parent ApexVoid website, replacing the unrelated simplified paths introduced by AVT-2.1.
+- Preserved the original wide mark aspect ratio in the shared brand lockup; refreshed SVG favicon URLs and removed references to obsolete raster icons.
+- Added regression coverage for source geometry, theme gradients, and favicon references. Advanced release version to 0.2.2.
+
 ### Changed (AVT-2.1)
 - Replaced the temporary trading mark and AV favicon with the official ApexVoid black-hole symbol from the parent brand, including its theme-specific purple variants.
 - Added a shared ApexVoid logo component for the navigation, footer, Knowledge Base sidebar, and loading states; added official favicon sizes and brand social image metadata.
