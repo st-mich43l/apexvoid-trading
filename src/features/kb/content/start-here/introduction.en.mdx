@@ -4,99 +4,98 @@ export const frontmatter = {
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
-import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
-import { ConfluenceMeter } from '../../components/ConfluenceMeter';
-import { StepFlow, Step } from '../../../../shared/components/StepFlow';
-import { Term, Glossary } from '../../../../shared/components/Term';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Welcome to ApexVoid Trading Knowledge
 
-This knowledge base is a structured, framework-neutral resource for learning how price moves and how traders read that movement. It covers the core ideas behind **market structure**, **key levels**, **price action**, **order blocks**, **SMC**, **ICT concepts**, and **confluence** — without selling any single method as "the answer."
+This knowledge base teaches how price is read on charts, with a focus on **XAU/USD (spot gold)**. It gives each technique an explicit definition, a way to see it on a chart, worked examples that include failures, and a defined stop. It does not sell any single method as "the answer", and it makes no performance claims.
 
----
+*Educational content, not trade advice. Trading leveraged products carries a substantial risk of loss.*
 
-## Who This Is For
+## What this is, in one definition
 
-<ConceptCard title="Target Audience" icon="🎯">
-  <p>This resource is designed for traders who want to <strong>understand the mechanics</strong> behind commonly discussed trading concepts — not just memorize setups.</p>
-  <ul>
-    <li><strong>Developing traders</strong> who have basic chart-reading experience and want deeper structural understanding.</li>
-    <li><strong>Experienced traders</strong> looking for a clean reference that connects overlapping frameworks (SMC, ICT, classical price action).</li>
-    <li><strong>Self-directed learners</strong> who prefer reading over watching hours of video content.</li>
-  </ul>
+<ConceptCard title="A rule-based reference" icon="🎯">
+Each page turns a commonly discussed concept (market structure, order blocks, liquidity sweeps, divergence and so on) into **operational rules**: what exactly counts as the pattern, what confirms it, what invalidates it and what risk it carries. Where a framework such as SMC or ICT adds an explanation that cannot be verified from a chart, the page labels it as a framework claim.
 </ConceptCard>
 
-This is **not** a beginner tutorial on what a candlestick is or how to open a brokerage account. Some baseline familiarity with charting is assumed.
+It is written for developing traders who already read candlestick charts and want precise definitions, and for experienced traders who want one reference that reconciles overlapping vocabularies. It is not a tutorial on opening a brokerage account.
 
----
+## How the library is organized
 
-## How to Use This Knowledge Base
+<CompareTable
+  title="Modules and what each one answers"
+  headers={["Module", "Question it answers", "Start with"]}
+  rows={[
+    ["Foundations, Key Levels, Pure Price Action", "What is structure, and where are the reference levels?", "[Market Structure](/foundations/market-structure)"],
+    ["Support/Resistance, Order Block, Liquidity, Wyckoff", "Where do reactions occur and why do traders watch those areas?", "[What Is Liquidity](/liquidity/what-liquidity-is)"],
+    ["SMC, ICT, Divergence, Momentum, Dow Theory", "The vocabularies and their lineage, each labelled fact or framework claim", "[Dow Theory origins](/dow-theory/origins-history)"],
+    ["Confluence, Strategies, Volatility", "How to combine evidence, and which method fits which market condition", "[What Is Confluence](/confluence/what-is-confluence)"],
+    ["Risk Management", "How much to risk, and how to survive a losing streak", "[Why Risk Is Everything](/risk-management/why-risk-is-everything)"],
+    ["Gold Context, Scalping Masterclass", "What moves gold, and how to scalp it without overtrading", "[Why Gold Moves](/gold-context/why-gold-moves)"],
+    ["Putting It Together", "How the frameworks relate, the HTF→LTF routine, and the glossary", "[Glossary](/together/glossary)"],
+  ]}
+/>
 
-The content is organized into numbered sections that build on each other:
+## A suggested path
 
-<StepFlow>
-  <Step>
-    <strong>Foundations (Section 1)</strong> — Market structure, candles & volume, timeframes, and liquidity intuition. Start here if any of these feel shaky.
-  </Step>
-  <Step>
-    <strong>Key Levels (Section 2)</strong> — Swing highs/lows, PDH/PDL, PWH/PWL, round numbers, and session levels. The reference points that everything else orbits around.
-  </Step>
-  <Step>
-    <strong>Pure Price Action (Section 3)</strong> — BOS, CHoCH, displacement, and reading price without indicators. Framework-independent skills.
-  </Step>
-  <Step>
-    <strong>Order Blocks (Section 4)</strong> — What an OB actually is, how to identify them manually, mitigation/retest logic, and filtering real from fake.
-  </Step>
-  <Step>
-    <strong>SMC (Section 5)</strong> — Buy-side/sell-side liquidity, sweeps, FVGs, and premium/discount zones. The Smart Money Concepts lens.
-  </Step>
-  <Step>
-    <strong>ICT Concepts (Section 6)</strong> — Killzones, PD arrays, OTE, and Judas swings. The ICT-specific terminology and timing models.
-  </Step>
-  <Step>
-    <strong>Confluence (Section 7)</strong> — How to stack multiple factors, grade level quality, and build conviction before entering a trade.
-  </Step>
-  <Step>
-    <strong>Putting It Together</strong> — How the frameworks relate, a practical HTF→LTF workflow, and a full glossary.
-  </Step>
-</StepFlow>
+<StepFlow steps={[
+  "**Read the conventions.** The [glossary](/together/glossary) fixes one definition per term, the pip convention for gold and the session times in UTC.",
+  "**Learn structure and levels.** [Market Structure](/foundations/market-structure), then [Swing Highs & Lows](/key-levels/swing-high-low) and [BOS](/price-action/bos).",
+  "**Add one location concept at a time.** For example [Order Blocks](/order-block/what-is-ob) or [Liquidity](/liquidity/what-liquidity-is). Do not learn them all at once.",
+  "**Learn risk before strategies.** Read [Position Sizing](/risk-management/position-sizing) and [The Risk Checklist](/risk-management/the-risk-checklist) before you read any entry model.",
+  "**Combine with a routine.** Use the [HTF→LTF workflow](/together/htf-ltf-workflow) and the [Strategies](/strategies/overview-no-universal-best) overview, then test on your own data."
+]} />
 
-You do not need to read everything linearly. If you already understand market structure, skip to the section that addresses your knowledge gaps. Use the **Glossary** (in "Putting It Together") as a quick reference for any unfamiliar terms.
+You do not need to read everything in order. Use the glossary whenever a term is unfamiliar.
 
----
+## How to read a page
 
-## What This Is — and What It Is Not
+Every core page follows the same pattern: a short hook, a definition, an explanation, how to spot the pattern on a chart, at least two worked examples (one ideal, one that fails), a trap, a short FAQ and key takeaways. A few labels recur:
 
-<Callout type="warn" title="Educational Material Only">
-  <p>Nothing in this knowledge base constitutes financial advice, trade signals, or profit guarantees. All content is <strong>strictly educational</strong>.</p>
-  <p>Trading involves substantial risk of loss. Past patterns do not guarantee future results. You are solely responsible for your own trading decisions and risk management.</p>
+| Label | Meaning |
+|---|---|
+| **Idealized** example | Prices are chosen so the arithmetic can be checked. They are not real data and not a track record. |
+| **Framework claim** | An explanation taught by a framework (for example about institutional order flow) that cannot be confirmed from a retail chart. |
+| **Convention** | A working rule the KB uses, such as an ATR multiple for a stop buffer. It is not research and you should test it. |
+| **XAU/USD units** | 1 pip = $0.10 and 1 lot = 100 oz. Volume on spot gold is tick volume. Sessions are in UTC with daylight-saving changes noted. |
+
+## Worked example 1: reading an idealized trade
+
+A page shows entry 2320.60, stop 2317.60, target 2326.80. The stop distance is $3.00 (30 pips) and the reward is $6.20, so the ratio is 6.20 ÷ 3.00 = **2.07R**. At 1% risk on $10,000 the size is $100 ÷ ($3.00 × 100) = 0.33 lot. The point of the example is the arithmetic and the order of decisions (invalidation first, then size, then target), not the prices.
+
+## Worked example 2: the same page used as a signal (counter-example)
+
+A reader copies "buy at 2320.60" into a live order a week later. The prices were illustrative, the market is somewhere else, and the conditions on the page (bias, location, confirmed reaction) were never checked. The correct use is to apply the *checklist* to a live chart, not to replay a number.
+
+<Callout type="warn" title="Educational material only">
+Nothing here is financial advice, a trade signal or a profit guarantee. Past patterns do not predict future results. You are responsible for your own decisions and risk.
 </Callout>
 
-This resource:
+<Callout type="trap" title="Collecting concepts instead of testing them">
+It is easy to read for months and add a new concept each week. Knowledge only becomes useful when it is reduced to a written rule and tested on your own charts. A smaller rule set that you actually follow is better than a larger one you do not.
+</Callout>
 
-- **Does** explain concepts clearly with definitions, diagrams, and worked examples.
-- **Does** present multiple frameworks honestly, noting where they overlap and where they diverge.
-- **Does not** promise any win rate, edge, or profitability.
-- **Does not** endorse any paid course, signal service, or proprietary indicator.
-- **Does not** claim that any single framework is superior to others.
+## Frequently asked questions
 
----
+**Q: Is this only for gold?**
+A: Concepts such as structure and liquidity apply to any liquid market. The numbers, pip convention and session times are written for XAU/USD, so adjust them for other instruments.
 
-## Tone & Philosophy
+**Q: Does the KB recommend a framework?**
+A: No. It explains where SMC, ICT, classic price action and supply & demand overlap and differ. See [How the Frameworks Relate](/together/how-frameworks-relate).
 
-Every section aims for the same standard:
+**Q: Where do the citations come from?**
+A: They are written from memory and flagged on each page. Verify any citation before relying on it.
 
-- **Neutral.** Concepts are presented on their merits. No hype, no guru worship, no tribal loyalty to a single methodology.
-- **Precise.** Definitions are explicit. When a term means different things in different communities, that's noted.
-- **Practical.** Theory connects to observable chart behavior. Annotated diagrams show what the concept looks like in practice.
-- **Honest about limitations.** No concept works 100% of the time. Failure modes and common traps are discussed alongside the ideal case.
+**Q: Why do examples not show real charts?**
+A: Idealized prices make the arithmetic checkable. Real charts are noisier, and the failure cases on each page are there to show that.
 
 <KeyTakeaways items={[
-  "**Start with Foundations** if you're building from scratch, or jump to the section you need.",
-  "**Concepts overlap across frameworks** — the \"Putting It Together\" section maps these connections explicitly.",
-  "**This is education, not advice.** Apply what you learn at your own discretion and risk.",
-  "**Use the Glossary** any time you encounter an unfamiliar abbreviation or term."
+  "Each page converts a concept into rules: definition, confirmation, invalidation and risk.",
+  "Framework explanations that cannot be verified from a chart are labelled as framework claims.",
+  "Read the glossary first: it fixes one definition per term and the XAU/USD conventions.",
+  "Examples are idealized. Use the checklists on live charts, not the numbers.",
+  "This is education, not advice. Test everything on your own data and risk only what you can afford to lose."
 ]} />
