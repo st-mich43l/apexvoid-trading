@@ -6,11 +6,13 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Nguồn Gốc & Lịch Sử
 
 <ConceptCard title="Một Lý Thuyết Hậu Thế" icon="📜">
-Charles H. Dow chưa bao giờ xuất bản một cuốn sách tên "Lý Thuyết Dow" cũng không có ý định tạo ra một hệ thống giao dịch nghiêm ngặt. Các ý tưởng của ông được chưng cất hậu thế từ 252 bài xã luận của ông trên *The Wall Street Journal* (1899–1902) bởi những người kế nhiệm.
+Charles H. Dow chưa bao giờ xuất bản một cuốn sách tên "Lý Thuyết Dow" cũng không có ý định tạo ra một hệ thống giao dịch nghiêm ngặt. Các ý tưởng của ông được chưng cất hậu thế từ các bài xã luận của ông trên *The Wall Street Journal* (1899–1902; các nguồn nêu khoảng 250 bài) bởi những người kế nhiệm.
 </ConceptCard>
 
 Trước khi có đường trung bình động, RSI, Order Block hay Fair Value Gap, đã có Charles Dow. Nếu bạn muốn làm chủ phân tích kỹ thuật hiện đại, bạn phải hiểu nền tảng mà nó được xây dựng trên đó.
@@ -37,30 +39,100 @@ Sau cái chết của Dow, người kế nhiệm ông tại *The Wall Street Jou
 
 Năm 1922, Hamilton xuất bản ***The Stock Market Barometer***. Đây là nỗ lực đầu tiên tổng hợp các hiểu biết xã luận rời rạc của Dow thành một framework mạch lạc. Hamilton chứng minh cách hai chỉ số thị trường có thể dự báo các điều kiện kinh doanh, gọi thị trường một cách rõ ràng là một "phong vũ biểu" chiết khấu mọi sự kiện tương lai.
 
-Hamilton là người đầu tiên chứng minh rằng các quan sát của Dow có thể được dùng như một công cụ dự báo thực tiễn, dù nó vẫn thiếu một tập luật cứng nhắc.
+Hamilton phổ biến ý tưởng rằng các chỉ số mang thông tin dự báo. Việc dự báo đó có đứng vững hay không còn gây tranh cãi: bài xã luận tháng 10/1929 "A Turn in the Tide" của ông thường được nhắc tới như một lần dự báo đúng, nhưng một lần đúng chỉ là giai thoại, không phải một phép kiểm định. Đã có một nghiên cứu chính thức xem xét lại thành tích của ông (xem phần tài liệu), và bài này không khẳng định kết quả nào.
 
 ## 3. Robert Rhea (1932)
 
-Nếu Hamilton chứng minh các khái niệm hoạt động, thì Robert Rhea biến chúng thành một phương pháp luận có hệ thống, chặt chẽ.
+Nếu Hamilton viết các bài luận, thì Robert Rhea sắp xếp các ý tưởng đó thành một bộ luật có hệ thống hơn.
 
-Năm 1932, khi bị bệnh giam giữ trên giường, Rhea xuất bản ***The Dow Theory***. Ông tỉ mỉ nghiên cứu tất cả 252 bài xã luận của Dow và Hamilton, hệ thống hóa các ý tưởng rời rạc của họ thành các luật rõ ràng, khả thi cho nhà đầu tư.
+Năm 1932, khi bị bệnh giam giữ trên giường, Rhea xuất bản ***The Dow Theory***. Ông nghiên cứu kỹ các bài xã luận của Dow và Hamilton và sắp xếp các ý tưởng rời rạc của họ thành các luật rõ ràng hơn cho nhà đầu tư.
 
 <Callout type="tip" title="Kiến Trúc Sư Của Các Nguyên Lý">
-"Sáu Nguyên Lý" nổi tiếng của Lý Thuyết Dow—các luật cấu trúc được dạy cho mọi nhà phân tích kỹ thuật ngày nay—được xây dựng và phân loại bởi Robert Rhea, không phải chính Charles Dow. Rhea chuyển trọng tâm đôi chút từ dự báo kinh tế vĩ mô sang đầu cơ thị trường chứng khoán thực tiễn.
+"Sáu Nguyên Lý" được dạy ngày nay là một bản tóm tắt giáo trình ra đời sau, dựa trên các ý tưởng trong các bài viết của Dow, Hamilton và Rhea. Danh sách chính xác và cách diễn đạt khác nhau tùy tác giả, và bản thân Dow chưa bao giờ công bố một danh sách đánh số. Rhea là nguồn chính của việc hệ thống hóa, đồng thời chuyển trọng tâm từ dự báo kinh tế vĩ mô sang đầu cơ thị trường chứng khoán.
 </Callout>
 
-Công trình của Rhea cho phép các trader nhìn vào một biểu đồ, áp dụng một tập luật khách quan, và xác định chính xác họ đang ở giai đoạn nào của chu kỳ thị trường.
+Các luật của Rhea đưa cho trader một danh sách kiểm tra để phân loại biểu đồ (hướng xu hướng, giai đoạn, xác nhận). Việc phân loại vẫn cần phán đoán, và hai nhà phân tích có thể gán nhãn khác nhau cho cùng một biểu đồ.
 
 ## 4. Richard Russell & Các Sự Tiếp Nối Hiện Đại
 
-Dòng dõi của Lý Thuyết Dow tiếp tục qua các nhà thực hành như Richard Russell, người viết *Dow Theory Letters* trong nhiều thập kỷ (1958 - 2015). Russell điều chỉnh lý thuyết cho các thị trường hiện đại hậu chiến, chứng minh sự bền bỉ của nó qua những thay đổi công nghệ khổng lồ, các cuộc thế chiến, và sự ra đời của giao dịch thuật toán.
+Dòng dõi của Lý Thuyết Dow tiếp tục qua các nhà thực hành như Richard Russell, người viết *Dow Theory Letters* trong nhiều thập kỷ (1958–2015). Các bản tin của ông cho thấy các ý tưởng này vẫn được dùng qua nhiều chế độ thị trường. Việc tiếp tục được dùng không phải là bằng chứng rằng chúng hiệu quả.
 
-Ngày nay, lý thuyết tạo thành DNA của gần như mọi hệ thống theo xu hướng đang tồn tại. Các khái niệm như "Break of Structure" và "Các Giai Đoạn Thị Trường" là hậu duệ trực tiếp của công trình do Dow, Hamilton và Rhea thực hiện hơn một thế kỷ trước.
+Các ý tưởng như "xu hướng còn hiệu lực cho tới khi một swing bị phá" và "thị trường đi theo các giai đoạn" có thể truy về dòng dõi này. Việc các tác giả SMC và ICT có dựa trực tiếp vào Dow hay không chưa được ghi nhận, nên KB coi mối liên hệ là **ý tưởng chung**, không phải dòng dõi đã được chứng minh.
+
+## Ai Viết Phần Nào
+
+Nhãn của một nhận định quan trọng hơn cái tên gắn vào nó. Hãy xếp mọi câu "Dow nói rằng…" vào một trong ba cấp độ trước khi dựa vào nó.
+
+<CompareTable
+  title="Bốn tác giả, bốn vai trò khác nhau"
+  headers={['Tác giả', 'Thời kỳ', 'Họ tạo ra gì', 'Cấp độ của nhận định']}
+  rows={[
+    ['**Charles Dow**', '1899–1902', 'Các bài xã luận mô tả các nhịp giá và hai chỉ số', 'Quan sát (gốc)'],
+    ['**William P. Hamilton**', 'đến 1929', 'Các bài xã luận và *The Stock Market Barometer* (1922)', 'Diễn giải và các lần dự báo'],
+    ['**Robert Rhea**', '1932', '*The Dow Theory*, một bộ luật có cấu trúc', 'Hệ thống hóa (framework về sau)'],
+    ['**Tóm tắt trong giáo trình**', 'Thế kỷ 20 trở đi', 'Các danh sách đánh số "Sáu Nguyên Lý" và "ba giai đoạn"', 'Quy ước (cách diễn đạt khác nhau tùy tác giả)']
+  ]}
+/>
+
+## Dòng Thời Gian Trong Năm Bước
+
+<StepFlow steps={[
+  "**1899–1902, Dow:** viết các bài xã luận ghi nhận giá di chuyển theo các nhịp và hai chỉ số Công Nghiệp và Đường Sắt có xu hướng đi cùng nhau.",
+  "**Từ 1902:** cái tên \"Dow's Theory\" xuất hiện sau khi ông mất. Bản thân Dow không dùng nó làm tên của một hệ thống.",
+  "**1922, Hamilton:** *The Stock Market Barometer* gắn các chỉ số với điều kiện kinh doanh.",
+  "**1932, Rhea:** *The Dow Theory* sắp xếp các ý tưởng thành các luật.",
+  "**Về sau:** giáo trình nén các luật đó thành các nguyên lý đánh số; các framework hiện đại dùng lại một phần, ví dụ định nghĩa xu hướng trong [Cơ Chế Xu Hướng](/dow-theory/trend-mechanics)."
+]} />
+
+## Ví Dụ Thực Hành (kiểm tra nguồn của nhận định)
+
+Đây là bài tập gán nhãn nguồn, không phải lệnh giao dịch. Phương pháp luôn như nhau: tìm cấp độ của nhận định, rồi quyết định nó đáng được bao nhiêu trọng số.
+
+### Ví dụ 1: một nhận định một phần là cách kể lại về sau
+
+Nhận định: "Dow dạy rằng smart money mua ở đáy và bán ở đỉnh."
+
+1. Các giai đoạn (tích lũy, tham gia, phân phối) thuộc truyền thống Dow.
+2. Lời giải thích "smart money" về ai mua và ai bán là cách kể lại của Wyckoff/SMC về sau, một nhận định theo framework ([Wyckoff](/wyckoff/who-was-wyckoff-and-the-three-laws)).
+3. Nhãn: các giai đoạn là truyền thống, động cơ là **nhận định theo framework**. Bạn có thể giao dịch theo cấu trúc giai đoạn quan sát được mà không cần chấp nhận động cơ đó.
+
+### Ví dụ 2: phản ví dụ, một lần dự báo nổi tiếng bị coi là bằng chứng
+
+Nhận định: "Bài xã luận năm 1929 của Hamilton chứng minh Lý Thuyết Dow dự báo được các cuộc sụp đổ."
+
+1. Một lần đúng chỉ là một quan sát. Nó không cho biết ông đã có bao nhiêu lần sai hoặc bị bỏ qua.
+2. Một phép kiểm định công bằng cần toàn bộ danh sách tín hiệu, các quy tắc thoát lệnh và một phép so sánh với một chuẩn đơn giản. Đã có một nghiên cứu như vậy (xem phần tài liệu); hãy tự đọc kết luận của nó thay vì dựa vào bài này.
+3. Nhãn: **giai thoại**. Nó là lý do để tò mò, không phải lý do để tăng khối lượng giao dịch.
+
+<Callout type="trap" title="Gán một quy tắc hiện đại cho Dow">
+"Dow nói rằng…" là cách phổ biến để mượn uy tín cho một quy tắc không ai truy được nguồn. Nếu một quy tắc có ngưỡng chính xác (một phần trăm, một số ngày, một số nến), gần như chắc chắn nó do một tác giả sau này hoặc do KB thêm vào. Hãy hỏi nguồn trước khi áp dụng.
+</Callout>
+
+## Bài Liên Quan
+
+[Sáu Nguyên Lý](/dow-theory/the-six-tenets) · [Cơ Chế Xu Hướng](/dow-theory/trend-mechanics) · [Chỉ Trích & Hạn Chế](/dow-theory/criticisms-limitations) · [Kết Nối Với Các Phương Pháp Hiện Đại](/dow-theory/connection-to-modern-frameworks) · [Sự Liên Kết Các Phương Pháp](/together/how-frameworks-relate)
+
+## Câu Hỏi Thường Gặp
+
+**H: Dow có gọi nó là "Lý Thuyết Dow" không?**
+Đ: Không. Cái tên ra đời sau khi ông mất, và các luật chính thức đến từ Hamilton và chủ yếu từ Rhea. Vì vậy KB tách các quan sát của chính Dow khỏi phần hệ thống hóa về sau.
+
+**H: Các bài xã luận gốc có áp dụng cho vàng không?**
+Đ: Dow viết về các chỉ số chứng khoán Mỹ. Đọc cấu trúc swing trên XAU/USD là mượn định nghĩa xu hướng của ông; quy tắc xác nhận Công Nghiệp–Đường Sắt không có tương đương trực tiếp cho vàng, nên KB không áp dụng nó cho vàng.
+
+**H: Có đáng đọc Rhea hay Hamilton bản gốc không?**
+Đ: Hữu ích cho thói quen kiểm tra nguồn, nhưng không bắt buộc để giao dịch. Bạn có thể dùng định nghĩa xu hướng trong [Cơ Chế Xu Hướng](/dow-theory/trend-mechanics) mà không cần đọc.
+
+**H: Vì sao KB dành thời gian cho việc gán nguồn?**
+Đ: Một quy tắc truy được nguồn là một quy tắc có thể kiểm định. Một quy tắc gán cho một cái tên nổi tiếng mà không có nguồn thì cùng lắm chỉ là nhận định theo framework.
 
 <KeyTakeaways items={[
-  "Charles Dow không phát minh một hệ thống giao dịch chính thức; ông viết các bài xã luận mang tính quan sát.",
-  "Dow dùng các chỉ số của mình như phong vũ biểu kinh tế, không phải công cụ giao dịch trong ngày.",
-  "William Peter Hamilton (1922) chứng minh sức mạnh dự báo của các chỉ số thị trường của Dow.",
-  "Robert Rhea (1932) chính thức hệ thống hóa \"Sáu Nguyên Lý\" trong cuốn *The Dow Theory* của ông.",
-  "Mọi framework kỹ thuật hiện đại (SMC, Price Action, ICT) đều được xây dựng trên nền tảng này."
+  "Dow viết các bài xã luận mang tính quan sát (1899–1902); cái tên \"Lý Thuyết Dow\" và các luật chính thức ra đời sau.",
+  "Hamilton phổ biến ý tưởng phong vũ biểu; thành tích của ông còn tranh cãi và một lần dự báo nổi tiếng là giai thoại, không phải phép kiểm định.",
+  "Rhea (1932) sắp xếp các ý tưởng; \"Sáu Nguyên Lý\" đánh số là bản tóm tắt giáo trình về sau và danh sách khác nhau tùy tác giả.",
+  "Nhiều ý tưởng hiện đại chung gốc với ngôn ngữ xu hướng và giai đoạn của Dow; KB coi đó là ý tưởng chung, không phải dòng dõi đã chứng minh.",
+  "Hãy xếp mọi câu \"Dow nói rằng…\" vào quan sát, hệ thống hóa hoặc quy ước trước khi dùng."
 ]} />
+
+---
+*Tài liệu tham khảo:* Hamilton, W. P. (1922). *The Stock Market Barometer*. Rhea, R. (1932). *The Dow Theory*. Nelson, S. A. (1902/1903). *The ABC of Stock Speculation* (lần dùng sớm của "Dow's Theory"). Brown, S. J., Goetzmann, W. N. và Kumar, A. (1998). "The Dow Theory: William Peter Hamilton's Track Record Reconsidered", *Journal of Finance* 53(4). Edwards, R. D. và Magee, J. (1948). *Technical Analysis of Stock Trends*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

@@ -6,15 +6,17 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { TrendPhaseVisualizer } from '../../components/TrendPhaseVisualizer';
 
 # Sáu Nguyên Lý Của Lý Thuyết Dow
 
 <ConceptCard title="Nền Móng Của Phân Tích Kỹ Thuật" icon="🏛️">
-Được Robert Rhea hệ thống hóa năm 1932, Sáu Nguyên Lý của Lý Thuyết Dow phác thảo các chân lý phổ quát về cách thị trường vận động, tiêu hóa thông tin, và chuyển đổi giữa các giai đoạn.
+Sáu Nguyên Lý là một bản tóm tắt giáo trình phổ biến về các ý tưởng trong các bài viết của Dow, Hamilton và Rhea (Rhea, 1932, là người hệ thống hóa chính). Chúng mô tả cách truyền thống cho rằng thị trường vận động, tiêu hóa thông tin và chuyển giữa các giai đoạn. Đây là một framework đọc biểu đồ, không phải các định luật đã được kiểm chứng.
 </ConceptCard>
 
-Nếu bạn muốn hiểu nguồn gốc của cách đọc biểu đồ hiện đại, hãy bắt đầu với các quy tắc được nêu ra hơn 100 năm trước. Sáu nguyên lý này áp dụng được cho thị trường crypto hiện đại cũng như cho cổ phiếu đường sắt thế kỷ 19, một nhận định đúng như một khung đọc, không phải bằng chứng thống kê.
+Nếu bạn muốn hiểu nguồn gốc của cách đọc biểu đồ hiện đại, hãy bắt đầu với các quy tắc được nêu ra hơn 100 năm trước. Việc chúng có đúng như nhau trên cổ phiếu đường sắt thế kỷ 19, crypto hiện đại hay vàng giao ngay hay không là một câu hỏi thực nghiệm. KB coi chúng là một framework đọc biểu đồ, không phải một kết quả thống kê.
 
 ## Nguyên Lý 1: Thị Trường Chiết Khấu Mọi Thứ
 
@@ -33,7 +35,7 @@ Dow ví thị trường với đại dương.
 - **Xu Hướng Phụ (Sóng):** Kéo dài từ ba tuần tới vài tháng. Đây là các cú hồi lớn ngược với xu hướng chính.
 - **Xu Hướng Nhỏ (Gợn Sóng):** Kéo dài dưới ba tuần. Đây là các dao động hàng ngày, phần lớn được Dow coi là "nhiễu".
 
-Trader hiện đại áp dụng điều này chính xác cùng một cách bằng Phân Tích Từ Trên Xuống (ví dụ Ngày cho Thủy Triều, 1H cho Sóng, 5m cho Gợn Sóng).
+Trader hiện đại thường ánh xạ ba xu hướng lên các khung thời gian (ví dụ Ngày cho thủy triều, H1 cho sóng, M5 cho gợn sóng). Phép ánh xạ đó là một quy ước. Các khoảng thời gian của Dow được tính bằng năm, tuần và ngày trên các chỉ số cổ phiếu.
 
 ## Nguyên Lý 3: Ba Giai Đoạn Của Xu Hướng Chính
 
@@ -67,10 +69,80 @@ Một vật đang chuyển động thì tiếp tục chuyển động. Bạn nê
 
 Điều này nghĩa là bạn không cố "bắt đỉnh" hay "bắt dao rơi". Bạn chờ thị trường in một đỉnh thấp hơn và một đáy thấp hơn (một Change of Character / Break of Structure) trước khi giả định thị trường gấu đã bắt đầu.
 
-<KeyTakeaways items={[
-  "Giá chiết khấu mọi thông tin đã biết; nghiên cứu hành động giá vượt trội hơn giao dịch theo tin tức.",
-  "Thị trường di chuyển theo ba xu hướng fractal (Thủy Triều, Sóng, Gợn Sóng).",
-    "Xu hướng đi qua ba giai đoạn (tích lũy, tham gia, phân phối); nhãn 'smart money' là cách kể lại sau này, không phải lời của Dow.",
-  "Xu hướng phải được xác nhận bởi khối lượng (hoặc displacement).",
-  "Đừng bao giờ chống lại xu hướng; chờ bằng chứng cấu trúc của một cú đảo chiều."
+## Sáu Nguyên Lý Như Các Quy Tắc Thao Tác Cho XAU/USD
+
+Mỗi nguyên lý dưới đây được nêu theo cách truyền thống nêu, rồi chuyển thành thứ mà biểu đồ có thể xác nhận hoặc bác bỏ. "Trạng thái" cho biết nhận định đáng được bao nhiêu trọng số.
+
+<CompareTable
+  title="Nguyên lý, phiên bản thao tác của KB, trạng thái"
+  headers={['Nguyên lý', 'Phiên bản thao tác của KB trên vàng', 'Trạng thái']}
+  rows={[
+    ['1. Thị trường chiết khấu mọi thứ', 'Đọc giá trước. Coi các bản tin Tier-1 theo lịch (NFP, CPI, FOMC) là cửa sổ rủi ro ±30 phút, không phải tín hiệu hướng ([Giao Dịch Quanh Tin Tức](/gold-context/trading-around-news)).', 'Lập trường còn tranh cãi'],
+    ['2. Ba xu hướng', 'Gọi tên một khung cấu trúc và một khung vào lệnh (ví dụ H1 và M15). Các khoảng năm, tuần, ngày là của Dow, không phải quy tắc cho biểu đồ trong ngày.', 'Quy ước'],
+    ['3. Ba giai đoạn', 'Chỉ dùng hình dạng quan sát được: nền hoặc range, một nhịp xu hướng có BOS dựa trên đóng nến, một range muộn hoặc kiệt sức ([Giai Đoạn & Sự Kiện](/wyckoff/phases-and-events)).', 'Nhận định theo framework (về động cơ)'],
+    ['4. Các chỉ số xác nhận nhau', 'Không có tương đương trực tiếp cho vàng. KB coi DXY hoặc lợi suất thực là bối cảnh tùy chọn ([DXY & Lợi Suất Thực](/gold-context/dxy-and-real-yields)), không phải luật xác nhận.', 'Đã lỗi thời với vàng'],
+    ['5. Khối lượng xác nhận', 'Tick volume trên vàng giao ngay chỉ là chỉ số thay thế. Dùng displacement (biên độ ≥ 1,5 × ATR(14), đóng gần cực trị, phá một swing) thay thế.', 'Đã điều chỉnh'],
+    ['6. Xu hướng tiếp diễn cho tới khi có tín hiệu', 'Tín hiệu là một CHoCH dựa trên đóng nến xuyên qua swing được bảo vệ ([CHoCH](/price-action/choch)).', 'Định nghĩa của KB']
+  ]}
+/>
+
+## Áp Dụng Nguyên Lý 6 Trong Ba Bước
+
+<StepFlow steps={[
+  "**Đánh dấu swing được bảo vệ:** đáy cao hơn gần nhất trong xu hướng tăng (hoặc đỉnh thấp hơn gần nhất trong xu hướng giảm) trên khung cấu trúc.",
+  "**Chờ một nến đóng cửa** vượt qua nó. Một bấc xuyên qua mức đó rồi đóng lại bên trong không phải là tín hiệu đảo chiều.",
+  "**Đổi giả định, không đổi kích thước lệnh:** sau một CHoCH dựa trên đóng nến, xu hướng là chưa được xác nhận, chưa phải đã đảo chiều. Chờ cấu trúc kế tiếp hình thành trước khi đánh theo phía ngược lại."
 ]} />
+
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: bấc nến so với giá đóng cửa (nguyên lý 6)
+
+Xu hướng tăng H1 với đáy cao hơn tại 2310,00 và đỉnh swing tại 2338,00. Một nhịp hồi có bấc xuống 2309,50 (thấp hơn đáy cao hơn 5 pip) và đóng cửa tại 2311,20.
+
+Giá đóng vẫn trên 2310,00 nên không có CHoCH. Truyền thống nói hãy tiếp tục giả định xu hướng tăng. Theo ngôn ngữ sweep, đây là một [quét thanh khoản](/liquidity/sweeps-grabs-and-stop-hunts) và nó không kết thúc xu hướng.
+
+### Ví dụ 2: displacement thay cho khối lượng (nguyên lý 5)
+
+ATR(14) trên H1 là $4,00, nên ngưỡng displacement là 1,5 × $4,00 = $6,00. Một nhịp tăng từ 2310,00 lên 2338,00 có hai nến H1 với biên độ $7,20 và $6,50, cả hai đóng ở phần tư trên và phá đỉnh swing trước đó.
+
+Cả hai vượt qua phép thử, nên nhịp xu hướng được xác nhận theo giá. So sánh với một nhịp trôi lên cùng mức đó gồm các nến biên độ $2,50: nó đạt cùng mức giá mà không có displacement. Nguyên lý 5 coi đó là một cảnh báo, không phải bằng chứng đảo chiều.
+
+### Ví dụ 3: phản ví dụ, một nhãn giai đoạn bị rút lại (nguyên lý 3)
+
+Giá chững lại trong một range từ 2330,00 đến 2340,00 sau một nhịp tăng dài. Một trader gán nhãn "phân phối". Hai phiên sau, một nến H1 đóng cửa tại 2341,20, trên đỉnh range 2340,00.
+
+Nhãn không qua phép thử dựa trên đóng nến và bị rút lại. Range đó có thể vẫn luôn là tiếp diễn. Nhãn giai đoạn được gán khi nhìn lại; trong thời gian thực, cùng một range ủng hộ cả hai cách đọc cho tới khi giá đóng cửa ngoài nó.
+
+<Callout type="trap" title="Dùng các nguyên lý để biện minh cho thiên hướng bạn đã có sẵn">
+Sáu nguyên lý linh hoạt có thể ủng hộ gần như mọi quan điểm nếu bạn chọn nguyên lý phù hợp. Hãy ghi lại nguyên lý nào và phép thử thao tác nào bạn dùng trước khi vào lệnh, và áp dụng cùng phép thử cho quan điểm ngược lại. Nếu chỉ một phía qua được, bạn có một giao dịch; nếu cả hai đều khớp, bạn không có.
+</Callout>
+
+## Bài Liên Quan
+
+[Nguồn Gốc & Lịch Sử](/dow-theory/origins-history) · [Cơ Chế Xu Hướng](/dow-theory/trend-mechanics) · [Chỉ Trích & Hạn Chế](/dow-theory/criticisms-limitations) · [Giai Đoạn & Sự Kiện](/wyckoff/phases-and-events) · [Displacement & Imbalance](/price-action/displacement-imbalance) · [Quy Trình HTF→LTF](/together/htf-ltf-workflow)
+
+## Câu Hỏi Thường Gặp
+
+**H: Danh sách có thật sự là sáu nguyên lý không?**
+Đ: Không phải ở mọi nơi. Các tác giả khác nhau: một số danh sách thêm "chỉ giá đóng cửa mới được tính" hoặc coi các "đường" đi ngang là dấu hiệu tích lũy hoặc phân phối. BOS và CHoCH dựa trên đóng nến của KB vang lại ý tưởng giá đóng cửa.
+
+**H: KB thực sự dùng những nguyên lý nào?**
+Đ: Nguyên lý 6 (như một luật dựa trên đóng nến), nguyên lý 2 (như sự tách khung cấu trúc và khung vào lệnh) và nguyên lý 5 (như displacement). Các nguyên lý còn lại là bối cảnh.
+
+**H: Các nguyên lý có dự đoán được gì không?**
+Đ: Chúng mô tả một cách đọc giá. KB không có lợi thế đã được kiểm chứng cho chúng trên XAU/USD và không tuyên bố có.
+
+**H: Tôi có nên chờ cả hai chỉ số trên vàng không?**
+Đ: Nguyên lý 4 không có đối ứng cho vàng, nên không có gì để chờ. Chỉ dùng các thị trường liên quan làm bối cảnh.
+
+<KeyTakeaways items={[
+  "Sáu Nguyên Lý là bản tóm tắt giáo trình của truyền thống Dow; danh sách khác nhau tùy tác giả và không cái nào là định luật đã kiểm chứng.",
+  "Nguyên lý 6 chỉ trở thành luật khi viết thành một CHoCH dựa trên đóng nến xuyên qua swing được bảo vệ.",
+  "Nguyên lý 5 trên vàng giao ngay được thay bằng displacement vì tick volume chỉ là chỉ số thay thế.",
+  "Nguyên lý 4 (các chỉ số xác nhận nhau) không có tương đương trực tiếp cho vàng; DXY và lợi suất thực là bối cảnh, không phải xác nhận.",
+  "Nhãn giai đoạn được gán khi nhìn lại; hãy rút lại khi giá đóng cửa ngoài range."
+]} />
+
+---
+*Tài liệu tham khảo:* Rhea, R. (1932). *The Dow Theory*. Hamilton, W. P. (1922). *The Stock Market Barometer*. Edwards, R. D. và Magee, J. (1948). *Technical Analysis of Stock Trends*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Wilder, J. W. (1978). *New Concepts in Technical Trading Systems* (ATR). Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.

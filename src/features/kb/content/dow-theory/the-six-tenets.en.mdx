@@ -6,15 +6,17 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { TrendPhaseVisualizer } from '../../components/TrendPhaseVisualizer';
 
 # The Six Tenets of Dow Theory
 
 <ConceptCard title="The Bedrock of Technical Analysis" icon="🏛️">
-Codified by Robert Rhea in 1932, the Six Tenets of Dow Theory outline the universal truths of how markets behave, digest information, and transition between phases.
+The Six Tenets are a common textbook summary of ideas in the writing of Dow, Hamilton and Rhea (Rhea, 1932, is the main systematizer). They describe how the tradition says markets behave, digest information and move between phases. They are a reading framework, not tested laws.
 </ConceptCard>
 
-If you want to understand the lineage of modern chart reading, start with the rules set out more than 100 years ago. These six tenets are as applicable to modern crypto markets as they were to 19th-century railroad stocks, a claim that holds as a reading framework and is not a statistical proof.
+If you want to understand the lineage of modern chart reading, start with the rules set out more than 100 years ago. Whether they hold equally on 19th-century railroad stocks, modern crypto or spot gold is an empirical question. The KB treats them as a reading framework, not as a statistical result.
 
 ## Tenet 1: The Market Discounts Everything
 
@@ -33,7 +35,7 @@ Dow likened the market to the ocean.
 - **The Secondary Trend (The Wave):** Lasts from three weeks to several months. These are the major retracements (pullbacks) against the primary trend.
 - **The Minor Trend (The Ripple):** Lasts less than three weeks. These are daily fluctuations, largely considered "noise" by Dow.
 
-Modern traders apply this exactly the same way using Top-Down Analysis (e.g., Daily for the Tide, 1H for the Wave, 5m for the Ripple).
+Modern traders often map the three trends onto timeframes (for example Daily for the tide, H1 for the wave, M5 for the ripple). That mapping is a convention. Dow's durations were measured in years, weeks and days on stock averages.
 
 ## Tenet 3: The Three Phases of Primary Trends
 
@@ -67,10 +69,80 @@ A body in motion stays in motion. You should always assume the current trend wil
 
 This means you do not try to "pick tops" or "catch falling knives." You wait for the market to print a lower high and a lower low (a Change of Character / Break of Structure) before assuming the bear market has begun.
 
-<KeyTakeaways items={[
-  "Price discounts all known information; studying price action is superior to trading the news.",
-  "The market moves in three fractal trends (Tide, Wave, Ripple).",
-    "Trends move in three phases (accumulation, participation, distribution); the 'smart money' labels are a later retelling, not Dow's own wording.",
-  "Trends must be confirmed by volume (or displacement).",
-  "Never fight the trend; wait for structural proof of a reversal."
+## The Six Tenets as Operational Rules for XAU/USD
+
+Each tenet below is stated the way the tradition states it, then converted into something a chart can confirm or deny. "Status" says how much weight the claim carries.
+
+<CompareTable
+  title="Tenet, KB operational version, status"
+  headers={['Tenet', 'KB operational version on gold', 'Status']}
+  rows={[
+    ['1. Market discounts everything', 'Read price first. Treat scheduled Tier-1 releases (NFP, CPI, FOMC) as a risk window of ±30 minutes, not as a direction signal ([Trading Around News](/gold-context/trading-around-news)).', 'Contested position'],
+    ['2. Three trends', 'Name a structure timeframe and an entry timeframe (for example H1 and M15). Durations of years, weeks and days are Dow\'s, not a rule for intraday charts.', 'Convention'],
+    ['3. Three phases', 'Observable shape only: a base or range, a trend run with close-based BOS, a late range or exhaustion ([Phases & Events](/wyckoff/phases-and-events)).', 'Framework claim (motives)'],
+    ['4. Averages confirm', 'No direct gold equivalent. The KB treats DXY or real yields as optional context ([DXY & Real Yields](/gold-context/dxy-and-real-yields)), not as a confirmation rule.', 'Dated for gold'],
+    ['5. Volume confirms', 'Tick volume on spot gold is a proxy. Use displacement (range ≥ 1.5 × ATR(14), close near the extreme, breaks a swing) instead.', 'Adapted'],
+    ['6. Trend persists until a signal', 'The signal is a close-based CHoCH through the protected swing ([CHoCH](/price-action/choch)).', 'KB definition']
+  ]}
+/>
+
+## Applying Tenet 6 in Three Steps
+
+<StepFlow steps={[
+  "**Mark the protected swing:** the most recent higher low in an uptrend (or lower high in a downtrend) on the structure timeframe.",
+  "**Wait for a candle close** beyond it. A wick through the level with a close back inside is not a reversal signal.",
+  "**Change the assumption, not the position size:** after a close-based CHoCH the trend is unconfirmed, not reversed. Wait for the next structure to form before taking the other side."
 ]} />
+
+## Worked Examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: wick versus close (tenet 6)
+
+H1 uptrend with a higher low at 2310.00 and a swing high at 2338.00. A pullback wicks down to 2309.50 (5 pips below the higher low) and closes at 2311.20.
+
+The close is back above 2310.00, so there is no CHoCH. The tradition says to keep assuming the uptrend. In sweep language this is a [liquidity sweep](/liquidity/sweeps-grabs-and-stop-hunts), and it does not end the trend.
+
+### Example 2: displacement as the volume substitute (tenet 5)
+
+ATR(14) on H1 is $4.00, so the displacement threshold is 1.5 × $4.00 = $6.00. An advance from 2310.00 to 2338.00 includes two H1 candles with ranges of $7.20 and $6.50, both closing in the top quarter and breaking the previous swing high.
+
+Both pass the test, so the trend leg is confirmed in price terms. Compare a drift to the same level made of candles with $2.50 ranges: it reached the same price without displacement. Tenet 5 treats that as a warning, not as proof of a reversal.
+
+### Example 3: counter-example, a phase label retracted (tenet 3)
+
+Price stalls in a range from 2330.00 to 2340.00 after a long advance. A trader labels it "distribution". Two sessions later an H1 candle closes at 2341.20, above the range high at 2340.00.
+
+The label fails the close-based test and is retracted. The range may have been continuation all along. Phase labels are made in hindsight; in real time the same range supports both readings until price closes outside it.
+
+<Callout type="trap" title="Using the tenets to justify a bias you already hold">
+Six flexible tenets can support almost any view if you pick the one that fits. Write which tenet and which operational test you used before the entry, and apply the same test to the opposite view. If only one side passes it, you have a trade; if both fit, you do not.
+</Callout>
+
+## Related Lessons
+
+[Origins & History](/dow-theory/origins-history) · [Trend Mechanics](/dow-theory/trend-mechanics) · [Criticisms & Limitations](/dow-theory/criticisms-limitations) · [Phases & Events](/wyckoff/phases-and-events) · [Displacement & Imbalance](/price-action/displacement-imbalance) · [HTF/LTF Workflow](/together/htf-ltf-workflow)
+
+## Frequently Asked Questions
+
+**Q: Is the list really six tenets?**
+A: Not everywhere. Authors differ: some lists add "only closing prices count" or treat sideways "lines" as signs of accumulation or distribution. The KB's close-based BOS and CHoCH echo the closing-price idea.
+
+**Q: Which tenets does the KB actually use?**
+A: Tenet 6 (as a close-based rule), tenet 2 (as a structure and entry timeframe split) and tenet 5 (as displacement). The others are context.
+
+**Q: Do the tenets predict anything?**
+A: They describe a way of reading price. The KB has no tested edge for them on XAU/USD and does not claim one.
+
+**Q: Should I wait for both averages on gold?**
+A: Tenet 4 has no gold counterpart, so there is nothing to wait for. Use related markets only as context.
+
+<KeyTakeaways items={[
+  "The Six Tenets are a textbook summary of the Dow tradition; the list varies by author and none is a tested law.",
+  "Tenet 6 becomes a rule only when written as a close-based CHoCH through the protected swing.",
+  "Tenet 5 on spot gold is replaced by displacement because tick volume is only a proxy.",
+  "Tenet 4 (averages confirm) has no direct gold equivalent; DXY and real yields are context, not confirmation.",
+  "Phase labels are made in hindsight; retract them when price closes outside the range."
+]} />
+
+---
+*References:* Rhea, R. (1932). *The Dow Theory*. Hamilton, W. P. (1922). *The Stock Market Barometer*. Edwards, R. D. and Magee, J. (1948). *Technical Analysis of Stock Trends*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Wilder, J. W. (1978). *New Concepts in Technical Trading Systems* (ATR). Citations written from memory; verify before relying on them.
