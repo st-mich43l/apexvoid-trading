@@ -148,3 +148,57 @@
   .platform-navigation-links, .platform-header-controls { display: flex; align-items: center; gap: .35rem; }
   .platform-header-controls { gap: .6rem; }
 }
+
+/* Trading Bot architecture: layout is driven by the available container width. */
+.av-arch-figure { margin: 0; padding: clamp(1rem, 3vw, 2rem); container-type: inline-size; min-width: 0; }
+.av-arch-content { display: grid; gap: 1.5rem; min-width: 0; }
+.av-arch-heading h3 { margin: 0; font-size: 1.05rem; font-weight: 650; line-height: 1.4; }
+.av-arch-heading p { margin: .25rem 0 0; font-size: .82rem; color: var(--av-muted); line-height: 1.5; }
+.av-arch-flow { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.av-arch-stage { display: contents; }
+.av-arch-node, .av-arch-support-node { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: .65rem; border: 1px solid var(--av-border); border-radius: 14px; background: var(--av-bg); padding: 1rem; }
+.av-arch-node-core { border-color: var(--av-accent); background: color-mix(in srgb, var(--av-accent) 7%, var(--av-surface)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--av-accent) 25%, transparent); }
+.av-arch-node-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 9px; color: var(--av-sky); background: color-mix(in srgb, var(--av-sky) 9%, transparent); }
+.av-arch-node-icon svg { width: 22px; height: 22px; }
+.av-arch-node-core .av-arch-node-icon { color: var(--av-accent); background: color-mix(in srgb, var(--av-accent) 12%, transparent); }
+.av-arch-node h4, .av-arch-support-node h4 { margin: 0; font-size: .98rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.av-arch-node p, .av-arch-support-node p { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--av-muted); overflow-wrap: anywhere; }
+.av-arch-tech { margin-top: auto; padding-top: .2rem; font-size: .75rem; font-weight: 500; color: var(--av-sky); overflow-wrap: anywhere; }
+.av-arch-node-core .av-arch-tech { color: var(--av-accent); }
+.av-arch-connector { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 64px; padding: .4rem .15rem; min-width: 0; }
+.av-arch-edge { display: flex; align-items: center; gap: .4rem; min-width: 0; color: var(--av-accent); }
+.av-arch-edge-back { color: var(--av-muted); }
+.av-arch-edge span { font-size: .7rem; line-height: 1.3; text-align: center; color: var(--av-muted); overflow-wrap: anywhere; }
+.av-arch-arrow { display: block; width: 32px; height: 12px; flex: 0 0 auto; }
+.av-arch-connector .av-arch-arrow { transform: rotate(90deg); width: 26px; }
+.av-arch-connector .av-arch-arrow-reverse { transform: rotate(-90deg); }
+.av-arch-bottom { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.av-arch-return { display: flex; flex-direction: column; justify-content: center; gap: .8rem; min-width: 0; border: 1px dashed color-mix(in srgb, var(--av-accent) 55%, var(--av-border)); border-radius: 14px; padding: 1rem; background: color-mix(in srgb, var(--av-accent) 4%, var(--av-surface)); }
+.av-arch-return h4, .av-arch-support-heading h4 { margin: 0; font-size: .84rem; font-weight: 650; line-height: 1.4; }
+.av-arch-return-route { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; color: var(--av-accent); }
+.av-arch-return-route span { font-size: .78rem; font-weight: 600; overflow-wrap: anywhere; }
+.av-arch-return-route .av-arch-arrow { width: 22px; }
+.av-arch-return p { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--av-muted); }
+.av-arch-support { min-width: 0; display: grid; gap: .8rem; }
+.av-arch-support-heading { display: flex; gap: .45rem; align-items: center; color: var(--av-muted); }
+.av-arch-support-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--av-sky); flex: 0 0 auto; }
+.av-arch-support-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.av-arch-support-node { padding: .8rem; gap: .45rem; }
+.av-arch-support-node .av-arch-node-icon { width: 30px; height: 30px; }
+.av-arch-support-node .av-arch-node-icon svg { width: 18px; height: 18px; }
+.av-arch-caption { margin: 0; padding-top: 1rem; border-top: 1px solid var(--av-border); font-size: .78rem; line-height: 1.6; color: var(--av-muted); overflow-wrap: anywhere; }
+@container (min-width: 720px) {
+  .av-arch-bottom { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+@container (min-width: 1060px) {
+  .av-arch-flow { grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1.15fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr); }
+  .av-arch-connector { flex-direction: column; align-items: stretch; justify-content: center; gap: .75rem; padding-inline: 4px; }
+  .av-arch-edge { flex-direction: column; gap: .3rem; }
+  .av-arch-connector .av-arch-arrow { transform: none; width: 100%; max-width: 52px; }
+  .av-arch-connector .av-arch-arrow-reverse { transform: rotate(180deg); }
+  .av-arch-node { padding: .9rem; }
+}
+@container (max-width: 320px) {
+  .av-arch-support-grid { grid-template-columns: minmax(0, 1fr); }
+  .av-arch-connector { gap: .4rem; }
+}

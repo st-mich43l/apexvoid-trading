@@ -70,3 +70,15 @@ test('ApexVoid mark preserves the reference geometry and theme gradients', () =>
   assert.ok(html.includes('/favicon.svg?v=0.2.2'));
   assert.ok(!html.includes('/favicon-32.png'));
 });
+
+test('architecture uses one responsive, localized layout with independent connector tracks', () => {
+  const diagram = readFileSync(join(root, 'src/features/trading-bot/components/ArchitectureDiagram.tsx'), 'utf8');
+  const css = readFileSync(join(root, 'src/index.css'), 'utf8');
+  assert.doesNotMatch(diagram, /<text\b|overflow-hidden|DesktopDiagram/);
+  for (const service of ['cTrader Engine', 'Redis', 'Analysis Engine', 'Kafka', 'Algo Bot', 'PostgreSQL', 'Telegram']) assert.ok(diagram.includes(service));
+  for (const label of ['backEn', 'backVi', 'TradePlan V8', 'cancel intents']) assert.ok(diagram.includes(label));
+  assert.match(css, /container-type: inline-size/);
+  assert.match(css, /@container \(min-width: 1060px\)/);
+  assert.match(css, /av-arch-flow.*grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /av-arch-support-grid.*repeat\(2, minmax\(0, 1fr\)\)/);
+});
