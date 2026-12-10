@@ -1,4 +1,5 @@
 import { useState, useMemo, type FC } from 'react';
+import { entryLadder } from '../../../shared/trading/risk.ts';
 
 export const ScaleInPlanner: FC = () => {
   const [acct, setAcct] = useState(10000);
@@ -18,10 +19,11 @@ export const ScaleInPlanner: FC = () => {
   const isInside = stop >= bottom && stop <= top;
   const isLong = stop < bottom;
   
-  const bad = isInside || rungs < 2 || cv <= 0 || zoneA === zoneB;
+  const invalid = isInside || !Number.isInteger(rungs) || rungs < 2 || rungs > 10 || cv <= 0 || zoneA === zoneB;
 
+  // Same engine as /tools/entry-zone: each rung rounds down to the 0.01 lot step.
   const results = useMemo(() => {
-    if (bad) return null;
+    if (invalid) return null;
 
     const entries = [];
     const step = (top - bottom) / (rungs - 1);
@@ -34,48 +36,25 @@ export const ScaleInPlanner: FC = () => {
       entries.push(p);
     }
 
-    let rungsData = [];
-    let totalLots = 0;
-    // let totalDistanceRisk = 0;
-
-    if (distMode === 'equal_lots') {
-      // Calculate total distance risk for 1 lot at each rung
-      const distSum = entries.reduce((acc, p) => acc + Math.abs(p - stop) * cv, 0);
-      const lotPerRung = riskCap / distSum;
-      
-      rungsData = entries.map(p => {
-        const rungRisk = Math.abs(p - stop) * cv * lotPerRung;
-        return { price: p, lots: lotPerRung, risk: rungRisk, cumLots: 0, cumRisk: 0, pips: 0 };
+    try {
+      const ladder = entryLadder({
+        instrument: { contractSize: cv, pipSize: 0.1, tickSize: 0.01, minVolume: 0.01, maxVolume: 100, volumeStep: 0.01, quoteToAccount: 1 },
+        direction: isLong ? 'long' : 'short', entries, stop, budget: riskCap, costPerLot: 0,
+        allocation: distMode === 'equal_lots' ? 'equal-volume' : 'equal-risk',
       });
-      totalLots = lotPerRung * rungs;
-    } else {
-      // equal_risk
-      const riskPerRung = riskCap / rungs;
-      rungsData = entries.map(p => {
-        const dist = Math.abs(p - stop) * cv;
-        const lots = riskPerRung / dist;
-        totalLots += lots;
-        return { price: p, lots, risk: riskPerRung, cumLots: 0, cumRisk: 0, pips: 0 };
-      });
+      return {
+        rungsData: ladder.legs.map(leg => ({ price: leg.entry, lots: leg.volume, risk: leg.risk, cumLots: leg.cumulativeVolume, cumRisk: leg.cumulativeRisk, pips: Math.abs(leg.entry - stop) * 10 })),
+        totalLots: ladder.totalVolume,
+        totalRisk: ladder.totalRisk,
+        weightedEntry: ladder.weightedEntry,
+        executable: ladder.executable,
+      };
+    } catch {
+      return null;
     }
+  }, [top, bottom, rungs, stop, cv, riskCap, distMode, invalid, isLong]);
 
-    let cumLots = 0;
-    let cumRisk = 0;
-    rungsData = rungsData.map(r => {
-      cumLots += r.lots;
-      cumRisk += r.risk;
-      return { ...r, cumLots, cumRisk, pips: Math.abs(r.price - stop) * 10 };
-    });
-    const totalRisk = rungsData.reduce((acc, r) => acc + r.risk, 0);
-    const weightedEntry = rungsData.reduce((acc, r) => acc + (r.price * r.lots), 0) / totalLots;
-
-    return {
-      rungsData,
-      totalLots,
-      totalRisk,
-      weightedEntry
-    };
-  }, [top, bottom, rungs, stop, cv, riskCap, distMode, bad, isLong]);
+  const bad = results === null;
 
   return (
     <div className="w-full bg-bg-surface border border-border rounded-lg p-6 my-6">
@@ -150,7 +129,7 @@ export const ScaleInPlanner: FC = () => {
 
             <div className="flex justify-between items-baseline py-2 border-b border-dashed border-border">
               <span className="text-xs text-text-muted">Weighted Avg Entry</span>
-              <span className="text-sm font-mono font-bold text-accent">{bad || !results ? '—' : results.weightedEntry.toFixed(2)}</span>
+              <span className="text-sm font-mono font-bold text-accent">{!results || results.weightedEntry === null ? '—' : results.weightedEntry.toFixed(2)}</span>
             </div>
             
             <div className="flex justify-between items-baseline py-3 border-b border-dashed border-border">
@@ -180,14 +159,17 @@ export const ScaleInPlanner: FC = () => {
                         <tr key={idx} className="border-b border-dashed border-border/50">
                           <td className="py-1">{r.price.toFixed(2)}</td>
                           <td className="text-right py-1">{r.pips.toFixed(0)}</td>
-                          <td className="text-right py-1">{r.lots.toFixed(3)}</td>
+                          <td className="text-right py-1">{r.lots.toFixed(2)}</td>
                           <td className="text-right py-1">{r.risk.toFixed(2)}</td>
-                          <td className="text-right py-1">{r.cumLots.toFixed(3)}</td>
+                          <td className="text-right py-1">{r.cumLots.toFixed(2)}</td>
                           <td className="text-right py-1">{r.cumRisk.toFixed(2)}</td>
                         </tr>
                       ))}
                     </tbody>
-                  </table></div>
+                  </table>
+                  <p className="mt-2 text-text-muted">All rungs filled: risk ${results.totalRisk.toFixed(2)} of the ${riskCap.toFixed(2)} cap (lots round down).</p>
+                  {!results.executable && <p className="mt-1 text-warn">⚠ A rung is below the 0.01 lot minimum, so this ladder cannot be placed as planned.</p>}
+                  </div>
                 )}
               </div>
             </div>

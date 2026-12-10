@@ -102,6 +102,12 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           </Link>
         </div>
 
+        <div className="px-3 pt-3">
+          <Link to="/tools" onClick={onClose} className="flex min-h-11 items-center justify-between rounded-md border border-border px-3 text-sm font-medium text-text no-underline hover:border-accent hover:text-accent">
+            <span>{lang === 'vi' ? 'Công cụ giao dịch' : 'Trading Tools'}</span><span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
         {/* Nav */}
         <nav className="py-3 px-3">
           {navigation.map((section) => {

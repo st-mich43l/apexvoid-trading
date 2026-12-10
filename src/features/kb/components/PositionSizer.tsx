@@ -1,4 +1,5 @@
 import { useState, type FC } from 'react';
+import { pipValue, positionRisk } from '../../../shared/trading/risk.ts';
 
 export const PositionSizer: FC = () => {
   const [acct, setAcct] = useState(10000);
@@ -18,9 +19,16 @@ export const PositionSizer: FC = () => {
   const riskAmt = acct * (riskPct / 100);
   const activeStop = atrMode ? (isLong ? entry - (atr * atrMult) : entry + (atr * atrMult)) : stop;
   const pr = Math.abs(entry - activeStop);
-  const bad = pr <= 0 || activeCv <= 0;
-
-  const lots = bad ? 0 : riskAmt / (pr * activeCv);
+  // Same engine as /tools/position-size: lots are rounded down to the 0.01 step so the loss never exceeds the budget.
+  const instrument = { contractSize: activeCv, pipSize: 0.1, tickSize: 0.01, minVolume: 0.01, maxVolume: 100, volumeStep: 0.01, quoteToAccount: 1 };
+  let sized: ReturnType<typeof positionRisk> | null = null;
+  try {
+    sized = positionRisk({ instrument, direction: activeStop < entry ? 'long' : 'short', entry, stop: activeStop, budget: riskAmt, costPerLot: 0 });
+  } catch {
+    sized = null;
+  }
+  const bad = sized === null;
+  const lots = sized?.volume ?? 0;
   const pips = isGold ? pr / 0.10 : 0;
   
   return (
@@ -116,6 +124,10 @@ export const PositionSizer: FC = () => {
               <span className="text-xs text-text-muted">Position size</span>
               <span className="text-base font-mono font-bold text-accent">{bad ? '—' : `${lots.toFixed(2)} lots`}</span>
             </div>
+            <div className="flex justify-between items-baseline py-2 border-b border-dashed border-border">
+              <span className="text-xs text-text-muted">Loss at stop, lots rounded down</span>
+              <span className="text-sm font-mono font-bold">{sized ? `$${sized.risk.toFixed(2)}` : '—'}</span>
+            </div>
             {isGold && (
               <>
                 <div className="flex justify-between items-baseline py-2 border-b border-dashed border-border">
@@ -124,12 +136,13 @@ export const PositionSizer: FC = () => {
                 </div>
                 <div className="flex justify-between items-baseline py-2">
                   <span className="text-xs text-text-muted">Value per pip</span>
-                  <span className="text-sm font-mono font-bold">{bad ? '—' : `$${(riskAmt / pips).toFixed(2)}`}</span>
+                  <span className="text-sm font-mono font-bold">{bad ? '—' : `$${pipValue(instrument, lots).pip.toFixed(2)}`}</span>
                 </div>
               </>
             )}
           </div>
-          {bad && <div className="text-xs font-mono text-warn mt-3">⚠ Stop must differ from entry.</div>}
+          {bad && <div className="text-xs font-mono text-warn mt-3">⚠ Check the inputs: prices and account must be above zero, and the stop must differ from the entry.</div>}
+          {!bad && lots === 0 && <div className="text-xs font-mono text-warn mt-3">⚠ The budget is below the 0.01 lot minimum: no trade.</div>}
           
           <div className="mt-4 border-l-2 border-accent bg-accent/5 p-3 rounded-r text-sm text-text-muted leading-relaxed">
             <b className="text-xs font-mono text-accent uppercase tracking-wider block mb-1">Why %-Risk</b>

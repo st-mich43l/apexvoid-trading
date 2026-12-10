@@ -1,4 +1,6 @@
 import { useId, useState, type FC } from 'react';
+import { positionRisk } from '../../../shared/trading/risk.ts';
+import { structuralStop } from '../../../shared/trading/stops.ts';
 
 /**
  * ATR stop sizer (Calculator widget).
@@ -18,12 +20,19 @@ export const ATRStopSizer: FC = () => {
   const [acct, setAcct] = useState(10000);
   const [riskPct, setRiskPct] = useState(1.0);
 
-  const buffer = atr * bufferMult;
-  const stopDist = structure + buffer;
-  const stopPrice = isLong ? entry - stopDist : entry + stopDist;
-  const targetPrice = isLong ? entry + target : entry - target;
+  // Same engine as /tools/atr-stop: the stop rounds outward and lots round down.
   const riskAmt = acct * (riskPct / 100);
-  const lots = stopDist > 0 ? riskAmt / (stopDist * 100) : 0;
+  const instrument = { contractSize: 100, pipSize: 0.1, tickSize: 0.01, minVolume: 0.01, maxVolume: 100, volumeStep: 0.01, quoteToAccount: 1 };
+  const direction = isLong ? 'long' : 'short';
+  let stopPrice = Number.NaN, stopDist = 0, lots = 0;
+  try {
+    stopPrice = structuralStop({ direction, structure: isLong ? entry - structure : entry + structure, atr, multiple: bufferMult, tickSize: instrument.tickSize }).stop;
+    stopDist = Math.abs(entry - stopPrice);
+    lots = positionRisk({ instrument, direction, entry, stop: stopPrice, budget: riskAmt, costPerLot: 0 }).volume;
+  } catch {
+    lots = 0;
+  }
+  const targetPrice = isLong ? entry + target : entry - target;
   const rToTarget = stopDist > 0 ? target / stopDist : 0;
   const take = rToTarget >= minR;
   const stopPips = stopDist / 0.1;

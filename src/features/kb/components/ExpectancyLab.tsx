@@ -1,4 +1,5 @@
 import { useState, type FC } from 'react';
+import { expectancy } from '../../../shared/trading/risk.ts';
 
 export const ExpectancyLab: FC = () => {
   const [wr, setWr] = useState(45);
@@ -6,7 +7,7 @@ export const ExpectancyLab: FC = () => {
   const [al, setAl] = useState(1.0);
 
   const p = wr / 100;
-  const E = p * aw - (1 - p) * al;
+  const E = expectancy(p, 1 - p, 0, aw, al, 0).net;
   const eStr = (E >= 0 ? "+" : "") + E.toFixed(2) + "R";
   const e100Str = (E >= 0 ? "+" : "") + (E * 100).toFixed(0) + "R";
   
