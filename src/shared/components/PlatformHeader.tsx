@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
 import { useTheme } from '../hooks/useTheme';
@@ -14,24 +14,34 @@ export function PlatformHeader() {
   const { lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
   const location = useLocation();
   const vi = lang === 'vi';
-  useEffect(() => { setOpen(false); }, [location.pathname]);
   useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
+    setOpen(false);
+  }, [location.pathname]);
+  useEffect(() => {
+    if (open) navigationRef.current?.querySelector<HTMLElement>('a, button')?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && open) {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
-  }, []);
+  }, [open]);
   const navClass = ({ isActive }: { isActive: boolean }) => `platform-nav-link ${isActive ? 'is-active' : ''}`;
-  return <header className="platform-header sticky top-0 z-50 h-[68px] border-b border-border bg-bg-base/90 backdrop-blur-md">
+  return <header className="platform-header sticky top-0 z-50 h-[var(--av-header-height)] border-b border-border bg-bg-base/90 backdrop-blur-md">
     <div className="site-container relative flex h-full items-center justify-between gap-4">
       <Link to="/" className="brand-lockup focus-ring flex shrink-0 items-center rounded-md no-underline" aria-label="ApexVoid Trading home">
         <ApexVoidLogo variant="lockup" size={40} />
       </Link>
-      <button type="button" className="header-menu-button grid h-10 w-10 place-items-center rounded-lg border border-border bg-bg-surface text-text transition-colors hover:border-accent md:hidden" aria-label={vi ? (open ? 'Đóng điều hướng' : 'Mở điều hướng') : (open ? 'Close navigation' : 'Open navigation')} aria-expanded={open} aria-controls="platform-navigation" onClick={() => setOpen((value) => !value)}>
+      <button ref={menuButtonRef} type="button" className="header-menu-button grid h-11 w-11 place-items-center rounded-lg text-text transition-colors hover:bg-bg-elevated lg:hidden" aria-label={vi ? (open ? 'Đóng điều hướng' : 'Mở điều hướng') : (open ? 'Close navigation' : 'Open navigation')} aria-expanded={open} aria-controls="platform-navigation" onClick={() => setOpen((value) => !value)}>
         {open ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>}
       </button>
-      <nav id="platform-navigation" aria-label={vi ? 'Điều hướng chính' : 'Main navigation'} className={`platform-navigation ${open ? 'platform-navigation-open' : ''}`}>
+      <nav ref={navigationRef} id="platform-navigation" aria-label={vi ? 'Điều hướng chính' : 'Main navigation'} className={`platform-navigation ${open ? 'platform-navigation-open' : ''}`}>
         <div className="platform-navigation-links"><NavLink to="/" end className={navClass}>{vi ? 'Trang chủ' : 'Home'}</NavLink><NavLink to="/knowledge-base" className={navClass}>{vi ? 'Kiến thức' : 'Knowledge Base'}</NavLink><NavLink to="/trading-bot" className={navClass}>Trading Bot</NavLink></div>
         <div className="platform-header-controls">
           <div role="group" aria-label={vi ? 'Chọn ngôn ngữ' : 'Choose language'} className="language-switch rounded-lg border border-border bg-bg-surface p-1">

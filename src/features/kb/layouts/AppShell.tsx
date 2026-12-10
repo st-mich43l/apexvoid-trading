@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PlatformFooter } from '../../../shared/components/PlatformFooter';
@@ -12,20 +12,25 @@ import { Sidebar } from './Sidebar';
 export function AppShell({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
+  const sidebarTriggerRef = useRef<HTMLButtonElement>(null);
   const { lang } = useLanguage();
   const location = useLocation();
   const current = flattenNav().find((item) => item.path === location.pathname);
   const section = navigation.find((group) => group.items.some((item) => item.path === location.pathname));
   const vi = lang === 'vi';
+  const closeSidebar = useCallback(() => {
+    setSidebarOpen(false);
+    sidebarTriggerRef.current?.focus();
+  }, []);
 
   return <div className="min-h-screen bg-bg-base text-text">
     <PlatformHeader />
     <div className="kb-workspace">
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
       <div className="kb-content-column min-w-0 flex-1">
-        <div className="kb-utility-bar sticky top-[68px] z-30 border-b border-border bg-bg-base/95 backdrop-blur-sm">
+        <div className="kb-utility-bar sticky top-[var(--av-header-height)] z-30 border-b border-border bg-bg-base/95 backdrop-blur-sm">
           <div className="site-container flex min-h-[56px] items-center gap-3">
-            <button type="button" onClick={() => setSidebarOpen(true)} className="kb-sidebar-trigger inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-border bg-bg-surface px-3 text-sm font-medium text-text transition-colors hover:border-accent lg:hidden" aria-expanded={sidebarOpen} aria-controls="curriculum-sidebar" aria-label={vi ? 'Mở danh mục bài học' : 'Open lesson navigation'}>
+            <button ref={sidebarTriggerRef} type="button" onClick={() => setSidebarOpen(true)} className="kb-sidebar-trigger inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border bg-bg-surface px-3 text-sm font-medium text-text transition-colors hover:border-accent lg:hidden" aria-expanded={sidebarOpen} aria-controls="curriculum-sidebar" aria-label={vi ? 'Mở danh mục bài học' : 'Open lesson navigation'}>
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>{vi ? 'Mục lục' : 'Contents'}
             </button>
             <div className="min-w-0 flex-1 truncate text-sm">
