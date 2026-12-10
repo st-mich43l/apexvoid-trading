@@ -1,4 +1,4 @@
-export const frontmatter = { title: 'Breakout & Retest', description: 'Trading the shift in market structure with volume confirmation.' };
+export const frontmatter = { title: 'Breakout & Retest', description: 'Trading an accepted break of a horizontal level and the first retest of it, with the trade-offs: many breaks never retest.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
@@ -10,40 +10,72 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 
 <AnnotatedChart chartData={chartRegistry.BRT} />
 
-Breakouts occur when price aggressively breaches a well-established level of support or resistance. While buying the initial breakout can be lucrative, it is highly susceptible to "fakeouts" (false breakouts). The Breakout & Retest strategy waits for confirmation, offering a safer entry point.
+A **breakout** is price closing beyond a well-tested horizontal support or resistance. The **retest** is the first return to that level from the other side. The idea is to skip the unconfirmed first move and enter where the level can be tested for a hold, with a stop that sits close to a clear invalidation point.
 
-## The Mechanics
+*Educational content, not trade advice. No performance figures are claimed for this method.*
 
-When resistance is broken, the market psychology shifts. Traders who sold at resistance are now trapped (underwater). When price returns to that former resistance level, those trapped sellers close their shorts (which requires buying), and new buyers see value. This turns old resistance into new support.
+## What this is (and is not)
 
-### Volume is the Ultimate Validator
+A breakout/retest is about a **level**. It is not the same event as a [CHoCH](/price-action/choch), which is a structure break *against* the prevailing trend through a protected swing. A breakout through resistance in an uptrend is usually a [BOS](/price-action/bos) (continuation). A breakout in a range is simply a range break. The same **close-based** rule applies in both cases: a candle that closes beyond the level, on the timeframe you are reading. A wick through the level with a close back inside is a [sweep](/smc/liquidity-sweep), not a breakout.
 
-A breakout without volume is a trap. 
+## The mechanics
 
-<CompareTable 
-  headers={['Metric', 'High-Probability Breakout', 'Likely Fakeout']}
+When a resistance level is accepted through, two things are usually offered as explanation. Sellers who defended it are now in a losing position and some will exit near their entry price. Buyers who missed the move look for a cheaper entry. Both would put buying near the old level. This is the standard [support/resistance role reversal](/support-resistance/role-reversal-flip). It is a plausible mechanism. It is not guaranteed on any single trade.
+
+### The trade-off nobody should skip
+
+Waiting for the retest changes the shape of the trade, and it does not simply improve it:
+
+- **You get a tighter, more logical stop** (just beyond the level), so the same risk buys a bigger position or the same position carries less risk.
+- **You miss the breaks that never come back.** Pattern-statistics work on breakouts (for example Bulkowski's *Encyclopedia of Chart Patterns*, which measures throwbacks and pullbacks on equities) reports that only a share of breakouts retest the level. On gold, strong news-driven breaks often run without a pullback.
+- **The retest can fail**, which turns the trade into a loss and often into the false-breakout the rule was meant to avoid.
+
+There is no source for a general statement that retest entries have a higher win rate. Judge the method by expectancy over your own sample (see [Expectancy](/risk-management/expectancy)), not by a belief.
+
+### Volume: a weak, optional input on spot gold
+
+The classic guideline from exchange-traded markets (Murphy, *Technical Analysis of the Financial Markets*) is that a genuine breakout is accompanied by expanding volume. On **XAU/USD spot or CFD, the volume bars are tick volume**: the number of price updates at your broker, not traded size. It differs between brokers and tracks real activity only loosely. So:
+
+- Do not require "heavy volume" to take the trade, and do not read low tick volume as proof of a fakeout.
+- Prefer evidence you can see in price: a decisive **close** beyond the level, [displacement](/price-action/displacement-imbalance) (range ≥ 1.5 × ATR(14), close near the extreme), and a retest that stalls rather than slices back through.
+- If you want real volume, look at COMEX gold futures, which is a different instrument.
+
+<CompareTable
+  title="Reading a break (price-based evidence)"
+  headers={['Observation', 'Supports an accepted break', 'Warns of a failed break']}
   rows={[
-    ['Breakout Volume', 'Significantly higher than average', 'Average or decreasing'],
-    ['Price Action', 'Closes strongly near the extreme of the candle', 'Leaves a long wick / rejection tail'],
-    ['Retest Volume', 'Low volume / drying up', 'High volume selling pressure'],
-    ['Consolidation prior', 'Tight build-up just below resistance', 'V-shaped straight up from support']
+    ['The break candle', 'Closes beyond the level, near its extreme', 'Long wick through the level, closes back inside (a sweep)'],
+    ['After the break', 'Holds beyond the level for several candles', 'Closes back inside the old range within a few candles'],
+    ['The retest', 'Slows, small candles, wicks rejected at the level', 'Large candle closes back through the level'],
+    ['Prior build-up', 'Several tests of the level, price pressing against it', 'A straight spike from far away with no build-up'],
   ]}
 />
 
-## Strategy Blueprint
+## Blueprint (long side; mirror for shorts)
 
-1. **Identify the Level:** Locate a clear horizontal resistance or support that has been tested multiple times.
-2. **The Breakout:** Watch for a strong candle close through the level accompanied by high relative volume. *Do not enter yet.*
-3. **The Retest:** Wait for price to naturally drift back to the breakout level on lighter volume.
-4. **The Trigger:** Enter when you see a bullish reaction (on a smaller timeframe) at the new support level.
-5. **Stop Loss:** Place the stop just below the breakout candle's low, or below the retest pivot.
+1. **Level.** A horizontal level tested at least twice, read on M15 or H1 (setup timeframe), with HTF bias that does not oppose the trade.
+2. **Break.** A candle **closes** beyond the level. Mark the level and the break. Do not enter.
+3. **Retest.** Price returns to the level (a zone of a few pips either side, not a single price). If it never returns, **there is no trade**.
+4. **Trigger.** A confirmed reaction at the level: for example an M5 candle that closes back in the breakout direction after the touch. A bare touch is not a trigger.
+5. **Stop.** The **structural** invalidation is a close back through the broken level, so the stop goes beyond the retest low (below the level), plus a noise buffer based on ATR (see [ATR-Based Stops](/volatility/atr-based-stops)). A stop "just below the breakout candle" is wrong: that candle sits on the far side of the level, so the stop would be inside the retest zone.
+6. **Skip rule.** If that stop is too wide for the next obstacle to pay at least your minimum reward, **skip the trade**. Do not tighten the stop to fit the target.
+7. **Target.** The next opposing level or liquidity pool (see [Using Liquidity as a Target](/liquidity/using-liquidity-as-a-target)).
 
-<Callout type="tip" title="Patience Pays">
-FOMO (Fear Of Missing Out) will scream at you to buy the initial breakout candle. By waiting for the retest, you accept that you might miss some trades that go straight up, but you will save yourself from countless brutal fakeouts.
+<Callout type="trap" title="Treating the breakout as a guaranteed flip">
+A level only flips if price is *accepted* beyond it. One strong candle is not acceptance. If price closes back inside the old range, the break has failed, and the trade is invalid at once. Accepting a loss at the structural stop is the plan working, not the plan failing.
 </Callout>
 
-<KeyTakeaways takeaways={[
-  "Never trust a breakout without heavy volume.",
-  "Old resistance becomes new support due to trapped traders.",
-  "Waiting for the retest dramatically improves your win rate."
+## Glossary and related lessons
+
+[Support & Resistance](/support-resistance/support-and-resistance) · [Role Reversal](/support-resistance/role-reversal-flip) · [BOS](/price-action/bos) · [Liquidity Sweep](/smc/liquidity-sweep) · [Glossary](/together/glossary)
+
+<KeyTakeaways items={[
+  "A breakout is a **close** beyond a level. A wick through with a close back inside is a sweep.",
+  "Breakout/retest is about a level; it is not a CHoCH and not a 'shift in market structure' by itself.",
+  "Waiting for the retest gives a cleaner stop but misses breaks that never retest. No win-rate claim is sourced.",
+  "On XAU spot the volume bars are tick volume: a weak, optional input, never a requirement.",
+  "The stop sits beyond the retest, with an ATR buffer. If it is too wide for the target, skip the trade."
 ]} />
+
+---
+*References:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*, ch. on support/resistance and volume. Bulkowski, T. (2021). *Encyclopedia of Chart Patterns*, 3rd ed., on throwbacks and pullbacks (equity data; not gold). Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR).

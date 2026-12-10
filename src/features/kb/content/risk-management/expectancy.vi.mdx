@@ -87,13 +87,13 @@ Trader này thắng liên tục. Họ cảm thấy tuyệt vời 70% thời gian
 ## Diễn Giải Theo Các Framework Hiện Đại
 
 - **Tiến Sĩ Van Tharp:** Khái niệm đo hiệu suất theo "R-multiples" được nhà tâm lý học giao dịch Tiến sĩ Van Tharp phổ biến mạnh mẽ. Nó cách mạng hóa giao dịch bán lẻ bằng cách loại bỏ số tiền đô-la và tập trung hoàn toàn vào thực thi thống kê.
-- **SMC / ICT:** Các mô hình smart money vốn được thiết kế để tạo ra các lệnh R-multiple cao. Bằng cách dùng [các mảng Premium/Discount](/ict/pd-arrays) và vào lệnh trên các thay đổi cấu trúc khung nhỏ, các trader SMC có thể chốt stop loss 10 pip với mục tiêu 50 pip (một lệnh 5R), tăng mạnh kỳ vọng dương của họ.
+- **SMC / ICT:** Các mô hình SMC/ICT được thiết kế quanh một stop nhỏ tại một vùng và mục tiêu ở xa, cho R-multiple kế hoạch cao (xem [các mảng Premium/Discount](/ict/pd-arrays)). 5R theo kế hoạch không phải 5R thực hiện được: stop sát cũng bị chạm thường hơn, và không nguồn nào trong KB đo ảnh hưởng ròng lên kỳ vọng.
 
 {/* 9. FAQ */}
 ## Câu Hỏi Thường Gặp
 
 **Hỏi: Tôi cần bao nhiêu lệnh để tính Kỳ Vọng thực sự của mình?**
-Đáp: Tối thiểu 30-50 lệnh thực thi cùng một setup y hệt. Ít hơn thế là nhiễu không có ý nghĩa thống kê. 100 lệnh là tiêu chuẩn vàng để chứng minh một lợi thế.
+Đáp: Không có con số kỳ diệu. Độ bất định của R trung bình giảm theo căn bậc hai của số lệnh: sai số chuẩn bằng độ lệch chuẩn mỗi lệnh chia cho √n. Với độ lệch chuẩn khoảng 1,5R, 100 lệnh vẫn để lại sai số chuẩn khoảng 0,15R, nên ngay cả 100 lệnh cũng không chứng minh được một lợi thế nhỏ. Dưới khoảng 30 lệnh của *cùng một* setup phần lớn là nhiễu. Hãy coi kỳ vọng là một ước lượng có khoảng dao động, không phải sự thật.
 
 **Hỏi: Lỗ trung bình của tôi đúng -1.0R. Vì sao nó lại có thể khác?**
 Đáp: Nếu bạn luôn tôn trọng stop loss, lỗ trung bình của bạn nên rất gần -1.0R. Tuy nhiên, trượt giá (trong các sự kiện tin tức) có thể gây lỗ -1.1R. Ngược lại, nếu bạn chủ động quản lý lệnh và cắt lỗ sớm khi cấu trúc gãy trước khi stop bị chạm, lỗ trung bình của bạn có thể là -0.6R, cải thiện đáng kể kỳ vọng.
@@ -102,7 +102,7 @@ Trader này thắng liên tục. Họ cảm thấy tuyệt vời 70% thời gian
 Đáp: Có, nhưng thực tế, bất kỳ hệ thống nào tạo kỳ vọng trên **+0.20R** đều xuất sắc. Nếu bạn tạo +0.50R trở lên, bạn đang in tiền.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "Ngừng tư duy theo đô-la hay pip. Đo mọi rủi ro và phần thưởng theo bội số của 'R'.",
   "Kỳ Vọng là công thức toán học chứng minh liệu chiến lược của bạn có lợi thế thực sự hay không.",
   "Kỳ vọng dương nghĩa là bạn sẽ kiếm tiền qua một mẫu lớn, bất kể kết quả từng lệnh.",

@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'The Scalper Mindset & AMD Cycle', 
-  description: 'Master the psychological demands of micro-timeframes and understand how smart money moves in cycles to capitalize on short-term impulses.' 
+  description: 'The psychological demands of micro-timeframes, and the AMD (Accumulation, Manipulation, Distribution) model as ICT teaches it, labelled as a framework rather than established fact.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,12 +8,13 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # The Scalper Mindset & AMD Cycle
 
 Successful scalping is not merely about executing fast trades; it requires a distinct psychological approach and a profound understanding of market mechanics on the micro-scale. Scalpers operate primarily on the 1-minute (M1) and 5-minute (M5) timeframes, making rapid-fire decisions based on immediate price action, order flow, and liquidity shifts, rather than long-term economic fundamentals. 
 
-To thrive in this high-octane environment, a trader must completely rebuild their relationship with the market, accepting that chaos is merely an illusion covering deep, algorithmic structure. The lower the timeframe, the more intense the psychological pressure. Your ability to remain emotionally detached while executing your edge flawlessly is what separates professional scalpers from retail liquidity.
+To thrive in this high-octane environment, a trader must rebuild their relationship with the market and accept that short-term price is noisy. The lower the timeframe, the more intense the psychological pressure. Your ability to stay emotionally detached while executing your plan consistently is what separates a disciplined scalper from an impulsive one.
 
 ## The Psychology of the Micro-Timeframe
 
@@ -32,34 +33,39 @@ The M1 timeframe is often described as "noisy." While it is true that lower time
   As a scalper, hesitation is your greatest enemy. When your setup appears on the M1 chart, you must execute without a second thought. There is no time to double-guess your analysis or seek external validation. This requires a "void of emotion," where you become an operator simply pressing buttons according to a predefined, backtested set of rules.
 </ConceptCard>
 
-## The AMD Cycle: Tracking Smart Money
+<FrameworkClaim
+  observable="A tight range, a sweep beyond it with a close back inside, a structural shift and a pullback are all observable and testable."
+  claim="That large participants deliberately build the range, run the stops and then distribute. This is ICT's AMD story, traced to Wyckoff, and it is not documented in public XAU/USD data."
+/>
 
-Institutions and large market participants (often referred to as "Smart Money" or "Algos") leave distinct, repeating footprints on the chart, regardless of the timeframe. Because they cannot enter or exit their massive positions all at once without moving the market against themselves, they must manufacture liquidity. They do this by engineering a recurring three-phase cycle known as the AMD Cycle: Accumulation, Manipulation, and Distribution.
+## The AMD Model (an ICT Framework)
 
-Understanding this cycle on the M1 and M5 timeframes is the ultimate cheat code for a scalper. It allows you to align yourself with the institutions rather than becoming their liquidity.
+ICT teaches that large participants leave a repeating three-phase footprint on the chart: Accumulation, Manipulation, Distribution (AMD). The reasoning is that they cannot enter or exit large positions at once without moving the market against themselves, so they must create liquidity first. That reasoning is a framework claim (it traces to Wyckoff's accumulation/distribution), and the KB treats AMD as a pattern checklist you can test, not as proof of who is trading. See [Killzones & Sessions](/ict/killzones-sessions).
+
+Used as a checklist on M1 and M5, AMD gives you a sequence to wait for (range, sweep, shift, pullback). It does not tell you who is behind the move, and many ranges simply break and continue.
 
 ### 1. Accumulation (A)
-The Accumulation phase is the foundational stage of the cycle. This is where smart money quietly builds their positions over time. On the M1 or M5 chart, this typically manifests as a tight, sideways consolidation range. Price chops back and forth between a clearly defined ceiling (resistance) and floor (support). 
+The Accumulation phase, in the model, is where large participants build positions. On the M1 or M5 chart it appears as a tight sideways range between a defined ceiling (resistance) and floor (support).
 
-During this phase, retail traders frequently get chopped up. They try to trade breakouts of the range, only to be stopped out as price snaps back inside. For a professional scalper, the Accumulation phase is a period of strict observation rather than action. You are waiting patiently, knowing that this sideways movement is simply the winding of a spring. The longer the accumulation, the more explosive the resulting move will be. 
+During this phase traders who try range breakouts are often stopped out as price snaps back inside. For a scalper it is a period of observation rather than action: you are waiting for a sweep and a confirmed reaction. There is no measured rule that a longer range produces a bigger move; treat that idea as folklore until you have tested it.
 
-*Example:* Imagine the EUR/USD is trading in a tight 5-pip range between 1.0500 and 1.0505 for two hours during the Asian session. Retail traders are building positions on both sides, placing their stop losses just outside this range (above 1.0505 and below 1.0500). Smart money is observing this buildup of liquidity.
+*Example (idealized, not market data):* EUR/USD trades in a tight 5-pip range between 1.0500 and 1.0505 for two hours in the Asian session. Many traders place stops just outside the range (above 1.0505 and below 1.0500), so a pool of stops sits there.
 
 ### 2. Manipulation (M)
 The Manipulation phase, often referred to as the "Judas Swing" or a liquidity grab, is the most deceptive and aggressive part of the cycle. Suddenly, price breaks out of the accumulation range. 
 
-If smart money intends to distribute the asset higher, they will first manipulate the price *lower*. This sudden downward spike breaks the support of the accumulation range (e.g., dropping from 1.0500 to 1.0492). This achieves two critical things for the institutions:
-1. It triggers the stop losses of retail traders who went long during the accumulation phase (these sell stops act as willing sellers).
-2. It induces breakout traders to blindly short the market, thinking a new downtrend is beginning (more willing sellers).
+In ICT's account, if the larger move is up, price first spikes *lower*. This downward spike breaks the range support (for example from 1.0500 to 1.0492) and, in the model, does two things:
+1. It triggers the stop losses of traders who went long during the range (those stops are sell orders).
+2. It attracts breakout traders into shorts (more sell orders).
 
-Smart money buys heavily into this engineered selling pressure, absorbing all the liquidity at a discount. As a scalper, this is the phase where you must be exceptionally alert. You are looking for price to sweep a key level of liquidity, show immediate rejection (such as a large M1 bullish engulfing candle or a long lower wick), and shift structure back into the range.
+In the model, large participants buy into this selling. As a scalper, this is the phase where you must be alert. You are looking for price to sweep a key level, reject it immediately (such as a large M1 bullish engulfing candle or a long lower wick) and close back inside the range, which is a sweep under the KB definition.
 
 ### 3. Distribution (D)
-Once smart money has secured their positions and absorbed the liquidity during the manipulation phase, the real move begins. This is the Distribution phase. Price expands rapidly and aggressively in the true, intended direction. 
+After the sweep, the model says the real move begins: price expands in the intended direction. This is the Distribution phase.
 
 In our example, after the manipulative spike down to 1.0492, the price suddenly violently reverses, smashing through the accumulation range, blowing past 1.0505, and trending steadily up to 1.0530 over the next 30 minutes. 
 
-This is the phase where scalpers make their living. You are not trying to catch the absolute bottom of the manipulation. Instead, you wait for the manipulation to end, confirm the structural shift on the M1 chart, and then enter on the first pullback during the Distribution phase, riding the institutional momentum for short-term, high-probability gains.
+This is where a scalper trades. You are not trying to catch the exact low of the sweep. You wait for the sweep to end, confirm the structural shift on M1 (a close-based CHoCH), then enter on the first pullback, with a stop beyond the structure plus an ATR-based buffer. No success rate is claimed.
 
 <AnnotatedChart 
   title="The AMD Cycle on a 5-Minute Chart"
@@ -70,17 +76,17 @@ This is the phase where scalpers make their living. You are not trying to catch 
 
 Scalping requires an intimate understanding of the asset you are trading. Not all instruments move the same way. Currency pairs like EUR/USD or GBP/USD may offer smooth, systematic AMD cycles. However, assets like Gold (XAU/USD) or indices like the NASDAQ 100 present a different beast entirely.
 
-<Callout type="warning" title="Scalping Gold (XAUUSD)">
-  Gold is highly volatile and rigorously respects technical levels, making it a favorite for seasoned scalpers. However, its rapid, erratic movements demand uncompromising risk management. A manipulation phase on XAU/USD can easily spike 30-50 pips in a matter of seconds, wiping out an over-leveraged account before the distribution phase even begins. Always use hard, predetermined stop losses and never, under any circumstances, move them further away as price approaches.
+<Callout type="warn" title="Scalping Gold (XAUUSD)">
+  Gold is volatile and respects technical levels, which makes it a favorite for scalpers, but its fast moves demand strict risk management. Around news or illiquid hours a spike of several dollars (tens of pips, with 1 pip = $0.10) can occur within seconds, so hard predetermined stops matter and you must never move a stop further away as price approaches it.
 </Callout>
 
-To scalp volatile assets, you must reduce your lot size and widen your stop loss to accommodate the asset's natural "breathing room," or Average True Range (ATR). A 5-pip stop loss might work on EUR/USD, but on Gold, a 5-pip stop loss is simply offering yourself up as liquidity to the market makers.
+To scalp volatile assets, size the stop from structure and use ATR (Average True Range) for the buffer. If the resulting stop is too wide for your target, reject the trade; do not compress the stop. A 5-pip ($0.50) stop on gold sits inside ordinary M1 noise and will often be hit by a spread widening alone.
 
 <KeyTakeaways items={[
   "Adopt a mindset centered on statistical probability and rigorous risk management over predictive ego.",
   "Embrace fast invalidation; know when you are wrong quickly and take the small loss without hesitation.",
   "Identify the Accumulation phase to map out where liquidity is building up.",
-  "Anticipate the Manipulation phase (the Judas Swing) and wait for it to trap early retail traders.",
-  "Execute your entries aggressively during the Distribution phase to ride the true institutional momentum.",
+    "Use AMD as a checklist (range, sweep, shift, pullback), not as proof of who is trading.",
+    "Enter after the sweep and a confirmed structural shift, not during the spike.",
   "Adjust your risk parameters and stop-loss placement based on the inherent volatility of the asset you are trading."
 ]} />

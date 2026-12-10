@@ -9,6 +9,7 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
 import { LiquidityMapper } from '../../components/LiquidityMapper';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # What Liquidity Is
 
@@ -16,15 +17,20 @@ In trading, **liquidity** refers to the availability of orders at a specific pri
 
 Understanding liquidity is arguably the most critical skill in reading a chart. The core thesis is this: **find and understand where liquidity rests, or you become the liquidity yourself.**
 
+<FrameworkClaim
+  observable="Resting orders cluster at obvious levels, and price often trades to them. A large order does cause slippage."
+  claim="That large institutions deliberately drive price into those clusters in order to fill their size. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
+
 ## The Engine of Price Movement
 
-Financial markets require a counterparty for every transaction. For a large institution (or "smart money") to buy 10,000 contracts without causing massive slippage and ruining their average entry price, they must find 10,000 contracts willing to sell at that exact moment. 
+Every trade needs a counterparty. A large order of, say, 10,000 contracts cannot be filled at one price without slippage unless enough opposite orders are available at that moment. That is ordinary market microstructure. ICT/SMC builds on it with a further claim, marked below.
 
-Where do they find a concentrated pool of sell orders? 
-They find them where retail traders place their stop losses (which are market sell orders when triggered) and where breakout traders place their sell stops (to enter short on a breakdown).
+Where could a large buyer find a concentrated pool of sell orders? ICT/SMC's answer:
+where retail traders place their stop losses (which become market sell orders when triggered) and where breakout traders place their sell stops (to enter short on a breakdown).
 
 <Callout type="note" title="The Gravitational Pull">
-Price is drawn to liquidity pools like a magnet. The market moves from one pocket of liquidity to the next because large entities *must* push price into these pools to generate the volume needed to fill their massive positions.
+Price often travels to obvious pools of resting orders, as if drawn to them. SMC explains this by saying that large participants *must* push price into these pools to fill their size. That explanation is a framework claim; the tendency itself can be tested on your own charts.
 </Callout>
 
 ## Internal vs. External Liquidity
@@ -36,10 +42,9 @@ Liquidity can be broadly categorized into two types:
 
 <LiquidityMapper />
 
-<KeyTakeaways 
-  points={[
+<KeyTakeaways items={[
     "Liquidity equals clustered resting orders (stop losses and pending entries).",
-    "Large institutions need these pools to enter/exit massive positions without slippage.",
+        "Slippage is real; the claim that large institutions steer price into these pools to avoid it is a framework claim.",
     "Price is naturally drawn toward these pools of liquidity.",
     "External liquidity rests outside ranges; internal liquidity rests inside ranges."
   ]} 

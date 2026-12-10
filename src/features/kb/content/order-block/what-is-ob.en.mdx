@@ -1,15 +1,16 @@
 export const frontmatter = {
   title: 'What is an Order Block?',
-  description: 'The logic behind institutional accumulation. How to identify the exact candles where banks leave their footprints before displacing price.'
+  description: 'What an Order Block is, how the KB marks one (proximal to distal edge), when it is dead, and which parts of the usual explanation are framework claims rather than fact.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Retail traders buy and sell at market price, executing instantly. A central bank or a massive hedge fund cannot do this. If they need to accumulate a billion-dollar position, they must do so strategically, hiding their intent, and building their position over time. The "Order Block" is the last footprint they leave before they are fully positioned and ready to send the price flying.
+Pick any sharp impulsive move on an M15 chart and look at the candle just before it started. Order Block (OB) traders mark that candle as a zone and wait for price to come back to it. The marking is observable and testable. The usual story about *why* it works (large players building positions) is a framework claim, and this page keeps the two apart.
 
 {/* 2. Definition */}
 An **Order Block (OB)** is typically defined as the last opposing candle (or series of candles) prior to a strong impulsive move (Displacement) that results in a Break of Structure. 
@@ -17,36 +18,37 @@ An **Order Block (OB)** is typically defined as the last opposing candle (or ser
 - A **Bearish OB (Supply)** is the last up candle before a massive down move.
 
 {/* 3. Deep Explanation */}
-## The Institutional Logic
+## The ICT/SMC Explanation (a Framework Claim)
 
-To understand *why* an Order Block works, you must understand institutional order flow. 
+ICT and the Smart Money Concepts (SMC) community teach the following story. It is the model's explanation, not a measured fact, and its roots are Wyckoff's accumulation and distribution and the older supply-and-demand zone method.
 
-Imagine a massive bank wants to buy EUR/USD. If they buy all at once, they will cause extreme slippage, ruining their average entry price. Instead, they engineer liquidity. 
+1. A large participant wants to buy but cannot do so at once without moving price against itself.
+2. So (ICT teaches) it sells first, which pushes price down, triggers stops and attracts breakout sellers. Those orders become the counterparty for its buying.
+3. Once positioned, it stops selling and price rises sharply (displacement).
 
-First, they heavily *sell* the market. This pushes price down, triggering retail stop-losses and inducing breakout traders to go short. By forcing everyone else to sell, the bank has created a massive pool of willing sellers. The bank then uses all those retail sell orders to fill their own massive *buy* orders without slipping the price. 
+<FrameworkClaim
+  observable="Before many sharp moves there is a last opposing candle. Price sometimes returns to that candle's range and reacts. You can mark it, define when it is invalid, and test it on your own charts."
+  claim="That the candle is the footprint of a specific institution, that the institution must return to close 'drawdown' positions, and that the return is therefore expected. Spot gold has no central order book, so no public data shows who traded where."
+/>
 
-Once their buy orders are filled, they stop selling. The immense buying pressure takes over, resulting in a massive, violent move upward (Displacement).
-
-### The Footprint Left Behind
-That initial move down—the selling they had to do to accumulate their longs—is the **Bullish Order Block**. 
-
-Because they had to sell to manipulate the price, they are technically in "drawdown" on those initial sell positions as the price rockets upward. As highly risk-averse entities, they will eventually maneuver price back down to that exact zone to close their sell positions at breakeven. When they close those shorts (buying to cover), it adds more buying pressure to the market, causing price to bounce perfectly off the Order Block.
+### The "Mitigation" Claim
+ICT also teaches that price returns to the OB so that the large participant can close its opening trades near breakeven, and that this return is what produces the bounce. Treat that as a hypothesis. What you can verify is simpler: how often price returned to the zone, and what happened when it did, on your own XAU/USD sample.
 
 {/* 4. Visuals */}
 ## Anatomy of an Order Block
 
 <AnnotatedChart chartData={chartRegistry.OB} />
 
-*In the chart above, note the final red candle before the massive green displacement. That red candle represents the institutional selling required to gather liquidity. The subsequent break of structure (BOS) validates it as a true Order Block.*
+*In the chart above, note the final red candle before the massive green displacement. That red candle is the OB: ICT teaches it marks the selling that preceded the move. The close-based break of structure (BOS) after the displacement is what qualifies it under the KB rules.*
 
 {/* 5. How to see it on a chart */}
 ## The 3 Pillars of a Valid Order Block
 
 A random down candle before an up candle is NOT an Order Block. To be valid, it must meet three strict criteria:
 
-1. **It Must Displace:** The move originating from the OB must be violent. It should leave behind a [Fair Value Gap (FVG)](/price-action/displacement-imbalance). If price slowly grinds away from the candle, it is not an institutional OB.
+1. **It Must Displace:** The move originating from the OB must be violent. It should leave behind a [Fair Value Gap (FVG)](/price-action/displacement-imbalance). If price grinds away from the candle slowly, the KB does not count it as an OB.
 2. **It Must Break Structure:** The displacement must achieve something. It must result in a valid [BOS](/price-action/bos) or [CHoCH](/price-action/choch). An OB that fails to break structure is weak.
-3. **It Must Be Unmitigated:** Price must not have returned to the OB yet. Once price taps into the OB and bounces, the institutional orders are filled, and the OB is considered "mitigated" (used up).
+3. **It Must Be Unmitigated:** Price must not have returned to the OB yet. Once price has traded back into the OB, the KB calls it "mitigated" (used). ICT teaches the resting orders are then filled; the observable fact is only that price has already visited the zone.
 
 {/* 6. Worked Examples */}
 ## Worked Examples
@@ -62,9 +64,9 @@ A random down candle before an up candle is NOT an Order Block. To be valid, it 
 6. Two weeks later, price drops into that box, taps the top of it, and immediately rockets to new all-time highs.
 
 **Walkthrough:**
-This is the textbook setup. The displacement proved institutional intent. The BOS validated the level. And because it had never been tested, we knew it was unmitigated. The return to the OB offered a low-risk, high-reward entry.
+This is the textbook setup. The displacement and the BOS qualify the zone under the KB rules, and because price had not returned yet it is unmitigated. The return offered an entry with a defined stop beyond the distal edge. Whether the trade works is decided by the next candles, not by the story.
 
-### Example 2: The Failed "Block" (Grounded)
+### Example 2: The Failed "Block" (Idealized)
 
 **Scenario:** EUR/USD is chopping in a tight, 20-pip range on the 15-Minute chart.
 1. Price drops slightly, printing a red candle.
@@ -74,25 +76,25 @@ This is the textbook setup. The displacement proved institutional intent. The BO
 5. An hour later, price easily slices straight through the box, stopping the trader out.
 
 **Walkthrough:**
-Why did it fail? Because it was missing the pillars. There was no displacement, and there was no structural break. A down candle in a choppy, sideways market is just noise. An Order Block requires proof of institutional sponsorship (violent speed and structural shifts).
+Why did it fail? Because it was missing the pillars. There was no displacement, and there was no structural break. A down candle in a choppy, sideways market is just noise. An Order Block requires displacement and a close-based structural break; without them the candle is just one of many opposing candles.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Mitigation Myth">
-  Many traders believe that the more times an Order Block is touched, the stronger it gets. This is classic Support/Resistance logic, and it is 100% FALSE for Order Blocks. Order Blocks are areas of resting institutional orders. Every time price taps the OB, orders are consumed. The first touch is high probability. The second touch is dangerous. The third touch will almost certainly break through.
+  Many traders believe that the more times an Order Block is touched, the stronger it gets. Classic support/resistance logic says repeated tests make a level stronger. OB theory says the opposite: each touch uses the zone up. This is contested. Bulkowski-style studies of support and resistance find mixed results, and the KB has no measured data for OBs on XAU/USD. The KB convention is practical: treat the first return as the primary trade and demand a stronger reason for later ones, because the zone is already used under ICT's own rules.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Modern Framework Translations
 
 - **SMC / ICT:** The term "Order Block" is the cornerstone of ICT methodology. ICT specifically defines a bullish OB as the lowest candle with a down close that has the most range between open and close, near a support level.
-- **Supply & Demand Trading (Sam Seiden):** S&D traders refer to Order Blocks as "Drop-Base-Rally" (Demand) or "Rally-Base-Drop" (Supply) zones. The underlying logic of institutional imbalance is exactly the same.
+- **Supply & Demand Trading (Sam Seiden):** S&D traders refer to Order Blocks as "Drop-Base-Rally" (Demand) or "Rally-Base-Drop" (Supply) zones. The underlying idea (an imbalance left behind) is the same; the details of how to draw the zone differ.
 - **Wyckoff:** In Wyckoff terminology, a bullish Order Block often coincides with the "Spring" or the "Test" phase in an Accumulation schematic.
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
 
 **Q: Do I draw the OB box using just the candle body, or the wicks too?**
-A: Institutional purists draw the box encompassing the entire candle (high to low, including wicks). However, if the wick is unusually long (making the risk too wide), many traders refine the zone by drawing it only on the candle body (open to close), or dropping to a lower timeframe. We will cover this in [Refining OBs](/order-block/identify-manually).
+A: This is contested: some traders draw the full high-to-low range, others only the body. The KB convention (see the [glossary](/together/glossary)) is from the **proximal edge** (the body edge facing price) to the **distal edge** (the far wick extreme). The zone is dead once a candle closes through the distal edge. If the zone is too wide for your stop rules, refine it on a lower timeframe or skip the trade; do not shrink the stop. See [Refining OBs](/order-block/identify-manually).
 
 **Q: What if there are three consecutive red candles before the massive green displacement? Which one is the OB?**
 A: All three! When you have a series of consecutive down-close candles prior to displacement, the entire sequence is considered one macro Order Block. You draw your zone from the highest high of the series to the lowest low of the series.
@@ -101,9 +103,9 @@ A: All three! When you have a series of consecutive down-close candles prior to 
 A: You can, but it is much lower probability. A bullish Order Block formed in a macro downtrend is often just a temporary pause before price runs through it. Always trade OBs that align with the Higher Timeframe trend.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "An Order Block is the final opposing candle before a massive displacement that breaks structure.",
-  "They represent areas where institutions deliberately engineered liquidity to accumulate massive positions.",
+  "ICT teaches they mark where large participants built positions; that is a framework claim, while the zone itself is observable.",
   "A valid OB MUST cause a Break of Structure (BOS) or Change of Character (CHoCH).",
   "A valid OB MUST leave behind a Fair Value Gap (FVG) showing displacement.",
   "Unlike retail support/resistance, an OB weakens with every touch. You only want to trade the first mitigation."

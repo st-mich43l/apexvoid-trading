@@ -12,7 +12,7 @@ Hầu hết trader mới nhìn vào một setup, cảm thấy "tự tin" về n�
 
 {/* 2. Definition */}
 **Kích Thước Vị Thế (Position Sizing)** là quy trình toán học xác định bạn nên mua hoặc bán bao nhiêu đơn vị (hay lot) của một tài sản.
-Tiêu chuẩn vàng cho giao dịch tổ chức và prop-firm là mô hình **Rủi Ro Cố Định Theo Tỷ Lệ (Fixed Fractional Risk)**. Trong mô hình này, bạn rủi ro một tỷ lệ phần trăm cố định trên tổng vốn tài khoản (ví dụ 1%) cho mỗi lệnh, bất kể stop loss rộng hay hẹp.
+Mô hình định kích thước vị thế phổ biến nhất, và là mô hình KB sử dụng, là **Rủi Ro Cố Định Theo Tỷ Lệ (Fixed Fractional Risk)**. Trong mô hình này, bạn rủi ro một tỷ lệ phần trăm cố định trên tổng vốn tài khoản (ví dụ 1%) cho mỗi lệnh, bất kể stop loss rộng hay hẹp.
 
 {/* 3. Deep Explanation */}
 ## Toán Học Của Việc Định Kích Thước
@@ -97,7 +97,7 @@ Thị trường đòi hỏi một stop rộng hơn, nên toán học buộc kíc
 Đáp: Thì việc định kích thước vị thế là bất khả thi, vì Rủi Ro Giá của bạn về mặt kỹ thuật là vô hạn (tài sản về không). Giao dịch không có stop loss không phải là giao dịch; đó là cờ bạc.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "Đừng bao giờ giao dịch với khối lượng lot cố định. Luôn để khoảng cách stop loss quyết định khối lượng lot.",
   "Rủi Ro Cố Định Theo Tỷ Lệ nghĩa là rủi ro một phần trăm nghiêm ngặt của số dư tài khoản hiện tại (ví dụ 1%).",
   "Khi stop loss càng rộng, kích thước vị thế phải càng nhỏ.",
@@ -107,4 +107,4 @@ Thị trường đòi hỏi một stop rộng hơn, nên toán học buộc kíc
 
 ---
 *Tài liệu tham khảo:*
-Các framework quản lý rủi ro tổ chức tiêu chuẩn. Công thức định kích thước vị thế và mô hình rủi ro cố định theo tỷ lệ.
+Định kích thước vị thế theo tỷ lệ cố định (một kỹ thuật quản lý rủi ro tiêu chuẩn). Các công thức trên trang này là số học, không phải khẳng định về hiệu suất.

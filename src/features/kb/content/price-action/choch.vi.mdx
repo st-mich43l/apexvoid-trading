@@ -10,30 +10,30 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { BosChochClassifier } from '../../components/BosChochClassifier';
 
 {/* 1. Hook */}
-Việc cố gắng bắt chính xác đỉnh hoặc đáy của một xu hướng là một nỗ lực viển vông. Tuy nhiên, việc nắm bắt được *sự xác nhận* rằng đỉnh hoặc đáy đã hình thành—và xu hướng đã chính thức đảo chiều—là nền tảng của giao dịch mang lại lợi nhuận cao. Sự xác nhận đó chính là Change of Character.
+Không ai bắt được chính xác đỉnh hay đáy của một xu hướng. Điều biểu đồ cho thấy được là *bằng chứng đầu tiên* rằng xu hướng có thể đang đổi chiều: một nến đóng cửa xuyên qua điểm swing mà xu hướng đang dựa vào. Bằng chứng đó gọi là Change of Character (CHoCH). Nó là một cảnh báo, không phải sự xác nhận.
 
 {/* 2. Definition */}
-Một **Change of Character (CHoCH)** xảy ra khi giá phá vỡ đáy cấu trúc gần nhất trong một xu hướng tăng, hoặc đỉnh cấu trúc gần nhất trong một xu hướng giảm. Nó phát tín hiệu rằng xu hướng hiện tại đã thất bại và một sự đảo chiều sắp xảy ra.
+Một **Change of Character (CHoCH)** là lần **đóng cửa** nến đầu tiên ngược chiều xu hướng, xuyên qua **swing được bảo vệ** (protected swing): trong xu hướng tăng là swing low đã tạo ra cú phá lên gần nhất; trong xu hướng giảm là swing high đã tạo ra cú phá xuống gần nhất. Đó là cảnh báo xu hướng có thể đảo chiều, chứ không phải bằng chứng rằng nó đã đảo chiều. *Quy ước KB:* CHoCH và MSS (Market Structure Shift) là cùng một sự kiện trên trang này; xem [bảng thuật ngữ](/together/glossary).
 
 {/* 3. Deep Explanation */}
-## Cấu phẫu của một sự đảo chiều
+## Giải phẫu của một sự đảo chiều
 
 Trong một xu hướng tăng lành mạnh, thị trường liên tục tạo ra các Đỉnh cao hơn (Higher Highs - HH) và Đáy cao hơn (Higher Lows - HL). Mỗi khi một HH mới được hình thành, HL trước đó trở thành hỗ trợ cấu trúc "được bảo vệ". Chừng nào mức hỗ trợ đó còn giữ vững, xu hướng tăng vẫn còn hiệu lực.
 
-Một **Change of Character** xảy ra vào đúng khoảnh khắc giá giảm và đóng cửa *bên dưới* mức Higher Low được bảo vệ đó. 
-"Đặc tính" (character) của thị trường đã ngay lập tức chuyển từ tăng giá (bullish - tạo các đáy cao hơn) sang giảm giá (bearish - thất bại trong việc giữ đáy).
+Một **Change of Character** được ghi nhận khi một nến **đóng cửa** *bên dưới* mức Higher Low được bảo vệ đó. Râu nến xuyên xuống dưới rồi đóng cửa ngược lên trên không phải CHoCH (xem phần Hỏi đáp).
+Chuỗi các đáy cao hơn đã thất bại lần đầu tiên, nên "đặc tính" (character) của thị trường đã chuyển từ tăng giá (bullish) sang chưa rõ hoặc giảm giá (bearish).
 
 ### BOS so với CHoCH
 Điều cực kỳ quan trọng là phải phân biệt được hai sự kiện cấu trúc này:
-- **BOS (Break of Structure):** Phá vỡ một đỉnh theo hướng của xu hướng. Nó có nghĩa là *sự tiếp diễn*.
-- **CHoCH (Change of Character):** Phá vỡ một đáy (hỗ trợ) ngược lại với xu hướng. Nó có nghĩa là *sự đảo chiều*.
+- **BOS (Break of Structure):** một lần đóng cửa vượt swing theo hướng của xu hướng. Gợi ý *sự tiếp diễn*. Xem [BOS](/price-action/bos).
+- **CHoCH (Change of Character):** một lần đóng cửa xuyên swing được bảo vệ, ngược chiều xu hướng. Gợi ý *khả năng đảo chiều*.
 
 ### Chất lượng của một CHoCH
-Không phải mọi CHoCH đều có thể giao dịch được. Một CHoCH có xác suất thắng cao thường xảy ra ngay sau khi giá chạm vào một vùng kháng cự mạnh trên Khung thời gian lớn (Higher Timeframe - HTF) hoặc quét một vùng Liquidity (Thanh khoản) lớn (như Đỉnh của ngày hôm trước - Previous Daily High). 
+Không phải mọi CHoCH đều có thể giao dịch được. KB coi một CHoCH có ý nghĩa hơn khi nó theo sau một phản ứng tại mức trên Khung thời gian lớn (Higher Timeframe - HTF), hoặc sau một cú quét vùng Liquidity (thanh khoản) lớn như Đỉnh của ngày hôm trước (Previous Daily High; xem [PDH/PDL](/key-levels/pdh-pdl-pwh-pwl)). Đây là quy tắc kinh nghiệm của cộng đồng ICT/SMC, không phải thống kê; không nguồn nào trong KB đo tần suất nó đúng.
 
-Nếu một CHoCH xảy ra ở khoảng không vô định, không có bối cảnh HTF, nó thường chỉ là một nhịp điều chỉnh (pullback) sâu và phức tạp trước khi xu hướng ban đầu tiếp tục. 
+Một CHoCH không có bối cảnh HTF thường chỉ là một nhịp điều chỉnh (pullback) sâu và phức tạp, và xu hướng ban đầu vẫn có thể tiếp tục.
 
-Hơn nữa, một CHoCH hợp lệ đòi hỏi sự **Dịch chuyển (Displacement)** mạnh mẽ. Sự phá vỡ đáy cấu trúc nên xảy ra bằng những nến động lượng lớn, dứt khoát để lại một vùng mất cân bằng (Imbalance - FVG) phía sau. Nếu giá trôi xuống dưới đáy một cách chậm chạp và yếu ớt, đó là một CHoCH kém chất lượng và dễ gặp thất bại.
+Cách dùng của ICT còn thêm rằng CHoCH nên đi kèm **dịch chuyển (displacement)** (xem [Displacement](/price-action/displacement-imbalance)): biên độ nến tối thiểu 1,5×ATR(14), đóng cửa ở một phần tư ngoài cùng của nến, thường để lại FVG. Chỉ riêng lần đóng cửa xuyên qua đã đủ theo định nghĩa của KB; displacement là bộ lọc chất lượng. Giá trôi chậm xuống dưới đáy là tín hiệu yếu hơn.
 
 {/* 4. Visuals */}
 ## Tương tác: Kiểm tra mắt nhìn của bạn
@@ -47,70 +47,70 @@ Phân biệt giữa sự tiếp diễn (BOS) và sự đảo chiều (CHoCH) là
 
 Giao dịch với CHoCH đòi hỏi sự kiên nhẫn. Bạn không bao giờ giao dịch ngay tại lúc phá vỡ; bạn giao dịch tại nhịp *pullback* sau khi phá vỡ.
 
-1. **Xác định bối cảnh HTF:** Xác định một vùng kháng cự HTF quan trọng (ví dụ: một Daily Order Block hoặc một Mức giá tròn - Round Number). 
+1. **Xác định bối cảnh HTF:** Xác định một vùng kháng cự HTF quan trọng (ví dụ: một vùng cung khung Daily hoặc một mức giá tròn - round number). 
 2. **Quan sát Phản ứng:** Trên một khung thời gian nhỏ hơn (ví dụ: 5 phút), hãy quan sát khi giá chạm vào vùng HTF. 
 3. **Phát hiện Sự thay đổi:** Xác định Higher Low hợp lệ cuối cùng trên khung 5 phút đã đẩy giá vào vùng HTF. Chờ đợi giá phá vỡ dứt khoát và đóng nến bên dưới Higher Low cụ thể đó.
-4. **Đánh dấu CHoCH:** Đánh dấu sự phá vỡ đó là CHoCH. Xu hướng lúc này đã chính thức chuyển từ bullish sang bearish.
-5. **Tìm Điểm bắt đầu:** Nhìn vào điểm khởi nguồn của chuyển động tạo ra CHoCH. Thông thường, bạn sẽ tìm thấy một bearish Order Block mới và một Fair Value Gap (FVG).
-6. **Thực thi:** Chờ đợi giá hồi (pullback) ngược lên vào Order Block/FVG đó. Vào lệnh short, đặt Stop Loss phía trên đỉnh tuyệt đối. Nhắm mục tiêu (Target) đến vùng Liquidity lớn tiếp theo ở bên dưới.
+4. **Đánh dấu CHoCH:** Đánh dấu sự phá vỡ đó là CHoCH. Cấu trúc tăng đã thất bại; thị trường chưa chứng minh được một cấu trúc giảm.
+5. **Tìm Điểm bắt đầu:** Nhìn vào điểm khởi nguồn của chuyển động tạo ra CHoCH. Nếu nó để lại một bearish Order Block hoặc một Fair Value Gap, hãy đánh dấu theo quy tắc trong bảng thuật ngữ ([OB](/order-block/what-is-ob), [FVG](/smc/fvg)). Nếu không để lại gì, không có vùng chờ pullback và không có setup.
+6. **Thực thi:** Chờ giá hồi (pullback) ngược lên vùng đó và xuất hiện phản ứng giảm. Vào lệnh short với Stop Loss phía trên swing high đứng trước CHoCH, cộng thêm một khoảng đệm nhiễu. Nếu stop đó quá rộng so với mục tiêu, bỏ lệnh; không siết stop lại. Mục tiêu là vùng Liquidity tiếp theo ở bên dưới.
 
 {/* 6. Worked Examples */}
 ## Các ví dụ thực tế
 
-### Ví dụ 1: Sự đảo chiều Hoàn hảo (Lý tưởng)
+### Ví dụ 1: Sự đảo chiều Hoàn hảo (Lý tưởng hóa)
 
 **Kịch bản:** Vàng (XAU/USD) đang trong một xu hướng tăng trên khung 15 phút, tiến gần đến vùng cung (supply zone) khổng lồ trên khung 4 giờ ở mức $2000.
 1. Giá tạo một HL ở $1990, sau đó tăng mạnh tạo một HH ở $2002, chạm vào vùng supply khung 4 giờ.
 2. Phản ứng xảy ra rất dữ dội. Một nến đỏ lớn giảm mạnh từ $2002 xuống tận $1985.
-3. Bởi vì giá đã đóng cửa bên dưới HL được bảo vệ cuối cùng ($1990), một CHoCH được xác nhận.
+3. Bởi vì giá đã đóng cửa bên dưới HL được bảo vệ cuối cùng ($1990), một CHoCH được ghi nhận.
 4. Một vùng mất cân bằng (FVG) bị bỏ lại giữa $1998 và $1992.
-5. Trong giờ tiếp theo, giá từ từ trôi ngược lên $1995 (lấp đầy FVG), trước khi sụp đổ xuống $1950.
+5. Trong giờ tiếp theo, giá trôi ngược lên $1995 (nằm trong FVG), rồi giảm xuống $1950.
 
 **Phân tích chi tiết:**
-Đây là một thiết lập CHoCH chuẩn sách giáo khoa. Nó có bối cảnh HTF (vùng supply $2000), có sự dịch chuyển mạnh (cú giảm sâu), và nó đã phá vỡ điểm cấu trúc hợp lệ cuối cùng. Các trader mua (vào lệnh short) tại nhịp pullback lên $1995 đã thu được tỷ lệ Risk/Reward khổng lồ trong đợt sụp đổ sau đó.
+Đây là phiên bản sạch của mô hình. Nó có bối cảnh HTF (vùng supply $2000), có displacement (nến giảm $17, kích thước chọn để minh họa), và có lần đóng cửa dưới HL được bảo vệ. Lệnh short vào ở $1995 với stop ở $2003 (rủi ro $8,00 = 80 pip) và mục tiêu $1950 ($45,00 = 450 pip) cho khoảng 5,6R. Trên thực tế giá không phải lúc nào cũng quay lại vùng, và CHoCH vẫn thất bại đủ thường xuyên để bạn phải tôn trọng stop.
 
-### Ví dụ 2: Bẫy cấu trúc nhỏ (Thực tế)
+### Ví dụ 2: Bẫy cấu trúc nhỏ (Lý tưởng hóa)
 
 <AnnotatedChart chartData={chartRegistry.CHoCH} />
 
 **Phân tích chi tiết:**
 Trong kịch bản này, thị trường đang ở trong một xu hướng tăng vĩ mô khổng lồ trên khung ngày (daily). Trên biểu đồ 1 giờ, giá có một nhịp đẩy lớn đi lên, sau đó bắt đầu một đợt pullback phức tạp và đầy biến động. Bên trong đợt pullback đó, một đỉnh cấu trúc nhỏ bị phá vỡ xuống dưới. 
 
-Các nhà giao dịch nhỏ lẻ (retail traders) đánh dấu đây là một CHoCH và điên cuồng short thị trường. Nhưng vì họ đã phớt lờ bức tranh vĩ mô, họ đang short vào ngay một xu hướng tăng bullish HTF mạnh mẽ. Giá giảm nhẹ, chạm vào đúng Higher Low vĩ mô thực sự, và sau đó phóng vọt lên, quét Stop Loss (stopping out) của tất cả những người vào lệnh short sớm. 
+Một trader đánh dấu đây là CHoCH và short. Nhưng swing bị phá là swing nhỏ bên trong một nhịp pullback, không phải swing được bảo vệ của xu hướng HTF, nên cú phá này nói rất ít về hướng đi lớn hơn. Giá giảm nhẹ, giữ được Higher Low của HTF rồi tăng, quét Stop Loss của những lệnh short sớm.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Bẫy CHoCH sớm">
-  Cách số một khiến các trader mất tiền với Smart Money Concepts là việc chuyển xuống biểu đồ 1 phút và giao dịch mọi CHoCH mà họ nhìn thấy. Một CHoCH trên khung 1 phút có thể xảy ra 50 lần một ngày. Nếu một CHoCH không xảy ra tại một Điểm quan tâm (Point of Interest - POI) của Khung thời gian lớn (Higher Timeframe) hoặc sau một cú quét Liquidity lớn, hãy bỏ qua nó. Đó chỉ là nhiễu loạn thị trường.
+  Một sai lầm phổ biến là chuyển xuống biểu đồ 1 phút và giao dịch mọi CHoCH. Ở khung đó, một lần đóng cửa xuyên swing nhỏ xảy ra nhiều lần trong một phiên và phần lớn chỉ là nhiễu. Nếu một CHoCH không xảy ra tại một Điểm quan tâm (Point of Interest - POI) của Khung thời gian lớn hoặc sau một cú quét Liquidity lớn, hãy bỏ qua. KB dùng M5/M15/H1 để tìm setup và chỉ dùng M1 để vào lệnh.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Các Khái niệm Tương đương Hiện đại
 
-- **SMC/ICT:** ICT đã phổ biến thuật ngữ cụ thể là "Market Structure Shift (MSS)", hoàn toàn đồng nghĩa với một CHoCH. Cả hai đều biểu thị đáy thấp hơn (lower low) đầu tiên trong một xu hướng tăng.
-- **Wyckoff:** Trong lý thuyết Wyckoff, một CHoCH tương tự như "Dấu hiệu Suy yếu" (Sign of Weakness - SoW) trong một mô hình phân phối (distribution), hoặc "Dấu hiệu Sức mạnh" (Sign of Strength - SoS) trong một mô hình tích lũy (accumulation). Nó chứng minh rằng phe đối diện đã nắm quyền kiểm soát.
-- **Lý thuyết Dow:** Đây là khoảnh khắc chính xác mà xu hướng chính thức được coi là bị phá vỡ về mặt toán học, khi chuỗi các đỉnh cao hơn và đáy cao hơn đã thực sự thất bại.
+- **SMC/ICT:** ICT dạy thuật ngữ "Market Structure Shift (MSS)". Trên trang này, nó là cùng một sự kiện với CHoCH. Các nguồn khác nhau ở chi tiết: có nguồn đòi hỏi displacement, có nguồn tính cả cú phá bằng râu nến; KB dùng phiên bản dựa trên giá đóng cửa.
+- **Wyckoff:** CHoCH có thể so sánh một cách tương đối với "Dấu hiệu Suy yếu" (Sign of Weakness - SoW) trong mô hình phân phối (distribution) của Wyckoff, hoặc "Dấu hiệu Sức mạnh" (Sign of Strength - SoS) trong mô hình tích lũy (accumulation). Đây chỉ là phép so sánh; các dấu hiệu của Wyckoff được định nghĩa bằng hành vi giá và khối lượng bên trong một vùng đi ngang, không phải bằng một cú phá swing đơn lẻ.
+- **Lý thuyết Dow:** Quy tắc của Dow đòi hỏi nhiều hơn: xu hướng được coi là còn tiếp diễn cho đến khi đảo chiều được xác nhận, thường bằng cả một đáy thấp hơn và một đỉnh thấp hơn trên cùng khung thời gian. Một CHoCH đơn lẻ là bước đầu, chưa phải toàn bộ sự xác nhận (xem [Sáu nguyên lý](/dow-theory/the-six-tenets)).
 
 {/* 9. FAQ */}
 ## Các câu hỏi thường gặp
 
 **H: Tôi có cần một thân nến đóng cửa để xác nhận một CHoCH không, hay chỉ cần một râu nến là đủ?**
-Đ: Hoàn toàn giống như một [BOS](/price-action/bos), bạn PHẢI chờ một thân nến đóng cửa để xác nhận một CHoCH. Nếu giá chỉ quét râu nến xuống dưới đáy cấu trúc và đóng cửa ngược lên trên, đó là một cú quét Liquidity, không phải CHoCH. Xu hướng rất có thể sẽ tiếp tục đi lên.
+Đ: Giống như [BOS](/price-action/bos), KB yêu cầu nến đóng cửa vượt qua mức. Nếu giá chỉ quét râu nến xuống dưới đáy được bảo vệ rồi đóng cửa ngược lên trên, đó là một cú quét Liquidity, không phải CHoCH (xem [Liquidity Sweep](/smc/liquidity-sweep)). Một số trader chấp nhận cú phá bằng râu nến; đó là một quy ước khác và cho nhiều tín hiệu giả hơn.
 
 **H: Sự khác biệt giữa CHoCH nhỏ (minor) và CHoCH lớn (major) là gì?**
-Đ: Một CHoCH nhỏ phá vỡ cấu trúc bên trong (các sóng swing bên trong một chân sóng vĩ mô). Nó hữu ích để tìm kiếm các điểm vào lệnh sớm. Một CHoCH lớn phá vỡ chính cấu trúc swing. Một CHoCH lớn là một tín hiệu đảo chiều có xác suất thắng cao hơn rất nhiều.
+Đ: Một CHoCH nhỏ phá vỡ cấu trúc bên trong (các swing bên trong một chân sóng lớn hơn) và xuất hiện sớm và thường xuyên. Một CHoCH lớn phá swing được bảo vệ của khung cấu trúc, nên có trọng lượng hơn. Không nguồn nào đo được mức chênh lệch đó.
 
 **H: Tôi có nên giao dịch một CHoCH ngay khi nến vừa đóng cửa không?**
-Đ: Không. Bản thân điểm phá vỡ thường làm cạn kiệt động lượng. Điểm vào lệnh có xác suất cao nhất là chờ đợi nhịp pullback tất yếu vào một Order Block chưa được khai thác (unmitigated) hoặc FVG chịu trách nhiệm tạo ra CHoCH đó.
+Đ: KB không vào lệnh ngay trên nến phá vỡ. Kế hoạch thường dùng là chờ pullback về OB hoặc FVG đã tạo ra CHoCH và chỉ vào khi có phản ứng ở đó. Pullback không phải lúc nào cũng đến; nếu giá chạy luôn mà không quay lại thì không có lệnh.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "Một CHoCH (Change of Character) phát tín hiệu về một sự đảo chiều xu hướng tiềm năng bằng cách phá vỡ vùng hỗ trợ/kháng cự cấu trúc hợp lệ cuối cùng.",
-  "BOS phát tín hiệu tiếp diễn; một CHoCH phát tín hiệu đảo chiều.",
-  "Để một CHoCH hợp lệ, thân nến phải đóng cửa vượt qua khỏi mức cấu trúc.",
-  "Các thiết lập CHoCH có xác suất cao chỉ xảy ra sau khi giá tương tác với một mức Khung thời gian lớn (Higher Timeframe) hoặc quét một vùng Liquidity quan trọng.",
-  "Đừng bao giờ giao dịch mọi CHoCH mà bạn thấy trên các khung thời gian thấp; bạn sẽ bị thị trường xé xác."
+<KeyTakeaways items={[
+  "CHoCH (Change of Character) là lần đóng cửa đầu tiên xuyên swing được bảo vệ ngược chiều xu hướng: một cảnh báo về khả năng đảo chiều, không phải sự đảo chiều đã được xác nhận.",
+  "BOS gợi ý tiếp diễn; CHoCH gợi ý khả năng đảo chiều. MSS là cùng sự kiện với CHoCH trên trang này.",
+  "Nến phải đóng cửa vượt mức; râu nến xuyên qua rồi đóng cửa ngược lại là một cú quét (sweep).",
+  "CHoCH có ý nghĩa hơn sau một phản ứng tại mức HTF hoặc sau cú quét Liquidity lớn (quy tắc kinh nghiệm, không phải thống kê đã đo).",
+  "Đừng giao dịch mọi CHoCH trên khung thời gian thấp; cú phá swing nhỏ phần lớn chỉ là nhiễu."
 ]} />
 
 ---
 *Tài liệu tham khảo:*
-Các nguyên tắc phân tích kỹ thuật tiêu chuẩn về sự đảo chiều xu hướng. Thuật ngữ cụ thể (CHoCH) được phổ biến bởi cộng đồng Smart Money Concepts.
+Các nguyên tắc xác nhận xu hướng của Lý thuyết Dow (xem [Sáu nguyên lý](/dow-theory/the-six-tenets)). Thuật ngữ CHoCH và MSS đến từ cộng đồng SMC/ICT; định nghĩa ở đây theo [bảng thuật ngữ](/together/glossary) của KB.

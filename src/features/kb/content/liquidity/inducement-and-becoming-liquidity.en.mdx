@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Inducement & Becoming Liquidity', 
-  description: 'How the market manipulates retail traders into providing the necessary liquidity.' 
+  description: 'What inducement means in SMC, how the KB marks a likely inducement zone, and which parts of the explanation are framework claims.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,20 +8,26 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Inducement & Becoming Liquidity
 
 In the context of market structure, **inducement** is a deliberate trap set by the market. It is a minor structural level or an obvious "clean" support/resistance line designed specifically to induce (convince) retail traders to enter positions early and place their stop losses in a vulnerable location.
 
+<FrameworkClaim
+  observable="Obvious minor levels often get swept before a larger move, and stops cluster just beyond them. You can mark them and count how often they were swept first."
+  claim="That an algorithm or institution deliberately creates these levels to induce entries. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
+
 ## How Inducement Works
 
-Imagine the market is in an overall downtrend, and smart money wants to sell at a premium price (a major Order Block or FVG higher up). 
+Take an overall downtrend where price is heading up toward a larger supply zone (a major Order Block or FVG higher up). ICT/SMC describes the following sequence; treat it as the model's account, not as measured fact.
 
-To do this, they need retail traders to buy, providing the BSL required for smart money to sell. 
+The model says a large seller needs retail buyers to provide the BSL it sells into:
 1. The market creates a minor pullback and forms a very obvious "resistance" level just *below* the true target (the Order Block). 
 2. Retail traders see this resistance and assume the pullback is over. They are **induced** to go short early. 
 3. They place their stop losses (buy orders) just above this minor resistance. 
-4. The market then surges upward, sweeping those stops. The flurry of buy orders allows smart money to short heavily at the true Order Block. 
+4. The market then surges upward, sweeping those stops. In the model, the flurry of buy orders lets a large seller short heavily at the true Order Block. Observable: price took the stops, then reversed at the larger zone.
 
 The minor resistance level was pure inducement.
 
@@ -31,21 +37,20 @@ The minor resistance level was pure inducement.
 
 The most important lesson in this entire knowledge base is this: **Do not place your stop loss where everyone else does.**
 
-If you are buying at a support level that has been touched 4 times and looks perfectly clean, and you place your stop loss 5 pips below that line, you are doing exactly what the algorithm wants you to do. You are not trading the market; you are providing the liquidity for someone else to trade the market.
+If you are buying at a support level that has been touched four times and looks perfectly clean, and your stop sits just below that line, your stop is part of the cluster of sell orders under the level. Whether anyone is targeting it is a framework claim; that it is an obvious pool is not. Place the stop beyond the structure plus an ATR-based buffer, not at the obvious spot.
 
 <Callout type="warn" title="Becoming Liquidity">
 If you enter a trade and you cannot clearly identify the liquidity pool the market is targeting, **you are the liquidity pool.**
 </Callout>
 
 How do you avoid becoming liquidity?
-1. **Wait for the sweep:** Let the obvious level get swept, wait for the reversal (CHoCH), and enter *after* the manipulation has occurred.
+1. **Wait for the sweep:** Let the obvious level get swept, wait for the reversal (a close-based CHoCH) and enter after it. This reduces the chance of being the one swept, and it does not remove it.
 2. **Hide your stops:** Place your stop loss beyond a major structural point that has *already* swept a liquidity pool.
 
-<KeyTakeaways 
-  points={[
-    "Inducement is a trap designed to make retail traders enter early.",
-    "Obvious retail support/resistance levels are usually inducement.",
-    "If you can't see the liquidity pool, you are the liquidity pool.",
-    "Enter trades AFTER inducement has been swept, not before."
+<KeyTakeaways items={[
+        "ICT/SMC calls an obvious minor level an inducement: a zone expected to attract early entries before price sweeps it (framework claim).",
+        "Obvious retail support/resistance levels often get swept; that they are deliberately engineered is a framework claim.",
+        "If you cannot see where the stops are, assume yours are in the pool too.",
+        "Prefer entering after the sweep and a confirmed reaction, not before."
   ]} 
 />

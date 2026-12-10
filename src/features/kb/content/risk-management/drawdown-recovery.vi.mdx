@@ -80,7 +80,7 @@ Bằng cách từ bỏ rủi ro cố định, trader rơi vào dốc thẳng đ�
 {/* 8. Modern Restatements / Cross-links */}
 ## Diễn Giải Theo Các Framework Hiện Đại
 
-- **Quỹ Phòng Hộ (Hedge Funds):** Các quỹ tổ chức có bàn kiểm soát rủi ro nghiêm ngặt. Nếu một quản lý danh mục bước vào sụt giảm 5%, phân bổ vốn của họ thường bị giảm một nửa. Nếu họ chạm 10%, họ bị sa thải. Các tổ chức tôn trọng đường cong bất đối xứng.
+- **Quỹ Phòng Hộ (Hedge Funds):** Các quỹ chuyên nghiệp thường có giới hạn rủi ro làm giảm kích thước vị thế khi sụt giảm sâu hơn; ngưỡng cụ thể tùy quỹ và ở đây không có nguồn cho con số nào. Ý chính vẫn áp dụng: vì việc phục hồi là bất đối xứng, giảm kích thước sớm rẻ hơn so với phục hồi muộn.
 - **Văn Hóa Giao Dịch Bán Lẻ:** Mạng xã hội tôn vinh việc "gồng lỗ" (diamond hand) qua các sụt giảm khổng lồ. Về mặt toán học, giữ một vị thế -80% với hy vọng nó bật lại là tự sát về mặt thống kê.
 
 {/* 9. FAQ */}
@@ -93,10 +93,10 @@ Bằng cách từ bỏ rủi ro cố định, trader rơi vào dốc thẳng đ�
 Đáp: Bằng cách chấp nhận phép tính trước khi đặt lệnh. Nếu bạn thật sự chấp nhận rằng mình có tỷ lệ thắng 40%, bạn phải chấp nhận về mặt toán học rằng một chuỗi thua 5 lệnh là điều chắc chắn về thống kê. Nếu bạn định kích thước vị thế sao cho một chuỗi thua 5 lệnh chỉ tốn bạn 5%, thì không có nỗi đau cảm xúc nào cả.
 
 **Hỏi: "Sụt Giảm Tối Đa" (MDD) trong backtest là gì?**
-Đáp: Đó là mức giảm từ đỉnh xuống đáy lớn nhất mà chiến lược của bạn từng trải qua trong lịch sử. Nếu backtest cho thấy MDD lịch sử là 20%, bạn nên giả định nó sẽ chạm 30% trong giao dịch thật (do trượt giá và tâm lý). Nếu bạn không chịu nổi mức giảm 30%, chiến lược đó không chơi được với bạn.
+Đáp: Đó là mức giảm từ đỉnh xuống đáy lớn nhất mà chiến lược của bạn từng trải qua trong lịch sử. MDD của backtest là một ước lượng lạc quan về trường hợp xấu nhất trong tương lai: lịch sử giao dịch thật càng dài thì càng có chỗ cho mức sụt giảm sâu hơn, và trượt giá cùng spread làm nó tệ thêm. Một số người thực hành lập kế hoạch cho mức sụt giảm gấp 1,5 đến 2 lần con số backtest. Đó là quy tắc kinh nghiệm, không phải con số suy ra. Hãy quyết định trước mức sụt giảm bạn chịu được, và định cỡ để một trường hợp xấu hơn hợp lý vẫn nằm trong đó.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "Thua và lãi không đối xứng. Một khoản thua 50% cần lãi 100% để phục hồi.",
   "Phục hồi sụt giảm mang tính lũy thừa. Hố càng sâu, dốc càng đứng.",
   "Mục tiêu chính của quản lý rủi ro là giữ sụt giảm dưới 15%, nơi phục hồi vẫn còn tuyến tính.",

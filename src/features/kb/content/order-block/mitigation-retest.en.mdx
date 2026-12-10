@@ -6,35 +6,38 @@ export const frontmatter = {
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { OBRetestSim } from '../../components/OBRetestSim';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Spotting a massive institutional Order Block is useless if you don't know how to trade it. The trade does not happen when the block is formed; the trade happens hours, days, or even weeks later when price inevitably returns to the scene of the crime. This return is the Mitigation.
+Marking an Order Block is only half the work; the trade happens when price comes back to it. That return can take minutes or weeks, and on many occasions it never happens. The return is called mitigation (a retest of the zone).
 
 {/* 2. Definition */}
-**Mitigation (or Retest)** is the process where price returns to a previously untested Order Block. The purpose of this return is for massive institutions to close out the "drawdown" positions they initiated to manipulate the market prior to the original displacement.
+**Mitigation (or Retest)** is price trading back into a previously untouched Order Block. On this site the word means only that return (see the [glossary](/together/glossary)). ICT teaches a reason for it (large players closing the positions they opened before the move); that reason is a framework claim, covered below.
 
 {/* 3. Deep Explanation */}
 ## The Mechanics of Mitigation
 
-As established in [What is an Order Block](/order-block/what-is-ob), banks often have to sell into the market to engineer enough liquidity to execute their massive buy orders. 
+As set out in [What is an Order Block](/order-block/what-is-ob), ICT teaches that a large buyer first sells into the market to create the liquidity it needs, and that the selling is the Order Block.
 
-When the price rockets upward (the displacement), those initial sell orders are left heavily in the negative (drawdown). A central bank does not simply take a massive loss on those shorts. Their algorithms are designed to slowly draw price back down to that exact point of origin. 
+ICT's account continues: after the displacement, the opening trades of that participant are at a loss. It teaches that price is drawn back to the origin of the move so those trades can be closed near breakeven. This is stated as the model's assumption; no public data on spot gold shows it.
 
-When price touches the Bullish Order Block, the bank closes their short positions at breakeven. 
-To close a short position, you must *buy* the asset. 
+Closing a short means buying, so ICT teaches that this buying produces the bounce. Under that model the block is then **mitigated** (used). The observable part is only that price returned to the zone and, sometimes, reacted.
 
-This massive influx of buying pressure (from the bank covering their shorts, plus new long orders being added) is what causes price to violently bounce off the Order Block. Once the orders are closed, the block is considered **Mitigated**, and the institutional objective is complete. The true macro trend can now resume.
+<FrameworkClaim
+  observable="Price sometimes returns to an earlier zone and reacts. You can count how often on your own XAU/USD sample and compare first returns with later ones."
+  claim="That the return happens because a large participant must close earlier positions, and that resting orders are used up on each touch. Both are ICT/SMC explanations; neither is documented in public spot-gold data."
+/>
 
-### The First Touch Rule
-Because mitigation is the act of consuming resting orders, an Order Block is a finite resource. 
-- **The First Touch (Unmitigated):** High probability. The institutional orders are resting there, waiting to be triggered.
-- **The Second Touch (Mitigated):** Low probability. Most of the orders were consumed on the first touch. The level is now weak.
-- **The Third Touch:** Highly likely to fail. Price will likely slice right through it to seek liquidity lower down.
+### The First-Touch Convention
+Mitigation is treated here as a one-use event: the zone is most relevant at the first return.
+- **The First Touch (unmitigated):** the primary trade. ICT's model says the resting orders are still there. This is a framework claim; the KB treats the first return as the one worth planning for.
+- **The Second Touch (mitigated):** a weaker trade. ICT's model says most orders were used on the first touch. Require extra confluence or skip it.
+- **The Third Touch:** the KB does not trade it by default. This is a convention, not a measured result: the KB has no tested statistics for repeated OB touches on XAU/USD.
 
 {/* 4. Visuals */}
 ## Interactive: The Mitigation Simulator
 
-Watch the timeline of an institutional setup play out. Notice how retail traders interpret the pullback as a "downtrend," while smart money is simply waiting for the mitigation tap to resume the macro trend.
+Watch the timeline of a typical setup play out: the pullback looks like a downtrend to many traders, while an OB trader is waiting for the first return to the zone.
 
 <OBRetestSim />
 
@@ -56,7 +59,7 @@ There are two primary ways to enter a trade during the mitigation phase:
 3. When the alert triggers, drop to a Lower Timeframe (e.g., 5-Minute).
 4. Watch price tap into the HTF OB. Wait for the 5-Minute chart to print a [Change of Character (CHoCH)](/price-action/choch) to the upside.
 5. Enter on the pullback of that 5-Minute CHoCH.
-6. **Pros:** Extremely high win rate, as you wait for structural proof that the banks are defending the level.
+6. **Pros:** The stop sits beyond a clear invalidation point and the entry is planned in advance. No win rate is claimed; measure it on your own sample.
 7. **Cons:** You might miss the trade if price taps the OB and rockets away instantly without offering a LTF pullback.
 
 {/* 6. Worked Examples */}
@@ -68,14 +71,14 @@ There are two primary ways to enter a trade during the mitigation phase:
 1. You place a Buy Limit at 145.00.
 2. You place your Stop Loss at 144.75 (5 pips below the block).
 3. Over the next three hours, price slowly grinds down.
-4. At 8:30 AM (New York session open), price drops rapidly, perfectly tapping 145.00.
+4. During the New York session (13:30 UTC), price drops rapidly and taps 145.00.
 5. Your limit order is triggered.
-6. Instantly, massive volume enters the market. The 15-Minute candle closes as a huge bullish hammer. Price never looks back, rallying 100 pips to 146.00.
+6. The 15-Minute candle closes as a large bullish hammer, and price rallies 100 pips (1 pip = 0.01 on USD/JPY) to 146.00. A real retest does not always hold; the stop at 144.75 is what limits the loss if it does not.
 
 **Walkthrough:**
-This is the textbook mitigation. The bank returned to 145.00 to close their drawdown shorts and immediately stepped on the gas. Your limit entry caught the exact bottom of the move with zero drawdown.
+This is the textbook (idealized, illustrative) mitigation. Price returned to 145.00, the zone held on a confirmed reaction, and the limit entry caught the low with a stop just beyond the distal edge. A real trade often shows some drawdown first; plan the stop for it.
 
-### Example 2: The Mitigation Failure (Grounded)
+### Example 2: The Mitigation Failure (Idealized)
 
 **Scenario:** Gold prints a 4-Hour Bullish OB. 
 1. Price returns to the zone two days later. 
@@ -85,11 +88,11 @@ This is the textbook mitigation. The bank returned to 145.00 to close their draw
 5. You never entered the trade.
 
 **Walkthrough:**
-This is why the Confirmation Entry is so powerful. Why did the OB fail? Perhaps macro news changed the banking bias, or perhaps this OB was just an inducement trap (which we will cover next in [Real vs Fake OBs](/order-block/real-vs-fake)). Because you waited for LTF confirmation that never came, you saved yourself from a losing trade.
+This is why the Confirmation Entry is so powerful. Why did the OB fail? Perhaps macro news changed the direction, or perhaps this OB was just an inducement trap (which we will cover next in [Real vs Fake OBs](/order-block/real-vs-fake)). Because you waited for LTF confirmation that never came, you saved yourself from a losing trade.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Mitigation Illusion (Retail Support)">
-  Retail traders are taught that if a level holds as support three times, it is a "strong" level. Institutional traders know the opposite is true. If price bounces off an Order Block three times, that block is practically empty. The institutions have fully mitigated their positions. The fourth touch will smash through the floor, liquidating all the retail traders who bought the "strong support."
+  Classic support/resistance teaching says that a level that holds three times is "strong". OB theory says the opposite: each touch uses up the zone. This is contested and untested in the KB. The practical convention here: plan for the first return, and treat later touches as lower quality unless extra confluence is present.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -97,23 +100,23 @@ This is why the Confirmation Entry is so powerful. Why did the OB fail? Perhaps 
 
 - **SMC / ICT:** ICT explicitly teaches the concept of the "Return to Origin" (RTO) or mitigation block. The fundamental rule that "Order Blocks are one-time use" is a core SMC tenet.
 - **Wyckoff:** The mitigation phase perfectly mirrors the "Test" phase of a Wyckoff schematic, where price dips back into the accumulation range to ensure supply has been exhausted before the markup phase begins.
-- **Classic TA:** Classic charting calls this a "Throwback" (in an uptrend) or a "Pullback" (in a downtrend) to a broken resistance-turned-support. However, classic TA often advocates buying the 3rd or 4th touch, which contradicts institutional order flow logic.
+- **Classic TA:** Classic charting calls this a "throwback" (in an uptrend) or a "pullback" (in a downtrend) to a broken resistance-turned-support. Classic TA often accepts later touches too, which differs from the OB convention above; neither side is backed by KB-tested statistics.
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
 
 **Q: How long can an Order Block remain unmitigated?**
-A: Days, weeks, or even years. On a Monthly chart, an Order Block left behind in 2018 might not be mitigated until 2024. The institutional orders (or algorithmic memory) remain there until price finally returns.
+A: There is no fixed time. Price can come back within minutes or only after many weeks; on a higher timeframe the zone stays on the chart until price closes through its distal edge. Remove it when a candle closes through the distal edge (the KB rule), not when time has passed.
 
 **Q: What if price misses my limit order by 1 pip and runs away?**
-A: This happens. Institutional algorithms aren't perfect, and sometimes they front-run their own levels if liquidity is thin. This is the cost of doing business. Do not chase the trade if it misses your entry and rockets away. 
+A: This happens often. Price does not have to return to any zone. Do not chase the trade if it leaves without touching your entry; wait for the next setup.
 
 **Q: Should I trade mitigations during major news events (like NFP or CPI)?**
-A: No. Major news events are often used by algorithms as an excuse to completely smash through obvious Order Blocks to grab deeper liquidity. It is highly erratic and unpredictable. 
+A: No. Around major news (for example US CPI or the FOMC statement) spreads widen and price can slice through obvious zones. Stand aside until the spike has resolved, then re-mark the zones.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "Mitigation is the process of price returning to an Order Block to close institutional drawdown positions.",
+<KeyTakeaways items={[
+  "Mitigation is price returning to an Order Block; ICT teaches the reason is closing earlier positions, which is a framework claim.",
   "An Order Block is a finite resource. The first touch (unmitigated) is high probability; subsequent touches are dangerous.",
   "You can execute aggressively using a Limit Order, or conservatively by waiting for a LTF structural shift (CHoCH) inside the zone.",
   "If price slices completely through an Order Block and closes beyond it, the setup is invalidated.",
@@ -122,4 +125,4 @@ A: No. Major news events are often used by algorithms as an excuse to completely
 
 ---
 *References:*
-Order flow dynamics and institutional accumulation/distribution mechanics. Terminology popularized by the Smart Money Concepts community.
+Terminology popularized by ICT and the Smart Money Concepts community; the accumulation/distribution idea behind it comes from Wyckoff. The institutional-order-flow explanation is a framework claim, not documented fact.

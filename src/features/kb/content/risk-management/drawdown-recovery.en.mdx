@@ -80,7 +80,7 @@ By abandoning fixed risk, the trader fell into the vertical slope of the asymmet
 {/* 8. Modern Restatements / Cross-links */}
 ## Modern Framework Translations
 
-- **Hedge Funds:** Institutional funds have strict risk desks. If a portfolio manager enters a 5% drawdown, their capital allocation is often halved. If they hit 10%, they are fired. Institutions respect the asymmetry curve.
+- **Hedge Funds:** Professional funds typically have risk limits that cut position size as drawdown deepens; the specific thresholds vary by fund and none is sourced here. The point carries over: because recovery is asymmetric, shrinking size early is cheaper than recovering later.
 - **Retail Trading Culture:** Social media glorifies "diamond handing" massive drawdowns. Mathematically, holding a -80% position in the hopes it bounces is statistically suicidal.
 
 {/* 9. FAQ */}
@@ -93,10 +93,10 @@ A: This is the Martingale fallacy, and it is how accounts go from -50% to -100%.
 A: By accepting the math before the trade is placed. If you truly accept that you have a 40% win rate, you must mathematically accept that a 5-trade losing streak is a statistical certainty. If you sized your position so that a 5-trade losing streak only costs you 5%, there is no emotional pain.
 
 **Q: What is a "Max Drawdown" (MDD) in backtesting?**
-A: It is the largest peak-to-trough drop your strategy ever experienced in history. If your backtest shows a historical MDD of 20%, you should assume it will hit 30% in live trading (due to slippage and psychology). If you cannot stomach a 30% drop, the strategy is unplayable for you.
+A: It is the largest peak-to-trough drop your strategy ever experienced in history. A backtest's MDD is an optimistic estimate of the future worst case: a longer live history gives more room for a deeper drawdown, and slippage and spreads add to it. Some practitioners plan for a drawdown 1.5 to 2 times the backtest figure. That is a rule of thumb, not a derived number. Decide in advance what drawdown you can tolerate, and size so that a plausible worse case stays inside it.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "Losses and gains are not symmetrical. A 50% loss requires a 100% gain to recover.",
   "Drawdown recovery is exponential. The deeper the hole, the steeper the climb.",
   "The primary goal of risk management is to keep drawdowns below 15%, where recovery is still linear.",

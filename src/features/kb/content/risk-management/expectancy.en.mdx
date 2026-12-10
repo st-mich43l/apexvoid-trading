@@ -87,13 +87,13 @@ This trader wins constantly. They feel amazing 70% of the time. But mathematical
 ## Modern Framework Translations
 
 - **Dr. Van Tharp:** The concept of measuring performance in "R-multiples" was heavily popularized by trading psychologist Dr. Van Tharp. It revolutionized retail trading by stripping away dollar amounts and focusing entirely on statistical execution.
-- **SMC / ICT:** Smart money models are inherently designed to generate high R-multiple trades. By utilizing [Premium/Discount arrays](/ict/pd-arrays) and entering on LTF structural shifts, SMC traders can secure 10-pip stop losses with 50-pip targets (a 5R trade), massively boosting their positive expectancy.
+- **SMC / ICT:** SMC/ICT models are designed around a small stop at a zone and a distant target, which gives a high planned R-multiple (see [Premium/Discount arrays](/ict/pd-arrays)). A planned 5R is not a realized 5R: a tight stop is also hit more often, and no source in this KB measures the net effect on expectancy.
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
 
 **Q: How many trades do I need to calculate my true Expectancy?**
-A: A minimum of 30-50 trades executing the exact same setup. Anything less is statistically insignificant noise. 100 trades is the gold standard for proving an edge.
+A: There is no magic number. The uncertainty of your average R shrinks with the square root of the number of trades: the standard error is the per-trade standard deviation divided by √n. With a standard deviation of about 1.5R, 100 trades leave a standard error of roughly 0.15R, so even 100 trades cannot prove a small edge. Fewer than about 30 trades of the *same* setup is mostly noise. Treat expectancy as an estimate with a range, not a fact.
 
 **Q: My average loss is exactly -1.0R. Why would it ever be different?**
 A: If you always respect your stop loss, your average loss should be very close to -1.0R. However, slippage (during news events) might cause a loss of -1.1R. Conversely, if you actively manage trades and cut a loser early when structure breaks before your stop is hit, your average loss might be -0.6R, which vastly improves your expectancy.
@@ -102,7 +102,7 @@ A: If you always respect your stop loss, your average loss should be very close 
 A: Yes, but realistically, any system that produces an expectancy above **+0.20R** is excellent. If you are generating +0.50R or higher, you are printing money.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "Stop thinking in dollars or pips. Measure all risk and reward in multiples of 'R'.",
   "Expectancy is the mathematical formula that proves whether your strategy has a true edge.",
   "A positive expectancy means you will make money over a large sample size, regardless of individual trade outcomes.",

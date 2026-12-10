@@ -1,28 +1,34 @@
 export const frontmatter = {
   title: 'Liquidity Sweep (Săn Stop Loss)',
-  description: 'Cách nhận biết khi dòng tiền thông minh (smart money) bẫy các nhà giao dịch phá vỡ (breakout) và kích hoạt stop loss để làm nhiên liệu cho xu hướng thật sự của họ.'
+  description: 'Liquidity sweep là gì, cách KB phân biệt nó với BOS dựa trên giá đóng cửa, và phần nào của lời giải thích "săn stop" chỉ là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
 Mọi nhà giao dịch đều từng trải qua cơn ác mộng này: Bạn xác định được một vùng hỗ trợ mạnh. Bạn mua khi giá bật lên. Bạn đặt Stop Loss chính xác ở nơi mọi sách giáo khoa chỉ dạy—ngay dưới đường hỗ trợ. Giá giảm, quét qua Stop Loss của bạn đúng hai pip, và sau đó ngay lập tức tăng vọt đến mục tiêu chốt lời mà không có bạn. Bạn không hề thiếu may mắn; bạn là nạn nhân của một cú Liquidity Sweep (Quét Thanh Khoản) đã được tính toán kỹ.
 
 {/* 2. Definition */}
-Một cú **Liquidity Sweep** (thường được gọi là Stop Hunt - Săn Stop Loss) xảy ra khi giá hung hăng đâm xuyên qua một vùng Liquidity (Thanh Khoản) lớn đang chờ sẵn (một đỉnh hoặc đáy cũ), kích hoạt các lệnh đang chờ tại đó, và sau đó nhanh chóng đảo chiều quay trở lại vùng giá. Đó là biểu hiện vật lý của việc các tổ chức lớn thu thập Thanh Khoản để thực hiện các khối lượng lệnh khổng lồ.
+Một cú **Liquidity Sweep** (thường gọi là Stop Hunt) xảy ra khi giá chọc qua một cụm lệnh chờ (đỉnh hoặc đáy cũ), kích hoạt các lệnh ở đó, rồi đóng cửa trở lại trong biên độ. Định nghĩa của KB hoàn toàn quan sát được: **một cái râu vượt qua mức và một giá đóng cửa quay lại bên trong**. Có ai cố ý hay không là một tuyên bố riêng, chưa được chứng minh.
+
+<FrameworkClaim
+  observable="Một cái râu xuyên qua đỉnh hoặc đáy cũ rồi đóng cửa lại trong biên độ là quan sát được và kiểm tra được. Các stop nằm ngoài các mức hiển nhiên là đặc điểm đã biết của thị trường."
+  claim="Một ngân hàng hay người chơi lớn cố ý đẩy giá qua mức để khớp lệnh của mình. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
 
 {/* 3. Deep Explanation */}
 ## Cơ Chế Của Một Cú Sweep
 
 Như đã thiết lập trong bài [Buy-Side & Sell-Side Liquidity](/smc/buyside-sellside-liquidity), các bể lệnh (pools of orders) luôn nằm chờ phía trên các đỉnh cũ và phía dưới các đáy cũ.
 
-Khi một ngân hàng trung ương muốn mở một vị thế mua (long) khổng lồ, họ phải tìm được những người sẵn sàng bán. Họ làm điều này bằng cách đẩy giá *xuống dưới* một mức hỗ trợ quan trọng.
+Lời giải thích của ICT về lý do nó xảy ra: người mua lớn cần người bán sẵn sàng, nên giá bị đẩy *xuống dưới* một mức hỗ trợ lớn. Đây là lời giải thích của mô hình (tuyên bố của framework). Chuỗi sự kiện nó mô tả:
 1. **Kích Hoạt Stop Loss:** Những người mua (long) giấu lệnh Stop Loss dưới vùng hỗ trợ sẽ bị kích hoạt (trở thành lệnh bán).
 2. **Kích Thích Đánh Phá Vỡ (Breakout):** Các nhà giao dịch breakout thấy hỗ trợ bị phá vỡ và mở các vị thế bán (short) mới (cũng là lệnh bán).
-3. **Cái Bẫy (The Trap):** Ngân hàng lúc này có một bể lệnh bán khổng lồ để hấp thụ. Họ mua mạnh mẽ để khớp với các lệnh bán này. Khi các lệnh mua của ngân hàng được lấp đầy, họ ngừng dìm giá. Áp lực bán biến mất, và giá quay ngoắt trở lại bên trên mức hỗ trợ một cách dữ dội.
+3. **Cái Bẫy (The Trap):** Người mua lúc này có một cụm lệnh bán lớn để đối ứng. Khi mua xong, áp lực dừng lại và giá bật lên trên mức hỗ trợ. (Tuyên bố của framework: không có dữ liệu công khai nào về vàng giao ngay cho biết ai mua, ai bán.)
 
 Đặc điểm nhận dạng của một cú Sweep là sự **thất bại trong việc đóng nến** vượt ra ngoài ranh giới đó. Giá sẽ *rút râu (wick)* xuyên qua vùng thanh khoản, nhưng thân nến sẽ đóng lại bên trong vùng giá.
 
@@ -62,7 +68,7 @@ Giao dịch theo một cú Sweep đòi hỏi sự kiên nhẫn và tính kỷ lu
 5. Giá ngay lập tức sụp đổ, giảm 80 pip để quét thanh khoản Đáy Phiên Á tại mức 140.00.
 
 **Giải Thích:**
-Đây là mẫu hình "Judas Swing" (phá vỡ giả) kinh điển. Khối lượng giao dịch phiên Âu được sử dụng để quét thanh khoản phiên Á nhằm nạp nhiên liệu cho biến động thật sự trong ngày. Việc chờ nến đóng cửa chính là ranh giới phân biệt giữa nhà giao dịch nhỏ lẻ bị mắc bẫy và nhà giao dịch tổ chức có lợi nhuận.
+Đây là mẫu hình "Judas Swing" kinh điển (cú phá vỡ giả đầu phiên London; xem [Judas Swing](/ict/judas-swing)). Theo cách đọc của ICT, khối lượng London được dùng để quét thanh khoản phiên Á. Điều quan sát được: cú phá không đóng cửa được bên ngoài, và việc chờ giá đóng cửa giúp bạn tránh lệnh breakout thua lỗ.
 
 ### Ví dụ 2: Cái Bẫy Đáy Đôi (The Double Bottom Trap - Trường Hợp Điển Hình)
 
@@ -78,7 +84,7 @@ Tại sao giao dịch này thất bại? Bởi vì nhà giao dịch đã vội v
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Cái Bẫy Vào Lệnh Sớm (The Premature Entry Trap)">
-  Đừng cố gắng đoán chính xác một cú Sweep sẽ đi xa đến đâu. Thuật toán của các tổ chức có thể đẩy giá đi quá 5 pip qua một mức, hoặc quá 50 pip qua mức đó, tùy thuộc vào việc họ cần thọc sâu bao nhiêu để lấp đầy khối lượng lệnh. Nếu bạn đặt lệnh limit mù quáng ngay trên đỉnh cũ, bạn sẽ thường xuyên bị chèn ép. Luôn chờ nến đóng cửa quay lại bên trong vùng giá, hoặc chờ xác nhận cấu trúc ở khung thời gian nhỏ hơn.
+  Đừng cố đoán một cú sweep sẽ đi bao xa. Cái râu vượt qua mức có thể nhỏ hoặc lớn; trên XAU/USD khoảng cách thay đổi theo biến động, nên hãy tính đệm theo ATR (Average True Range) thay vì một con số cố định. Nếu bạn đặt lệnh giới hạn mù ngay phía ngoài đỉnh cũ, bạn sẽ thường bị cuốn đi. Hãy chờ nến đóng cửa trở lại trong biên độ, hoặc chờ xác nhận ở khung thấp hơn.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -101,8 +107,8 @@ Tại sao giao dịch này thất bại? Bởi vì nhà giao dịch đã vội v
 Đáp: Không hẳn. Một cú Sweep tại một đỉnh nhỏ bên trong có thể chỉ là một nhịp hồi (pullback) trong một xu hướng tăng lớn (macro). Tuy nhiên, nếu giá Sweep một đỉnh lớn của Tuần hoặc Tháng và bị từ chối mạnh mẽ, nó có thể báo hiệu sự đảo chiều của xu hướng lớn.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "Liquidity Sweep là một động thái cố ý của smart money nhằm kích hoạt stop loss và bẫy các nhà giao dịch đánh breakout.",
+<KeyTakeaways items={[
+  "Liquidity sweep là một cái râu vượt qua mức với giá đóng cửa quay lại bên trong. ICT/SMC nói đó là động thái cố ý để kích hoạt stop; đây là tuyên bố của framework.",
   "Các cú Sweep được đặc trưng bởi giá rút râu xuyên qua một vùng thanh khoản lớn, nhưng đóng cửa quay lại bên trong vùng giá.",
   "Việc đóng nến vượt qua mức đó báo hiệu sự tiếp diễn (BOS). Việc đóng nến quay lại bên trong báo hiệu sự đảo chiều (Sweep).",
   "Không bao giờ vào lệnh trước khi hoàn tất cú Sweep. Luôn chờ nến đóng cửa hoặc chờ xác nhận cấu trúc ở khung thời gian nhỏ hơn (LTF).",

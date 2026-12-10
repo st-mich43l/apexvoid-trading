@@ -1,6 +1,6 @@
 export const frontmatter = { 
-  title: 'Vào Lệnh Từng Phần Trong Một Vùng (Zone DCA)', 
-  description: 'Cách rải các điểm vào lệnh theo bậc thang vào một Điểm Quan Tâm mà không phá vỡ ngân sách rủi ro của bạn.' 
+  title: 'Vào Lệnh Từng Phần Trong Một Vùng (Bậc Thang Lệnh Limit)', 
+  description: 'Cách rải lệnh limit theo bậc thang vào một Điểm Quan Tâm mà vẫn giữ tổng rủi ro bằng Σ(khối lượng mỗi bậc × khoảng cách tới stop).' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -14,37 +14,69 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 
 <AnnotatedChart chartData={chartRegistry.SCALE} />
 
-Giao dịch hiếm khi là chuyện bắt đúng đỉnh hay đáy tới từng pip. Thường thì giá sẽ phản ứng đâu đó bên trong một vùng cấu trúc—như một Fair Value Gap (FVG) hay một Order Block (OB).
+Giá hiếm khi đảo chiều đúng mép của một vùng cấu trúc như Khoảng trống giá trị hợp lý (Fair Value Gap — FVG) hay Khối lệnh (Order Block — OB). Nó có thể phản ứng ở đầu vùng, giữa vùng, hoặc chỉ sau khi đã chạy gần hết vùng. Thay vì đặt cược vào một mức giá, bạn có thể đặt một **bậc thang lệnh limit** trải khắp vùng, tất cả dùng **chung một stop** đặt vượt ra ngoài vùng.
 
-Vì bạn không biết chính xác *ở đâu* trong vùng giá sẽ đảo chiều, bạn có thể **vào lệnh từng phần (scale in)** bằng cách đặt một bậc thang các lệnh chờ (limit order) trải khắp vùng. Đây gọi là Zone DCA (Bình Quân Giá).
-
-<Callout type="info" title="Vì Sao Vào Lệnh Từng Phần?">
-Thay vì đặt một lệnh lớn ở đầu vùng (có stop rộng hơn và kích thước vị thế nhỏ hơn), hay một lệnh lớn ở cuối vùng (thường bị bỏ lỡ), vào lệnh từng phần cho bạn một hỗn hợp: một điểm vào được đảm bảo nếu chạm đầu vùng, và một giá trung bình tốt hơn nếu vùng bị test toàn bộ.
+<Callout type="note" title="Không phải 'Zone DCA'">
+Một số trader gọi cách này là "Zone DCA". Đó là gọi sai. Dollar-cost averaging (bình quân giá theo thời gian) là mua một lượng cố định theo **các khoảng thời gian đều đặn** bất kể giá. Bậc thang là một tập **lệnh limit được lên kế hoạch trước tại các mức giá đã chọn**, có stop cứng, và được định cỡ để tổng khoản lỗ bị giới hạn. Site này gọi là **vào lệnh limit theo bậc thang**.
 </Callout>
 
-## Zone DCA và Martingale
+## Toán rủi ro (phần quan trọng)
 
-Điều tối quan trọng là phân biệt giữa vào lệnh từng phần có kế hoạch (Zone DCA) và bình quân giá xuống độc hại (Martingale).
+Mỗi bậc được khớp sẽ cộng thêm rủi ro. Nếu stop bị chạm sau khi tất cả các bậc đã khớp, khoản lỗ là:
+
+**Tổng rủi ro = Σ (khối lượng mỗi bậc × khoảng cách từ giá vào của bậc đó tới stop)**
+
+tính bằng tiền tài khoản, theo giá trị hợp đồng (trên XAU/USD, 1 lot chuẩn = 100 oz, nên giá đi 1,00 trên 1 lot là $100). Hai hệ quả:
+
+1. **Định cỡ bậc thang từ trường hợp khớp đủ.** Chọn khối lượng các bậc sao cho tổng trên bằng mức rủi ro tối đa của bạn (ví dụ 1% hoặc 2% vốn) *trước khi* đặt lệnh đầu tiên.
+2. **Chỉ khớp bậc đầu nghĩa là vị thế nhỏ hơn và lỗ nhỏ hơn.** Nếu giá đảo chiều chỉ sau bậc đầu, bạn chỉ giữ một bậc, không phải tổng kế hoạch. Rủi ro thực tế là rủi ro của bậc đó. Lợi nhuận kế hoạch cũng nhỏ hơn: bậc thang đổi giá vào trung bình tốt hơn lấy việc bị thiếu khối lượng ở những nhịp không chạm tới các bậc sâu.
+
+### Ví dụ (số liệu minh họa, bán XAU/USD)
+
+Tài khoản $18.000. Rủi ro tối đa 1% = $180. Vùng cung 2660,00–2664,00 (rộng 40 pip). Ba bậc 0,10 lot tại 2660,00, 2662,00 và 2664,00. Một stop duy nhất tại 2668,00, phía trên vùng.
+
+| Các bậc đã khớp | Vị thế | Khoảng cách tới stop của từng bậc đã khớp | Rủi ro nếu chạm stop |
+|---|---|---|---|
+| Chỉ bậc đầu (2660,00) | 0,10 lot | 80 pip (8,00) | 0,10 × 100 × 8,00 = $80 |
+| Bậc đầu + giữa | 0,20 lot | 80 và 60 pip (8,00; 6,00) | 0,10 × 100 × (8,00 + 6,00) = $140 |
+| Cả ba bậc | 0,30 lot | 80, 60, 40 pip (8,00; 6,00; 4,00) | 0,10 × 100 × (8,00 + 6,00 + 4,00) = $180 |
+
+Giá vào trung bình có trọng số khi khớp đủ ba bậc là 2662,00, nên phép kiểm tra là 0,30 lot × 100 × 6,00 = $180, khớp với kết quả. Lưu ý rủi ro thực tế là $80 hoặc $140 khi giá quay đầu sớm, và chỉ chạm mức tối đa $180 khi khớp đủ.
+
+Stop phải nằm **ngoài vùng**. Nếu stop nằm trong vùng, các bậc sâu được vào lệnh vượt qua điểm vô hiệu hóa của bạn, và setup không hợp lệ.
+
+## Bậc thang lệnh limit và Martingale
+
+Trung bình giá xuống không giống một bậc thang có kế hoạch.
 
 <CompareTable 
-  title="Vào Lệnh Từng Phần Có Kế Hoạch và Bình Quân Giá Độc Hại"
-  headers={['Zone DCA', 'Martingale (Độc Hại)']}
+  title="Bậc thang có kế hoạch và trung bình giá độc hại"
+  headers={['Vào lệnh limit theo bậc thang', 'Martingale / trung bình giá xuống']}
   rows={[
-    ['Lên kế hoạch trước khi vào lệnh', 'Phản ứng, do hoảng loạn hay hy vọng'],
-    ['Tổng rủi ro bị chặn cứng (ví dụ 1%)', 'Rủi ro nở ra vô hạn'],
-    ['Stop loss cố định và được tôn trọng', 'Stop loss bị dời hoặc không tồn tại'],
-    ['Điểm vào đặt tại các mức cấu trúc', 'Điểm vào ngẫu nhiên ("nó phải bật lại sớm thôi")']
+    ['Mọi bậc và stop được cố định trước lệnh đầu tiên', 'Thêm lệnh theo phản xạ, vì hoảng sợ hoặc hy vọng'],
+    ['Tổng rủi ro bị giới hạn (Σ khối lượng bậc × khoảng cách)', 'Rủi ro nở ra theo mỗi lần thêm'],
+    ['Một stop cấu trúc, được tuân thủ', 'Stop bị dời hoặc bị xóa'],
+    ['Các bậc tại các mức giá cấu trúc trong vùng', 'Các bậc tại mức ngẫu nhiên ("nó phải bật lên thôi")'],
+    ['Khối lượng không tăng sau khi thua', 'Khối lượng được nhân đôi sau khi thua']
   ]}
 />
 
-## Trình Lập Kế Hoạch Vào Lệnh Từng Phần
+## Công cụ lập kế hoạch bậc thang lệnh limit
 
-Dùng công cụ bên dưới để lên kế hoạch các điểm vào theo bậc thang. Quy tắc quan trọng nhất là **stop loss của bạn phải được đặt hoàn toàn bên ngoài vùng**. Nếu stop nằm bên trong vùng, setup không hợp lệ.
+Dùng công cụ bên dưới. Bảng cho thấy, với mỗi bậc, khoảng cách tới stop tính bằng pip và **tổng lot và rủi ro cộng dồn nếu giá chỉ khớp tới bậc đó**. Hãy so sánh các cột "khớp đến đây" với mức tối đa khi khớp đủ.
 
 <ScaleInPlanner />
 
+<Callout type="trap" title="Dùng bậc thang để né một quyết định">
+Bậc thang không sửa được một vùng xấu. Nếu stop quá rộng để mục tiêu trả được, **hãy bỏ lệnh**. Đừng ép stop vào trong vùng hay thêm bậc để "trung bình" ra khỏi khoản lỗ. Áp dụng cùng quy tắc vùng vào lệnh, stop và mục tiêu như với một lệnh đơn.
+</Callout>
+
 <KeyTakeaways items={[
-  "Vào lệnh từng phần cho phép bạn bắt lệnh ở đầu vùng đồng thời cải thiện giá vào trung bình nếu vùng bị test sâu.",
-  "Tổng rủi ro phải luôn được tính và chặn TRƯỚC khi đặt bậc thang lệnh.",
-  "Đừng bao giờ dời stop loss hay thêm khối lượng vượt kế hoạch ban đầu. Đó là Martingale, không phải vào lệnh từng phần."
+  "Bậc thang là một tập lệnh limit lên kế hoạch trước với một stop vượt ngoài vùng. Nó không phải dollar-cost averaging.",
+  "Tổng rủi ro = **Σ (khối lượng bậc × khoảng cách tới stop)**. Định cỡ toàn bộ bậc thang theo mức rủi ro tối đa trước khi đặt lệnh đầu tiên.",
+  "Nếu chỉ khớp bậc đầu, bạn giữ vị thế nhỏ hơn và rủi ro ít hơn. Bậc thang đổi giá vào trung bình tốt hơn lấy việc thiếu khối lượng ở những nhịp không chạm các bậc sâu.",
+  "Stop nằm ngoài vùng. Không dời nó và không thêm khối lượng sau khi kế hoạch đã chốt: đó là Martingale."
 ]} />
+
+---
+*Tài liệu tham khảo:* Số học định cỡ vị thế chuẩn (rủi ro = khối lượng × khoảng cách stop × giá trị hợp đồng). Vince, R. (1992). *The Mathematics of Money Management*. Về định nghĩa dollar-cost averaging: bất kỳ giáo trình đầu tư chuẩn nào, ví dụ Bodie, Kane & Marcus, *Investments*.

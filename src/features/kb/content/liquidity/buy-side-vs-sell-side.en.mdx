@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Buy-side vs Sell-side', 
-  description: 'Categorizing liquidity by the type of orders resting in the market.' 
+  description: 'Categorizing resting orders as buy-side (above highs) or sell-side (below lows), and what each pool is made of.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,6 +8,7 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Buy-side vs Sell-side Liquidity
 
@@ -21,7 +22,12 @@ When price reaches BSL, it triggers a flood of **BUY orders** into the market. W
 1.  **Short Stop Losses:** Traders who are short have placed their stop losses above the high. A stop loss on a short position is a market *buy* order.
 2.  **Breakout Buyers:** Momentum traders place buy-stop pending orders above resistance to catch a breakout.
 
-**How smart money uses BSL:** If an institution wants to sell a massive amount of an asset (go short), they need buyers to take the other side of their trade. They will drive the price up into the BSL pool. The flood of triggered retail buy orders provides the exact liquidity the institution needs to execute their massive sell orders without crashing the price. 
+<FrameworkClaim
+  observable="Resting stops and pending orders cluster above highs and below lows, and price often travels to them. Stop-loss orders on shorts are buy orders, and the reverse for longs; this is ordinary order mechanics."
+  claim="That large institutions deliberately drive price into these pools to fill their own size. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
+
+**How ICT/SMC says large players use BSL (framework claim):** A large seller needs buyers on the other side. ICT teaches that price is driven up into the BSL pool so the triggered retail buy orders can absorb the seller's size without moving price against it. What is observable is the pool itself and what price does after reaching it.
 
 ## Sell-side Liquidity (SSL)
 
@@ -31,17 +37,16 @@ When price reaches SSL, it triggers a flood of **SELL orders** into the market. 
 1.  **Long Stop Losses:** Traders who are long have placed their stop losses below the low. A stop loss on a long position is a market *sell* order.
 2.  **Breakdown Sellers:** Momentum traders place sell-stop pending orders below support to catch a breakdown.
 
-**How smart money uses SSL:** If an institution wants to buy a massive amount of an asset (go long), they need sellers to take the other side of their trade. They will drive the price down into the SSL pool. The flood of triggered retail sell orders provides the exact liquidity the institution needs to execute their massive buy orders without spiking the price.
+**How ICT/SMC says large players use SSL (framework claim):** A large buyer needs sellers on the other side. ICT teaches that price is driven down into the SSL pool so the triggered retail sell orders can absorb the buyer's size. Again, the pool and the subsequent price action are observable; the intent is not.
 
 <Callout type="tip" title="The Rule of Opposites">
-To buy huge size, smart money drives price into Sell-side Liquidity (SSL). To sell huge size, smart money drives price into Buy-side Liquidity (BSL).
+In ICT's model a large buyer drives price into Sell-side Liquidity (SSL), and a large seller drives price into Buy-side Liquidity (BSL). Treat this as the model's claim, not as a measured fact.
 </Callout>
 
-<KeyTakeaways 
-  points={[
+<KeyTakeaways items={[
     "BSL rests above highs and consists of buy orders (short stops + breakout entries).",
     "SSL rests below lows and consists of sell orders (long stops + breakdown entries).",
-    "Institutions drive price into BSL to fill their massive short positions.",
-    "Institutions drive price into SSL to fill their massive long positions."
+        "BSL rests above highs; triggered short stops and breakout buy-stops are buy orders. ICT teaches large sellers use them as counterparty (framework claim).",
+        "SSL rests below lows; triggered long stops and breakout sell-stops are sell orders. ICT teaches large buyers use them as counterparty (framework claim)."
   ]} 
 />

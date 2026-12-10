@@ -1,6 +1,6 @@
 export const frontmatter = {
   title: 'Optimal Trade Entry (OTE)',
-  description: 'The mathematical sweet spot for institutional entries. How to use the 62-79% Fibonacci band to secure the highest probability retracement trades.'
+  description: 'ICT\'s 61.8%–78.6% retracement band: where the numbers come from, what ICT claims about it, and how to use it as a filter alongside structure.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -9,111 +9,105 @@ import { OTECalculator } from '../../components/OTECalculator';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 
 {/* 1. Hook */}
-Every trader knows the old adage: "Buy the dip." But how deep should the dip be? If you buy a shallow 30% pullback, you risk getting run over when the market decides it wants a better price. If you wait for a 99% pullback, you will miss 90% of the trends. Institutions solve this problem mathematically. They have defined a specific, algorithmic "sweet spot" where the probability of a reversal is highest, and the risk is lowest. 
+"Buy the dip" leaves open the question that matters: how deep? Buy a shallow pullback and you may be run over when price returns for a better level. Wait for an almost complete retracement and you will miss most trends. The Optimal Trade Entry (OTE) is one answer to this: a fixed band of retracement depths where a pullback entry gives a tight, structural stop.
+
+*Educational content, not trade advice. No win rate is claimed for the OTE.*
 
 {/* 2. Definition */}
-**Optimal Trade Entry (OTE)** is a specific retracement zone found between the **62% and 79%** Fibonacci levels of an impulsive swing leg.
-- **62%:** The entry threshold. The moment price crosses this line, it is in OTE.
-- **70.5%:** The "Sweet Spot." This is the exact middle of the OTE band and acts as the primary institutional target.
-- **79%:** The last line of defense. If price breaks heavily below this, the setup is usually invalidated.
+**Optimal Trade Entry (OTE)** is the retracement zone between the **61.8% and 78.6%** Fibonacci levels of an impulsive swing leg, with **70.5%** as the midpoint that ICT prefers.
+- **61.8%:** where the band begins (the golden-ratio retracement).
+- **70.5%:** ICT's preferred entry level inside the band. It is the middle of the band, not a Fibonacci ratio.
+- **78.6%:** where the band ends (the square root of 0.618). Price may trade through it. The setup is invalidated by a **close beyond the swing extreme** (the 100% level), not by touching 78.6%.
+
+The leg you measure must be the impulsive leg that broke structure on your setup timeframe (M15 or H1, see [BOS](/price-action/bos)). It is read after the leg is complete: the leg is anchored from its low to its high for a long setup.
 
 {/* 3. Deep Explanation */}
-## Why the OTE Works
+## Why traders use the OTE
 
-As we discussed in the [Premium/Discount](/smc/premium-discount-eq) module, institutions refuse to buy in a Premium (above 50%). They demand a Discount. 
+**What ICT teaches.** ICT presents 70.5% as the primary level where large participants re-enter. **That is a framework claim.** No public study cited in this KB shows that price reverses more reliably at 70.5% than at neighbouring retracement depths, and the claim is not needed in order to use the band.
 
-However, a 51% retracement is technically a discount, but it is not a *deep* discount. The algorithms that control modern price delivery are programmed to seek out the deepest pools of internal liquidity (Order Blocks and FVGs) before resuming the trend. 
+**What is plainly true about the geometry.** The deeper the retracement, the *closer your entry is to the swing extreme that invalidates the trade*. That shortens the stop for a given target, which improves the reward-to-risk of a trade that works. The cost is the other side of the same coin: the deeper you wait, the more often price turns earlier (at 38.2% or 50%) and you are not filled, and the more often price goes through the band entirely. There is no free lunch: a tighter stop does not by itself raise the win rate or the expectancy (see [Expectancy](/risk-management/expectancy)).
 
-By waiting for the 62-79% OTE band, you are accomplishing two things mathematically:
-1. **You are filtering out Retail Traps:** Retail traders love buying the shallow 38.2% and 50% retracements. By waiting for OTE, you are letting the market stop out the impatient retail traders before you enter.
-2. **You are maximizing your Risk:Reward:** Because the OTE is so close to the Swing Low (the 100% invalidation level), your stop loss can be incredibly tight. A tight stop loss means your Risk:Reward ratio explodes, often allowing you to capture 1:3, 1:5, or even 1:10 trades.
+**What it combines with.** The OTE is a **location filter**. Alone it is a line on a chart. It becomes a setup only where it overlaps real structure: an [Order Block](/order-block/what-is-ob), a [Fair Value Gap](/smc/fvg), a [flip zone](/support-resistance/role-reversal-flip), inside the **discount** half of the leg for a long (see [Premium & Discount](/smc/premium-discount-eq)). And you still need a **confirmed reaction**.
 
-### The Honesty Note: Lineage
-<Callout type="note" title="The Origins of OTE">
-  While the term "Optimal Trade Entry" was coined by ICT, the concept is entirely rooted in classical Fibonacci theory. The 61.8% level is the Golden Ratio, utilized by traders for nearly a century. The 78.6% level is the square root of the Golden Ratio, heavily popularized by Scott Carney in Harmonic Trading (the Gartley and Cypher patterns). The OTE simply packages these classical deep-retracement metrics into a highly actionable, institutional framework.
+<Callout type="note" title="Lineage of the numbers">
+The 61.8% level is the golden-ratio retracement used in technical analysis for roughly a century. The 78.6% level is its square root (√0.618 ≈ 0.786); it is prominent in harmonic-pattern literature (for example Carney's *Harmonic Trading*). "Optimal Trade Entry" as a name and the 70.5% midpoint are ICT's. Elliott Wave practitioners also use deep Fibonacci retracements for the second wave, though the ratios they quote vary by author. The OTE repackages standard deep-retracement ratios under one label.
 </Callout>
 
 {/* 4. Visuals */}
-## Interactive: The OTE Calculator
+## Interactive: the OTE calculator
 
-Use the calculator below to input your Swing High and Swing Low prices. It will instantly generate the OTE band and calculate the exact price levels you should be monitoring for your entry.
+Enter a swing high and a swing low. It generates the 61.8%, 70.5% and 78.6% levels. Notice how the distance from the level to the swing extreme shrinks as you go deeper.
 
 <OTECalculator />
 
 {/* 5. How to see it on a chart */}
-## How to Trade the OTE
+## How to use the OTE (step-by-step, long side)
 
-The OTE is a framework, not a standalone signal. Do not place blind limit orders at the 70.5% line. You must combine the OTE with [PD Arrays](/ict/pd-arrays).
-
-1. **Find the Impulse:** Identify a strong displacement that broke market structure ([BOS](/price-action/bos)).
-2. **Draw the Fib:** Anchor your Fibonacci tool from the Swing Low to the Swing High (for a long setup).
-3. **Scan the OTE Band:** Look inside the 62-79% zone. Is there a Bullish Order Block? Is there a Fair Value Gap? 
-4. **The Trigger:** Wait for price to drop into the OTE band and hit the Order Block.
-5. **The Entry:** Enter when price hits the Order Block inside OTE, or drop to a lower timeframe and wait for a [CHoCH](/price-action/choch) inside the OTE band for extra confirmation.
-6. **The Stop Loss:** Place your stop loss just below the 100% Swing Low.
-7. **The Target:** Take partial profits at the 0% Swing High. Leave a runner for further continuation.
+1. **Find the impulse.** A displacement leg that broke structure ([BOS](/price-action/bos)), on M15 or H1.
+2. **Anchor the Fibonacci tool** from the swing low (100%) to the swing high (0%) of that leg.
+3. **Scan the band.** Is there a bullish OB, an FVG or a flip zone inside 61.8%–78.6%? No structure in the band means no setup.
+4. **Wait for price to reach the structure.** Do not place a blind limit order at 70.5%.
+5. **Wait for a confirmed reaction:** for example an M5 candle that closes back up out of the zone, or a CHoCH on M5 inside the band. A bare touch is not a trigger.
+6. **Stop:** beyond the leg's swing low, plus a noise buffer from ATR (see [ATR-Based Stops](/volatility/atr-based-stops)). The swing low is the structural invalidation. If that stop is too wide for the target to pay, skip the trade. Never tighten it.
+7. **Target:** the swing high (0%) first, then the next liquidity or structure beyond it.
 
 {/* 6. Worked Examples */}
 ## Worked Examples
 
-### Example 1: The Perfect Alignment (Idealized)
+### Example 1: Structure inside the band (idealized, XAU/USD long)
 
-**Scenario:** NAS100 (Nasdaq) breaks out aggressively at the New York Open, leaving a massive bullish leg.
-1. You draw your Fib from the 09:30 AM low to the 10:15 AM high.
-2. You look at the 70.5% OTE level. Sitting exactly on that line is an unmitigated 5-Minute Order Block.
-3. You set an alert for the OTE zone.
-4. At 11:00 AM, price drifts down into the 62% level. It continues lower into the 70.5% level, perfectly tapping the Order Block.
-5. You enter long. Your stop is 15 pips away below the Swing Low. Your target is the Swing High, which is 60 pips away. 
-6. Price violently rejects the OTE and smashes your target. You just secured a 1:4 Risk:Reward trade.
+*Illustrative numbers, not a recorded trade.* An H1 displacement leg runs from 2650.00 to 2670.00 (200 pips, 20.00) and breaks the previous swing high.
 
-**Walkthrough:**
-This is the holy grail setup. The mathematical Fib levels perfectly aligned with the structural Order Block. You bought wholesale, protected your downside, and let the algorithm do the heavy lifting.
+1. Levels: 61.8% = 2657.64, 70.5% = 2655.90, 78.6% = 2654.28. The band is 33.6 pips (3.36) wide.
+2. A bullish M15 order block sits at 2654.80–2656.60, overlapping the band.
+3. Price pulls back into the block. On M5, a candle closes back above 2656.60 after a wick into 2655.40.
+4. **Entry** 2656.60 area on the M5 confirmation. **Stop** 2648.50: below the swing low (2650.00) with an ATR buffer. That is 81 pips (8.10) of risk.
+5. **Target 1** the swing high 2670.00: 134 pips (13.40) away, about 1.65R. A second target beyond it needs the next liquidity pool or structure.
 
-### Example 2: The News Sweep (Grounded)
+**What the example shows:** the OTE gave a location, the order block gave the structure, the M5 candle gave the confirmation. The reward-to-risk is about 1.7, not "1:5 or 1:10": with a buffer large enough to survive noise, the tight stop is partly given back.
 
-**Scenario:** EUR/USD is waiting for an interest rate decision.
-1. You identify a bullish setup. You have an Order Block sitting inside the OTE band.
-2. The rate decision is released. 
-3. Price violently spikes down. It slices through the 62%, slices through the 70.5%, and slices through the 79%.
-4. It wicks all the way down to 105% (sweeping the Swing Low) before immediately reversing and rocketing upward.
-5. If you had a limit order sitting at 70.5% with a tight stop loss, you were slipped and stopped out.
+### Example 2: News spike through the band (idealized counter-example)
 
-**Walkthrough:**
-The OTE cannot protect you from macro news events. During high-impact news, algorithms widen their spreads and hunt for deep [Liquidity Sweeps](/smc/liquidity-sweep). They will intentionally push price past the 100% level to take out retail stops before reversing. Never trade the OTE blindly during red-folder news.
+Same leg and same order block. A US data release lands. Price drops through 61.8%, 70.5% and 78.6% in one candle and wicks to 2646.00, below the swing low at 2650.00, before recovering.
+
+- A limit order resting at 70.5% with a stop just under the swing low was filled and stopped out; spreads on CFDs also widen around releases, which can add slippage.
+- By the KB rules the leg's structure is **not** invalidated by the wick alone. It is invalidated if a candle *closes* below 2650.00. If the recovery candle closes back above it, the move is a [sweep](/smc/liquidity-sweep) of the swing low.
+- **Lesson:** do not leave resting entries into scheduled high-impact news (see [Trading Around News](/gold-context/trading-around-news)). Whether the spike was "engineered" is a framework claim; its effect on a tight stop is not.
 
 {/* 7. Trap Callout */}
-<Callout type="trap" title="The Micro-Swing Trap">
-  A common mistake is drawing OTE Fibonacci levels on tiny, insignificant swings on the 1-Minute chart during the Asian Session. OTE only works when it is drawn on a meaningful, impulsive leg of price action that broke structure. If the leg is tiny and choppy, the OTE levels mean nothing. Always favor OTEs drawn on the 15-Minute, 1-Hour, or 4-Hour charts.
+<Callout type="trap" title="Fibonacci on a meaningless swing">
+  Drawing the band on a small, choppy leg (for example a 1-minute swing in a quiet Asian session) produces levels with nothing behind them. The leg must be an impulsive move that broke structure on M15 or H1. And do not treat 70.5% as magic: it has no evidence beyond ICT's teaching.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
-## Modern Framework Translations
+## Related frameworks
 
-- **SMC / ICT:** OTE is the flagship entry model for Inner Circle Trader. It is the defining feature of his 2022 Mentorship model.
-- **Harmonic Trading:** Harmonic traders look for Gartley patterns, which mandate a 61.8% retracement, or Cypher patterns, which utilize the 78.6% level. OTE simply encompasses both into a single band.
-- **Elliott Wave Theory:** Wave 2 of an Elliott Wave sequence frequently retraces into the 61.8 - 78.6% zone of Wave 1 before launching into the explosive Wave 3.
+- **ICT / SMC:** OTE is a core ICT entry model (taught in his 2022 Mentorship). See [PD Arrays](/ict/pd-arrays) and [Premium & Discount](/smc/premium-discount-eq).
+- **Classical Fibonacci:** 61.8% and 78.6% retracements are standard tools, long predating ICT.
+- **Harmonic trading:** several harmonic patterns specify 61.8% or 78.6% retracement points as part of their definition (Carney).
+- **Glossary:** [OTE](/together/glossary).
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
 
-**Q: Should I enter at 62%, 70.5%, or 79%?**
-A: You do not enter based purely on the percentage. You enter based on where the *structure* is. If the Order Block is at 62%, enter there. If the Order Block is at 79%, wait for 79%. If there is no structure in the OTE, do not take the trade.
+**Q: Should I enter at 61.8%, 70.5% or 78.6%?**
+A: Enter where the **structure** is. If the OB or FVG is at 61.8%, that is your zone; if it is at 78.6%, wait for 78.6%. If there is no structure in the band, there is no trade.
 
-**Q: Can I trail my stop loss behind the OTE levels?**
-A: No. OTE levels are entry zones, not support walls. Your stop loss belongs behind the structural Swing Low (the 100% level), because if that level is breached, the market structure has officially changed.
+**Q: Can I trail my stop behind the OTE levels?**
+A: No. The levels are entry zones, not support walls. The stop belongs beyond the leg's swing extreme, because a close beyond it invalidates the leg.
 
-**Q: What if price only retraces to 50% and then flies?**
-A: You miss the trade. And that is perfectly fine. The goal of trading is not to catch every move; the goal is to protect capital and only execute when you have a massive statistical edge. If price doesn't give you OTE, you enact the [WAIT Protocol](/strategies/the-wait-protocol).
+**Q: What if price only retraces to 50% and then runs?**
+A: You are not filled and you miss the trade. That is a cost of waiting for the OTE, and it is why the method trades fewer setups. Judge it by expectancy over your own sample, not by one trade.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "OTE (Optimal Trade Entry) is the 62% to 79% retracement band of an impulsive swing.",
-  "70.5% is considered the ultimate 'Sweet Spot' for institutional entries.",
-  "OTE filters out impatient retail traders who buy shallow 38.2% pullbacks.",
-  "Never trade OTE blindly. It must align with a structural PD Array (like an OB or FVG).",
-  "If the market doesn't pull back deep enough to reach OTE, stand aside. Missing a trade is better than risking capital on a low-probability setup."
+<KeyTakeaways items={[
+  "OTE is the **61.8%–78.6%** retracement band of an impulsive leg. 61.8% is the golden ratio and 78.6% is its square root (facts). 70.5% is ICT's preferred midpoint (his teaching).",
+  "That price is drawn to 70.5%, or that large players re-enter there, is a framework claim without public evidence.",
+  "Deeper entries shorten the stop to the swing extreme, but they are filled less often. The reward-to-risk gain is partly offset by the ATR buffer a stop needs.",
+  "The OTE is a location filter. It needs structure inside the band (OB, FVG, flip zone) and a confirmed reaction.",
+  "Invalidation is a close beyond the swing extreme, not a touch of 78.6%."
 ]} />
 
 ---
-*References:*
-Classical Fibonacci retracement ratios (61.8%, 78.6%). Formalized into the OTE band by Inner Circle Trader.
+*References:* Fibonacci retracement ratios: standard technical-analysis texts (e.g. Murphy, J. (1999). *Technical Analysis of the Financial Markets*). 78.6% as √0.618 and its use in harmonic patterns: Carney, S. (2010). *Harmonic Trading, Vol. 1*. The OTE name, the 70.5% midpoint and the "2022 Mentorship": Inner Circle Trader (ICT), self-published teaching; not peer-reviewed.

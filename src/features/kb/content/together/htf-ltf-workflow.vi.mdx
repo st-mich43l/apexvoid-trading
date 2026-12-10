@@ -15,7 +15,7 @@ import { StepFlow } from '../../../../shared/components/StepFlow';
 Phân tích Top-Down là phương pháp xác định hướng đi tổng thể của thị trường trên Khung thời gian lớn (HTF), tìm kiếm vùng giá trị trên Khung thời gian trung gian (ITF), và thực thi giao dịch trên Khung thời gian nhỏ (LTF).
 </ConceptCard>
 
-Nếu bạn mở biểu đồ 5 phút mà không biết biểu đồ Ngày (Daily) trông như thế nào, bạn đang lái xe bịt mắt. Các khung thời gian nhỏ thường nhiễu, biến động bất thường và đầy cạm bẫy. Các khung thời gian lớn sẽ quyết định dòng vốn tổ chức thực sự.
+Nếu bạn mở biểu đồ 5 phút mà không biết biểu đồ Ngày (Daily) trông như thế nào, bạn đang lái xe bịt mắt. Các khung thời gian nhỏ thường nhiễu, biến động bất thường và đầy tín hiệu giả. Các khung thời gian lớn cho thấy cấu trúc lớn hơn mà các nhịp khung nhỏ nằm bên trong.
 
 Quy trình làm việc HTF → LTF là cách chúng ta điều chỉnh các điểm vào lệnh (entries) vi mô của mình cho phù hợp với dòng vốn vĩ mô.
 
@@ -44,7 +44,7 @@ Nếu biểu đồ Daily đang tạo ra các Đỉnh cao hơn (Higher Highs) và
 
 ## Bước 2: POI ITF (Vị trí)
 
-Chuyển xuống Khung thời gian trung gian của bạn (ví dụ: biểu đồ 1H). Bây giờ bạn đã biết mình muốn mua, bạn cần tìm *nơi* các thuật toán tổ chức có khả năng cung cấp mức giá chiết khấu (discount).
+Chuyển xuống Khung thời gian trung gian của bạn (ví dụ: biểu đồ 1H). Bây giờ bạn đã biết mình muốn mua, bạn cần tìm *nơi* giá đang ở mức chiết khấu (discount: nửa dưới của vùng giá đang giao dịch; xem [Premium/Discount](/smc/premium-discount-eq)).
 
 Bạn đang tìm kiếm các Điểm quan tâm (Points of Interest - POI) phù hợp với bias bullish của mình. Đây có thể là:
 - Một Bullish Order Block 1H chưa được kiểm tra (untested).
@@ -77,9 +77,9 @@ Nếu bạn giao dịch trực tiếp từ biểu đồ Daily, Stop Loss của b
 
 Khi mức rủi ro 5 pip của bạn bắt được một đợt di chuyển do xu hướng Daily quyết định, tỷ lệ Risk to Reward của bạn sẽ tăng theo cấp số nhân (ví dụ: R:R 1:10 hoặc 1:20). Sự bất đối xứng này chính là cách tạo dựng nên những gia tài.
 
-<KeyTakeaways>
-- Không bao giờ thực thi lệnh trên một LTF mà không có bối cảnh của HTF.
-- HTF cho bạn hướng đi; ITF cho bạn vị trí; LTF cho bạn sự xác nhận.
-- Chờ giá đi đến các POI của bạn. Đừng đuổi theo giá ở giữa một vùng giá đi ngang (range).
-- Phân tích Top-Down cho phép đặt các mức Stop Loss cực kỳ chặt chẽ trong các động thái do vĩ mô dẫn dắt, mở khóa tỷ lệ R:R bất đối xứng.
-</KeyTakeaways>
+<KeyTakeaways items={[
+  "Không bao giờ thực thi lệnh trên một LTF mà không có bối cảnh của HTF.",
+  "HTF cho bạn hướng đi; ITF cho bạn vị trí; LTF cho bạn sự xác nhận.",
+  "Chờ giá đi đến các POI của bạn. Đừng đuổi theo giá ở giữa một vùng giá đi ngang (range).",
+  "Phân tích Top-Down cho phép đặt các mức Stop Loss cực kỳ chặt chẽ trong các động thái do vĩ mô dẫn dắt, mở khóa tỷ lệ R:R bất đối xứng."
+]} />

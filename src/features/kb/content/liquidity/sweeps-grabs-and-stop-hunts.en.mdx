@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Sweeps, Grabs & Stop Hunts', 
-  description: 'How smart money engineers false breakouts to access liquidity before reversing.' 
+  description: 'Sweep, grab and stop hunt: one observable pattern (a wick beyond a level and a close back inside) and the framework claim that it is engineered.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -9,20 +9,26 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
 import { SweepSpotter } from '../../components/SweepSpotter';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Sweeps, Grabs, and Stop Hunts
 
-A **liquidity sweep** (also known as a liquidity grab or a stop hunt) occurs when price intentionally reaches beyond a key structural level (like a swing high or low) to trigger the resting orders, only to immediately reverse direction.
+A **liquidity sweep** (also called a liquidity grab or a stop hunt) is price reaching beyond a key level (such as a swing high or low), triggering the orders resting there, and closing back inside the range. The KB uses the three names for the same observable pattern; "stop hunt" additionally implies intent, which is a claim and not something a chart shows.
 
-This is the exact mechanism by which smart money pairs their massive orders with retail liquidity. It is the most high-probability reversal pattern in modern trading.
+ICT/SMC explains the pattern as a large participant pairing its size with retail liquidity. That is the model's account. As for how reliable a sweep is as a reversal signal, the KB has no measured figure for XAU/USD; many sweeps are followed by a close-based break of structure (BOS) instead of a reversal. See [Liquidity Sweep](/smc/liquidity-sweep) for how to tell them apart.
+
+<FrameworkClaim
+  observable="A wick beyond an obvious level with a close back inside it is observable, and stops do rest beyond obvious levels."
+  claim="That a large participant intentionally drives price through the level to absorb the triggered orders (hence 'hunt'). This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
 
 ## The Anatomy of a Sweep
 
 A true liquidity sweep is characterized by **rejection**. 
 
-When price reaches into a pool of Buy-side Liquidity (BSL) above a swing high, it triggers a massive influx of buy orders. Smart money instantly absorbs all of these buy orders by selling into them. 
+When price reaches into a pool of Buy-side Liquidity (BSL) above a swing high, it triggers a rush of buy orders. In ICT's account a large seller absorbs them by selling into them (a framework claim). 
 
-Because smart money is selling heavily, the upward momentum is instantly crushed. The candlestick will push above the high, but by the time the candle closes, the heavy selling pressure forces the closing price back down below the level. 
+Whatever the cause, the observable result is that the candle pushes above the high but closes back below the level, which is a rejection of the break.
 
 **The visual signature of a sweep is a long wick piercing the level, with a candle body that closes back inside the range.**
 
@@ -32,17 +38,16 @@ Because smart money is selling heavily, the upward momentum is instantly crushed
 
 If you have studied classical Wyckoff theory, the liquidity sweep is not a new concept. A sweep of Sell-side Liquidity (SSL) at the bottom of a trading range is exactly what Richard Wyckoff termed a **Spring** (or Shakeout) nearly a century ago. 
 
-A sweep of Buy-side Liquidity (BSL) at the top of a range is what Wyckoff called an **Upthrust** (UT) or Upthrust After Distribution (UTAD). The terminology changes, but the underlying market mechanics—sweeping stops to fill institutional size before a markup/markdown—remain identical.
+A sweep of Buy-side Liquidity (BSL) at the top of a range resembles what Wyckoff called an **Upthrust** (UT) or Upthrust After Distribution (UTAD). The terminology differs, and Wyckoff's patterns are defined inside a specific range and phase structure, so treat the equivalence as an analogy, not an identity.
 
 <Callout type="note" title="Timeframes Matter">
 A sweep on a 15-minute chart will look like a long wick. However, if you zoom into a 1-minute chart, that same sweep might look like a trend with multiple candle bodies closing above the level before reversing. Always confirm sweeps on the timeframe where you identified the liquidity pool.
 </Callout>
 
-<KeyTakeaways 
-  points={[
-    "A sweep is an intentional move to trigger resting orders and absorb the liquidity.",
-    "The signature of a sweep is a long wick rejecting a key level.",
-    "A sweep of SSL is the modern term for a Wyckoff Spring.",
-    "A sweep of BSL is the modern term for a Wyckoff Upthrust."
+<KeyTakeaways items={[
+        "A sweep is a wick beyond a level with a close back inside the range; stop hunt adds a claim about intent (framework claim).",
+        "The signature of a sweep is a wick rejecting a key level with a close back inside.",
+        "A sweep of SSL resembles a Wyckoff Spring (an analogy, not an identity).",
+        "A sweep of BSL resembles a Wyckoff Upthrust (an analogy, not an identity)."
   ]} 
 />

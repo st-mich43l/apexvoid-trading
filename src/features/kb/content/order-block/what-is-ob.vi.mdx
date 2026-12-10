@@ -1,15 +1,16 @@
 export const frontmatter = {
   title: 'Order Block (Khối Lệnh) Là Gì?',
-  description: 'Logic đằng sau sự tích lũy của tổ chức. Cách xác định chính xác những cây nến nơi các ngân hàng để lại dấu chân của họ trước khi đẩy giá đi xa.'
+  description: 'Order Block là gì, cách KB đánh dấu (từ cạnh gần đến cạnh xa), khi nào nó mất hiệu lực, và phần nào của lời giải thích thông thường chỉ là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Các nhà giao dịch bán lẻ mua và bán theo giá thị trường, thực thi ngay lập tức. Một ngân hàng trung ương hoặc một quỹ phòng hộ khổng lồ không thể làm điều này. Nếu họ cần tích lũy một vị thế tỷ đô, họ phải làm như vậy một cách có chiến lược, che giấu ý định của mình, và xây dựng vị thế theo thời gian. "Order Block" (Khối lệnh) là dấu chân cuối cùng họ để lại trước khi họ hoàn tất vị thế và sẵn sàng làm cho giá bay bổng.
+Hãy chọn một nhịp đẩy mạnh bất kỳ trên khung M15 và nhìn cây nến ngay trước khi nhịp đó bắt đầu. Người giao dịch Order Block (OB, khối lệnh) đánh dấu cây nến đó thành một vùng và chờ giá quay lại. Việc đánh dấu là quan sát được và kiểm tra được. Câu chuyện thông thường về *lý do* nó hoạt động (người chơi lớn đang xây vị thế) là tuyên bố của framework, và trang này tách riêng hai phần đó.
 
 {/* 2. Definition */}
 Một **Order Block (OB)** thường được định nghĩa là cây nến đối lập cuối cùng (hoặc một chuỗi các nến) trước một nhịp chuyển động đẩy mạnh mẽ (Displacement - Sự dịch chuyển) dẫn đến sự Phá vỡ Cấu trúc (Break of Structure).
@@ -17,36 +18,37 @@ Một **Order Block (OB)** thường được định nghĩa là cây nến đ�
 - Một **Bearish OB (Khối Cung - Supply)** là cây nến tăng cuối cùng trước một nhịp giảm giá khổng lồ.
 
 {/* 3. Deep Explanation */}
-## Logic Của Tổ Chức
+## Lời Giải Thích Của ICT/SMC (Tuyên Bố Của Framework)
 
-Để hiểu *tại sao* một Order Block lại hoạt động, bạn phải hiểu dòng lệnh của tổ chức (institutional order flow).
+ICT và cộng đồng Smart Money Concepts (SMC) dạy câu chuyện sau. Đây là lời giải thích của mô hình, không phải sự thật đã đo lường; nguồn gốc của nó là tích lũy và phân phối của Wyckoff và phương pháp vùng cung cầu cũ hơn.
 
-Hãy tưởng tượng một ngân hàng lớn muốn mua EUR/USD. Nếu họ mua tất cả cùng một lúc, họ sẽ gây ra trượt giá (slippage) cực lớn, làm hỏng mức giá vào lệnh trung bình của họ. Thay vào đó, họ phải dàn xếp thanh khoản.
+1. Một người chơi lớn muốn mua nhưng không thể mua một lần mà không đẩy giá chống lại chính mình.
+2. Vì vậy (theo ICT) họ bán trước, làm giá giảm, quét stop và thu hút người bán breakout. Những lệnh đó trở thành đối ứng cho lệnh mua của họ.
+3. Khi đã đủ vị thế, họ ngừng bán và giá tăng mạnh (displacement, sự dịch chuyển).
 
-Đầu tiên, họ bán khống *nặng tay* vào thị trường. Điều này đẩy giá xuống, kích hoạt Stop Loss của những nhà giao dịch bán lẻ và dụ dỗ những nhà giao dịch breakout bán khống. Bằng cách buộc mọi người khác phải bán, ngân hàng đã tạo ra một bể khổng lồ những người sẵn sàng bán. Ngân hàng sau đó sử dụng tất cả các lệnh bán bán lẻ đó để khớp các lệnh *mua* khổng lồ của chính họ mà không làm trượt giá.
+<FrameworkClaim
+  observable="Trước nhiều nhịp đẩy mạnh có một cây nến đối lập cuối cùng. Giá đôi khi quay lại vùng của cây nến đó và phản ứng. Bạn có thể đánh dấu nó, xác định khi nào nó mất hiệu lực, và kiểm tra trên biểu đồ của mình."
+  claim="Cây nến là dấu chân của một tổ chức cụ thể, tổ chức đó phải quay lại để đóng các vị thế 'drawdown', và vì vậy việc quay lại là điều được kỳ vọng. Vàng giao ngay không có sổ lệnh trung tâm, nên không có dữ liệu công khai cho biết ai giao dịch ở đâu."
+/>
 
-Một khi các lệnh mua của họ được khớp, họ ngừng bán. Áp lực mua khổng lồ chiếm lấy thị trường, dẫn đến một đợt tăng giá mạnh mẽ, bạo lực hướng lên trên (Sự dịch chuyển - Displacement).
-
-### Dấu Chân Để Lại
-Nhịp di chuyển ban đầu xuống dưới đó—việc bán mà họ phải làm để tích lũy các lệnh mua của mình—chính là **Bullish Order Block**.
-
-Bởi vì họ đã phải bán để thao túng giá, về mặt kỹ thuật, họ đang "thua lỗ tạm thời" (drawdown) trên các vị thế bán ban đầu đó khi giá tăng vọt lên trên. Là những thực thể rất ngại rủi ro, họ cuối cùng sẽ điều hướng giá quay trở lại chính khu vực đó để đóng các vị thế bán của họ ở mức hòa vốn (breakeven). Khi họ đóng những lệnh bán khống đó (mua để đóng lệnh - buying to cover), nó bổ sung thêm áp lực mua vào thị trường, khiến giá nảy lên một cách hoàn hảo khỏi Order Block.
+### Tuyên Bố "Mitigation"
+ICT còn dạy rằng giá quay lại OB để người chơi lớn đóng các lệnh mở đầu gần hòa vốn, và chính việc đó tạo ra cú nảy. Hãy coi đó là giả thuyết. Điều bạn kiểm chứng được đơn giản hơn: giá quay lại vùng bao nhiêu lần, và chuyện gì xảy ra khi đó, trên mẫu XAU/USD của chính bạn.
 
 {/* 4. Visuals */}
 ## Cấu Phẫu Của Một Order Block
 
 <AnnotatedChart chartData={chartRegistry.OB} />
 
-*Trong biểu đồ trên, hãy chú ý cây nến đỏ cuối cùng trước sự dịch chuyển xanh khổng lồ. Cây nến đỏ đó đại diện cho việc bán của tổ chức cần thiết để thu thập thanh khoản. Sự Phá vỡ Cấu trúc (BOS) tiếp theo xác nhận nó là một Order Block thực sự.*
+*Trong biểu đồ trên, hãy chú ý cây nến đỏ cuối cùng trước sự dịch chuyển xanh khổng lồ. Cây nến đỏ đó là OB: ICT dạy rằng nó đánh dấu đợt bán diễn ra trước nhịp đẩy. Sự Phá vỡ Cấu trúc (BOS) dựa trên giá đóng cửa sau đó mới là điều kiện để nó đạt chuẩn theo quy tắc của KB.*
 
 {/* 5. How to see it on a chart */}
 ## 3 Trụ Cột Của Một Order Block Hợp Lệ
 
 Một cây nến giảm ngẫu nhiên trước một cây nến tăng KHÔNG PHẢI là một Order Block. Để hợp lệ, nó phải đáp ứng ba tiêu chí nghiêm ngặt:
 
-1. **Nó Phải Có Sự Dịch Chuyển (Displace):** Nhịp di chuyển bắt nguồn từ OB phải bạo lực. Nó sẽ để lại một [Fair Value Gap (FVG)](/price-action/displacement-imbalance). Nếu giá từ từ nhích ra khỏi cây nến, đó không phải là một OB tổ chức.
+1. **Nó Phải Có Sự Dịch Chuyển (Displace):** Nhịp di chuyển bắt nguồn từ OB phải bạo lực. Nó sẽ để lại một [Fair Value Gap (FVG)](/price-action/displacement-imbalance). Nếu giá từ từ nhích ra khỏi cây nến, KB không tính đó là một OB.
 2. **Nó Phải Phá Vỡ Cấu Trúc (Break Structure):** Sự dịch chuyển phải đạt được điều gì đó. Nó phải dẫn đến một [BOS](/price-action/bos) hoặc [CHoCH](/price-action/choch) hợp lệ. Một OB thất bại trong việc phá vỡ cấu trúc là một OB yếu.
-3. **Nó Phải Chưa Bị Giảm Thiểu (Unmitigated):** Giá chưa được quay trở lại OB đó. Một khi giá chạm vào OB và nảy lên, các lệnh của tổ chức đã được khớp, và OB đó được coi là "đã bị giảm thiểu" (mitigated) hay đã sử dụng hết.
+3. **Nó Phải Chưa Bị Giảm Thiểu (Unmitigated):** Giá chưa quay trở lại OB đó. Một khi giá đã giao dịch trở lại vào OB, KB gọi nó là "đã bị giảm thiểu" (mitigated), tức đã dùng. ICT dạy rằng các lệnh chờ khi đó đã được khớp; điều quan sát được chỉ là giá đã ghé vùng này rồi.
 
 {/* 6. Worked Examples */}
 ## Các Ví Dụ Thực Tế
@@ -62,9 +64,9 @@ Một cây nến giảm ngẫu nhiên trước một cây nến tăng KHÔNG PH�
 6. Hai tuần sau, giá rớt vào hộp đó, chạm cạnh trên của nó, và ngay lập tức tăng vọt lên đỉnh cao mọi thời đại mới.
 
 **Phân Tích:**
-Đây là một thiết lập sách giáo khoa. Sự dịch chuyển đã chứng minh ý định của tổ chức. BOS đã xác nhận mức giá đó. Và bởi vì nó chưa từng được kiểm tra (tested), chúng ta biết nó chưa bị giảm thiểu (unmitigated). Lần trở lại OB đã mang lại một điểm vào lệnh rủi ro thấp, lợi nhuận cao.
+Đây là một thiết lập sách giáo khoa. Sự dịch chuyển và BOS làm vùng đạt chuẩn theo quy tắc của KB, và vì giá chưa quay lại nên nó chưa bị giảm thiểu. Lần quay lại cho một điểm vào với stop rõ ràng ngoài cạnh xa. Lệnh có hiệu quả hay không do các cây nến tiếp theo quyết định, không phải do câu chuyện.
 
-### Ví Dụ 2: Khối "Block" Bị Hỏng (Thực tế)
+### Ví Dụ 2: Khối "Block" Bị Hỏng (Lý tưởng hóa)
 
 **Kịch Bản:** EUR/USD đang đi ngang trong một phạm vi hẹp 20 pip trên biểu đồ 15 Phút.
 1. Giá giảm nhẹ, in ra một cây nến đỏ.
@@ -74,25 +76,25 @@ Một cây nến giảm ngẫu nhiên trước một cây nến tăng KHÔNG PH�
 5. Một giờ sau, giá dễ dàng cắt thẳng qua chiếc hộp, làm nhà giao dịch bị Stop Loss.
 
 **Phân Tích:**
-Tại sao nó thất bại? Bởi vì nó thiếu các trụ cột. Không có sự dịch chuyển, và không có sự phá vỡ cấu trúc. Một cây nến giảm trong một thị trường đi ngang, biến động là tín hiệu nhiễu (noise). Một Order Block cần có bằng chứng về sự bảo trợ của tổ chức (tốc độ bạo lực và sự thay đổi cấu trúc).
+Tại sao nó thất bại? Bởi vì nó thiếu các trụ cột. Không có sự dịch chuyển, và không có sự phá vỡ cấu trúc. Một cây nến giảm trong một thị trường đi ngang, biến động là tín hiệu nhiễu (noise). Một Order Block cần có sự dịch chuyển và một cú phá vỡ cấu trúc dựa trên giá đóng cửa; thiếu chúng, cây nến chỉ là một trong rất nhiều nến đối lập.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Lầm Tưởng Về Mitigation">
-  Nhiều nhà giao dịch tin rằng một Order Block càng bị chạm nhiều lần thì nó càng trở nên mạnh hơn. Đây là logic Hỗ trợ/Kháng cự cổ điển, và nó SAI 100% đối với Order Block. Order Block là khu vực của các lệnh chờ từ tổ chức. Mỗi khi giá chạm vào OB, các lệnh sẽ bị tiêu thụ. Lần chạm đầu tiên có xác suất cao. Lần chạm thứ hai rất nguy hiểm. Lần chạm thứ ba gần như chắc chắn sẽ phá vỡ qua.
+  Logic hỗ trợ/kháng cự cổ điển cho rằng càng được kiểm tra nhiều lần thì mức giá càng mạnh. Lý thuyết OB nói ngược lại: mỗi lần chạm làm vùng cạn đi. Điều này còn tranh cãi. Các nghiên cứu kiểu Bulkowski về hỗ trợ và kháng cự cho kết quả không đồng nhất, và KB không có dữ liệu đo lường cho OB trên XAU/USD. Quy ước thực dụng của KB: coi lần quay lại đầu tiên là lệnh chính và đòi hỏi lý do mạnh hơn cho các lần sau, vì theo chính quy tắc của ICT vùng đó đã được dùng.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Giải Thích Theo Khung Lý Thuyết Hiện Đại
 
 - **SMC / ICT:** Thuật ngữ "Order Block" là nền tảng của phương pháp ICT. ICT đặc biệt định nghĩa một OB tăng giá là cây nến có giá đóng cửa thấp nhất với khoảng cách lớn nhất giữa mở cửa và đóng cửa, nằm gần một vùng hỗ trợ.
-- **Giao Dịch Cung & Cầu (Supply & Demand - Sam Seiden):** Các nhà giao dịch S&D gọi Order Blocks là các vùng "Drop-Base-Rally" (Cầu) hoặc "Rally-Base-Drop" (Cung). Logic cơ bản về sự mất cân bằng của tổ chức là hoàn toàn giống nhau.
+- **Giao Dịch Cung & Cầu (Supply & Demand - Sam Seiden):** Các nhà giao dịch S&D gọi Order Blocks là các vùng "Drop-Base-Rally" (Cầu) hoặc "Rally-Base-Drop" (Cung). Ý tưởng cơ bản (một sự mất cân bằng bị bỏ lại) là như nhau; chi tiết cách vẽ vùng thì khác.
 - **Wyckoff:** Trong thuật ngữ Wyckoff, một Bullish Order Block thường trùng khớp với giai đoạn "Spring" hoặc "Test" trong sơ đồ Tích lũy (Accumulation schematic).
 
 {/* 9. FAQ */}
 ## Câu Hỏi Thường Gặp (FAQ)
 
 **H: Tôi vẽ hộp OB chỉ sử dụng thân nến, hay bao gồm cả râu nến?**
-Đ: Những người theo trường phái tổ chức thuần túy vẽ hộp bao quanh toàn bộ cây nến (từ đỉnh đến đáy, bao gồm cả râu nến). Tuy nhiên, nếu râu nến dài bất thường (làm cho rủi ro quá rộng), nhiều nhà giao dịch tinh chỉnh vùng bằng cách chỉ vẽ trên thân nến (từ mở cửa đến đóng cửa), hoặc chuyển xuống khung thời gian thấp hơn. Chúng ta sẽ đề cập đến điều này trong bài [Tinh Chỉnh OBs](/order-block/identify-manually).
+Đ: Điều này còn tranh cãi: có người vẽ toàn bộ biên độ từ đỉnh đến đáy, có người chỉ vẽ thân nến. Quy ước của KB (xem [bảng thuật ngữ](/together/glossary)) là từ **cạnh gần** (cạnh thân nến hướng về phía giá) đến **cạnh xa** (đầu mút râu nến xa nhất). Vùng mất hiệu lực khi một nến đóng cửa xuyên qua cạnh xa. Nếu vùng quá rộng so với quy tắc stop của bạn, hãy tinh chỉnh ở khung nhỏ hơn hoặc bỏ lệnh; đừng thu hẹp stop. Xem [Tinh Chỉnh OBs](/order-block/identify-manually).
 
 **H: Điều gì xảy ra nếu có ba cây nến đỏ liên tiếp trước sự dịch chuyển xanh khổng lồ? Cây nến nào là OB?**
 Đ: Cả ba! Khi bạn có một chuỗi các nến đóng cửa giảm liên tiếp trước sự dịch chuyển, toàn bộ chuỗi được coi là một Order Block vĩ mô. Bạn vẽ vùng của mình từ đỉnh cao nhất của chuỗi xuống đáy thấp nhất của chuỗi.
@@ -101,9 +103,9 @@ Tại sao nó thất bại? Bởi vì nó thiếu các trụ cột. Không có s
 Đ: Có thể, nhưng xác suất thành công thấp hơn nhiều. Một Bullish Order Block hình thành trong xu hướng giảm vĩ mô thường chỉ là một điểm dừng tạm thời trước khi giá chạy qua nó. Luôn giao dịch các OB đồng điệu với xu hướng Khung Thời Gian Lớn (Higher Timeframe trend).
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "Một Order Block là cây nến đối lập cuối cùng trước một sự dịch chuyển khổng lồ phá vỡ cấu trúc.",
-  "Chúng đại diện cho những khu vực mà các tổ chức cố tình tạo ra thanh khoản để tích lũy các vị thế khổng lồ.",
+  "ICT dạy rằng chúng đánh dấu nơi người chơi lớn xây vị thế; đó là tuyên bố của framework, còn bản thân vùng thì quan sát được.",
   "Một OB hợp lệ PHẢI gây ra Sự Phá Vỡ Cấu Trúc (BOS) hoặc Thay Đổi Tính Chất (CHoCH).",
   "Một OB hợp lệ PHẢI để lại một Fair Value Gap (FVG) cho thấy sự dịch chuyển.",
   "Không giống như Hỗ trợ/Kháng cự của bán lẻ, một OB yếu đi sau mỗi lần chạm. Bạn chỉ muốn giao dịch lần mitigation đầu tiên."

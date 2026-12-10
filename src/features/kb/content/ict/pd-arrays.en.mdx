@@ -1,6 +1,6 @@
 export const frontmatter = {
   title: 'PD Arrays (Premium & Discount Arrays)',
-  description: 'The institutional hierarchy of price structures. Understanding the specific matrix of support and resistance that smart money uses to frame trades.'
+  description: 'ICT\'s ranked list of price zones (breaker, FVG, order block, rejection block, old highs and lows), how the KB uses it as a checklist inside a premium/discount range, and which parts are framework claims.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -8,21 +8,21 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 
 {/* 1. Hook */}
-When a retail trader looks at a chart, they see a chaotic web of diagonal trendlines, moving averages, and horizontal support zones drawn arbitrarily. When an algorithmic trader looks at a chart, they see a strict, hierarchical matrix of very specific price signatures. They do not guess where price might reverse; they look for the next logical PD Array in the sequence.
+A retail chart can look like a web of trendlines, moving averages and zones. ICT proposes a cleaner checklist: a short list of specific price structures, sorted by whether they sit in the premium or discount half of the dealing range. Instead of guessing where price might reverse, you look for the next structure on the list.
 
 {/* 2. Definition */}
-A **PD Array (Premium/Discount Array)** is a structured hierarchy of institutional price footprints. An array is simply a list of specific technical structures, ordered from highest time-sensitivity to lowest.
+A **PD Array (Premium/Discount Array)** is ICT's name for a list of specific structures (zones and levels) that a trader scans for entries and targets. This page uses it as a checklist, not as a statement about who is trading.
 - **Premium Arrays:** Structures located above the Equilibrium (50%) line, used to frame short setups.
 - **Discount Arrays:** Structures located below the Equilibrium (50%) line, used to frame long setups.
 
 {/* 3. Deep Explanation */}
 ## The Hierarchy of Arrays
 
-Algorithms deliver price systematically, moving from one array to the next. The ICT methodology defines a strict hierarchy of these arrays, which you scan from the current market price outward.
+ICT teaches that price is delivered "from one array to the next", as if by an algorithm (a framework claim). ICT's published lists differ somewhat in their ordering; the KB uses the list below as a scanning order from the current price outward, not as a proven hierarchy.
 
 Here is the standard hierarchy (moving from current price outward to the extremes of the swing leg):
 
-1. **Mitigation Block / Breaker Block:** The closest array. These are failed Order Blocks that price has broken through. Once broken, they act as immediate support/resistance (similar to classical support-turned-resistance).
+1. **Breaker Block:** The closest array. A failed Order Block (price closed through its distal edge) whose failure came with a structure shift. It is then expected to act as support/resistance from the other side (similar to classical support-turned-resistance). ICT also uses "mitigation block" for a related idea; the KB does not (see the glossary).
 2. **Fair Value Gap (FVG):** The most common array. A 3-candle imbalance left behind by rapid displacement.
 3. **Order Block (OB):** The last opposing candle before the displacement. Often found capping the extreme of an FVG.
 4. **Rejection Block:** A long wick at the extreme of a swing, where price aggressively rejected.
@@ -34,7 +34,7 @@ When price is in a [Discount](/smc/premium-discount-eq) and you want to buy, you
 - Is there a Bullish FVG?
 - Is there a Bullish Order Block at the bottom of the FVG?
 
-If multiple arrays line up at the same price level inside the Discount zone, you have found an extremely high-probability Point of Interest (POI).
+If several arrays line up at the same price inside the Discount zone, you have more independent reasons behind that Point of Interest (POI). The KB has no measured data on how much this improves results.
 
 {/* 4. Visuals */}
 ## The Matrix
@@ -61,7 +61,7 @@ Trading PD Arrays is about reading the narrative of price delivery. Price moves 
 1. **Establish the Range:** Identify the current Dealing Range (the impulsive Swing High to Swing Low).
 2. **Draw Equilibrium:** Draw a 50% line across the range.
 3. **Identify the Draw on Liquidity:** Ask yourself, "Where is price trying to go?" If the macro trend is bullish, the draw on liquidity is the Old High (Premium Array).
-4. **Find the Entry Array:** If price needs to reach the Old High, it will first drop into the Discount zone to accumulate orders. Scan the Discount zone. Find the clearest Bullish FVG or Bullish Order Block.
+4. **Find the Entry Array:** If price needs to reach the Old High, it may first drop into the Discount zone. Scan the Discount zone and find the clearest Bullish FVG or Bullish Order Block.
 5. **Execute:** Wait for price to drop into your Discount Array, then buy. Target the Premium Array (the Old High).
 
 {/* 6. Worked Examples */}
@@ -78,9 +78,9 @@ Trading PD Arrays is about reading the narrative of price delivery. Price moves 
 6. Price drops into the FVG, taps the top of the Order Block, and immediately reverses, rocketing up to sweep the Old High (the Premium target).
 
 **Walkthrough:**
-This is the textbook algorithmic delivery. The algorithm offered a Discount, mitigated the inefficiency (FVG), capitalized the pending orders (OB), and then delivered price to external liquidity (Old High).
+This is the textbook delivery (idealized). Price dropped into Discount, filled the FVG, reacted from the OB and then reached external liquidity (the Old High). ICT would read this as an algorithm delivering price; the observable part is the sequence and the confirmed reaction.
 
-### Example 2: The Premium Array Trap (Grounded)
+### Example 2: The Premium Array Trap (Idealized)
 
 **Scenario:** USD/CAD is in a macro downtrend. 
 1. Price makes a sharp impulsive leg down. You want to short it.
@@ -88,20 +88,20 @@ This is the textbook algorithmic delivery. The algorithm offered a Discount, mit
 3. At the 38.2% retracement level, you see a Bearish Order Block. 
 4. You decide to short the OB.
 5. Price reacts for one 15-minute candle, then violently smashes upward through your Order Block, stopping you out.
-6. It continues up to the 79% retracement level, hits a *different* Bearish Order Block, and then collapses for a massive win.
+6. It continues up to the 78.6% retracement level, hits a *different* Bearish Order Block, and then reverses sharply.
 
 **Walkthrough:**
-You traded the correct array (an Order Block) but in the wrong environment. The first OB was in a **Discount** relative to the swing leg. Smart money does not sell in a discount. That OB was merely an Inducement trap. You must wait for price to reach the Premium Array before executing short.
+You traded the correct type of array (an Order Block) but in the wrong half of the range. The first OB was in a **Discount** relative to the swing leg, and by the premium/discount filter a short belongs in premium. In ICT's reading that first OB was an inducement trap; the observable part is that it failed. Wait for price to reach a Premium array before shorting.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Over-Complication Trap">
-  The PD Array matrix has many layers (Mitigation blocks, Rejection blocks, etc). Do not paralyze yourself trying to memorize and label every single one on a chart. The vast majority of profitable institutional trading can be executed using only **Order Blocks, FVGs, and Old Highs/Lows**. Master those three before worrying about the esoteric arrays.
+    The PD Array list has many layers (breaker blocks, rejection blocks and more). Do not try to label every one. Start with **Order Blocks, FVGs and Old Highs/Lows**, which are the ones with KB definitions you can test, and add others only if they improve your own results.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Modern Framework Translations
 
-- **SMC / ICT:** This specific categorization and naming convention (PD Arrays) was created by Inner Circle Trader (ICT). It serves to organize classic price action concepts into a strict, algorithmic hierarchy.
+- **SMC / ICT:** The categorization and the name "PD Arrays" come from Inner Circle Trader. It organizes classic price-action concepts into a ranked list; the claim that an algorithm delivers price between arrays is a framework claim.
 - **Classic TA:** Classic TA uses "Support and Resistance." The PD Array matrix is simply a highly specific, standardized version of Support and Resistance that filters out subjective diagonal lines in favor of objective, footprint-based zones.
 - **Supply and Demand:** S&D traders look for "Rally-Base-Drop" zones. In the PD Array matrix, this is exactly what a Bearish Order Block is.
 
@@ -118,12 +118,12 @@ A: No. Think of the arrays as a menu. Different market conditions will present d
 A: They physically cannot. By definition, Premium Arrays exist above the 50% line of the dealing range, and Discount Arrays exist below it. If you redraw your range and they overlap, you are likely looking at the wrong dealing range.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "A PD Array is a specific institutional price structure (OB, FVG, Old High/Low).",
+<KeyTakeaways items={[
+    "A PD Array is ICT's name for a structure on a scan list (OB, FVG, breaker, old high/low).",
   "The hierarchy dictates how price moves: from internal liquidity (FVGs/OBs) to external liquidity (Old Highs/Lows).",
   "Only trade Premium Arrays when you want to go short.",
   "Only trade Discount Arrays when you want to go long.",
-  "If multiple arrays stack up in the same zone (e.g., an OB inside an FVG inside a Discount), the probability of the setup increases drastically."
+    "If several arrays stack in the same zone (for example an OB inside an FVG inside a Discount), the setup has more independent reasons; the KB has no measured improvement figure."
 ]} />
 
 ---

@@ -1,6 +1,6 @@
 export const frontmatter = { 
-  title: 'Scaling Into a Zone (Zone DCA)', 
-  description: 'How to ladder entries into a Point of Interest without blowing your risk budget.' 
+  title: 'Scaling Into a Zone (Laddered Limit Entries)', 
+  description: 'How to ladder limit orders across a Point of Interest while keeping total risk equal to Σ(leg size × distance to stop).' 
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -14,37 +14,69 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 
 <AnnotatedChart chartData={chartRegistry.SCALE} />
 
-Trading is rarely about picking exact tops or bottoms down to the pip. Often, price will react somewhere within a structural zone—like a Fair Value Gap (FVG) or an Order Block (OB).
+Price rarely reverses at the exact edge of a structural zone such as a Fair Value Gap (FVG) or an Order Block (OB). It may react at the front, in the middle, or only after it has run through most of the zone. Instead of betting on one price, you can place a **ladder of limit orders** across the zone, all sharing **one stop** placed beyond the zone.
 
-Because you don't know exactly *where* in the zone the price will reverse, you can **scale in** by placing a ladder of limit orders across the zone. This is known as Zone DCA (Dollar Cost Averaging).
-
-<Callout type="info" title="Why Scale In?">
-Instead of placing one large order at the front of a zone (which has a wider stop and smaller position size), or one large order at the back of a zone (which often gets missed), scaling in gives you a blend: a guaranteed entry if the front is tapped, and a better average price if the zone is fully tested.
+<Callout type="note" title="Not 'Zone DCA'">
+Some traders call this "Zone DCA". That is a misnomer. Dollar-cost averaging means buying a fixed amount at **regular time intervals** regardless of price. A ladder is a set of **pre-planned limit orders at chosen prices**, with a hard stop, sized so the total loss is capped. This site calls it **laddered limit entries**.
 </Callout>
 
-## Zone DCA vs. Martingale
+## The risk maths (the part that matters)
 
-It is critical to distinguish between planned scaling in (Zone DCA) and toxic averaging down (Martingale).
+Every rung that fills adds risk. If the stop is hit after all rungs filled, the loss is:
+
+**Total risk = Σ (leg size × distance from that leg's entry to the stop)**
+
+in account currency, using the contract value (on XAU/USD, 1 standard lot = 100 oz, so a 1.00 move on 1 lot is $100). Two consequences follow:
+
+1. **Size the ladder from the full-fill case.** Choose leg sizes so that the sum above equals your risk cap (for example 1% or 2% of equity) *before* you place the first order.
+2. **A front-only fill is a smaller position and a smaller loss.** If price reverses after the first rung only, you hold one leg, not the planned total. Your realised risk is that leg's risk. The planned profit is smaller too: the ladder trades a better average price for the chance of being under-sized on the moves that never reach the deep rungs.
+
+### Worked example (idealized numbers, XAU/USD short)
+
+Account $18,000. Risk cap 1% = $180. Supply zone 2660.00–2664.00 (40 pips wide). Three rungs of 0.10 lot at 2660.00, 2662.00 and 2664.00. One stop at 2668.00, above the zone.
+
+| Rungs filled | Position | Distance to stop of each filled leg | Risk if stopped out |
+|---|---|---|---|
+| Front only (2660.00) | 0.10 lot | 80 pips (8.00) | 0.10 × 100 × 8.00 = $80 |
+| Front + middle | 0.20 lot | 80 and 60 pips (8.00, 6.00) | 0.10 × 100 × (8.00 + 6.00) = $140 |
+| All three | 0.30 lot | 80, 60, 40 pips (8.00, 6.00, 4.00) | 0.10 × 100 × (8.00 + 6.00 + 4.00) = $180 |
+
+The weighted average entry with all three filled is 2662.00, so the check is 0.30 lot × 100 × 6.00 = $180, which matches. Notice the realised risk is $80 or $140 on trades where price turns early, and only reaches the $180 cap on the full-fill case.
+
+The stop must sit **outside the zone**. If it sits inside, the deep rungs are entered beyond your invalidation point, and the setup is invalid.
+
+## Laddered entries vs. Martingale
+
+Averaging down is not the same as a planned ladder.
 
 <CompareTable 
-  title="Planned Scaling vs Toxic Averaging"
-  headers={['Zone DCA', 'Martingale (Toxic)']}
+  title="Planned ladder vs. toxic averaging"
+  headers={['Laddered limit entries', 'Martingale / averaging down']}
   rows={[
-    ['Pre-planned before the trade', 'Reactive, driven by panic or hope'],
-    ['Total risk is hard-capped (e.g. 1%)', 'Risk expands indefinitely'],
-    ['Stop loss is fixed and respected', 'Stop loss is moved or non-existent'],
-    ['Entries are placed at structural levels', 'Entries are random ("it has to bounce soon")']
+    ['All legs and the stop are fixed before the first order', 'Added reactively, from panic or hope'],
+    ['Total risk is capped (Σ leg size × distance)', 'Risk expands with each add'],
+    ['One structural stop, respected', 'Stop moved or removed'],
+    ['Legs at structural prices in the zone', 'Legs at random prices ("it has to bounce")'],
+    ['Size does not grow after a loss', 'Size is doubled after a loss']
   ]}
 />
 
-## Scale-In Planner
+## Laddered Limit Entries Planner
 
-Use the tool below to plan your laddered entries. The most important rule is that **your stop loss must be placed entirely outside the zone**. If your stop is inside the zone, the setup is invalid.
+Use the tool below. The table shows, for each rung, the distance to the stop in pips and the **cumulative lots and risk if price fills only up to that rung**. Compare the "filled to here" columns with the full-fill cap.
 
 <ScaleInPlanner />
 
+<Callout type="trap" title="Laddering to avoid a decision">
+A ladder does not fix a bad zone. If the stop is too wide for the target to pay, **skip the trade**. Do not squeeze the stop inside the zone or add more rungs to "average" your way out. The same entry-zone, stop and target rules apply as for a single order.
+</Callout>
+
 <KeyTakeaways items={[
-  "Scaling in allows you to catch trades at the front of a zone while improving your average entry if the zone is tested deeply.",
-  "Total risk must always be calculated and capped BEFORE placing the ladder.",
-  "Never move your stop loss or add size beyond the original plan. That is Martingale, not scaling in."
+  "A ladder is a set of pre-planned limit orders with one stop beyond the zone. It is not dollar-cost averaging.",
+  "Total risk = **Σ (leg size × distance to stop)**. Size the full ladder to your risk cap before placing the first order.",
+  "If only the front rung fills, you hold a smaller position and risk less. The ladder buys a better average price at the cost of being under-sized on moves that never reach the deep rungs.",
+  "The stop goes outside the zone. Never move it, and never add size after the plan is set: that is Martingale."
 ]} />
+
+---
+*References:* Standard position-sizing arithmetic (risk = position size × stop distance × contract value). Vince, R. (1992). *The Mathematics of Money Management*. For the definition of dollar-cost averaging: any standard investment text, e.g. Bodie, Kane & Marcus, *Investments*.

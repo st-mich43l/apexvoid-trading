@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Tích lũy Wyckoff (Wyckoff Accumulation)', 
-  description: 'Hiểu cách smart money xây dựng vị thế long trong quá trình tạo đáy của thị trường.' 
+  description: 'Sơ đồ tích lũy của Wyckoff (PS, SC, AR, ST, Spring, SOS), từng sự kiện trông thế nào trên biểu đồ, và vì sao lời giải thích "Composite Operator xây vị thế" là một công cụ giảng dạy.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -10,17 +10,17 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 
 # Tích lũy Wyckoff (Wyckoff Accumulation)
 
-Tích lũy là quá trình mà Composite Operator (dòng tiền thông minh - smart money) hấp thụ nguồn cung trôi nổi của một tài sản từ các nhà giao dịch nhỏ lẻ (retail traders) trước khi bắt đầu giai đoạn đẩy giá (markup phase / uptrend). Điều này xảy ra tại các vùng đáy thị trường và hình thành một cấu trúc logic cụ thể.
+Tích lũy, theo phương pháp Wyckoff, là một biên độ xây nền ở cuối xu hướng giảm: nguồn cung được hấp thụ dần trước một giai đoạn markup (xu hướng tăng). Wyckoff giải thích bằng cách hình dung một "Composite Operator" lặng lẽ mua từ công chúng. Đó là công cụ giảng dạy và một tuyên bố của framework, không phải dữ liệu quan sát. Cấu trúc thì bạn đánh dấu và kiểm tra được trên biểu đồ.
 
 ## Các Sự kiện trong Tích lũy
 
-Các phạm vi tích lũy (Accumulation ranges) có thể được chia thành các sự kiện cụ thể lập bản đồ tâm lý của quá trình chuyển đổi từ xu hướng giảm sang xu hướng tăng.
+Biên độ tích lũy có thể chia thành các sự kiện có tên mô tả sự chuyển từ xu hướng giảm sang tăng. Sơ đồ là một mẫu lý tưởng hóa; biên độ thật hiếm khi khớp hoàn toàn, và nhiều biên độ kết thúc bằng một cú phá xuống.
 
 1.  **Hỗ trợ Sơ bộ (Preliminary Support - PS):** Lực mua mạnh bắt đầu làm chậm xu hướng giảm. Khối lượng tăng lên, nhưng xu hướng vẫn tiếp tục giảm.
-2.  **Cao trào Bán (Selling Climax - SC):** Lực bán hoảng loạn đạt đến đỉnh điểm. Các nhà giao dịch nhỏ lẻ đầu hàng (capitulate). Smart money mua vào mạnh mẽ, tạo ra một đợt tăng vọt khối lượng khổng lồ và một cây nến giảm với biên độ rộng (wide-spread) thường đóng cửa cách xa mức giá thấp nhất của nó.
-3.  **Phục hồi Tự động (Automatic Rally - AR):** Áp lực bán cạn kiệt. Hoạt động chốt lời lệnh short (short covering) và lực mua của smart money gây ra một đợt bật tăng tự động, nhanh chóng từ các mức đáy SC. Điều này xác định đỉnh của phạm vi giao dịch (trading range).
+2.  **Cao trào Bán (Selling Climax - SC):** Bán tháo hoảng loạn đạt đỉnh: một nến giảm biên độ rộng trên khối lượng tăng vọt (trên vàng là tick volume, một chỉ số thay thế) thường đóng cửa xa đáy. Wyckoff đọc đó là Composite Operator mua mạnh từ những người bán đầu hàng.
+3.  **Phục hồi Tự động (Automatic Rally - AR):** Lực bán cạn kiệt. Mua đóng vị thế short và lực mua tạo một cú bật nhanh khỏi đáy SC. Điều này xác định đỉnh của biên độ.
 4.  **Kiểm tra Thứ cấp (Secondary Test - ST):** Giá quay trở lại vùng của SC để kiểm tra sự cân bằng cung cầu. Nếu mức đáy SC giữ vững với khối lượng thấp hơn, điều đó xác nhận quá trình tích lũy đang diễn ra.
-5.  **Cú Bật (The Spring) hoặc Rũ bỏ (Shakeout):** Một sự lừa dối quan trọng. Giá giảm xuống dưới mức đáy của phạm vi giao dịch (hỗ trợ SC/ST). Điều này bẫy những người bán Breakout và rũ bỏ những người mua yếu tay (weak hand buyers). Smart money tích cực mua lượng thanh khoản này, nhanh chóng đưa giá quay trở lại phạm vi.
+5.  **Cú Bật (The Spring) hoặc Rũ bỏ (Shakeout):** Giá giảm xuống dưới đáy biên độ (hỗ trợ SC/ST) rồi quay lại bên trong. Điều này bẫy người bán breakout và rũ bỏ người giữ lệnh mua yếu. Theo cách kể của Wyckoff, Composite Operator mua lực bán này. Quan sát được: một cú phá đáy biên độ thất bại và đóng cửa trở lại bên trong. Xem [Spring & Upthrust](/wyckoff/the-spring-and-upthrust).
 6.  **Kiểm tra Spring (Test of the Spring):** Một đáy cao hơn sau cú Spring với khối lượng thấp, xác nhận người bán đã rời đi.
 7.  **Dấu hiệu Sức mạnh (Sign of Strength - SOS):** Một động thái tăng giá mạnh mẽ, khối lượng cao phá vỡ đỉnh của phạm vi giao dịch (kháng cự).
 8.  **Điểm Hỗ trợ Cuối cùng (Last Point of Support - LPS) / Backup (BU):** Sau SOS, giá kéo ngược lại (pullback) để kiểm tra mức kháng cự bị phá vỡ với tư cách là một hỗ trợ mới. Đây là điểm vào lệnh tối ưu.
@@ -29,7 +29,7 @@ Các phạm vi tích lũy (Accumulation ranges) có thể được chia thành c
 
 <KeyTakeaways 
   items={[
-    "Tích lũy là sự hấp thụ nguồn cung bởi smart money.",
+        "Tích lũy là một biên độ xây nền; Wyckoff giải thích nó là nguồn cung được Composite Operator hấp thụ (một công cụ giảng dạy).",
     "Cao trào Bán (SC) và Phục hồi Tự động (AR) xác định các ranh giới của phạm vi.",
     "Spring là một cú quét thanh khoản (liquidity sweep) được thiết kế để bẫy các nhà giao dịch nhỏ lẻ.",
     "Điểm Hỗ trợ Cuối cùng (LPS) mang đến điểm vào lệnh với xác suất cao nhất cho đợt tăng giá (markup)."

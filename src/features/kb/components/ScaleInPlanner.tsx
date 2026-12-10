@@ -45,7 +45,7 @@ export const ScaleInPlanner: FC = () => {
       
       rungsData = entries.map(p => {
         const rungRisk = Math.abs(p - stop) * cv * lotPerRung;
-        return { price: p, lots: lotPerRung, risk: rungRisk };
+        return { price: p, lots: lotPerRung, risk: rungRisk, cumLots: 0, cumRisk: 0, pips: 0 };
       });
       totalLots = lotPerRung * rungs;
     } else {
@@ -55,10 +55,17 @@ export const ScaleInPlanner: FC = () => {
         const dist = Math.abs(p - stop) * cv;
         const lots = riskPerRung / dist;
         totalLots += lots;
-        return { price: p, lots, risk: riskPerRung };
+        return { price: p, lots, risk: riskPerRung, cumLots: 0, cumRisk: 0, pips: 0 };
       });
     }
 
+    let cumLots = 0;
+    let cumRisk = 0;
+    rungsData = rungsData.map(r => {
+      cumLots += r.lots;
+      cumRisk += r.risk;
+      return { ...r, cumLots, cumRisk, pips: Math.abs(r.price - stop) * 10 };
+    });
     const totalRisk = rungsData.reduce((acc, r) => acc + r.risk, 0);
     const weightedEntry = rungsData.reduce((acc, r) => acc + (r.price * r.lots), 0) / totalLots;
 
@@ -73,9 +80,9 @@ export const ScaleInPlanner: FC = () => {
   return (
     <div className="w-full bg-bg-surface border border-border rounded-lg p-6 my-6">
       <div className="mb-6">
-        <h3 className="text-lg font-bold text-text m-0">Scale-In Planner (Zone DCA)</h3>
+        <h3 className="text-lg font-bold text-text m-0">Laddered Limit Entries Planner</h3>
         <p className="text-sm text-text-muted mt-1">
-          Calculate laddered entries across a zone. Refuse setups where the stop is inside the zone.
+          Total risk = Σ (lots × distance to stop × contract value), counting every rung that fills. Refuse setups where the stop is inside the zone. Distances use the KB gold convention (1 pip = 0.10).
         </p>
       </div>
       
@@ -157,34 +164,40 @@ export const ScaleInPlanner: FC = () => {
                 {bad || !results ? (
                   <div className="text-warn py-2">{isInside ? '⚠ Stop loss cannot be inside the entry zone.' : '⚠ Invalid configuration.'}</div>
                 ) : (
-                  <table className="w-full">
+                  <div className="overflow-x-auto"><table className="w-full whitespace-nowrap">
                     <thead>
                       <tr className="border-b border-border text-text-muted">
                         <th className="font-normal text-left py-1">Price</th>
+                        <th className="font-normal text-right py-1">To stop (pips)</th>
                         <th className="font-normal text-right py-1">Lots</th>
                         <th className="font-normal text-right py-1">Risk ($)</th>
+                        <th className="font-normal text-right py-1">Filled to here: lots</th>
+                        <th className="font-normal text-right py-1">Filled to here: risk ($)</th>
                       </tr>
                     </thead>
                     <tbody>
                       {results.rungsData.map((r, idx) => (
                         <tr key={idx} className="border-b border-dashed border-border/50">
                           <td className="py-1">{r.price.toFixed(2)}</td>
+                          <td className="text-right py-1">{r.pips.toFixed(0)}</td>
                           <td className="text-right py-1">{r.lots.toFixed(3)}</td>
                           <td className="text-right py-1">{r.risk.toFixed(2)}</td>
+                          <td className="text-right py-1">{r.cumLots.toFixed(3)}</td>
+                          <td className="text-right py-1">{r.cumRisk.toFixed(2)}</td>
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 )}
               </div>
             </div>
           </div>
           
           <div className="mt-4 border-l-2 border-accent bg-accent/5 p-3 rounded-r text-sm text-text-muted leading-relaxed">
-            <b className="text-xs font-mono text-accent uppercase tracking-wider block mb-1">Scale-In Math</b>
+            <b className="text-xs font-mono text-accent uppercase tracking-wider block mb-1">Ladder Math</b>
             {distMode === 'equal_lots' 
-              ? "Equal lots spread across the zone. Risk is heavier on the first entries since they are further from the stop."
-              : "Equal risk per rung. Lot size increases as you get closer to the stop, improving your weighted average entry."}
+              ? "Equal lots on every rung. Rungs further from the stop carry more risk. If only the front rung fills, your realised position is one rung of the plan and your realised risk is that rung's risk, not the full cap."
+              : "Equal risk per rung. Lot size grows toward the stop, which lowers the weighted average entry but concentrates size at the deep end. If price reverses after the first rung only, you hold a small position."}
           </div>
         </div>
       </div>

@@ -1,25 +1,31 @@
 export const frontmatter = {
   title: 'Displacement & Imbalance',
-  description: 'Cách nhận biết dấu chân không thể chối cãi của khối lượng tổ chức (institutional volume) và những vùng kém hiệu quả (Fair Value Gaps) mà chúng để lại.'
+  description: 'Displacement là gì (quy ước KB: ít nhất 1,5 × ATR(14), đóng cửa gần cực trị, phá một swing), Fair Value Gap mà nó thường để lại, và phần nào của tuyên bố "dấu chân tổ chức" chỉ là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { DisplacementSpotter } from '../../components/DisplacementSpotter';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Các nhà giao dịch nhỏ lẻ (retail traders) làm thị trường dịch chuyển từng chút một; các tổ chức tài chính làm nó dịch chuyển hàng dặm. Nếu bạn muốn giao dịch cùng với "Dòng tiền lớn" (Smart Money), bạn phải học cách nhận biết khoảnh khắc chính xác họ tham gia vào thị trường với khối lượng khổng lồ. Dấu chân đó được gọi là Displacement (Sự dịch chuyển mạnh).
+Phần lớn chuyển động giá chậm và chồng lên nhau. Thỉnh thoảng một cây nến hoặc chuỗi nến ngắn đi rất xa và rất nhanh. ICT gọi đó là Displacement và đọc nó là người chơi lớn đang vào. Nhịp di chuyển quan sát được; ai gây ra nó là một tuyên bố.
 
 {/* 2. Definition */}
-**Displacement** là một sự dịch chuyển giá đột ngột, quyết liệt được đặc trưng bởi các cây nến lớn, biên độ rộng và đóng cửa gần mức giá cực đại của chúng. Chuyển động dữ dội này thường để lại một **Imbalance (Fair Value Gap - Khoảng trống giá hợp lý)**, đóng vai trò như một thỏi nam châm thu hút hành động giá (price action) trong tương lai.
+**Displacement (Sự Dịch Chuyển)** là một nhịp di chuyển đột ngột, quyết liệt của giá: một cây nến biên độ lớn (hoặc chuỗi nến) đóng cửa gần cực trị và phá một swing. KB đo nó theo biến động gần đây (ít nhất 1,5 × ATR(14); xem [bảng thuật ngữ](/together/glossary)). Nó thường để lại một **Imbalance (Fair Value Gap)**, nơi giá thường quay lại.
+
+<FrameworkClaim
+  observable="Một cây nến lớn phá swing và một khoảng trống ba nến là quan sát được. Giá thường quay lại khoảng trống."
+  claim="Nhịp đi là dấu chân của tổ chức và thuật toán cố ý kéo giá trở lại để sửa khoảng trống. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
 
 {/* 3. Deep Explanation */}
-## Cơ chế của Khối lượng Tổ chức (Institutional Volume)
+## Displacement Trông Như Thế Nào (và Lời Giải Thích Của SMC)
 
-Khi một tổ chức tài chính khổng lồ cần mua 100.000 hợp đồng của một tài sản, họ không thể đơn giản là nhấp "Mua giá thị trường" (Market Buy). Không có đủ thanh khoản (Liquidity) ở mức giá hiện tại để khớp lệnh đó, vì vậy lệnh mua của họ sẽ càn quét toàn bộ sổ lệnh (order book), đẩy giá tăng vọt lên trên.
+Vi cấu trúc cơ bản: một lệnh rất lớn vượt quá thanh khoản có sẵn ở giá hiện tại sẽ đẩy giá qua sổ lệnh khi khớp. ICT/SMC đọc các cây nến lớn đột ngột đúng như vậy. Đó là một cách đọc hợp lý nhưng chưa được chứng minh; các nhịp nhanh cũng đến từ tin tức, thanh khoản mỏng hoặc chuỗi stop.
 
-Khi bạn thấy một cây nến xanh khổng lồ, thân đặc (hoặc một chuỗi các cây nến như vậy) đột nhiên xuất hiện trên biểu đồ, bạn đang chứng kiến chính hiện tượng này. Đây là **Displacement**. Nó là dấu chân không thể chối cãi cho thấy Smart Money đã bước vào thị trường.
+Khi một cây nến lớn thân đầy (hoặc một chuỗi) xuất hiện, KB gọi nó là **Displacement** nếu nó đạt quy ước trong định nghĩa ở trên. ICT/SMC nói đó là dấu chân của người chơi lớn; đây là tuyên bố của framework, và KB dùng chính nhịp di chuyển, không phải câu chuyện, làm tín hiệu.
 
 ### Imbalance (FVG) là gì?
 
@@ -31,14 +37,14 @@ Khoảng trống này là một **Imbalance**, ngày nay được biết đến 
 
 ### Tại sao Giá quay trở lại FVG
 
-Các mô hình định giá thuật toán (algorithmic pricing models) được sử dụng bởi các ngân hàng trung ương và các tổ chức lớn được thiết kế để duy trì tính hiệu quả của thị trường. Khi một FVG lớn bị bỏ lại, nó đại diện cho một sự kém hiệu quả.
+Lời giải thích chuẩn của SMC là các thuật toán phân phối giá giữ thị trường hiệu quả và "sửa" các khoảng trống. Đó là tuyên bố của framework ICT và dữ liệu công khai chưa chứng minh. Điều quan sát được là giá thường quay lại khoảng trống.
 
-Do đó, các thuật toán sẽ chủ động kéo giá quay trở lại khoảng trống đó để "sửa chữa" sự kém hiệu quả, cho phép các nhà giao dịch đã bỏ lỡ nhịp di chuyển ban đầu được giao dịch ở những mức giá bị bỏ qua đó. Một khi khoảng trống được sửa chữa (mitigated), xu hướng ban đầu của tổ chức sẽ tiếp tục.
+Dù nguyên nhân là gì, việc quay lại cho những người bỏ lỡ nhịp đầu một cơ hội thứ hai để vào ở mép khoảng trống. Khi giá giao dịch xuyên qua khoảng trống và đóng cửa vượt cạnh xa, FVG mất hiệu lực (xem bảng thuật ngữ).
 
 {/* 4. Visuals */}
 ## Tương tác: Nhận diện Dấu chân
 
-Sử dụng tiện ích dưới đây để thực hành phân biệt hành động giá (price action) nhiễu loạn do retail trader thúc đẩy với Displacement thực sự của tổ chức.
+Dùng tiện ích dưới đây để luyện phân biệt giá đi ngang chồng lấn với displacement.
 
 <DisplacementSpotter />
 
@@ -49,7 +55,7 @@ Hãy chú ý cách cây nến Displacement làm lu mờ hoàn toàn hành độn
 
 Để tìm kiếm các điểm vào lệnh (entry) có khả năng thực thi cao, hãy làm theo quy trình sau:
 
-1. **Tìm Displacement:** Tìm kiếm một cây nến khổng lồ, thân đặc phá vỡ một mức cấu trúc (một BOS hoặc CHoCH). Nếu nến nhỏ hoặc có râu rất dài, đó không phải là Displacement.
+1. **Tìm Displacement (Sự Dịch Chuyển):** Tìm một cây nến lớn (hoặc chuỗi hai ba nến cùng hướng) đạt quy ước KB (biên độ ít nhất 1,5 × ATR(14), đóng cửa trong một phần tư ngoài cùng của biên độ) và phá một swing bằng giá đóng cửa. Nếu nến nhỏ hoặc có râu dài ngược hướng, đó không phải displacement. Con số 1,5 × ATR là ngưỡng làm việc, không phải hằng số đã nghiên cứu.
 2. **Cô lập Cấu trúc 3 Nến:** Nhìn vào cây nến khổng lồ (Nến 2). Bây giờ, hãy nhìn vào cây nến ngay trước nó (Nến 1) và ngay sau nó (Nến 3).
 3. **Vẽ Khoảng trống:** 
    - *Bullish FVG:* Vẽ một hộp từ Đỉnh (High) của Nến 1 đến Đáy (Low) của Nến 3. 
@@ -71,9 +77,9 @@ Hãy chú ý cách cây nến Displacement làm lu mờ hoàn toàn hành độn
 5. Khoảnh khoắc nó chạm vào FVG, nó từ chối một cách mạnh mẽ và tăng vọt lên 4150.
 
 **Phân tích:**
-Đây là chén thánh của Smart Money Concepts. Cây nến khổng lồ ban đầu là lúc các tổ chức ngửa bài (bullish). Sự trôi xuống chậm chạp là do các thuật toán sửa chữa sự kém hiệu quả. Cú chạm vào FVG là cơ hội để Smart Money bổ sung vị thế trước khi đẩy giá lên cao hơn.
+Đây là chuỗi displacement và FVG sách giáo khoa (minh họa). Cây nến lớn đầu tiên phá cấu trúc. Giá trôi trở lại vào FVG, phản ứng, rồi tiếp tục. ICT sẽ đọc nhịp trôi đó là thuật toán sửa khoảng trống; điều quan sát được là sự quay lại và phản ứng.
 
-### Ví dụ 2: FVG Bị Bỏ Qua (Thực tế)
+### Ví dụ 2: FVG Bị Bỏ Qua (Lý tưởng hóa)
 
 <AnnotatedChart 
   title="Khi các Imbalance Thất bại"
@@ -88,7 +94,7 @@ Trong kịch bản này, chúng ta thấy một cây nến displacement đỏ kh
 
 Giá kéo ngược (pulls back) vào bearish FVG, nhưng thay vì từ chối, nó đâm xuyên thẳng qua đó, đóng cửa ở phía trên. 
 
-Tại sao nó thất bại? Bởi vì displacement đỏ ban đầu là một cái bẫy. Nó được thiết kế giống như một đợt bán tháo để dụ dỗ các retail trader bán khống (shorts), từ đó xây dựng Liquidity ở phía trên. Ý định thực sự của thị trường là tăng giá (bullish). Đây là lý do tại sao bạn không bao giờ được giao dịch một FVG một cách cô lập; nó phải được hỗ trợ bởi bối cảnh HTF.
+Tại sao nó thất bại? Vì displacement đỏ ban đầu được theo sau bởi một lần đóng cửa trở lại trên cạnh xa của khoảng trống; FVG mất hiệu lực, và nhịp đi là một cú sweep chứ không phải xu hướng. Bài học đúng dù nguyên nhân là gì: đừng giao dịch FVG đơn lẻ; hãy hậu thuẫn nó bằng bối cảnh HTF.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Bẫy FVG Trơ trọi (Naked FVG Trap)">
@@ -99,7 +105,7 @@ Tại sao nó thất bại? Bởi vì displacement đỏ ban đầu là một c�
 ## Giải thích theo các Hệ thống Hiện đại
 
 - **ICT:** "Displacement" và "Fair Value Gap (FVG)" là các thuật ngữ được đặt ra và phổ biến trực tiếp bởi Inner Circle Trader. Chúng tạo thành cốt lõi tuyệt đối trong phương pháp luận của ông.
-- **Volume Spread Analysis (VSA):** Các nhà giao dịch VSA gọi displacement là nến có "Biên độ Cực Rộng" (Ultra-Wide Spread) đi kèm với khối lượng cao, cho thấy "Smart Money" đã tham gia.
+- **Volume Spread Analysis (VSA):** Trader VSA gọi nó là cây nến "biên độ cực rộng" với khối lượng cao. Trên vàng khối lượng là tick volume, một chỉ số thay thế, nên phần khối lượng của cách đọc VSA yếu hơn trên thị trường niêm yết.
 - **Classic TA (Phân tích Kỹ thuật Cổ điển):** Các nhà giao dịch cổ điển thường chỉ gọi điều này đơn giản là "Động lượng" (Momentum) hoặc "Nhịp Đẩy" (Impulse Leg), và gọi FVG là một "Gap" (mặc dù các gap truyền thống ám chỉ các mức giá đóng cửa cuối tuần, khái niệm về một khoảng không giá là hoàn toàn giống nhau).
 
 {/* 9. FAQ */}
@@ -115,14 +121,14 @@ A: Điều đó phụ thuộc vào khả năng chịu đựng rủi ro của b�
 A: Nếu một thân nến đóng cửa hoàn toàn bên ngoài FVG, thiết lập giao dịch (setup) đó bị vô hiệu hóa. FVG đã thất bại trong việc giữ vai trò là hỗ trợ/kháng cự (support/resistance), và phe đối lập hiện đang kiểm soát. 
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "Displacement là một sự dịch chuyển giá đột ngột, khổng lồ cho thấy sự tham gia của tổ chức.",
+<KeyTakeaways items={[
+    "Displacement là một nhịp đi lớn và nhanh (KB: ít nhất 1,5 × ATR(14), đóng cửa gần cực trị, phá một swing). ICT đọc nó là sự tham gia của tổ chức, một tuyên bố của framework.",
   "Một Imbalance (FVG) là một khoảng trống bị bỏ lại bởi displacement nơi giá được phân phối một cách kém hiệu quả.",
-  "Các thuật toán sẽ tự nhiên kéo giá quay trở lại FVG để sửa chữa sự kém hiệu quả.",
+    "Giá thường quay lại FVG; ICT nói thuật toán sửa sự kém hiệu quả (tuyên bố của framework).",
   "Bạn nhận diện một FVG bằng cách nhìn vào khoảng không gian giữa các râu nến ngay trước và sau cây nến displacement.",
-  "Không bao giờ giao dịch một FVG một cách cô lập. Nó phải phù hợp với cấu trúc và bối cảnh HTF."
+    "Đừng giao dịch FVG đơn lẻ. Hãy đồng điệu nó với cấu trúc và bối cảnh HTF."
 ]} />
 
 ---
 *Tham khảo:*
-Các khái niệm về tính hiệu quả của thị trường và sự mất cân bằng luồng lệnh (order flow imbalances). Thuật ngữ được phổ biến mạnh mẽ bởi Inner Circle Trader (ICT) và cộng đồng Smart Money Concepts.
+Các ý tưởng về hiệu quả thị trường và mất cân bằng dòng lệnh, được ICT và cộng đồng SMC phổ biến. Lời giải thích 'thuật toán sửa chữa' là tuyên bố của framework; displacement theo ATR là ngưỡng làm việc của KB.

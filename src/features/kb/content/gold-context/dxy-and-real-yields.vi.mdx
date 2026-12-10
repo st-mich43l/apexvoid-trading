@@ -1,44 +1,81 @@
-export const frontmatter = { title: 'DXY và Lợi suất thực', description: 'Hiểu về mối tương quan nghịch đảo giữa Vàng, Đồng Đô la Mỹ và Lợi suất Trái phiếu Kho bạc.' };
+export const frontmatter = { title: 'DXY Và Lợi Suất Thực', description: 'Chỉ số đô la Mỹ và lợi suất thực của Mỹ liên hệ với vàng ra sao, vì sao mối liên hệ với lợi suất thực suy yếu từ năm 2022, và cách dùng bối cảnh vĩ mô mà không tin quá mức.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { GoldVsDXY } from '../../components/GoldVsDXY';
 
-# DXY và Lợi suất thực
+# DXY Và Lợi Suất Thực
 
-Vàng không tồn tại trong chân không. Bởi vì XAUUSD được định giá bằng Đô la Mỹ, việc phân tích chỉ số đồng đô la rộng hơn (DXY) và thị trường Trái phiếu Kho bạc Mỹ là bắt buộc để xác định bối cảnh cho hành động giá của vàng.
+Vàng được niêm yết bằng đô la Mỹ, nên đồng đô la và lãi suất Mỹ là bối cảnh tự nhiên cho XAU/USD. Câu chuyện giáo khoa rất đơn giản: đô la mạnh hơn và lợi suất thực cao hơn là bất lợi cho vàng. Trang này đưa ra cơ chế, rồi cho thấy vì sao câu chuyện đó hoạt động kém từ năm 2022, để bạn dùng nó làm bối cảnh chứ không phải quy tắc giao dịch.
 
-## Chỉ số Đồng Đô la Mỹ (DXY)
+*Nội dung giáo dục, không phải khuyến nghị giao dịch.*
 
-DXY đo lường giá trị của Đồng Đô la Mỹ so với một rổ các ngoại tệ (chủ yếu là Euro, Yên và Bảng Anh). 
+## Chỉ số đô la Mỹ (DXY)
 
-Khi DXY đang trong một xu hướng tăng mạnh, vàng phải đối mặt với những cơn gió ngược về cấu trúc. Nếu đồng đô la đang mạnh lên, sẽ cần ít đô la hơn để mua một ounce vàng, tạo áp lực giảm lên biểu đồ XAUUSD.
+DXY là chỉ số gia quyền theo thương mại của đô la so với một rổ cố định sáu đồng tiền: euro (khoảng 57,6%), yên (13,6%), bảng Anh (11,9%), đô la Canada (9,1%), curon Thụy Điển (4,2%) và franc Thụy Sĩ (3,6%) (ICE; tỷ trọng cố định từ khi euro ra đời năm 1999). Nó bị chi phối bởi EUR/USD, và bỏ qua các đồng tiền như nhân dân tệ.
 
-<ConceptCard title="Tương quan Nghịch đảo">
-  Mặc dù tương quan âm giữa XAUUSD và DXY rất mạnh, nhưng nó không phải là 1-1. Đôi khi cả hai có thể tăng đồng thời nếu một cú sốc toàn cầu gây ra sự dịch chuyển đến các tài sản an toàn (các nhà đầu tư mua cả tiền mặt USD và Vàng vật chất).
+**Cơ chế.** Vàng được định giá bằng đô la. Khi đô la tăng so với các đồng tiền khác, vàng trở nên đắt hơn với người mua dùng tiền khác, điều này có thể làm giảm cầu và ép giá bằng đô la xuống. Khi đô la giảm, điều ngược lại có thể xảy ra. Đây là một xu hướng, không phải một hằng đẳng thức. Trong giai đoạn trú ẩn an toàn, đô la và vàng có thể cùng tăng.
+
+<ConceptCard title="Tương quan không cố định">
+  Dấu và độ mạnh của mối quan hệ vàng–đô la thay đổi theo từng giai đoạn. Nếu dùng cửa sổ tương quan trượt trên dữ liệu của chính bạn, bạn sẽ thấy có những đoạn rất âm và những đoạn gần bằng không. Hãy coi "nghịch chiều với DXY" là kỳ vọng mặc định mà bạn kiểm tra, không phải quy tắc.
 </ConceptCard>
 
-## Phân tích Tương tác: Vàng vs. DXY
+## Phân tích tương tác: vàng so với DXY (sơ đồ minh họa)
+
+Biểu đồ dưới đây là **sơ đồ vẽ tay cho thấy một mối quan hệ nghịch chiều trông như thế nào. Nó không phải dữ liệu thị trường.**
 
 <GoldVsDXY />
 
-## Vai trò của Lợi suất thực
+## Lợi suất thực: cơ chế
 
-Lợi suất thực (Real yields) được cho là động lực dài hạn mạnh mẽ nhất đối với giá vàng.
+**Lợi suất thực** là lợi suất trái phiếu sau khi trừ lạm phát. Trong thực hành, thước đo thị trường là lợi suất của trái phiếu Kho bạc được bảo vệ khỏi lạm phát (TIPS; ví dụ lợi suất TIPS 10 năm, chuỗi FRED DFII10). Đẳng thức giáo khoa là:
 
-*Lợi suất thực = Lợi suất Trái phiếu Kho bạc 10 năm danh nghĩa - Lạm phát kỳ vọng*
+*Lợi suất thực ≈ lợi suất danh nghĩa 10 năm − lạm phát kỳ vọng ("breakeven")*
 
-Khi lợi suất thực ở mức cao hoặc đang tăng, việc nắm giữ vàng có chi phí cơ hội cao. Dòng vốn luân chuyển khỏi các quỹ ETF vàng và đi vào trái phiếu. Khi lợi suất thực âm hoặc đang giảm (lạm phát vượt quá lãi suất), vàng trở thành kho lưu trữ giá trị ưa thích.
+Vàng không trả lãi. Khi lợi suất thực cao, giữ vàng có chi phí cơ hội cao hơn, nên nó kém hấp dẫn hơn. Khi lợi suất thực thấp hoặc âm, chi phí cơ hội nhỏ. Trong khoảng hai thập niên trước 2022, mối quan hệ nghịch này là một đặc điểm mạnh của dữ liệu.
 
-<Callout type="info">
-  Nếu Vàng thất bại trong việc phá vỡ một mức kháng cự (resistance) trong khi DXY đang phá vỡ hỗ trợ (support), Vàng đang thể hiện sự suy yếu tương đối. Sự phân kỳ này thường là điềm báo cho một đợt bán tháo mạnh của Vàng một khi DXY ổn định.
+### Điều gì đã thay đổi từ 2022
+
+- **Mối quan hệ suy yếu mạnh.** RBC Wealth Management (phân tích trích dẫn dữ liệu của World Gold Council; là chỉ số R², không phải hệ số tương quan) cho biết lợi suất thực giải thích phần lớn biến động của vàng giai đoạn 2005–2021, và gần như không giải thích gì từ 2022 trở đi. Lợi suất thực tăng mạnh trong 2022–2023 trong khi vàng giữ vững rồi sau đó lập đỉnh mới.
+- **Một lời giải thích hàng đầu là mua vào của khu vực chính thức.** Phân tích đó trích dẫn mức mua trung bình của các ngân hàng trung ương khoảng 470 tấn mỗi năm trong 2010–2021, so với hơn 1.000 tấn mỗi năm trong 2022, 2023 và 2024 (dữ liệu WGC theo RBC). Các ngân hàng trung ương được mô tả là người mua ít nhạy cảm với giá, và một phần việc mua diễn ra sau khi dự trữ ngoại tệ của Nga bị đóng băng năm 2022. Đây là lời giải thích do các nhà phân tích đưa ra, không phải sự thật đã ngã ngũ.
+- **Các động lực khác cạnh tranh:** dòng tiền ETF, rủi ro địa chính trị, đà giá và vị thế đầu cơ.
+
+*Ghi chú thời điểm: các số liệu này đến từ phân tích có dữ liệu đến 2024–2025. Hãy kiểm tra* Gold Demand Trends *của World Gold Council để có số liệu mới nhất; chế độ này có thể lại thay đổi.*
+
+<CompareTable
+  title="Dùng liên hệ vĩ mô: giáo khoa và lưu ý hiện nay"
+  headers={['Động lực', 'Kỳ vọng giáo khoa', 'Lưu ý']}
+  rows={[
+    ['Đô la Mỹ (DXY)', 'Đô la mạnh hơn, vàng yếu hơn', 'Yếu đi trong các giai đoạn trú ẩn an toàn; DXY chủ yếu là EUR/USD'],
+    ['Lợi suất thực (TIPS 10 năm)', 'Lợi suất thực cao hơn, vàng yếu hơn', 'Mối liên hệ suy yếu từ 2022 khi việc mua của khu vực chính thức tăng'],
+    ['Lạm phát (CPI)', 'Lạm phát cao hơn, vàng cao hơn', 'Phụ thuộc phản ứng chính sách; lợi suất thực quan trọng hơn CPI tiêu đề'],
+    ['Tâm lý rủi ro', 'Risk-off, vàng mạnh hơn', 'Xem Risk On / Risk Off; không đáng tin cậy trong ngày'],
+  ]}
+/>
+
+## Sức mạnh tương đối giữa vàng và đô la
+
+<Callout type="note" title="Phân kỳ là bối cảnh, không phải tín hiệu">
+  Nếu vàng không phá được một mức kháng cự trong khi DXY đang phá xuống qua hỗ trợ, vàng đang cho thấy sự yếu tương đối. Đó là điều hữu ích để *nhận ra*. Nó không "báo trước một đợt bán tháo mạnh": không có bằng chứng có nguồn cho thấy các phân kỳ như vậy dẫn dắt giá một cách đáng tin cậy, nên đừng giao dịch chúng như tín hiệu độc lập. Hãy dùng chúng để đặt câu hỏi với thiên hướng của bạn, rồi để cấu trúc và một phản ứng được xác nhận quyết định lệnh.
 </Callout>
+
+## Cách dùng
+
+1. Kiểm tra DXY và lợi suất TIPS 10 năm trên biểu đồ **ngày** để xem hướng. Ghi nhận xem chúng có đồng thuận với thiên hướng vàng của bạn không.
+2. Nếu tất cả đồng thuận, thiên hướng của bạn có bối cảnh ủng hộ. Nếu mâu thuẫn, hãy giảm độ tin cậy; đừng đảo thiên hướng chỉ dựa vào đọc vĩ mô.
+3. Xem lịch kinh tế để tìm các số liệu theo lịch làm cả hai dịch chuyển (xem [The Economic Calendar](/gold-context/the-economic-calendar)).
+4. Thực thi dựa trên cấu trúc (xem [Timeframes & MTF](/foundations/timeframes-mtf)). Bối cảnh vĩ mô không cho điểm vào hay stop.
 
 <KeyTakeaways 
   items={[
-    "XAUUSD nhìn chung di chuyển ngược chiều với DXY.",
-    "Lợi suất thực tăng tạo ra một môi trường bất lợi cho vàng.",
-    "Sự phân kỳ giữa hành động giá DXY và hành động giá Vàng cung cấp các tín hiệu giao dịch xác suất cao."
+    "Vàng được định giá bằng đô la, nên đô la mạnh hơn có xu hướng ép giá vàng xuống. Đó là một xu hướng, và nó thất bại trong các giai đoạn trú ẩn an toàn.",
+    "Mối liên hệ lợi suất thực kinh điển (lợi suất thực cao hơn, vàng yếu hơn) mạnh trước 2022 và suy yếu kể từ đó; việc ngân hàng trung ương mua vào là một lời giải thích được trích dẫn.",
+    "Luôn ghi thời điểm cho các khẳng định về tương quan vĩ mô. Mối quan hệ có thể đổi chế độ, và không con số nào ở đây là đảm bảo.",
+    "Phân kỳ giữa vàng và DXY là bối cảnh để đặt câu hỏi với thiên hướng, không phải tín hiệu giao dịch tự thân.",
+    "Vĩ mô cho bối cảnh của thiên hướng; cấu trúc và phản ứng được xác nhận cho lệnh giao dịch."
   ]}
 />
+
+---
+*Tài liệu tham khảo:* ICE, phương pháp luận và tỷ trọng rổ của US Dollar Index (DXY). US Treasury / FRED: lợi suất trái phiếu Kho bạc 10 năm chỉ số hóa lạm phát (DFII10). RBC Wealth Management, "Gold's regime change?" (dữ liệu đến 2024–2025), trích dẫn dữ liệu của World Gold Council. World Gold Council, *Gold Demand Trends*. Erb, C. & Harvey, C. (2013). The golden dilemma. *Financial Analysts Journal*, 69(4).

@@ -31,17 +31,16 @@ Why is a liquidity pool a better target than a fixed Risk:Reward ratio (like a r
 
 Because when your take-profit order (which is a sell order if you are long) is triggered at a BSL pool, it is matching perfectly with the flood of buy orders (short stops) being triggered in that pool. 
 
-If you target arbitrary levels in the middle of a range, there is no guarantee that enough volume exists there to fill your order without price reversing on you first. Targeting liquidity ensures your exit aligns with the market's natural mechanics.
+If you target arbitrary levels in the middle of a range, a limit order there may not fill before price reverses. A nearby swing high or low is a clearer, more objective target than an arbitrary R multiple, and orders are assumed to rest there; this is a heuristic, not a guarantee.
 
 <Callout type="tip" title="Targeting Internal vs External">
 If the market has just swept a major External liquidity pool (e.g., Daily Low), the immediate draw on liquidity is often Internal (e.g., an unmitigated FVG within the range). Once internal liquidity is rebalanced, the draw shifts to the opposing External pool (e.g., Daily High).
 </Callout>
 
-<KeyTakeaways 
-  points={[
+<KeyTakeaways items={[
     "Liquidity pools are the highest-probability take-profit targets.",
     "The 'Draw on Liquidity' is the magnetic pull toward the next pool.",
     "When long, target obvious BSL. When short, target obvious SSL.",
-    "Targeting liquidity aligns your exits with the market's volume distribution."
+    "A nearby swing high or low is an objective target; price does not always reach it."
   ]} 
 />

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 type CalloutType = 'tip' | 'warn' | 'trap' | 'note';
 
 interface CalloutProps {
-  type?: CalloutType | string;
+  type?: CalloutType;
   title?: string;
   children: ReactNode;
 }

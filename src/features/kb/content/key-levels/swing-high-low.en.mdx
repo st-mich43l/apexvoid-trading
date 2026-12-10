@@ -20,7 +20,7 @@ A **Swing High** is a peak in price where the highest candle is flanked by two c
 
 In the study of [Market Structure](/foundations/market-structure), we established that markets move in sequences of impulses and pullbacks. The exact points where these legs reverse are the swing points. However, the market is noisy. If you consider every single red candle in an uptrend to be a "Swing High," you will be completely lost in the micro-structure, constantly thinking the trend has reversed when it has merely paused.
 
-To filter this noise, institutional technical analysts rely on mechanical definitions. The most robust and universally accepted definition is the 3-candle fractal pattern (sometimes expanded to a 5-candle pattern, popularized by Bill Williams).
+To filter this noise, technical analysts rely on mechanical definitions. The most robust and universally accepted definition is the 3-candle fractal pattern (sometimes expanded to a 5-candle pattern, popularized by Bill Williams).
 
 ### The 3-Candle Swing High
 A valid Swing High requires exactly three candles:
@@ -78,7 +78,7 @@ Let's look at how the 3-candle rule saves you from bad trades in real market env
 **Walkthrough:** 
 A retail trader sees the red Candle 3 and assumes $105 was a Swing High, and the subsequent move to $110 was a Break of Structure (BOS). This is incorrect. Because Candle 4 immediately broke higher, the $105 peak was never confirmed by a valid pullback. The entire sequence from $100 to $110 is a single impulsive leg. There is no Swing High until a proper 3-candle formation prints *after* $110.
 
-### Example 2: The Complex Pullback (Grounded)
+### Example 2: The Complex Pullback (Idealized)
 
 <AnnotatedChart 
   title="Filtering Internal Structure"
@@ -102,7 +102,7 @@ If you map every 3-candle turn here, you will plot 5 different swings between $1
 ## Modern Framework Translations
 
 - **SMC/ICT:** The distinction between major and minor swings is the entire basis of trading the [Premium / Discount EQ](/smc/premium-discount-eq) matrix. You must identify the true major Swing High and Low to draw your Fibonacci retracement accurately. Drawing Fibs on internal structure leads to failed [OTE](/ict/ote) setups.
-- **Wyckoff:** Wyckoff practitioners use volume to validate swing points. A true Swing High (a Buying Climax) will typically be accompanied by ultra-high volume, whereas internal swings will occur on average or low volume.
+- **Wyckoff:** Wyckoff practitioners compare volume at swing points: a major high (a Buying Climax) is expected on unusually high volume and internal swings on lower volume. That reading comes from exchange-traded markets; on spot gold the volume bars are tick volume, a weaker proxy.
 - **Bill Williams:** Popularized the "Fractal" indicator, which is a mechanical 5-candle rule (two lower highs on the left, two on the right). It is a slightly stricter version of the 3-candle rule taught here.
 
 {/* 9. FAQ */}
@@ -118,7 +118,7 @@ A: This forms a "Double Top" or [Equal Highs](/smc/buyside-sellside-liquidity) s
 A: You are likely identifying minor, internal swings in a ranging market, rather than major structural swings. If you are getting chopped up, zoom out one timeframe (e.g., move from the 15M to the 1H chart). The major swings will become immediately obvious, and the internal noise will disappear.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "A mechanical rule for swing identification is mandatory. The 3-candle rule is the industry standard.",
   "A true Swing High requires the center candle to have a strictly higher High than the candles to its left and right.",
   "Always distinguish between major swing structure (the macro trend) and internal structure (noise within a leg).",

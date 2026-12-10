@@ -7,37 +7,43 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Retail traders think in terms of "support and resistance." Institutional algorithms think in terms of "liquidity." If you do not understand where liquidity rests, you will consistently find yourself trapped on the wrong side of the market.
+Many retail traders think in terms of "support and resistance." SMC traders think in terms of "liquidity": where resting orders cluster. If you do not know where the obvious stops are, your own stop is likely to sit with everyone else's.
 
 {/* 2. Definition */}
-**Liquidity** refers to the availability of resting orders (stop-losses, buy stops, and sell stops) in the market. Price is drawn to high-liquidity areas like a magnet to facilitate large institutional order execution.
+**Liquidity** here means the availability of resting orders (stop-losses, buy stops and sell stops). Price often travels to such clusters. SMC explains that by saying large participants need them to fill large orders; that explanation is a framework claim, marked below.
+
+<FrameworkClaim
+  observable="Resting orders cluster at obvious levels, price often trades to them, and a very large order causes slippage."
+  claim="That large institutions deliberately push price into those clusters to fill their size. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
 
 {/* 3. Deep Explanation */}
 ## The Mechanics of Order Matching
 
 To understand liquidity, you must understand a fundamental law of trading: for every buyer, there must be a seller. 
 
-If a retail trader wants to buy 1 lot of EUR/USD, they click "Buy" and are filled instantly because the market is highly liquid. However, if a major bank needs to buy 10,000 lots of EUR/USD, they cannot simply click "Buy" at the current market price. Doing so would instantly absorb all available sell limit orders on the order book, causing the price to skyrocket (slippage). The bank would end up buying at progressively worse prices.
+If a retail trader buys 1 lot of XAU/USD, the order is filled almost instantly. A very large order is different: if it consumed all the offers at the current price it would push price up as it fills (slippage). That much is standard market microstructure. (Spot gold is an over-the-counter market, so there is no single order book; the picture below is a simplification.)
 
-To execute a massive buy order without causing massive slippage, the institution must find a massive amount of *sell* orders. Where do massive amounts of sell orders reside?
+ICT/SMC's claim is that, to avoid this, a large buyer must find a large amount of *sell* orders. Where would those sit?
 
 Below major support levels. 
 
 When retail traders buy at a support level, they place their stop-loss (a sell-to-close order) just below it. Additionally, breakout traders place sell-stop orders below support, hoping to short the breakdown. Therefore, the area just below a major support level is a massive pool of *sell liquidity*.
 
-If an institution wants to buy 10,000 lots, they will intentionally push the price down through the support level to trigger all of those retail sell orders. The institution then buys those 10,000 lots from the panicking retail traders at a discount. Once their order is filled, they stop suppressing the price, and the market violently reverses upward. This is known as a "liquidity sweep" or a "stop hunt."
+In ICT's account, a large buyer pushes price down through the support level to trigger those retail sell orders, buys from them at a discount, then stops pressing price and the market rises. This is what SMC calls a "liquidity sweep" (a framework explanation). What is observable: price broke the level, triggered the stops, and came back.
 
 ## Mapping Liquidity
 
 Liquidity pools form anywhere that retail traders are taught to place their stops:
 1. **Old Highs and Old Lows:** The most obvious liquidity pools. Above previous day highs (PDH), below previous day lows (PDL), and at major swing points.
-2. **Equal Highs (EQH) / Equal Lows (EQL):** When price bounces perfectly off a level multiple times, retail traders perceive it as "strong support." In reality, it is just building an enormous pool of liquidity beneath it, making it a prime target for institutions to sweep.
+2. **Equal Highs (EQH) / Equal Lows (EQL):** When price bounces off a level several times, many traders call it "strong support". SMC points out that it is also a pool of stops just beyond it, and so a likely place for a sweep. Both views describe real features of the same level.
 3. **Trendlines:** Retail traders place stops trailing below an ascending trendline. When the trendline breaks, a cascade of stop-losses is triggered, fueling liquidity.
 
 {/* 4. Visuals */}
-## The Engineering of Liquidity
+## The "Engineering" Claim (a Framework Claim)
 
 <AnnotatedChart 
   title="Equal Lows: The Liquidity Pool"
@@ -46,7 +52,7 @@ Liquidity pools form anywhere that retail traders are taught to place their stop
   keyLevelLabel="Retail Support (Equal Lows)"
 />
 
-*Notice how the "strong support" level fails exactly when the most participants trust it. The sweep below the level fills institutional buy orders before the real move begins.*
+*Notice how the "strong support" level fails just when many participants trust it. In SMC's reading the sweep below the level fills large buy orders before the real move begins; the observable part is only the sweep and the reversal.*
 
 {/* 5. How to see it on a chart */}
 ## How to Track Liquidity (Step-by-Step)
@@ -54,21 +60,21 @@ Liquidity pools form anywhere that retail traders are taught to place their stop
 1. **Locate the Resting Orders:** Zoom out and ask yourself, "If I were a retail trader heavily long or short right now, where is my stop loss?"
 2. **Mark the Pools:** Draw horizontal lines at major previous swing highs and lows. Pay special attention to "clean" levels like Equal Highs/Lows. 
 3. **Wait for the Raid:** Do not trade *at* the liquidity pool. Wait for price to push through it. 
-4. **Observe the Reaction:** When price pushes through the liquidity pool, does it continue (a true breakout), or does it violently reject back into the range (a sweep)? If it sweeps and closes back inside, the liquidity has been engineered and absorbed. A reversal is highly probable.
+4. **Observe the Reaction:** When price pushes through the pool, does it continue (a close-based BOS) or reject back into the range (a sweep, closing back inside)? A sweep is a reason to look for a reversal setup, not a guarantee of one; no success rate is measured in the KB.
 
 {/* 6. Worked Examples */}
 ## Worked Examples
 
-### Example 1: The Trendline Liquidity Trap (Grounded)
+### Example 1: The Trendline Liquidity Trap (Idealized)
 
 **Scenario:** US30 is climbing steadily, bouncing perfectly off an ascending trendline three times over two days.
 1. Retail traders identify the "strong trend" and begin buying the fourth touch, placing their stops just below the trendline.
 2. On the fourth touch, price violently crashes through the trendline, dropping 150 points in 10 minutes. 
-3. All retail stop-losses (sell orders) are triggered. Institutions step in to buy this massive influx of sell orders.
+3. The stop-losses (sell orders) beneath the trendline are triggered. In SMC's reading, large buyers step in to take that selling.
 4. Price immediately reverses, printing a massive bullish engulfing candle, and rockets 300 points higher, leaving the retail traders stopped out.
 
 **Walkthrough:**
-The trendline was not "support"; it was engineered liquidity. The institutions needed liquidity to accumulate a massive long position, so they induced the trendline break to trigger retail panic. Identifying where the stops rested allowed astute traders to wait for the sweep and buy the reversal alongside the institutions.
+The trendline was not "support"; in SMC's reading it was a pool of stops. The numbers above are illustrative, not market data. The observable lesson: stops rested below the trendline, the break failed, and a trader who waited for the sweep and a confirmed reversal avoided being stopped out.
 
 ### Example 2: The Double Top Sweep (Idealized)
 
@@ -76,15 +82,15 @@ The trendline was not "support"; it was engineered liquidity. The institutions n
 1. Retail sees a "Double Top" and goes short, placing stops at $101.
 2. Price approaches $100 a third time. It surges through, hitting $101.50. 
 3. Retail shorts are stopped out (which executes as a *buy* order). Breakout traders go long (executing *buy* orders). 
-4. This massive pool of buy orders provides the exact liquidity required for institutions to execute their massive *sell* orders.
+4. This pool of buy orders is, in SMC's reading, the counterparty for large *sell* orders.
 5. Price collapses to $90.
 
 **Walkthrough:**
-The Equal Highs created an irresistible pool of Buy-Side Liquidity (BSL). The institutions used the retail buy stops as counterparties for their short positions. If you recognize this, you do not short the $100 level blindly; you wait for the $101.50 sweep and short the rejection.
+The Equal Highs created a pool of Buy-Side Liquidity (BSL). In SMC's reading, larger participants used the retail buy stops as counterparties for their shorts. Practically: do not short the $100 level blindly; wait for the $101.50 sweep and a confirmed rejection. (Idealized, illustrative prices.)
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The 'Strong Support' Trap">
-  The more times a level is tested and "holds," the weaker it actually becomes. Retail books teach that a level touched 4 times is "very strong." Institutional logic dictates that a level touched 4 times has an immense, irresistible pool of liquidity resting just past it. Expect it to be swept.
+  Retail books teach that a level touched four times is "very strong". SMC says the opposite: the more times it holds, the bigger the pool of stops beyond it, so expect a sweep. This is contested, and the KB has no measured data. The KB convention: do not treat repeated touches as proof of strength, and wait for the break-or-sweep outcome before acting.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -104,13 +110,13 @@ A: No, liquidity is fractal. There is liquidity above a 1-minute swing high, jus
 A: You never know for sure until the candle closes. A breakout will push through the level on high volume and *sustain* that pricing, printing continuous structure in that direction. A sweep will pierce the level and then immediately violently reject, closing back inside the range, often leaving a long wick.
 
 **Q: Should I trade breakouts at all?**
-A: Professional breakout trading is very difficult because you are constantly battling liquidity sweeps. The highest probability breakouts occur when price has *already* swept liquidity on the opposite side of the range to fuel the breakout.
+A: Breakout trading is difficult partly because breakouts often fail. SMC says the better breakouts follow a sweep of liquidity on the opposite side of the range; that is a claim, not a KB-tested result. Use a close-based break plus a retest (see [Breakout & Retest](/strategies/breakout-retest)).
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "Institutions cannot enter massive positions without massive counterparties. They use retail stop-losses for this liquidity.",
+<KeyTakeaways items={[
+    "Large orders cause slippage. ICT/SMC claims large participants steer price into stop clusters to avoid it; that claim is not documented in public XAU/USD data.",
   "Liquidity rests where retail traders put their stops: above old highs, below old lows, and behind trendlines.",
-  "Equal Highs (EQH) and Equal Lows (EQL) are not strong support/resistance; they are engineered liquidity pools waiting to be swept.",
+    "Equal Highs (EQH) and Equal Lows (EQL) are obvious stop clusters; whether a sweep follows is decided by the close, not by the story.",
   "Wait for price to raid liquidity pools before taking a trade. Trade the reaction, not the anticipation.",
   "Understanding liquidity shifts your mindset from 'Where is support?' to 'Where are the trapped traders?'"
 ]} />

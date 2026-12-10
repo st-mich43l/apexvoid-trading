@@ -1,35 +1,41 @@
 export const frontmatter = {
   title: 'Premium, Discount & Equilibrium',
-  description: 'Mô hình định giá của tổ chức (institutional pricing model). Cách sử dụng Fibonacci thoái lui (retracements) để đảm bảo bạn luôn mua giá sỉ và bán giá lẻ.'
+  description: 'Cách chia một dealing range ở mức 50% (cân bằng), premium và discount nghĩa là gì, và phần nào của lời giải thích "tổ chức mua giá sỉ" chỉ là tuyên bố của framework.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { PremiumDiscountSlider } from '../../components/PremiumDiscountSlider';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Nếu bạn định mua một chiếc xe hơi thường có giá $50,000, và đại lý nói với bạn rằng họ đã tăng giá lên $75,000 do "nhu cầu cao", bạn sẽ bỏ đi. Bạn từ chối mua ở mức giá Premium. Tuy nhiên, trên thị trường tài chính, các nhà giao dịch nhỏ lẻ (retail traders) lại làm chính xác điều này mỗi ngày. Họ đuổi theo những cây nến xanh khổng lồ, mua tài sản ở mức giá bị thổi phồng, chỉ để kinh hãi nhìn thị trường ngay lập tức thoái lui. Dòng tiền thông minh (Smart money) không bao giờ fomo (chasing). Họ chỉ mua ở vùng Discount, và họ chỉ bán ở vùng Premium.
+Nếu một chiếc xe thường giá $50.000 bị đẩy lên $75.000, bạn sẽ bỏ đi. Trên thị trường, nhiều người làm điều tương tự: họ đuổi theo các cây nến xanh lớn và mua gần đỉnh của một nhịp rồi nhìn giá thoái lui. ICT/SMC đề xuất một bộ lọc đơn giản: ưu tiên mua ở nửa rẻ của biên độ và bán ở nửa đắt.
 
 {/* 2. Definition */}
 **Premium/Discount Array** là một khuôn khổ khái niệm để đánh giá mức độ "đắt đỏ" của một tài sản so với phạm vi giao dịch gần đây của nó (swing leg).
 - **Equilibrium (EQ):** Điểm giữa chính xác 50% của nhịp sóng (swing leg). Đây là giá trị hợp lý (fair value).
-- **Premium:** Bất kỳ mức giá nào nằm trên đường 50% Equilibrium. Đây là nơi Smart money tìm cách *bán* (hoặc short).
-- **Discount:** Bất kỳ mức giá nào nằm dưới đường 50% Equilibrium. Đây là nơi Smart money tìm cách *mua* (hoặc long).
+- **Premium:** Mọi mức giá trên đường Cân Bằng 50%. ICT dạy đây là nơi tìm lệnh *bán* (hoặc short).
+- **Discount:** Mọi mức giá dưới đường Cân Bằng 50%. ICT dạy đây là nơi tìm lệnh *mua* (hoặc long).
+
+<FrameworkClaim
+  observable="Một biên độ có điểm giữa; giá hoặc ở trên hoặc ở dưới nó. Bạn có thể kiểm tra liệu lệnh vào dưới EQ có tốt hơn lệnh vào trên EQ trên mẫu của mình không."
+  claim="Các tổ chức lớn chỉ mua ở discount và bán ở premium. Đây là mô hình của ICT và không có trong dữ liệu công khai về XAU/USD."
+/>
 
 {/* 3. Deep Explanation */}
-## Mô hình Định giá của Tổ chức (Institutional Pricing Model)
+## Mô Hình Định Giá Của ICT/SMC (Tuyên Bố Của Framework)
 
-Các tổ chức hoạt động giống như những nhà bán buôn (wholesalers). Họ tích lũy hàng tồn kho (mua) khi nó rẻ (Discount) và phân phối hàng tồn kho (bán) khi nó đắt (Premium).
+ICT dạy rằng người chơi lớn hoạt động như nhà bán sỉ: mua khi giá rẻ (Discount) và bán khi giá đắt (Premium). Việc ai làm gì là một mô hình; còn bộ lọc (đừng mua ở đỉnh của một biên độ) là quy tắc thường thức bạn có thể kiểm tra.
 
 Khi thị trường tạo ra một đợt tăng giá mạnh mẽ và bốc đồng (impulsive move), nó thiết lập một Đỉnh sóng (Swing High) mới và một Đáy sóng (Swing Low) mới. Toàn bộ nhịp sóng này đại diện cho mô hình định giá mới. 
-Nếu một tổ chức muốn thêm vào vị thế long của họ, họ sẽ không mua gần Đỉnh sóng (Swing High). Họ sẽ rút lực mua của mình lại, cho phép giá giảm xuống. Khi giá cắt xuống dưới đường 50% Equilibrium, tài sản đó chính thức được "giảm giá" (on sale). Sau đó, họ sẽ tìm kiếm các dấu chân của tổ chức (như [Order Blocks](/order-block/what-is-ob) hoặc [FVGs](/smc/fvg)) nằm trong vùng Discount để thực hiện các lệnh mua của mình.
+Theo lời kể của ICT, một người mua lớn sẽ không thêm vị thế gần Swing High. Họ chờ giá giảm xuống dưới đường Cân Bằng 50%, rồi tìm [Order Block](/order-block/what-is-ob) hoặc [FVG](/smc/fvg) trong vùng Discount. Trên thực tế điều này có nghĩa: dưới EQ tìm lệnh long; trên EQ tìm lệnh short.
 
 ### Vùng Vào Lệnh Tối Ưu (Optimal Trade Entry - OTE)
-Mặc dù bất cứ đâu dưới mức 50% về mặt kỹ thuật đều là Discount, các thuật toán của tổ chức thường nhắm mục tiêu vào một dải thoái lui cụ thể, sâu hơn được gọi là **Vùng Vào Lệnh Tối Ưu (Optimal Trade Entry - OTE)**. 
-Sử dụng công cụ Fibonacci Retracement được vẽ từ Đáy sóng (Swing Low) lên Đỉnh sóng (Swing High), vùng OTE được định nghĩa là khu vực giữa các mức thoái lui **62% và 79%** (thường với mức 70.5% đóng vai trò là điểm ngọt - sweet spot). 
+Mặc dù bất cứ đâu dưới mức 50% về mặt kỹ thuật đều là Discount, ICT chỉ ra một dải thoái lui sâu hơn gọi là **Optimal Trade Entry (OTE)**.
+Vẽ từ Swing Low đến Swing High, OTE là vùng giữa các mức thoái lui **61,8% và 78,6%**, với 70,5% là điểm giữa của ICT (xem [OTE](/ict/ote)).
 
-Nếu bạn có thể tìm thấy một Order Block nằm gọn hoàn hảo bên trong dải OTE, bạn đã tìm thấy một trong những thiết lập có xác suất cao nhất trong giao dịch.
+Một vùng nằm trong dải OTE có hai lý do ủng hộ, tốt hơn một lý do. Điều đó không đồng nghĩa với một thiết lập xác suất cao: KB không có kết quả đo lường cho nó.
 
 {/* 4. Visuals */}
 ## Tương tác: Mảng PD (Premium/Discount array)
@@ -45,7 +51,7 @@ Sử dụng tiện ích tương tác bên dưới để phủ một mảng Premi
 2. **Neo Công cụ (Anchor the Tool):** Sử dụng công cụ Fibonacci Retracement trên nền tảng biểu đồ của bạn.
    - Đối với Xu hướng tăng (tìm kiếm cơ hội mua): Vẽ từ râu nến thấp nhất tuyệt đối của Đáy sóng (Swing Low) lên râu nến cao nhất tuyệt đối của Đỉnh sóng (Swing High).
    - Đối với Xu hướng giảm (tìm kiếm cơ hội bán): Vẽ từ râu nến cao nhất tuyệt đối của Đỉnh sóng (Swing High) xuống râu nến thấp nhất tuyệt đối của Đáy sóng (Swing Low).
-3. **Thiết lập Các Mức (Set the Levels):** Cấu hình công cụ Fibonacci của bạn để chỉ hiển thị các mức sau: 0%, 50% (EQ), 62%, 70.5%, 79%, và 100%.
+3. **Thiết lập Các Mức (Set the Levels):** Cấu hình công cụ Fibonacci để hiển thị các mức: 0%, 50% (EQ), 61,8%, 70,5%, 78,6%, và 100%.
 4. **Lọc Các Thiết lập của bạn (Filter Your Setups):** Nhìn vào các Điểm Quan Tâm (POIs) trên Khung Thời Gian Lớn (HTF) của bạn (Order Blocks, FVGs). 
    - Nếu bạn muốn mua, và Order Block của bạn nằm ở mức thoái lui 30% (Premium), *hãy bỏ qua nó*. Nó là một cái bẫy.
    - Chỉ thực hiện các lệnh mua tại các POI tồn tại *bên dưới* đường 50%.
@@ -62,13 +68,13 @@ Sử dụng tiện ích tương tác bên dưới để phủ một mảng Premi
    - OB #1 nằm ở 0.6570. (Cái này nằm ở vùng Premium).
    - OB #2 nằm ở 0.6530. (Cái này nằm ở vùng Discount, cụ thể là bên trong dải OTE 62-79%).
 4. Các nhà giao dịch nhỏ lẻ (Retail traders) mua khi giá kéo ngược lại tại OB #1. Giá bật lên trong mười phút, sau đó đâm xuyên qua nó, quét Stop Loss của họ.
-5. Giá giảm vào OB #2 tại 0.6530. Các thuật toán của tổ chức kích hoạt. 
+5. Giá giảm vào OB #2 tại 0.6530 và phản ứng (phản ứng đã xác nhận trên M5/M15).
 6. Giá đảo chiều dữ dội và phóng lên các mức cao mới tại 0.6650.
 
 **Giải thích (Walkthrough):**
-Bằng cách áp dụng ma trận Premium/Discount, bạn đã lọc thành công một Order Block Giả (Inducement). OB #1 đơn giản chỉ là mồi nhử để tạo ra Thanh khoản (Liquidity) làm nhiên liệu cho sự sụt giảm xuống vùng Discount thực sự nơi các tổ chức thực sự muốn mua.
+Bằng cách áp dụng bộ lọc Premium/Discount, bạn tránh được một vùng yếu (OB #1, ở premium). Theo cách đọc của ICT, OB #1 là mồi nhử thanh khoản; điều quan sát được là giá đi xuyên qua nó và tới vùng discount. (Ví dụ lý tưởng hóa.)
 
-### Ví dụ 2: Hội chứng FOMO với Đợt Thoái lui Nông (Thực tế)
+### Ví dụ 2: Hội chứng FOMO với Đợt Thoái lui Nông (Lý tưởng hóa)
 
 **Kịch bản:** SPX phóng thẳng lên trên tin tức thu nhập (earnings news) mạnh mẽ.
 1. Bạn neo Fib của mình và chờ một đợt kéo ngược (pullback) vào vùng Discount (dưới 50%).
@@ -82,14 +88,14 @@ Thị trường sẽ thử thách sự kiên nhẫn của bạn. Đôi khi, tron
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Cái Bẫy Phép thuật Fibonacci">
-  Các đường Fibonacci 62% và 79% không phải là phép thuật. Thị trường không đảo chiều *vì* các con số Fibonacci. Thị trường đảo chiều bởi vì có một hồ chứa thanh khoản đang chờ đợi (resting pool of liquidity) (một Order Block hoặc FVG) nằm trong vùng giá bán buôn (wholesale pricing zone). Công cụ Fib chỉ là một thước đo trực quan để giúp bạn xác định nơi nào là "rẻ" và "đắt". Không bao giờ giao dịch mù quáng tại một mức Fib nếu không có POI cấu trúc nào hội tụ với nó.
+  Các đường Fibonacci 61,8% và 78,6% không phải phép màu. Thị trường không đảo chiều *vì* các con số Fibonacci. Một phản ứng cần lý do như Order Block hoặc FVG trong vùng, cộng với phản ứng đã xác nhận. Công cụ Fib chỉ là cây thước. Đừng giao dịch mù theo một mức Fib nếu không có mức cấu trúc nào trùng khớp.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Các Cách Diễn đạt Khung Khái niệm Hiện đại (Modern Framework Translations)
 
 - **SMC / ICT:** Toàn bộ khuôn khổ này đã được ICT chính thức hóa dưới dạng "Premium/Discount Array". Mô hình OTE (Optimal Trade Entry) là một trong những giáo lý nền tảng của ông.
-- **Phân tích Kỹ thuật Cổ điển (Classic TA):** Biểu đồ cổ điển phụ thuộc rất nhiều vào các mức thoái lui Fibonacci (38.2%, 50%, 61.8%). Tuy nhiên, TA cổ điển thường ủng hộ việc mua tại các đợt thoái lui nông 38.2% trong các xu hướng mạnh, điều này mâu thuẫn trực tiếp với logic định giá của tổ chức.
+- **Phân tích Kỹ thuật Cổ điển (Classic TA):** Biểu đồ cổ điển dựa nhiều vào thoái lui Fibonacci (38,2%, 50%, 61,8%) và thường chấp nhận các nhịp hồi nông 38,2% trong xu hướng mạnh. Điều này khác với quy ước OTE; cả hai đều chưa có thống kê KB đã kiểm chứng.
 - **Đầu tư Giá trị (Value Investing):** Trong tài chính truyền thống, đây đơn giản là khái niệm "Biên độ An toàn" (Margin of Safety). Bạn không mua một tài sản khi nó được định giá quá cao (Premium); bạn chờ đợi một sự điều chỉnh của thị trường để mua nó ở giá trị nội tại hoặc thấp hơn (Discount).
 
 {/* 9. FAQ */}
@@ -105,14 +111,14 @@ Thị trường sẽ thử thách sự kiên nhẫn của bạn. Đôi khi, tron
 Đ: Nếu nó rớt xuống 100%, nó đã quét qua Đáy sóng (Swing Low). Đây có thể là một đợt Quét Thanh khoản ([Liquidity Sweep](/smc/liquidity-sweep)), hoặc nó có thể là một sự đảo chiều xu hướng hoàn toàn (CHoCH). Bạn phải đợi xem liệu nến có đóng cửa dưới đường 100% hay không trước khi đưa ra quyết định.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "Các tổ chức mua giá sỉ (Discount) và bán giá lẻ (Premium).",
+<KeyTakeaways items={[
+  "ICT dạy rằng người chơi lớn mua ở Discount và bán ở Premium (tuyên bố của framework); bản thân bộ lọc thì kiểm tra được.",
   "Equilibrium (50%) là đường ranh giới phân chia. Không bao giờ mua trên 50%; không bao giờ bán dưới 50%.",
-  "Vùng Vào Lệnh Tối Ưu (Optimal Trade Entry - OTE) là một dải thoái lui cụ thể, sâu giữa 62% và 79%.",
+  "Optimal Trade Entry (OTE) là dải thoái lui 61,8%-78,6% (điểm giữa 70,5%) mà ICT sử dụng.",
   "Sử dụng mảng PD để lọc ra các Order Block Giả. Nếu một Bullish OB nằm ở vùng Premium, hãy bỏ qua nó.",
   "Các đường Fibonacci không phải là các mức hỗ trợ ma thuật. Chúng phải hội tụ với các yếu tố cấu trúc thực tế như Order Blocks hoặc FVGs."
 ]} />
 
 ---
 *Tham khảo (References):*
-Mô hình định giá của tổ chức và logic ma trận thuật toán. Được chính thức hóa thành OTE bởi Inner Circle Trader.
+Premium/discount và OTE được Inner Circle Trader (ICT) hệ thống hóa. Lời giải thích 'định giá của tổ chức' là tuyên bố của framework; các tỷ lệ Fibonacci đến từ dãy Fibonacci (78,6 là căn bậc hai của 0,618).

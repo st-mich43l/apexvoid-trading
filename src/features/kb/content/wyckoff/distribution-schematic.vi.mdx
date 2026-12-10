@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Phân phối Wyckoff (Wyckoff Distribution)', 
-  description: 'Hiểu cách smart money xả các vị thế của họ tại các vùng đỉnh thị trường.' 
+  description: 'Sơ đồ phân phối của Wyckoff (BC, AR, ST, UTAD, SOW), từng sự kiện trông thế nào trên biểu đồ, và vì sao lời giải thích "Composite Operator bán dần vị thế" là một công cụ giảng dạy.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -10,17 +10,17 @@ import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 
 # Phân phối Wyckoff (Wyckoff Distribution)
 
-Phân phối hoàn toàn ngược lại với tích lũy. Đó là quá trình mà Composite Operator (smart money) cẩn thận xả các vị thế long của họ cho công chúng nhỏ lẻ tại vùng đỉnh thị trường, trước một giai đoạn giảm giá (markdown phase / downtrend).
+Phân phối là hình ảnh phản chiếu của tích lũy: một biên độ tạo đỉnh ở cuối xu hướng tăng, trước một giai đoạn markdown (xu hướng giảm). Wyckoff giải thích bằng cách hình dung một "Composite Operator" bán dần vị thế cho công chúng. Đó là công cụ giảng dạy và một tuyên bố của framework, không phải dữ liệu quan sát. Cấu trúc thì quan sát và kiểm tra được.
 
 ## Các Sự kiện trong Phân phối
 
-Các phạm vi phân phối lập bản đồ quá trình chuyển đổi từ xu hướng tăng sang xu hướng giảm, đặc trưng bởi lực mua mạnh của công chúng và lực bán âm thầm của các tổ chức.
+Biên độ phân phối mô tả sự chuyển từ xu hướng tăng sang giảm: hoạt động mua dày đặc rồi không thể tiến thêm. Như với tích lũy, sơ đồ là mẫu lý tưởng hóa và nhiều biên độ lại phá lên trên.
 
 1.  **Nguồn cung Sơ bộ (Preliminary Supply - PSY):** Các tổ chức lớn bắt đầu bán ra, cản trở sự gia tăng nhanh chóng. Khối lượng mở rộng.
-2.  **Cao trào Mua (Buying Climax - BC):** Hội chứng sợ bỏ lỡ (FOMO) cực độ từ công chúng. Sự cạn kiệt của xu hướng tăng trên khối lượng khổng lồ khi nhỏ lẻ mua ngay đỉnh và smart money khớp các lệnh bán của họ.
+2.  **Cao trào Mua (Buying Climax - BC):** Sự hưng phấn cực độ. Xu hướng tăng kiệt sức trên khối lượng tăng vọt (tick volume trên vàng, một chỉ số thay thế). Wyckoff đọc đó là Composite Operator bán vào lực mua của công chúng.
 3.  **Phản ứng Tự động (Automatic Reaction - AR):** Khi lực mua cạn kiệt, giá giảm nhanh chóng. Điều này thiết lập ranh giới dưới của phạm vi phân phối.
 4.  **Kiểm tra Thứ cấp (Secondary Test - ST):** Giá phục hồi trở lại để kiểm tra vùng BC. Thông thường, khối lượng thấp hơn, xác nhận sức mua đang suy yếu.
-5.  **Upthrust (UT) / Upthrust sau Phân phối (UTAD):** Tương đương với Spring nhưng mang tính giảm giá (bearish). Giá phá vỡ lên trên kháng cự của phạm vi giao dịch, quét thanh khoản (buy stops) từ những người short sớm và bẫy những người mua Breakout. Smart money sử dụng lượng thanh khoản này để thực thi các lệnh bán cuối cùng của họ, và giá nhanh chóng đảo chiều quay trở lại phạm vi.
+5.  **Upthrust (UT) / Upthrust sau Phân phối (UTAD):** Tương đương giảm của Spring. Giá phá lên trên kháng cự của biên độ, kích hoạt buy stop và người mua breakout, rồi quay lại bên trong. Theo cách kể của Wyckoff, Composite Operator dùng lực mua này để bán nốt. Quan sát được: một cú phá đỉnh biên độ thất bại và đóng cửa trở lại bên trong.
 6.  **Dấu hiệu Điểm yếu (Sign of Weakness - SOW):** Một động thái giảm giá mạnh mẽ, khối lượng cao phá vỡ đáy của phạm vi giao dịch (hỗ trợ).
 7.  **Điểm Cung cấp Cuối cùng (Last Point of Supply - LPSY):** Một đợt phục hồi yếu ớt kiểm tra lại hỗ trợ bị phá vỡ với tư cách là một kháng cự mới. Đây là điểm vào lệnh tối ưu cho một vị thế short.
 
@@ -30,7 +30,7 @@ Các phạm vi phân phối lập bản đồ quá trình chuyển đổi từ x
   items={[
     "Phân phối là việc chuyển giao tài sản từ những tay to sang những tay yếu (weak hands).",
     "Cao trào Mua (BC) đánh dấu sự hưng phấn tột độ của nhỏ lẻ.",
-    "UTAD là một cái bẫy đối với những người mua breakout và là một cú lấy thanh khoản cho các lệnh short của smart money.",
+        "UTAD là một cú phá đỉnh biên độ thất bại; Wyckoff đọc đó là lần bán cuối vào người mua breakout (một công cụ giảng dạy).",
     "LPSY là nơi an toàn nhất để tham gia vào giai đoạn giảm giá (markdown) sau đó."
   ]}
 />

@@ -1,6 +1,6 @@
 export const frontmatter = {
   title: 'Đọc Biểu Đồ Không Cần Chỉ Báo (Naked Chart)',
-  description: 'Triết lý và thực hành giao dịch với biểu đồ trơn (naked chart). Cách kết hợp cấu trúc (structure), các vùng giá (levels) và động lượng (momentum) để xác định bối cảnh thay vì dùng các thuật toán có độ trễ.'
+  description: 'Thực hành đọc biểu đồ không dùng chỉ báo: kết hợp cấu trúc, mức giá và động lượng để xác định bối cảnh, và chỗ chỉ báo vẫn có thể phù hợp.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -30,12 +30,12 @@ Khi bạn dựa vào các chỉ báo, bạn đang nhìn vào gương chiếu h�
 Pure Price Action (Hành Động Giá Thuần Túy) tập trung vào những gì thị trường đang làm *ngay lúc này*. Nó dựa trên ba trụ cột nền tảng:
 1. **Cấu trúc thị trường ([BOS](/price-action/bos) & [CHoCH](/price-action/choch)):** Ai đang kiểm soát thị trường? Chúng ta đang phá vỡ đỉnh (breaking highs) hay phá vỡ đáy (breaking lows)?
 2. **Các vùng giá quan trọng ([PDH/PDL](/key-levels/pdh-pdl-pwh-pwl) & [Round Numbers](/key-levels/round-numbers)):** Các vùng thanh khoản (Liquidity) khổng lồ đang nằm ở đâu?
-3. **Động lượng ([Displacement](/price-action/displacement-imbalance)):** Dòng tiền tổ chức đang tham gia vào thị trường một cách mạnh mẽ hay yếu ớt?
+3. **Động lượng ([Displacement](/price-action/displacement-imbalance)):** Giá di chuyển bằng các cây nến lớn và nhanh (phép thử displacement dựa trên ATR của KB) hay yếu ớt?
 
 Khi bạn kết hợp ba yếu tố này, bạn tạo ra một câu chuyện theo thời gian thực. Bạn không cần một bộ dao động stochastic để cho bạn biết giá đang đảo chiều nếu bạn thấy giá quét (sweep) qua một Đỉnh Ngày (Daily High) quan trọng, tạo ra một cây nến giảm mạnh mẽ (bearish displacement candle) và phá vỡ cấu trúc bên trong (internal structure) xuống phía dưới. Dấu chân đã nằm ngay trên các cây nến.
 
 ### Vai Trò Của Đường Trung Bình Động (Moving Averages)
-Mặc dù những người theo trường phái price action thuần túy không sử dụng bất kỳ chỉ báo nào, nhiều trader tổ chức vẫn tạo ra một ngoại lệ cho một Đường Trung Bình Động dài hạn duy nhất (chẳng hạn như 200 EMA). Tuy nhiên, nó không được sử dụng cho sự giao cắt hay tín hiệu. Nó chỉ được dùng như một công cụ hỗ trợ trực quan động để xác định xu hướng vĩ mô trên Khung Thời Gian Lớn (Higher Timeframe). Nếu giá nằm trên 200 EMA, bias (thiên hướng) của bạn là mua (long). Nếu nó nằm dưới, bias của bạn là bán (short). 
+Trader price action thuần túy không dùng chỉ báo, và một số người ngoại lệ với một đường trung bình dài hạn như EMA 200. Khi đó nó được dùng làm công cụ trực quan cho xu hướng khung lớn, không phải để bắt giao cắt hay làm tín hiệu. Một quy tắc phổ biến: giá trên EMA 200 nghĩa là thiên hướng mua, dưới nghĩa là thiên hướng bán. Hãy coi đó là bộ lọc đơn giản, không phải định luật: trên M5, EMA 200 chỉ trải khoảng 17 giờ, và khi đi ngang giá cắt qua nó liên tục.
 
 {/* 4. Visuals */}
 ## Đọc Biểu Đồ Trơn
@@ -56,7 +56,7 @@ Mặc dù những người theo trường phái price action thuần túy không
 
 Để chuyển đổi khỏi việc phụ thuộc vào chỉ báo, hãy thực hành quy trình làm việc từ trên xuống (top-down) này mỗi sáng:
 
-1. **Làm Sạch Biểu Đồ:** Xóa mọi chỉ báo khỏi biểu đồ của bạn. (Bạn có thể giữ lại Volume nếu giao dịch chứng khoán).
+1. **Làm Sạch Biểu Đồ:** Xóa mọi chỉ báo khỏi biểu đồ của bạn. (Khối lượng là dữ liệu thật của sàn với cổ phiếu và hợp đồng tương lai; trên vàng giao ngay nó chỉ là tick volume, nên hãy tắt đi.)
 2. **Đánh Dấu Các Điểm Cực Trị (Khung Ngày/Tuần):** Thu nhỏ về biểu đồ Khung Ngày (Daily chart). Vẽ các đường ngang tại các Đỉnh (Swing Highs) và Đáy (Swing Lows) rõ ràng và cực trị nhất. Đánh dấu Đỉnh và Đáy của Ngày Hôm Trước (Previous Daily High and Low).
 3. **Xác Định Cấu Trúc (Khung 4-Giờ):** Chuyển xuống biểu đồ 4-Giờ. Lập bản đồ các nhịp sóng (swings) gần đây. Chúng ta đang tạo Đỉnh Cao Hơn (Higher Highs) hay Đáy Thấp Hơn (Lower Lows)? Đây là thiên hướng hướng đi (directional bias) của bạn.
 4. **Xác Định Sự Kém Hiệu Quả (Inefficiencies):** Vẫn ở khung 4-Giờ, tìm kiếm các cây nến có sự di chuyển mạnh (displacement) để lại Fair Value Gaps (FVGs) hoặc các Order Blocks chưa được khai thác (unmitigated). Vẽ các hộp xung quanh chúng. Đây là các mục tiêu (targets) hoặc vùng vào lệnh (entry zones) của bạn.
@@ -97,15 +97,15 @@ Bạn đã bắt được chính xác đỉnh của biến động trong ngày. 
 {/* 8. Modern Restatements / Cross-links */}
 ## Giải Thích Theo Các Khung Phương Pháp Hiện Đại
 
-- **SMC/ICT:** Toàn bộ khuôn khổ Smart Money Concepts được xây dựng trên việc đọc biểu đồ trơn. Nó phụ thuộc hoàn toàn vào thời gian, giá, cấu trúc, và bản đồ thanh khoản (liquidity mapping) mà không sử dụng các chỉ báo thuật toán.
+- **SMC/ICT:** Khung SMC được xây trên việc đọc biểu đồ không chỉ báo, dùng thời gian, giá, cấu trúc và bản đồ thanh khoản. Các lời giải thích về vì sao giá di chuyển là tuyên bố của framework; các bước đọc biểu đồ thì kiểm tra được.
 - **Price Action (Al Brooks):** Bố già của hành động giá hiện đại, Al Brooks, dạy cách giao dịch hoàn toàn dựa trên phân tích từng cây nến (candle-by-candle), xem xét mỗi thanh nến duy nhất như là một thanh nến xu hướng (trend bar) hoặc một thanh nến biên độ giao dịch (trading range bar).
-- **Volume Spread Analysis:** Mặc dù VSA kết hợp một biểu đồ khối lượng (volume histogram - vốn là dữ liệu thô, không phải là một công thức toán học có độ trễ), về cơ bản nó dựa vào việc đọc mối quan hệ giữa biên độ nến (spread) và khối lượng (volume) để suy luận ý định của dòng tiền tổ chức.
+- **Volume Spread Analysis:** VSA dùng biểu đồ khối lượng (dữ liệu thô, không phải công thức dẫn xuất) và đọc quan hệ giữa biên độ nến và khối lượng. Trên vàng giao ngay khối lượng đó là tick volume, một chỉ số thay thế, nên cách đọc yếu hơn trên thị trường niêm yết.
 
 {/* 9. FAQ */}
 ## Câu Hỏi Thường Gặp (FAQ)
 
 **H: Có phải tất cả các chỉ báo đều vô dụng không?**
-Đ: Không. Các chỉ báo rất hữu ích đối với các hệ thống giao dịch tự động (algorithmic trading systems) cần các dữ liệu đầu vào toán học. Chúng cũng hữu ích để lọc qua các bộ lọc khổng lồ (screeners) (ví dụ: "cho tôi thấy tất cả các cổ phiếu trên đường MA 200"). Nhưng đối với việc thực thi giao dịch linh hoạt (discretionary) trong ngày, chúng thua kém so với việc đọc giá thô.
+Đ: Không. Chỉ báo hữu ích cho hệ thống tự động cần đầu vào số và cho việc sàng lọc danh sách lớn (ví dụ "cho tôi mọi cổ phiếu trên đường trung bình 200 ngày"). Với giao dịch chủ quan trong ngày, nhiều trader thích đọc giá trực tiếp, nhưng KB không có so sánh đo lường cho thấy cách nào tốt hơn; hãy dùng cách bạn áp dụng nhất quán.
 
 **H: Volume (Khối lượng) có được coi là một chỉ báo không?**
 Đ: Không. Khối lượng giao dịch thực (như trong cổ phiếu hoặc hợp đồng tương lai) là dữ liệu thị trường thô, giống hệt như giá và thời gian. Nó có giá trị rất lớn. Tuy nhiên, "tick volume" trong Forex thường được coi là một biến số đại diện không đáng tin cậy.
@@ -114,10 +114,10 @@ Bạn đã bắt được chính xác đỉnh của biến động trong ngày. 
 Đ: Có. Công cụ Fibonacci không phải là một công cụ phái sinh toán học chậm trễ; nó đơn giản là một thước đo tĩnh mà bạn áp dụng cho một đoạn cấu trúc để tìm vùng Cân bằng 50% (Equilibrium) hoặc vùng [OTE](/ict/ote) 62-79%. Nó hoàn toàn tương thích với giao dịch biểu đồ trơn.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "Các chỉ báo là những công cụ phái sinh toán học chậm trễ của giá. Chúng cho bạn biết điều gì đã xảy ra, không phải điều gì đang xảy ra.",
   "Giao dịch biểu đồ trơn dựa trên ba điểm dữ liệu theo thời gian thực: Cấu trúc (Structure), Vùng giá quan trọng (Key Levels) và Động lượng (Momentum).",
-  "Bằng cách xóa bỏ các chỉ báo, bạn ép buộc bản thân phải tập trung vào dấu chân thực sự của dòng tiền tổ chức.",
+    "Bỏ chỉ báo buộc bạn tập trung vào cấu trúc, mức giá và displacement, những thứ KB định nghĩa theo cách vận hành.",
   "Việc dựa vào các chỉ báo cho các điều kiện 'Quá Mua/Quá Bán' (Overbought/Oversold) trong một thị trường có xu hướng là một công thức dẫn đến thảm họa.",
   "Một biểu đồ sạch cho phép bạn thực thi các giao dịch nhiều giờ trước khi các chỉ báo chậm trễ đưa ra tín hiệu giao cắt."
 ]} />

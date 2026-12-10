@@ -1,20 +1,26 @@
 export const frontmatter = {
   title: 'Fair Value Gap (FVG)',
-  description: 'Identifying imbalance in price delivery and why gaps tend to fill as the market seeks efficiency.'
+  description: 'What a Fair Value Gap is (KB convention: wick-to-wick), when it is invalid, and which parts of the usual "price must fill the gap" explanation are framework claims.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { FVGFiller } from '../../components/FVGFiller';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Normally, financial markets move fluidly, with buyers and sellers exchanging assets at every single price point. But occasionally, a massive injection of institutional volume hits the market all at once. The price rockets (or plummets) so fast that the other side of the market is completely overwhelmed. This leaves behind a "gap" in the price action where no trading occurred. The market hates these gaps, and it will almost always return to fill them.
+Most of the time the wicks of adjacent candles overlap. Occasionally one candle moves so fast that the candles on either side do not touch, leaving a gap in the traded range. Traders mark that gap as a Fair Value Gap (FVG, also called an imbalance) and watch whether price returns to it. Price often does, but not always, and the KB has no measured fill rate for XAU/USD.
 
 {/* 2. Definition */}
 A **Fair Value Gap (FVG)**, also known as an Imbalance or Inefficiency, is a three-candle price pattern that reveals a vacuum of liquidity. 
 - **Bullish FVG:** Occurs during a massive up-move. It is the gap between the High of Candle 1 and the Low of Candle 3.
 - **Bearish FVG:** Occurs during a massive down-move. It is the gap between the Low of Candle 1 and the High of Candle 3.
+
+<FrameworkClaim
+  observable="A three-candle gap is observable. Price often trades back into it, and you can measure how often on your own sample."
+  claim="That the market 'must' return to fill it because an algorithm seeks efficiency, and that the 50% level is used by institutions. These are ICT's explanations, not documented fact."
+/>
 
 {/* 3. Deep Explanation */}
 ## The Anatomy of an Imbalance
@@ -25,13 +31,13 @@ An FVG occurs when the middle candle (Candle 2) is so exceptionally large and vi
 
 Imagine a Bullish FVG:
 1. **Candle 1:** Closes. Its high wick reaches $100.
-2. **Candle 2 (Displacement):** Massive institutional buying occurs. Price rockets from $100 straight up to $110. 
+2. **Candle 2 (Displacement):** A violent move. Price rockets from $100 straight up to $110. ICT teaches this is large-participant buying; the observable part is only the speed and the gap.
 3. **Candle 3:** Opens at $110, dips down to $108, and then continues up.
 
 Notice the gap between $100 (Candle 1's High) and $108 (Candle 3's Low). During that $8 range, price moved so fast that *only* buyers were participating. There was zero two-sided trading. This is an inefficient price delivery. 
 
 ### Why the Market Fills the Gap
-The market algorithms are designed to offer fair pricing to both buyers and sellers. When an FVG is left behind, the algorithm views it as unfinished business. Eventually, price will be magnetically drawn back down into that $100-$108 zone to offer sellers a chance to participate. This return to the FVG is called a **Fill** or **Mitigation**.
+ICT teaches that the market's price-delivery algorithm treats the gap as unfinished business and returns to offer the other side a chance to trade (a framework claim; no public data on spot gold confirms an algorithm). What is observable is that price often trades back into the $100-$108 zone. This return is a **Fill** (KB wording: *mitigation*; see the glossary).
 
 {/* 4. Visuals */}
 ## Interactive: FVG Fill & Mitigation
@@ -51,7 +57,7 @@ FVGs are incredibly versatile. They can be used as entry triggers, as targets, o
 4. **The Entry:** You can place a limit order at the start of the FVG, or wait for price to dip into the FVG and print a lower-timeframe reversal pattern before entering.
 5. **The Stop Loss:** Place your stop loss completely outside the opposite end of the FVG. If price closes through the entire FVG, the setup is invalidated.
 
-**Consequent Encroachment (CE):** This is the exact 50% midpoint of the FVG. Many institutional algorithms use the CE as their precise entry point. If price drops below the 50% mark of a Bullish FVG and closes there, it is a sign of weakness.
+**Consequent Encroachment (CE):** the exact 50% midpoint of the FVG (ICT's term). Some traders use it as an entry or as a measure of how deep the fill is. A close beyond the CE does not by itself invalidate the zone: under the KB convention the FVG is invalid when a candle closes beyond its far edge. Treat a close beyond the CE as a warning, not a rule.
 
 {/* 6. Worked Examples */}
 ## Worked Examples
@@ -66,9 +72,9 @@ FVGs are incredibly versatile. They can be used as entry triggers, as targets, o
 5. The uptrend resumes, breaking new highs.
 
 **Walkthrough:**
-This is the standard trend-continuation setup. The FVG acted as a magnet, drawing price back in to rebalance the order book. Once efficiency was restored at the 50% mark, the macro algorithmic buying resumed.
+This is the standard trend-continuation setup, shown here as an idealized example. Price returned to the 50% mark and continued. In ICT's reading the gap was a magnet; the observable part is that the zone held on a confirmed reaction.
 
-### Example 2: The Inversion Trap (Grounded)
+### Example 2: The Inversion Trap (Idealized)
 
 **Scenario:** Bitcoin (BTC) leaves a massive Bullish FVG on the 4-Hour chart at $60,000.
 1. You place a buy limit order at $60,000, expecting a bounce.
@@ -90,7 +96,7 @@ Why did it fail? Because macro momentum shifted. When a Bullish FVG is completel
 
 - **SMC / ICT:** ICT popularized the term Fair Value Gap (FVG) and Consequent Encroachment (CE). It is arguably the most widely used concept in the SMC toolkit today.
 - **Classic TA:** Classic charting sometimes refers to these as "Hidden Gaps" or "Single Prints" (in Market Profile theory). However, classic TA focuses heavily on true weekend gaps (where the market opens at a different price than it closed), whereas FVGs occur *during* continuous trading.
-- **Order Flow:** In Volume Profile trading, an FVG correlates perfectly with a "Low Volume Node" (LVN)—an area where very little volume was transacted, which price will often revisit to build volume.
+- **Order Flow:** In Volume Profile trading, an FVG is sometimes compared to a "Low Volume Node" (LVN): an area where little volume traded. The two are not the same thing, the comparison needs real volume data (spot gold has none), and the claim that price revisits such areas is a heuristic, not a measured rule.
 
 {/* 9. FAQ */}
 ## Frequently Asked Questions
@@ -102,17 +108,17 @@ A: No. A partial fill (even just clipping the edge of the FVG) is often enough t
 A: Yes! This is the ultimate setup. When a massive displacement leaves an FVG *and* an unmitigated Order Block right behind it, the overlapping zone is an incredibly high-probability Point of Interest (POI).
 
 **Q: What if price wicks completely through the FVG but closes inside it?**
-A: If it's just a wick, the FVG is still valid. The algorithm simply reached slightly deeper for liquidity. As long as the body of the candle does not close outside the FVG, the zone holds.
+A: If it's just a wick, the zone is still valid; the KB treats a wick into the gap as a partial fill. The zone is invalid only when a candle closes beyond its far edge (and then it may become an iFVG; see the glossary).
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
+<KeyTakeaways items={[
   "An FVG is a 3-candle pattern showing a gap where only one side of the market participated.",
-  "The market naturally seeks efficiency and will often return to fill these gaps.",
+  "Price often returns to fill the gap (ICT explains this as the market seeking efficiency; that explanation is a framework claim, and the KB has no measured fill rate).",
   "FVGs must be created by strong displacement. Ignore tiny gaps in choppy, sideways markets.",
-  "The 50% midpoint of the FVG (Consequent Encroachment) is a highly sensitive level.",
+  "The 50% midpoint of the FVG (Consequent Encroachment) is a level some traders watch; it is not a validity rule. The FVG is invalid on a close beyond its far edge.",
   "If price aggressively closes completely through an FVG, it flips polarity (Inversion FVG), turning from support to resistance (or vice versa)."
 ]} />
 
 ---
 *References:*
-Inefficiency and imbalance concepts from algorithmic price delivery models. Terminology popularized by Inner Circle Trader (ICT).
+Imbalance concepts popularized by Inner Circle Trader (ICT). The idea that price must return to fill gaps, and the 'algorithmic price delivery' explanation, are framework claims; gap-fill statistics in the academic and practitioner literature vary by market and are not tested for XAU/USD in this KB.

@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Inducement & Trở thành Liquidity', 
-  description: 'Cách thị trường thao túng các nhà giao dịch nhỏ lẻ để cung cấp liquidity cần thiết.' 
+  description: 'Inducement trong SMC nghĩa là gì, KB đánh dấu vùng inducement có khả năng như thế nào, và phần nào của lời giải thích chỉ là tuyên bố của framework.'
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,20 +8,26 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Inducement & Trở thành Liquidity
 
 Trong bối cảnh cấu trúc thị trường, **inducement** (sự dụ dỗ) là một cái bẫy có chủ ý do thị trường thiết lập. Nó là một mức cấu trúc nhỏ hoặc một đường hỗ trợ/kháng cự "sạch" rõ ràng được thiết kế đặc biệt để dụ dỗ (thuyết phục) các nhà giao dịch nhỏ lẻ vào lệnh sớm và đặt Stop Loss của họ ở một vị trí dễ bị tổn thương.
 
+<FrameworkClaim
+  observable="Các mức nhỏ hiển nhiên thường bị quét trước một nhịp lớn, và stop tập trung ngay phía ngoài chúng. Bạn có thể đánh dấu chúng và đếm tần suất bị quét trước."
+  claim="Một thuật toán hay tổ chức cố ý tạo các mức này để dụ lệnh vào. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
+
 ## Cách Inducement hoạt động
 
-Hãy tưởng tượng thị trường đang trong một xu hướng giảm tổng thể, và smart money muốn bán ở một mức giá cao (premium price - tại một Order Block hoặc FVG chính ở phía trên).
+Giả sử thị trường đang trong xu hướng giảm tổng thể và giá đang đi lên về một vùng cung lớn hơn (một Order Block hoặc FVG lớn ở cao hơn). ICT/SMC mô tả chuỗi sự kiện sau; hãy coi đó là lời kể của mô hình, không phải sự thật đã đo lường.
 
-Để làm điều này, họ cần các nhà giao dịch nhỏ lẻ mua vào, cung cấp BSL cần thiết để smart money có thể bán.
+Mô hình nói rằng một người bán lớn cần người mua bán lẻ cung cấp BSL để bán vào:
 1. Thị trường tạo ra một cú pullback nhỏ và hình thành một mức "kháng cự" rất rõ ràng ngay *phía dưới* mục tiêu thực sự (Order Block).
 2. Các nhà giao dịch nhỏ lẻ nhìn thấy mức kháng cự này và cho rằng cú pullback đã kết thúc. Họ bị **dụ dỗ (induced)** vào lệnh short sớm.
 3. Họ đặt Stop Loss của họ (các lệnh buy) ngay phía trên mức kháng cự nhỏ này.
-4. Thị trường sau đó tăng vọt lên, quét (sweep) những stop này. Một loạt các lệnh buy cho phép smart money short mạnh tại Order Block thực sự.
+4. Thị trường sau đó tăng vọt lên, quét (sweep) các stop đó. Trong mô hình, dòng lệnh mua ồ ạt cho phép người bán lớn short mạnh tại Order Block thực. Quan sát được: giá lấy các stop rồi đảo chiều tại vùng lớn hơn.
 
 Mức kháng cự nhỏ đó hoàn toàn là inducement.
 
@@ -31,21 +37,20 @@ Mức kháng cự nhỏ đó hoàn toàn là inducement.
 
 Bài học quan trọng nhất trong toàn bộ cơ sở kiến thức này là: **Đừng đặt Stop Loss của bạn ở nơi mà những người khác đều đặt.**
 
-Nếu bạn đang mua ở một mức hỗ trợ đã được chạm 4 lần và trông hoàn toàn sạch đẹp, và bạn đặt Stop Loss của mình dưới đường đó 5 pip, bạn đang làm chính xác những gì thuật toán muốn bạn làm. Bạn không đang giao dịch thị trường; bạn đang cung cấp liquidity cho người khác giao dịch thị trường.
+Nếu bạn mua ở một mức hỗ trợ đã được chạm bốn lần và trông hoàn hảo, và stop của bạn nằm ngay dưới đường đó, thì stop của bạn là một phần của cụm lệnh bán dưới mức giá. Có ai nhắm vào nó hay không là tuyên bố của framework; việc đó là một cụm lệnh hiển nhiên thì không. Hãy đặt stop sau cấu trúc cộng đệm theo ATR, không phải ở chỗ hiển nhiên.
 
 <Callout type="warn" title="Trở thành Liquidity">
 Nếu bạn vào một lệnh và không thể xác định rõ vùng liquidity mà thị trường đang nhắm mục tiêu, **bạn chính là vùng liquidity đó.**
 </Callout>
 
 Làm thế nào để tránh trở thành liquidity?
-1. **Chờ đợi cú sweep (quét thanh khoản):** Hãy để mức giá rõ ràng bị quét, đợi sự đảo chiều (CHoCH), và vào lệnh *sau khi* sự thao túng đã xảy ra.
+1. **Chờ cú sweep (quét thanh khoản):** Hãy để mức hiển nhiên bị quét, chờ đảo chiều (CHoCH dựa trên giá đóng cửa) rồi vào lệnh sau đó. Cách này giảm khả năng bạn là người bị quét, và không loại bỏ hoàn toàn.
 2. **Ẩn stop của bạn:** Đặt Stop Loss của bạn phía sau một điểm cấu trúc chính *đã* quét một vùng liquidity.
 
-<KeyTakeaways 
-  points={[
-    "Inducement là một cái bẫy được thiết kế để khiến các nhà giao dịch nhỏ lẻ vào lệnh sớm.",
-    "Các mức hỗ trợ/kháng cự nhỏ lẻ rõ ràng thường là inducement.",
-    "Nếu bạn không thể nhìn thấy vùng liquidity, bạn chính là vùng liquidity đó.",
-    "Vào lệnh SAU KHI inducement đã bị quét, không phải trước đó."
+<KeyTakeaways items={[
+        "ICT/SMC gọi một mức nhỏ hiển nhiên là inducement: vùng được kỳ vọng thu hút lệnh vào sớm trước khi giá quét qua (tuyên bố của framework).",
+        "Các mức hỗ trợ/kháng cự bán lẻ hiển nhiên thường bị quét; việc chúng bị cố ý tạo ra là tuyên bố của framework.",
+        "Nếu bạn không thấy các stop nằm ở đâu, hãy giả định stop của bạn cũng nằm trong cụm đó.",
+        "Ưu tiên vào lệnh sau cú quét và phản ứng đã xác nhận, không phải trước."
   ]} 
 />

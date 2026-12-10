@@ -1,4 +1,4 @@
-export const frontmatter = { title: 'Phá vỡ & Kiểm tra lại (Breakout & Retest)', description: 'Giao dịch sự thay đổi trong cấu trúc thị trường với xác nhận từ khối lượng.' };
+export const frontmatter = { title: 'Phá vỡ & Kiểm tra lại (Breakout & Retest)', description: 'Giao dịch cú phá vỡ được chấp nhận của một mức ngang và lần kiểm tra lại đầu tiên, kèm các đánh đổi: nhiều cú phá vỡ không bao giờ quay lại retest.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { chartRegistry } from '../chartRegistry';
@@ -10,40 +10,72 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 
 <AnnotatedChart chartData={chartRegistry.BRT} />
 
-Các cú phá vỡ (Breakouts) xảy ra khi giá xâm phạm mạnh mẽ một mức hỗ trợ hoặc kháng cự đã được thiết lập vững chắc. Mặc dù việc mua vào tại cú phá vỡ ban đầu có thể sinh lời, nhưng nó rất dễ gặp phải "fakeouts" (phá vỡ giả). Chiến lược Breakout & Retest chờ đợi sự xác nhận, mang lại một điểm vào lệnh an toàn hơn.
+**Breakout (phá vỡ)** là khi giá đóng cửa vượt qua một mức hỗ trợ hoặc kháng cự ngang đã được kiểm tra nhiều lần. **Retest (kiểm tra lại)** là lần quay lại đầu tiên của giá về mức đó từ phía bên kia. Ý tưởng là bỏ qua nhịp đầu chưa được xác nhận và vào lệnh tại nơi mức giá có thể được thử xem có giữ không, với stop nằm gần một điểm vô hiệu hóa rõ ràng.
+
+*Nội dung giáo dục, không phải khuyến nghị giao dịch. Không có con số hiệu suất nào được nêu cho phương pháp này.*
+
+## Đây là gì (và không phải là gì)
+
+Breakout/retest nói về một **mức giá**. Nó không phải cùng sự kiện với [CHoCH](/price-action/choch), vốn là cú phá cấu trúc *ngược* xu hướng hiện tại qua một swing được bảo vệ. Cú phá kháng cự trong xu hướng tăng thường là [BOS](/price-action/bos) (tiếp diễn). Cú phá trong vùng đi ngang chỉ đơn giản là phá biên độ. Cả hai cùng áp dụng quy tắc **dựa trên giá đóng cửa**: một nến đóng cửa vượt qua mức, trên khung thời gian bạn đang đọc. Râu nến xuyên qua mức nhưng đóng cửa trở lại bên trong là [quét thanh khoản (sweep)](/smc/liquidity-sweep), không phải breakout.
 
 ## Cơ chế
 
-Khi kháng cự bị phá vỡ, tâm lý thị trường thay đổi. Những nhà giao dịch đã bán tại vùng kháng cự hiện đang bị mắc kẹt (thua lỗ). Khi giá quay trở lại mức cựu kháng cự đó, những người bán bị mắc kẹt này đóng lệnh short của họ (điều này yêu cầu phải mua), và những người mua mới nhìn thấy giá trị. Điều này biến kháng cự cũ thành hỗ trợ mới.
+Khi một mức kháng cự được chấp nhận vượt qua, người ta thường đưa ra hai lời giải thích. Những người bán từng bảo vệ mức đó đang lỗ, và một số sẽ thoát gần giá vào lệnh. Những người mua bỏ lỡ nhịp tăng tìm một điểm vào rẻ hơn. Cả hai đều đặt lệnh mua gần mức cũ. Đây là [đảo vai trò hỗ trợ/kháng cự](/support-resistance/role-reversal-flip) quen thuộc. Đó là một cơ chế hợp lý, nhưng không được đảm bảo trong từng lệnh.
 
-### Khối lượng là Yếu tố Xác thực Tối thượng
+### Đánh đổi không nên bỏ qua
 
-Một cú phá vỡ không có khối lượng (volume) là một cái bẫy.
+Chờ retest làm thay đổi hình dạng của lệnh, chứ không đơn giản là cải thiện nó:
 
-<CompareTable 
-  headers={['Chỉ số', 'Breakout Xác suất cao', 'Có khả năng là Fakeout']}
+- **Bạn có stop chặt hơn và hợp lý hơn** (ngay sau mức), nên cùng một mức rủi ro mua được vị thế lớn hơn, hoặc cùng vị thế mang ít rủi ro hơn.
+- **Bạn bỏ lỡ những cú phá vỡ không bao giờ quay lại.** Các nghiên cứu thống kê mô hình về breakout (ví dụ *Encyclopedia of Chart Patterns* của Bulkowski, đo throwback và pullback trên cổ phiếu) cho thấy chỉ một phần breakout quay lại retest mức giá. Trên vàng, các cú phá do tin tức mạnh thường chạy thẳng không pullback.
+- **Retest có thể thất bại**, biến lệnh thành thua lỗ và thường chính là cú phá vỡ giả mà quy tắc này muốn tránh.
+
+Không có nguồn nào cho khẳng định chung rằng vào lệnh tại retest có tỷ lệ thắng cao hơn. Hãy đánh giá phương pháp bằng kỳ vọng (expectancy) trên mẫu của chính bạn (xem [Expectancy](/risk-management/expectancy)), không phải bằng niềm tin.
+
+### Khối lượng: đầu vào yếu và không bắt buộc trên vàng giao ngay
+
+Nguyên tắc kinh điển từ các thị trường giao dịch trên sàn (Murphy, *Technical Analysis of the Financial Markets*) là một cú phá vỡ thật đi kèm khối lượng tăng. Trên **XAU/USD giao ngay hoặc CFD, các cột volume là tick volume**: số lần cập nhật giá tại sàn của bạn, không phải khối lượng khớp. Nó khác nhau giữa các sàn và chỉ phản ánh hoạt động thực một cách lỏng lẻo. Vì vậy:
+
+- Đừng yêu cầu "khối lượng lớn" mới vào lệnh, và đừng coi tick volume thấp là bằng chứng của fakeout.
+- Ưu tiên bằng chứng bạn nhìn thấy trong giá: một **nến đóng cửa** dứt khoát vượt mức, [displacement](/price-action/displacement-imbalance) (biên độ ≥ 1,5 × ATR(14), đóng cửa gần cực trị), và một lần retest chững lại thay vì xuyên ngược qua.
+- Nếu muốn khối lượng thật, hãy xem hợp đồng tương lai vàng COMEX, vốn là một công cụ khác.
+
+<CompareTable
+  title="Đọc một cú phá vỡ (bằng chứng dựa trên giá)"
+  headers={['Quan sát', 'Ủng hộ cú phá được chấp nhận', 'Cảnh báo cú phá thất bại']}
   rows={[
-    ['Khối lượng Breakout', 'Cao hơn đáng kể so với mức trung bình', 'Trung bình hoặc giảm dần'],
-    ['Hành động Giá', 'Đóng cửa mạnh gần cực trị của cây nến', 'Để lại một râu nến dài / đuôi từ chối'],
-    ['Khối lượng Retest', 'Khối lượng thấp / cạn kiệt', 'Áp lực bán với khối lượng cao'],
-    ['Sự củng cố trước đó', 'Tích lũy chặt chẽ ngay dưới kháng cự', 'Đi thẳng hình chữ V từ hỗ trợ lên']
+    ['Nến phá vỡ', 'Đóng cửa vượt mức, gần cực trị của nến', 'Râu dài xuyên qua mức, đóng cửa trở lại bên trong (sweep)'],
+    ['Sau cú phá', 'Giữ được phía bên kia mức trong nhiều nến', 'Đóng cửa trở lại vùng cũ trong vài nến'],
+    ['Lần retest', 'Chậm lại, nến nhỏ, râu bị từ chối tại mức', 'Nến lớn đóng cửa xuyên ngược qua mức'],
+    ['Giai đoạn trước', 'Nhiều lần thử mức, giá ép sát vào mức', 'Spike thẳng từ xa, không có giai đoạn tích lũy']
   ]}
 />
 
-## Kế hoạch Chiến lược
+## Kế hoạch (phía mua; đảo ngược cho phía bán)
 
-1. **Xác định Mức giá:** Tìm một mức kháng cự hoặc hỗ trợ ngang rõ ràng đã được kiểm tra nhiều lần.
-2. **Cú Phá vỡ (Breakout):** Quan sát một cây nến đóng cửa mạnh mẽ qua mức này, kèm theo khối lượng tương đối cao. *Chưa vào lệnh vội.*
-3. **Cú Kiểm tra lại (Retest):** Chờ giá trôi dạt tự nhiên về lại mức phá vỡ với khối lượng thấp hơn.
-4. **Tín hiệu Kích hoạt (Trigger):** Vào lệnh khi bạn thấy một phản ứng tăng giá (trên khung thời gian nhỏ hơn) tại mức hỗ trợ mới.
-5. **Dừng lỗ (Stop Loss):** Đặt Stop Loss ngay dưới mức thấp nhất của cây nến breakout, hoặc dưới điểm xoay (pivot) của cú retest.
+1. **Mức giá.** Một mức ngang đã được kiểm tra ít nhất hai lần, đọc trên M15 hoặc H1 (khung tìm setup), với thiên hướng HTF không đi ngược lệnh.
+2. **Phá vỡ.** Một nến **đóng cửa** vượt qua mức. Đánh dấu mức và cú phá. Chưa vào lệnh.
+3. **Retest.** Giá quay lại mức (một vùng vài pip mỗi bên, không phải một mức giá duy nhất). Nếu giá không quay lại, **không có lệnh**.
+4. **Tín hiệu kích hoạt.** Một phản ứng được xác nhận tại mức: ví dụ nến M5 đóng cửa trở lại theo hướng breakout sau khi chạm. Chạm đơn thuần không phải tín hiệu.
+5. **Stop.** Điểm vô hiệu hóa theo **cấu trúc** là một nến đóng cửa xuyên ngược qua mức vừa phá, nên stop đặt vượt đáy retest (dưới mức), cộng một vùng đệm nhiễu dựa trên ATR (xem [ATR-Based Stops](/volatility/atr-based-stops)). Đặt stop "ngay dưới nến breakout" là sai: nến đó nằm ở phía bên kia của mức, nên stop sẽ nằm bên trong vùng retest.
+6. **Quy tắc bỏ lệnh.** Nếu stop đó quá rộng để mục tiêu tiếp theo trả được mức lợi nhuận tối thiểu của bạn, **hãy bỏ lệnh**. Đừng siết stop lại cho vừa với mục tiêu.
+7. **Mục tiêu.** Mức đối diện hoặc vùng thanh khoản tiếp theo (xem [Using Liquidity as a Target](/liquidity/using-liquidity-as-a-target)).
 
-<Callout type="tip" title="Sự kiên nhẫn mang lại phần thưởng">
-Hội chứng sợ bỏ lỡ (FOMO) sẽ gào thét thôi thúc bạn mua ngay tại cây nến breakout ban đầu. Bằng cách chờ đợi cú retest, bạn chấp nhận rằng mình có thể bỏ lỡ một số giao dịch đi thẳng lên trên, nhưng bạn sẽ tự cứu mình khỏi vô số những cú fakeout tàn nhẫn.
+<Callout type="trap" title="Coi breakout là chắc chắn đảo vai trò">
+Một mức chỉ đảo vai trò nếu giá được *chấp nhận* ở phía bên kia. Một nến mạnh chưa phải là sự chấp nhận. Nếu giá đóng cửa trở lại vùng cũ, cú phá đã thất bại và lệnh vô hiệu ngay lập tức. Chấp nhận thua tại stop cấu trúc là kế hoạch đang hoạt động đúng, không phải kế hoạch thất bại.
 </Callout>
 
-<KeyTakeaways takeaways={[
-  "Không bao giờ tin tưởng một cú breakout không có khối lượng lớn.",
-  "Kháng cự cũ trở thành hỗ trợ mới là do các nhà giao dịch bị mắc kẹt.",
-  "Chờ đợi cú retest cải thiện tỷ lệ chiến thắng (win rate) của bạn một cách đáng kể."
+## Thuật ngữ và bài liên quan
+
+[Support & Resistance](/support-resistance/support-and-resistance) · [Role Reversal](/support-resistance/role-reversal-flip) · [BOS](/price-action/bos) · [Liquidity Sweep](/smc/liquidity-sweep) · [Bảng thuật ngữ](/together/glossary)
+
+<KeyTakeaways items={[
+  "Breakout là một nến **đóng cửa** vượt qua mức. Râu xuyên qua nhưng đóng cửa trở lại bên trong là sweep.",
+  "Breakout/retest nói về một mức giá; nó không phải CHoCH và tự nó không phải là 'sự dịch chuyển cấu trúc thị trường'.",
+  "Chờ retest cho stop gọn hơn nhưng bỏ lỡ các cú phá không quay lại. Không có tuyên bố tỷ lệ thắng nào có nguồn.",
+  "Trên XAU giao ngay các cột volume là tick volume: đầu vào yếu, không bắt buộc, không bao giờ là điều kiện.",
+  "Stop nằm vượt retest, cộng đệm ATR. Nếu quá rộng so với mục tiêu, hãy bỏ lệnh."
 ]} />
+
+---
+*Tài liệu tham khảo:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*, các chương về hỗ trợ/kháng cự và khối lượng. Bulkowski, T. (2021). *Encyclopedia of Chart Patterns*, ấn bản 3, về throwback và pullback (dữ liệu cổ phiếu; không phải vàng). Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR).

@@ -8,6 +8,7 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { Callout } from '../../../../shared/components/Callout';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Buy-side vs Sell-side Liquidity
 
@@ -21,7 +22,12 @@ Khi giá chạm đến BSL, nó kích hoạt một làn sóng **lệnh BUY** và
 1.  **Stop Loss của lệnh Short:** Các nhà giao dịch đang short đã đặt stop loss của họ phía trên đỉnh. Một lệnh stop loss cho một vị thế short chính là một lệnh *buy* thị trường.
 2.  **Người mua Breakout:** Các nhà giao dịch theo động lượng đặt các lệnh chờ buy-stop phía trên mức kháng cự để bắt một cú breakout.
 
-**Cách smart money sử dụng BSL:** Nếu một tổ chức muốn bán một lượng lớn tài sản (vào lệnh short), họ cần những người mua để khớp với phía bên kia của giao dịch của họ. Họ sẽ đẩy giá lên vào vùng BSL. Làn sóng lệnh buy của các nhà giao dịch nhỏ lẻ được kích hoạt cung cấp chính xác liquidity mà tổ chức cần để thực hiện các lệnh sell khổng lồ của họ mà không làm sập giá.
+<FrameworkClaim
+  observable="Các lệnh dừng và lệnh chờ tập trung trên đỉnh và dưới đáy, và giá thường đi tới đó. Stop loss của lệnh short là lệnh mua, và ngược lại với lệnh long; đây là cơ chế lệnh thông thường."
+  claim="Các tổ chức lớn cố ý đẩy giá vào các cụm này để khớp khối lượng của mình. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai về XAU/USD."
+/>
+
+**Cách người chơi lớn dùng BSL theo ICT/SMC (tuyên bố của framework):** Một người bán lớn cần người mua ở phía bên kia. ICT dạy rằng giá bị đẩy lên vào cụm BSL để các lệnh mua bán lẻ bị kích hoạt hấp thụ khối lượng của người bán mà không làm giá đi ngược lại. Điều quan sát được là bản thân cụm lệnh và diễn biến giá sau khi chạm tới nó.
 
 ## Sell-side Liquidity (SSL)
 
@@ -31,17 +37,16 @@ Khi giá chạm đến SSL, nó kích hoạt một làn sóng **lệnh SELL** v�
 1.  **Stop Loss của lệnh Long:** Các nhà giao dịch đang long đã đặt stop loss của họ phía dưới đáy. Một lệnh stop loss cho một vị thế long chính là một lệnh *sell* thị trường.
 2.  **Người bán Breakdown:** Các nhà giao dịch theo động lượng đặt các lệnh chờ sell-stop phía dưới mức hỗ trợ để bắt một cú breakdown.
 
-**Cách smart money sử dụng SSL:** Nếu một tổ chức muốn mua một lượng lớn tài sản (vào lệnh long), họ cần những người bán để khớp với phía bên kia của giao dịch của họ. Họ sẽ đẩy giá xuống vào vùng SSL. Làn sóng lệnh sell của các nhà giao dịch nhỏ lẻ được kích hoạt cung cấp chính xác liquidity mà tổ chức cần để thực hiện các lệnh buy khổng lồ của họ mà không làm giá tăng vọt.
+**Cách người chơi lớn dùng SSL theo ICT/SMC (tuyên bố của framework):** Một người mua lớn cần người bán ở phía bên kia. ICT dạy rằng giá bị đẩy xuống vào cụm SSL để các lệnh bán bán lẻ bị kích hoạt hấp thụ khối lượng của người mua. Lại một lần nữa, cụm lệnh và diễn biến giá sau đó là quan sát được; ý định thì không.
 
 <Callout type="tip" title="Quy tắc đối lập">
-Để mua với khối lượng lớn, smart money đẩy giá vào Sell-side Liquidity (SSL). Để bán với khối lượng lớn, smart money đẩy giá vào Buy-side Liquidity (BSL).
+Theo mô hình của ICT, người mua lớn đẩy giá vào Sell-side Liquidity (SSL), còn người bán lớn đẩy giá vào Buy-side Liquidity (BSL). Hãy coi đây là tuyên bố của mô hình, không phải sự thật đã đo lường.
 </Callout>
 
-<KeyTakeaways 
-  points={[
+<KeyTakeaways items={[
     "BSL nằm phía trên các đỉnh và bao gồm các lệnh buy (stop của lệnh short + vào lệnh breakout).",
     "SSL nằm phía dưới các đáy và bao gồm các lệnh sell (stop của lệnh long + vào lệnh breakdown).",
-    "Các tổ chức đẩy giá vào BSL để khớp các vị thế short khổng lồ của họ.",
-    "Các tổ chức đẩy giá vào SSL để khớp các vị thế long khổng lồ của họ."
+        "BSL nằm trên các đỉnh; stop của lệnh short bị kích hoạt và buy-stop breakout là lệnh mua. ICT dạy rằng người bán lớn dùng chúng làm đối ứng (tuyên bố của framework).",
+        "SSL nằm dưới các đáy; stop của lệnh long bị kích hoạt và sell-stop breakout là lệnh bán. ICT dạy rằng người mua lớn dùng chúng làm đối ứng (tuyên bố của framework)."
   ]} 
 />

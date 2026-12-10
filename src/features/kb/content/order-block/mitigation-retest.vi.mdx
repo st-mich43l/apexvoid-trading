@@ -6,35 +6,39 @@ export const frontmatter = {
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { OBRetestSim } from '../../components/OBRetestSim';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 {/* 1. Hook */}
-Phát hiện ra một Order Block khổng lồ của tổ chức là vô dụng nếu bạn không biết cách giao dịch với nó. Giao dịch không diễn ra khi Order Block được hình thành; giao dịch diễn ra nhiều giờ, nhiều ngày, hoặc thậm chí nhiều tuần sau đó khi giá chắc chắn quay trở lại "hiện trường vụ án". Sự quay trở lại này chính là sự Giảm Thiểu (Mitigation).
+Đánh dấu Order Block mới chỉ là nửa công việc; lệnh diễn ra khi giá quay lại vùng đó. Việc quay lại có thể mất vài phút hay vài tuần, và nhiều khi không bao giờ xảy ra. Lần quay lại này gọi là mitigation (kiểm tra lại vùng).
 
 {/* 2. Definition */}
-**Mitigation (hoặc Retest - Kiểm tra lại)** là quá trình mà giá quay trở lại một Order Block chưa từng được kiểm tra trước đó. Mục đích của sự quay trở lại này là để các tổ chức lớn đóng các vị thế đang bị "drawdown" (thua lỗ tạm thời) mà họ đã khởi xướng để thao túng thị trường trước khi xảy ra sự dịch chuyển ban đầu.
+**Mitigation (hoặc Retest - Kiểm tra lại)** là việc giá giao dịch trở lại vào một Order Block chưa từng được chạm. Trên trang này từ đó chỉ có nghĩa là lần quay lại ấy (xem [bảng thuật ngữ](/together/glossary)). ICT dạy một lý do cho việc này (người chơi lớn đóng các vị thế đã mở trước nhịp đẩy); lý do đó là tuyên bố của framework, được nêu bên dưới.
 
 {/* 3. Deep Explanation */}
 ## Cơ Chế Của Mitigation
 
-Như đã được thiết lập trong bài [Order Block là gì](/order-block/what-is-ob), các ngân hàng thường phải bán vào thị trường để tạo ra đủ thanh khoản nhằm thực thi các lệnh mua khổng lồ của họ.
+Như trình bày trong bài [Order Block là gì](/order-block/what-is-ob), ICT dạy rằng người mua lớn bán trước để tạo thanh khoản cần thiết, và đợt bán đó chính là Order Block.
 
-Khi giá tăng vọt lên (sự dịch chuyển - displacement), những lệnh bán ban đầu đó bị bỏ lại trong trạng thái âm nặng (drawdown). Một ngân hàng trung ương không đơn giản là chấp nhận một khoản lỗ khổng lồ cho những lệnh bán khống đó. Các thuật toán của họ được thiết kế để từ từ kéo giá trở lại điểm xuất phát chính xác đó.
+Lời kể của ICT tiếp tục: sau khi giá dịch chuyển, các lệnh mở đầu của người chơi đó đang thua lỗ. ICT dạy rằng giá bị kéo về điểm xuất phát của nhịp đẩy để các lệnh đó được đóng gần hòa vốn. Đây là giả định của mô hình; không có dữ liệu công khai nào về vàng giao ngay cho thấy điều này.
 
-Khi giá chạm vào Bullish Order Block, ngân hàng đóng các vị thế bán khống của họ ở mức hòa vốn (breakeven).
-Để đóng một vị thế bán khống, bạn phải *mua* tài sản đó.
 
-Làn sóng áp lực mua khổng lồ này (từ việc ngân hàng mua lại để bù đắp các lệnh bán khống của họ, cộng với các lệnh mua mới được thêm vào) là nguyên nhân khiến giá bật lên dữ dội khỏi Order Block. Một khi các lệnh được đóng, block đó được coi là **Đã bị giảm thiểu (Mitigated)**, và mục tiêu của tổ chức đã hoàn thành. Xu hướng vĩ mô thực sự bây giờ có thể tiếp tục.
+Đóng một lệnh bán khống nghĩa là mua, nên ICT dạy rằng lực mua này tạo ra cú nảy. Theo mô hình đó, khối lệnh khi ấy đã **bị giảm thiểu** (mitigated, đã dùng). Điều quan sát được chỉ là giá quay lại vùng và đôi khi phản ứng.
 
-### Quy Tắc Chạm Lần Đầu (The First Touch Rule)
-Bởi vì mitigation là hành động tiêu thụ các lệnh đang chờ, nên một Order Block là một nguồn tài nguyên hữu hạn.
-- **Chạm Lần Đầu (Chưa bị giảm thiểu - Unmitigated):** Xác suất cao. Các lệnh của tổ chức đang nằm chờ ở đó, chờ được kích hoạt.
-- **Chạm Lần Hai (Đã bị giảm thiểu - Mitigated):** Xác suất thấp. Hầu hết các lệnh đã bị tiêu thụ trong lần chạm đầu tiên. Mức này bây giờ đã yếu.
-- **Chạm Lần Ba:** Rất có khả năng thất bại. Giá có khả năng sẽ cắt ngang qua nó để tìm kiếm thanh khoản ở mức thấp hơn.
+<FrameworkClaim
+  observable="Giá đôi khi quay lại một vùng trước đó và phản ứng. Bạn có thể đếm tần suất trên mẫu XAU/USD của mình và so sánh lần quay lại đầu tiên với các lần sau."
+  claim="Việc quay lại xảy ra vì một người chơi lớn phải đóng các vị thế trước đó, và các lệnh chờ bị dùng hết sau mỗi lần chạm. Cả hai là lời giải thích của ICT/SMC; không có trong dữ liệu công khai về vàng giao ngay."
+/>
+
+### Quy Ước Chạm Lần Đầu
+Ở đây mitigation được coi là sự kiện dùng một lần: vùng liên quan nhất ở lần quay lại đầu tiên.
+- **Chạm lần đầu (chưa bị giảm thiểu):** lệnh chính. Mô hình của ICT nói các lệnh chờ vẫn còn ở đó. Đây là tuyên bố của framework; KB coi lần quay lại đầu tiên là lần đáng lên kế hoạch.
+- **Chạm lần hai (đã bị giảm thiểu):** lệnh yếu hơn. Mô hình của ICT nói phần lớn lệnh đã dùng ở lần đầu. Cần thêm hợp lưu hoặc bỏ qua.
+- **Chạm lần ba:** KB mặc định không giao dịch. Đây là quy ước, không phải kết quả đo lường: KB không có thống kê đã kiểm chứng về các lần chạm lặp lại của OB trên XAU/USD.
 
 {/* 4. Visuals */}
 ## Tương Tác: Trình Giả Lập Mitigation
 
-Xem dòng thời gian của một thiết lập tổ chức diễn ra. Chú ý cách các nhà giao dịch bán lẻ hiểu cú pullback (kéo ngược) là một "xu hướng giảm", trong khi dòng tiền thông minh chỉ đơn giản là chờ đợi cú chạm mitigation để tiếp tục xu hướng vĩ mô.
+Xem một thiết lập điển hình diễn ra: cú pullback trông như xu hướng giảm với nhiều người, trong khi người giao dịch OB chờ lần quay lại đầu tiên vào vùng.
 
 <OBRetestSim />
 
@@ -56,7 +60,7 @@ Có hai cách chính để vào lệnh trong giai đoạn mitigation:
 3. Khi cảnh báo kích hoạt, hãy chuyển xuống Khung thời gian nhỏ hơn (ví dụ: 5 Phút).
 4. Quan sát giá chạm vào HTF OB. Đợi biểu đồ 5 Phút in ra một [Sự Thay Đổi Tính Chất (CHoCH)](/price-action/choch) hướng lên trên.
 5. Vào lệnh ở cú hồi (pullback) của CHoCH 5 Phút đó.
-6. **Ưu điểm:** Tỷ lệ thắng cực kỳ cao, vì bạn chờ đợi bằng chứng cấu trúc cho thấy các ngân hàng đang bảo vệ mức giá đó.
+6. **Ưu điểm:** Stop nằm ngoài một điểm vô hiệu rõ ràng và điểm vào được lên kế hoạch trước. KB không tuyên bố tỷ lệ thắng; hãy đo trên mẫu của bạn.
 7. **Nhược điểm:** Bạn có thể bỏ lỡ giao dịch nếu giá chạm vào OB và ngay lập tức tăng vọt mà không cung cấp cú pullback trên LTF.
 
 {/* 6. Worked Examples */}
@@ -68,14 +72,14 @@ Có hai cách chính để vào lệnh trong giai đoạn mitigation:
 1. Bạn đặt một lệnh Buy Limit ở 145.00.
 2. Bạn đặt Stop Loss ở 144.75 (5 pip bên dưới block).
 3. Trong ba giờ tiếp theo, giá từ từ giảm xuống.
-4. Lúc 8:30 Sáng (mở cửa phiên New York), giá giảm nhanh chóng, chạm hoàn hảo vào 145.00.
+4. Trong phiên New York (13:30 UTC), giá giảm nhanh và chạm 145.00.
 5. Lệnh giới hạn của bạn được kích hoạt.
-6. Ngay lập tức, khối lượng lớn đổ vào thị trường. Nến 15 Phút đóng cửa thành một cây nến búa (hammer) tăng giá khổng lồ. Giá không bao giờ ngoái lại, tăng 100 pip lên 146.00.
+6. Nến 15 phút đóng cửa thành một cây nến búa (hammer) tăng giá lớn, và giá tăng 100 pip (1 pip = 0,01 trên USD/JPY) lên 146.00. Một cú retest thực tế không phải lúc nào cũng giữ được; stop ở 144.75 là thứ giới hạn khoản lỗ nếu nó không giữ.
 
 **Phân Tích:**
-Đây là mitigation sách giáo khoa. Ngân hàng đã quay trở lại 145.00 để đóng các lệnh bán khống đang thua lỗ của họ và ngay lập tức đạp ga. Điểm vào lệnh giới hạn của bạn đã bắt được chính xác đáy của nhịp di chuyển với mức drawdown bằng không.
+Đây là mitigation sách giáo khoa (lý tưởng hóa, minh họa). Giá quay lại 145.00, vùng giữ được với phản ứng đã xác nhận, và lệnh giới hạn bắt đúng đáy với stop ngay ngoài cạnh xa. Lệnh thực tế thường có chút drawdown trước; hãy đặt stop tính đến điều đó.
 
-### Ví Dụ 2: Sự Thất Bại Của Mitigation (Thực tế)
+### Ví Dụ 2: Sự Thất Bại Của Mitigation (Lý tưởng hóa)
 
 **Kịch Bản:** Vàng in ra một Bullish OB 4 Giờ.
 1. Giá quay trở lại vùng này hai ngày sau đó.
@@ -85,11 +89,11 @@ Có hai cách chính để vào lệnh trong giai đoạn mitigation:
 5. Bạn không bao giờ vào lệnh.
 
 **Phân Tích:**
-Đây là lý do tại sao Điểm Vào Lệnh Xác Nhận lại mạnh mẽ đến vậy. Tại sao OB lại thất bại? Có lẽ tin tức vĩ mô đã thay đổi định kiến của ngân hàng, hoặc có lẽ OB này chỉ là một cạm bẫy dụ dỗ (inducement trap, điều mà chúng ta sẽ đề cập tiếp theo trong bài [OB Thực vs Giả](/order-block/real-vs-fake)). Bởi vì bạn chờ đợi sự xác nhận LTF nhưng nó không bao giờ đến, bạn đã tự cứu mình khỏi một giao dịch thua lỗ.
+Đây là lý do tại sao Điểm Vào Lệnh Xác Nhận lại mạnh mẽ đến vậy. Tại sao OB lại thất bại? Có lẽ tin tức vĩ mô đã đổi hướng, hoặc có lẽ OB này chỉ là một cạm bẫy dụ dỗ (inducement trap, điều mà chúng ta sẽ đề cập tiếp theo trong bài [OB Thực vs Giả](/order-block/real-vs-fake)). Bởi vì bạn chờ đợi sự xác nhận LTF nhưng nó không bao giờ đến, bạn đã tự cứu mình khỏi một giao dịch thua lỗ.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Ảo Ảnh Về Sự Giảm Thiểu (Hỗ Trợ Bán Lẻ)">
-  Các nhà giao dịch bán lẻ được dạy rằng nếu một mức giữ vững dưới dạng hỗ trợ ba lần, nó là một mức "mạnh". Các nhà giao dịch tổ chức biết điều ngược lại mới đúng. Nếu giá bật khỏi một Order Block ba lần, block đó thực tế đã trống rỗng. Các tổ chức đã giảm thiểu (mitigated) hoàn toàn các vị thế của họ. Lần chạm thứ tư sẽ đập vỡ sàn, thanh lý tất cả các nhà giao dịch bán lẻ đã mua ở mức "hỗ trợ mạnh".
+    Lý thuyết hỗ trợ/kháng cự cổ điển nói rằng một mức giữ được ba lần là mức "mạnh". Lý thuyết OB nói ngược lại: mỗi lần chạm làm vùng cạn đi. Điều này còn tranh cãi và KB chưa kiểm chứng. Quy ước thực dụng: lên kế hoạch cho lần quay lại đầu tiên, và coi các lần chạm sau là chất lượng thấp hơn trừ khi có thêm hợp lưu.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -97,23 +101,23 @@ Có hai cách chính để vào lệnh trong giai đoạn mitigation:
 
 - **SMC / ICT:** ICT giảng dạy rõ ràng khái niệm "Return to Origin" (RTO) hay block giảm thiểu (mitigation block). Quy tắc cơ bản rằng "Order Blocks chỉ dùng một lần" là một giáo lý cốt lõi của SMC.
 - **Wyckoff:** Giai đoạn mitigation phản chiếu hoàn hảo giai đoạn "Test" của một sơ đồ Wyckoff, nơi giá nhúng trở lại phạm vi tích lũy để đảm bảo nguồn cung đã cạn kiệt trước khi giai đoạn tăng giá (markup) bắt đầu.
-- **Phân Tích Kỹ Thuật (TA) Cổ Điển:** Biểu đồ cổ điển gọi đây là "Throwback" (trong xu hướng tăng) hoặc "Pullback" (trong xu hướng giảm) về một vùng kháng cự đã bị phá vỡ chuyển thành hỗ trợ. Tuy nhiên, TA cổ điển thường khuyến nghị mua ở lần chạm thứ 3 hoặc thứ 4, điều này mâu thuẫn với logic dòng lệnh tổ chức.
+- **Phân Tích Kỹ Thuật (TA) Cổ Điển:** Biểu đồ cổ điển gọi đây là "Throwback" (trong xu hướng tăng) hoặc "Pullback" (trong xu hướng giảm) về mức kháng cự đã phá vỡ thành hỗ trợ. TA cổ điển thường chấp nhận cả các lần chạm sau, khác với quy ước OB ở trên; cả hai phía đều chưa có thống kê KB đã kiểm chứng.
 
 {/* 9. FAQ */}
 ## Câu Hỏi Thường Gặp (FAQ)
 
 **H: Một Order Block có thể duy trì trạng thái chưa bị giảm thiểu (unmitigated) trong bao lâu?**
-Đ: Nhiều ngày, nhiều tuần, hoặc thậm chí nhiều năm. Trên biểu đồ Tháng, một Order Block bị bỏ lại vào năm 2018 có thể không bị giảm thiểu cho đến năm 2024. Các lệnh tổ chức (hoặc bộ nhớ thuật toán) vẫn ở đó cho đến khi giá cuối cùng quay trở lại.
+Đ: Không có thời hạn cố định. Giá có thể quay lại sau vài phút hoặc chỉ sau nhiều tuần; trên khung lớn, vùng vẫn nằm trên biểu đồ cho đến khi giá đóng cửa xuyên qua cạnh xa. Hãy xóa vùng khi một nến đóng cửa xuyên cạnh xa (quy tắc KB), không phải khi thời gian trôi qua.
 
 **H: Điều gì xảy ra nếu giá bỏ lỡ lệnh giới hạn của tôi chỉ 1 pip và chạy mất?**
-Đ: Điều này vẫn xảy ra. Các thuật toán tổ chức không hoàn hảo, và đôi khi chúng đi trước các mức giá của chính chúng nếu thanh khoản mỏng. Đây là chi phí của việc kinh doanh. Đừng rượt đuổi theo giao dịch nếu nó bỏ lỡ điểm vào lệnh của bạn và phóng đi.
+Đ: Điều này xảy ra thường xuyên. Giá không bắt buộc phải quay lại bất kỳ vùng nào. Đừng đuổi theo nếu giá đi mà không chạm điểm vào của bạn; hãy chờ thiết lập kế tiếp.
 
 **H: Tôi có nên giao dịch mitigation trong các sự kiện tin tức lớn (như NFP hoặc CPI) không?**
-Đ: Không. Các sự kiện tin tức lớn thường được các thuật toán sử dụng như một cái cớ để hoàn toàn đập tan các Order Block rõ ràng nhằm chiếm lấy thanh khoản sâu hơn. Nó rất thất thường và không thể đoán trước.
+Đ: Không. Quanh tin lớn (ví dụ CPI Mỹ hoặc tuyên bố FOMC) spread giãn ra và giá có thể xuyên qua các vùng hiển nhiên. Hãy đứng ngoài đến khi cú giật qua đi, rồi vẽ lại các vùng.
 
 {/* 10. Key Takeaways */}
-<KeyTakeaways points={[
-  "Mitigation là quá trình giá quay trở lại một Order Block để đóng các vị thế đang bị drawdown của tổ chức.",
+<KeyTakeaways items={[
+  "Mitigation là việc giá quay lại một Order Block; ICT dạy lý do là đóng các vị thế trước đó, đây là tuyên bố của framework.",
   "Một Order Block là một nguồn tài nguyên hữu hạn. Lần chạm đầu tiên (chưa bị giảm thiểu) có xác suất cao; các lần chạm sau rất nguy hiểm.",
   "Bạn có thể thực thi chủ động bằng Lệnh Giới Hạn (Limit Order), hoặc an toàn bằng cách đợi sự thay đổi cấu trúc LTF (CHoCH) bên trong vùng giá.",
   "Nếu giá cắt ngang hoàn toàn qua một Order Block và đóng cửa vượt qua nó, thiết lập bị vô hiệu.",
@@ -122,4 +126,4 @@ Có hai cách chính để vào lệnh trong giai đoạn mitigation:
 
 ---
 *Tham khảo:*
-Động lực dòng lệnh và cơ chế tích lũy/phân phối của tổ chức. Các thuật ngữ được phổ biến bởi cộng đồng Smart Money Concepts.
+Thuật ngữ được phổ biến bởi ICT và cộng đồng Smart Money Concepts; ý tưởng tích lũy/phân phối đứng sau có nguồn gốc từ Wyckoff. Lời giải thích về dòng lệnh của tổ chức là tuyên bố của framework, không phải sự thật có tài liệu.
