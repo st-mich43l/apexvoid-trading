@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Trading Divergence Safely', 
-  description: 'How to combine divergence with Change of Character (CHoCH) for high-probability setups.' 
+  description: 'How to combine divergence with a close-based Change of Character (CHoCH), with stop, targets, invalidation and a checklist.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,6 +8,8 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { DivergenceSpotter } from '../../components/DivergenceSpotter';
 
 # Trading Divergence Safely
@@ -25,19 +27,104 @@ A Change of Character occurs when price breaks the structural point that created
 <AnnotatedChart chartData={chartRegistry.DIVC} />
 
 <Callout type="tip">
-The most reliable divergence setups occur at higher timeframe Points of Interest (POIs), such as daily or weekly support/resistance levels.
+ICT/SMC teaching favors divergence at higher-timeframe Points of Interest (POIs), such as daily or weekly support/resistance levels. The KB has no measured comparison, but a marked level at least tells you where to watch.
 </Callout>
+
+## The setup, step by step
+
+This is a reversal setup with the same structure as the strategy pages: thesis, condition, trigger, entry, stop, targets, invalidation, examples and a checklist. It is a KB convention for discipline; the KB has no measured win rate for it on XAU/USD.
+
+**Thesis.** After an extended push, a weaker second swing (divergence) plus a close-based break of the structure that held the push (CHoCH) suggests momentum has shifted. The assumption it depends on: the break is real and price does not simply resume the trend.
+
+<StepFlow steps={[
+  "**Condition:** price at or near a higher-timeframe level you already marked (H1/H4 swing, PDH/PDL, session extreme, or an H1 zone). ICT/SMC teaching favors such points of interest; the KB has no measured comparison.",
+  "**Setup:** regular divergence on the entry timeframe (M15) by the operational rules in [What is Divergence?](/divergence/what-divergence-is).",
+  "**Trigger:** a close beyond the last opposite swing: for a bearish setup, an M15 (or M5) candle closes below the last swing low; see [CHoCH](/price-action/choch). A wick does not count.",
+  "**Entry:** limit order at the retest of the zone created by the break (the order block or FVG, with proximal and distal edges as defined in the [Glossary](/together/glossary)). If price never retests, there is no trade; do not chase.",
+  "**Stop:** beyond the divergence extreme plus 0.25 to 0.5 × ATR(14). If the stop is too wide for the nearest target, skip; never tighten it ([ATR-Based Stops](/volatility/atr-based-stops)).",
+  "**Targets:** first the most recent swing low on the entry timeframe, then the next structural pool. Scale out and move the stop to breakeven after the first target.",
+  "**Invalidation:** a close beyond the divergence extreme. A close back above the CHoCH level before entry cancels the setup."
+]} />
+
+<CompareTable
+  title="Divergence alone versus divergence plus CHoCH"
+  headers={['', 'Divergence only', 'Divergence + CHoCH + retest']}
+  rows={[
+    ['Entry timing', 'Early, on a hypothesis', 'Later, after a close-based break'],
+    ['Stop', 'Beyond the extreme, trend may still be alive', 'Beyond the extreme, with evidence the break happened'],
+    ['What you give up', 'Nothing before entry', 'Some of the move; some trades never retest'],
+    ['Typical failure', 'Stacked divergence in a strong trend', 'A CHoCH that is later reversed; a failed retest entry']
+  ]}
+/>
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: bearish divergence plus CHoCH
+
+M15 ATR(14) is $3.00. A swing high at 2331.00 (RSI 72) is followed by a higher swing high at 2333.40 (RSI 64) at 12:00 UTC, just under the previous day high at 2334.00 (the marked level). The last swing low is 2328.20. At 12:45 UTC an M15 candle closes at 2327.60, below it: CHoCH. The break started from a bearish FVG between 2330.40 and 2331.10. Price retests it and an M5 rejection holds below 2331.10.
+
+Entry 2330.60. Stop 2333.40 + 0.5 × 3.00 = 2334.90, risk $4.30 = 43 pips. First target 2321.00 (a prior swing low), $9.60 = 2.2R. Second target 2312.00, $18.60 = 4.3R. Take 50% at the first target, move the stop to breakeven, leave the rest. Idealized sample; not a result.
+
+### Example 2: counter-example, stopped out
+
+Same entry and stop. Price retests, then closes at 2335.20 above the divergence extreme: the setup is invalidated and the trade closes at the stop for −1R. The divergence and CHoCH were real conditions; the market simply continued up. The stop, not the story, limited the loss.
+
+### Example 3: skipped, the stop is too wide
+
+The CHoCH happens far below the divergence high: swing high 2333.40 but the last swing low is 2319.00 and the retest entry is at 2325.00. Stop 2334.90 is $9.90 away (99 pips). The first target 2318.00 is $7.00 away: 0.7R. Fails a 2R minimum, so no trade. Moving the stop to 2328.00 to improve the ratio would place it inside the retest zone, not beyond the invalidation point.
+
+### Example 4: counter-example, no retest
+
+After the CHoCH, price falls straight to 2321.00 without returning to the zone. The limit order is never filled and the setup is over. Chasing at 2326.00 would put the entry in the middle of the move with a stop far above.
+
+<Callout type="trap" title="Entering on the divergence candle, before the CHoCH closes">
+The CHoCH is the confirmation. Selling the second high because RSI is lower repeats the stacked-divergence mistake. If the CHoCH never closes, the divergence stays a note.
+</Callout>
+
+## Pre-trade checklist
+
+Answer each with yes or no. Any no means skip.
+
+1. Is price at or near a level I marked before the session?
+2. Does the divergence meet the operational rules (swings, 0.25 × ATR(14), RSI by at least 2 points)?
+3. Did a candle *close* beyond the last opposite swing (not just wick)?
+4. Is there a defined retest zone with proximal and distal edges?
+5. Is the stop beyond the divergence extreme plus an ATR buffer?
+6. Does the first target pay at least my minimum R from that stop?
+7. Is it outside the ±30 minute window around a tier-1 release ([The Wait Protocol](/strategies/the-wait-protocol))?
+8. Is the risk fixed at my per-trade percentage, with lots computed from the stop ([Position Sizing](/risk-management/position-sizing))?
 
 ### Practice: Spotting Divergence
 
-Use the interactive component below to practice identifying valid divergence setups.
+Use the interactive component to practice identifying the pattern before you apply the trigger.
 
 <DivergenceSpotter />
 
-<KeyTakeaways 
-  items={[
-    "Never trade divergence blindly; wait for structural confirmation.",
-    "A Change of Character (CHoCH) confirms the momentum shift indicated by divergence.",
-    "Entering on the retest after a CHoCH provides a better risk-to-reward ratio."
-  ]}
-/>
+## Related lessons
+
+[What is Divergence?](/divergence/what-divergence-is) · [Regular vs Hidden](/divergence/regular-vs-hidden) · [CHoCH](/price-action/choch) · [ATR-Based Stops](/volatility/atr-based-stops) · [HTF/LTF Workflow](/together/htf-ltf-workflow)
+
+## Frequently asked questions
+
+**Q: Can I trade hidden divergence the same way?**
+A: The structure is similar but the trigger differs: you wait for the pullback to hold and a close in the trend direction, then use the pullback extreme for the stop. See [Regular vs Hidden](/divergence/regular-vs-hidden).
+
+**Q: What if there are two divergences at once on M15 and M5?**
+A: Use the entry timeframe's divergence for the setup. A matching smaller-timeframe signal can help the trigger, but the KB has no evidence that stacking timeframes improves results.
+
+**Q: Why use a limit order at the retest?**
+A: It sets the entry at the zone edge and the stop beyond a defined point, so R is known in advance. A market order after the break often has a much wider stop.
+
+**Q: How many trades like this occur?**
+A: Few. Many divergences never get a CHoCH and many CHoCHs never retest. Accept the skips.
+
+<KeyTakeaways items={[
+  "Divergence alone is a note; the setup needs a close-based CHoCH and a retest entry.",
+  "Stop beyond the divergence extreme plus 0.25 to 0.5 × ATR(14); skip if it is too wide for the first target; never tighten it.",
+  "Take partial profit at the first target and move the stop to breakeven; the rest rides to the next structural pool.",
+  "A close beyond the divergence extreme invalidates the setup; stacked divergence in a strong trend is the common failure.",
+  "Use the eight-question checklist; any 'no' means skip."
+]} />
+
+---
+*References:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Park, C.-H. and Irwin, S. (2007), *Journal of Economic Surveys* 21(4). ICT/SMC teaching on CHoCH and points of interest (framework claims). Citations written from memory; verify before relying on them.

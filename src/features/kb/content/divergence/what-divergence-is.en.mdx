@@ -8,6 +8,8 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # What is Divergence?
 
@@ -27,11 +29,77 @@ In a healthy trend, price and momentum should agree. If price makes a new high, 
 Divergence is not a standalone signal. It simply indicates a loss of momentum, not an immediate reversal. Always look for price structure breaks (like a Change of Character) to confirm the reversal.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-    "Divergence is a disagreement between price and a momentum indicator.",
-    "It signals that the current trend is losing strength.",
-    "It is a leading indicator, often appearing before price action reverses.",
-    "Do not use divergence in isolation; combine it with market structure."
+## Operational definition
+
+**Divergence** is a disagreement between the direction of two consecutive price swings and the direction of an oscillator measured at the same swings. The KB uses RSI(14) on the timeframe you trade (Wilder, 1978) and these working rules, which are conventions:
+
+- **Swings:** 3-candle fractal highs or lows, at least 5 and at most about 30 bars apart.
+- **Price condition:** the second swing exceeds the first by more than 0.25 × ATR(14). Otherwise the swings are equal, not a new high or low.
+- **Oscillator condition:** RSI at the second swing is lower (for highs) or higher (for lows) than at the first by at least 2 points.
+
+What it means in plain terms: RSI is built from the average size of recent up-closes and down-closes. A lower RSI at a higher price says the second push gained ground with smaller or fewer up-closes than the first. It describes momentum per bar; it does not say the move is over.
+
+<StepFlow steps={[
+  "**Mark the two swings** (for example two swing highs) on the entry timeframe with their times in UTC.",
+  "**Read price at each swing** and confirm the second exceeds the first by more than 0.25 × ATR(14).",
+  "**Read RSI(14) at the same two bars** and compare.",
+  "**Classify:** price higher with RSI lower is bearish divergence; price lower with RSI higher is bullish divergence ([Regular vs Hidden](/divergence/regular-vs-hidden)).",
+  "**Do not trade it yet.** Divergence is a reason to watch; the entry needs a structure break ([Trading Divergence Safely](/divergence/trading-divergence-safely))."
+]} />
+
+<CompareTable
+  title="What each reading says and does not say"
+  headers={['Reading', 'What it says', 'What it does not say']}
+  rows={[
+    ['Price HH, RSI LH', 'The second push had weaker recent momentum', 'That price will fall, or when'],
+    ['Price LL, RSI HL', 'The second drop had weaker recent momentum', 'That price will rise, or when'],
+    ['No divergence', 'Momentum is confirming price', 'That the trend will continue']
   ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: bearish divergence on M15
+
+ATR(14) on M15 is $3.00, so the tolerance is $0.75. A swing high prints at 2331.00 with RSI 72 at 09:15 UTC. Eleven bars later a second swing high prints at 2333.40 with RSI 64 at 12:00 UTC. Price is higher by $2.40 (more than $0.75), RSI is lower by 8: bearish divergence. The condition is met. It is a note on the chart, not an order.
+
+### Example 2: counter-example, divergence that stacks
+
+Price makes highs at 2331.00, 2333.40, 2336.80 and 2340.20 with RSI 72, 64, 58 and 52. Each pair diverges; the market keeps rising. A trader who sold the first divergence was stopped out three times in a row. A strong trend can keep RSI falling at successive highs for a long time. Divergence measured momentum fading while price still made progress.
+
+### Example 3: counter-example, no real divergence
+
+Highs at 2331.00 and 2331.30 with RSI 72 and 70. Price is only $0.30 higher, less than the $0.75 tolerance, so these are equal highs, not a higher high. RSI differs by noise. Do not call it divergence.
+
+<Callout type="trap" title="Treating divergence as a leading signal">
+Divergence can appear before a reversal and can also appear many times with no reversal at all. Research on oscillator-based technical rules is mixed overall (Park and Irwin, 2007 survey). Use it to prepare, and wait for structure to confirm.
+</Callout>
+
+## Related lessons
+
+[Regular vs Hidden](/divergence/regular-vs-hidden) · [Trading Divergence Safely](/divergence/trading-divergence-safely) · [CHoCH](/price-action/choch) · [Volatility and ATR](/volatility/atr-explained) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: Which oscillator should I use?**
+A: The KB uses RSI(14) because it is widely available and has a fixed 0 to 100 scale. MACD histogram and stochastics are used by others; the rules above can be adapted but have not been compared on gold in the KB.
+
+**Q: Which timeframe?**
+A: The one you enter on. A divergence on M5 is a weaker note than the same pattern on H1 because it reflects fewer bars of evidence, but the KB has no measured comparison.
+
+**Q: Why can RSI stay overbought during a trend?**
+A: Because RSI is a ratio of average gains to average losses. In a persistent trend, losses stay small, so RSI stays high. Overbought is not a sell signal by itself.
+
+**Q: Does tick volume change anything?**
+A: Not here. RSI uses closing prices only, so the missing volume on spot gold does not affect this tool.
+
+<KeyTakeaways items={[
+  "Divergence is a disagreement between two consecutive price swings and RSI at the same swings; it describes weaker momentum per bar.",
+  "Use operational rules: 3-candle swings, price beyond the first by more than 0.25 × ATR(14), RSI lower or higher by at least 2 points.",
+  "Divergence can repeat many times in a strong trend; it is a reason to watch, not an entry.",
+  "Evidence on oscillator rules is mixed; the KB has no measured hit rate on XAU/USD.",
+  "Wait for a close-based structure break before acting."
+]} />
+
+---
+*References:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems* (RSI). Murphy, J. (1999). *Technical Analysis of the Financial Markets*. NYIF. Park, C.-H. and Irwin, S. (2007). "What do we know about the profitability of technical analysis?" *Journal of Economic Surveys* 21(4). Citations written from memory; verify before relying on them.

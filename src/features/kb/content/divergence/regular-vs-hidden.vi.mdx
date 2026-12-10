@@ -8,6 +8,8 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Callout } from '../../../../shared/components/Callout';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Phân kỳ thường vs. Phân kỳ ẩn
 
@@ -26,23 +28,78 @@ Phân kỳ thường được sử dụng để xác định sự kết thúc c�
 
 Phân kỳ ẩn được sử dụng để bắt các nhịp điều chỉnh (pullback) trong một xu hướng đã được thiết lập. Nó báo hiệu rằng xu hướng chính vẫn đang mạnh bất chấp sự thoái lui giá ngắn hạn.
 
-*   **Phân kỳ ẩn Tăng giá (Bullish):** Giá tạo Đáy cao hơn (Higher Low - HL), nhưng chỉ báo tạo Đáy thấp hơn (Lower Low - LL). Được tìm thấy trong các xu hướng tăng, chỉ ra rằng nhịp điều chỉnh đã cạn kiệt và xu hướng tăng sẽ tiếp tục.
-*   **Phân kỳ ẩn Giảm giá (Bearish):** Giá tạo Đỉnh thấp hơn (Lower High - LH), nhưng chỉ báo tạo Đỉnh cao hơn (Higher High - HH). Được tìm thấy trong các xu hướng giảm, chỉ ra rằng nhịp phục hồi đã cạn kiệt và xu hướng giảm sẽ tiếp tục.
+*   **Phân kỳ ẩn Tăng giá (Bullish):** Giá tạo Đáy cao hơn (Higher Low - HL), nhưng chỉ báo tạo Đáy thấp hơn (Lower Low - LL). Được tìm thấy trong các xu hướng tăng, một số trader đọc đó là nhịp điều chỉnh đang mất động lượng trước khi xu hướng tăng tiếp tục (một cách đọc, không phải sự đảm bảo).
+*   **Phân kỳ ẩn Giảm giá (Bearish):** Giá tạo Đỉnh thấp hơn (Lower High - LH), nhưng chỉ báo tạo Đỉnh cao hơn (Higher High - HH). Được tìm thấy trong các xu hướng giảm, một số trader đọc đó là nhịp phục hồi đang mất động lượng trước khi xu hướng giảm tiếp tục (một cách đọc, không phải sự đảm bảo).
 
-<CompareTable 
-  headers={['Loại', 'Hành động giá', 'Hành động chỉ báo', 'Tín hiệu']}
+## Cùng hình dạng, khác bối cảnh
+
+Phân kỳ thường và phân kỳ ẩn được đo giống nhau như trong [Phân kỳ là gì?](/divergence/what-divergence-is). Khác biệt duy nhất là bối cảnh xu hướng bạn gán *trước khi* nhìn chỉ báo:
+
+- **Thường:** bạn kỳ vọng xu hướng kết thúc; giá tạo cực trị mới và RSI không xác nhận.
+- **Ẩn:** bạn kỳ vọng xu hướng tiếp tục; giá tạo cực trị nhịp hồi nông hơn lần trước trong khi RSI tạo cực trị sâu hơn.
+
+<StepFlow steps={[
+  "**Đặt bối cảnh xu hướng trước** từ cấu trúc ở khung lớn hơn (H1 hoặc H4): chuỗi HH/HL, BOS hoặc CHoCH dựa trên giá đóng cửa ([BOS](/price-action/bos)).",
+  "**Đánh dấu hai swing gần nhất** của nhịp hồi hoặc nhịp đẩy trên khung vào lệnh.",
+  "**Áp dụng cùng các phép thử giá và RSI:** giá vượt swing đầu hơn 0,25 × ATR(14), RSI khác ít nhất 2 điểm.",
+  "**Gọi tên:** ngược với bối cảnh xu hướng là thường, cùng chiều với bối cảnh xu hướng là ẩn.",
+  "**Ghi lại bối cảnh** để việc phân loại không bị đổi sau khi có kết quả."
+]} />
+
+<Callout type="trap" title="Chọn 'thường' hay 'ẩn' sau khi đã thấy chuyện gì xảy ra">
+Cả hai mẫu đến từ cùng hai số đọc. Nếu bạn chọn bối cảnh xu hướng sau kết quả, phân kỳ nào cũng có thể được làm cho khớp. Hãy ghi bối cảnh ra trước khi vào lệnh.
+</Callout>
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: phân kỳ tăng thường
+
+Xu hướng giảm H1. Giá tạo swing low ở 2304.00 với RSI 24. Sau đó nó tạo đáy thấp hơn ở 2301.50 (thấp hơn $2,50, hơn 0,25 × ATR $4,00 = $1,00) với RSI 29. Giá thấp hơn và RSI cao hơn 5: phân kỳ tăng thường. Nó nói rằng cú giảm thứ hai có động lượng yếu hơn. Chưa có điểm vào; một CHoCH dựa trên giá đóng cửa phải đến trước.
+
+### Ví dụ 2: phân kỳ tăng ẩn
+
+Xu hướng tăng H1 với đáy cao hơn ở 2309.50 (RSI 44). Một nhịp hồi tạo đáy cao hơn ở 2312.00 (cao hơn $2,50) với RSI 38. Giá cao hơn trong khi RSI thấp hơn 6: phân kỳ tăng ẩn. Trong xu hướng tăng, nó mô tả một nhịp hồi mà giá giữ vững trong khi động lượng lùi sâu hơn. Điểm vào dùng cấu trúc nhịp hồi và trigger từ [Pullback theo xu hướng](/strategies/trend-following-pullback), không chỉ dùng phân kỳ.
+
+### Ví dụ 3: phản ví dụ, phân kỳ ẩn trong xu hướng đang kết thúc
+
+Cùng mẫu ẩn, nhưng nến H1 kế tiếp đóng cửa ở 2308.80, dưới đáy cao hơn 2309.50. Đó là một CHoCH dựa trên giá đóng cửa: bối cảnh xu hướng tăng đã mất. "Phân kỳ ẩn" khi đó là dấu hiệu đầu tiên của một nhịp hồi sâu hơn. Phép thử bối cảnh (xu hướng) thất bại, và phân kỳ không thêm gì.
+
+<CompareTable
+  title="Bốn mẫu"
+  headers={['Loại', 'Swing giá', 'Swing RSI', 'Bối cảnh xu hướng giả định', 'Nó nói gì']}
   rows={[
-    ['Thường Tăng (Regular Bullish)', 'Đáy thấp hơn (LL)', 'Đáy cao hơn (HL)', 'Đảo chiều (Tăng)'],
-    ['Thường Giảm (Regular Bearish)', 'Đỉnh cao hơn (HH)', 'Đỉnh thấp hơn (LH)', 'Đảo chiều (Giảm)'],
-    ['Ẩn Tăng (Hidden Bullish)', 'Đáy cao hơn (HL)', 'Đáy thấp hơn (LL)', 'Tiếp diễn (Tăng)'],
-    ['Ẩn Giảm (Hidden Bearish)', 'Đỉnh thấp hơn (LH)', 'Đỉnh cao hơn (HH)', 'Tiếp diễn (Giảm)']
+    ['Tăng thường', 'Đáy thấp hơn', 'Đáy cao hơn', 'Xu hướng giảm', 'Động lượng giảm yếu hơn'],
+    ['Giảm thường', 'Đỉnh cao hơn', 'Đỉnh thấp hơn', 'Xu hướng tăng', 'Động lượng tăng yếu hơn'],
+    ['Tăng ẩn', 'Đáy cao hơn', 'Đáy thấp hơn', 'Xu hướng tăng', 'Nhịp hồi có RSI lùi sâu hơn nhưng giá giữ vững'],
+    ['Giảm ẩn', 'Đỉnh thấp hơn', 'Đỉnh cao hơn', 'Xu hướng giảm', 'Nhịp hồi có RSI đẩy mạnh hơn nhưng giá bị chặn']
   ]}
 />
 
-<KeyTakeaways 
-  items={[
-    "Phân kỳ thường báo hiệu một khả năng đảo chiều xu hướng.",
-    "Phân kỳ ẩn báo hiệu một khả năng tiếp diễn xu hướng.",
-    "Phân kỳ ẩn thường đáng tin cậy hơn vì nó đồng pha với xu hướng chủ đạo."
-  ]}
-/>
+## Bài liên quan
+
+[Phân kỳ là gì?](/divergence/what-divergence-is) · [Giao dịch phân kỳ an toàn](/divergence/trading-divergence-safely) · [Pullback theo xu hướng](/strategies/trend-following-pullback) · [Cơ chế xu hướng của Dow](/dow-theory/trend-mechanics)
+
+## Câu hỏi thường gặp
+
+**H: Phân kỳ ẩn có đáng tin cậy hơn phân kỳ thường không?**
+Đ: Một số giáo viên nói vậy vì nó giao dịch theo xu hướng. KB không có so sánh đã đo trên XAU/USD, nên không xếp hạng chúng.
+
+**H: Vì sao phân kỳ ẩn gắn với nhịp hồi?**
+Đ: Nó so sánh hai cực trị nhịp hồi trong một xu hướng. Giá của nhịp hồi giữ cao hơn trong khi RSI thấp hơn, điều thường gặp vì RSI phản ứng với tốc độ của nhịp hồi cũng như độ sâu của nó.
+
+**H: Loại nào an toàn hơn để giao dịch?**
+Đ: Không loại nào là tín hiệu. Mỗi loại cần một trigger cấu trúc dựa trên giá đóng cửa và stop sau cấu trúc cộng đệm ATR ([Stop dựa trên ATR](/volatility/atr-based-stops)).
+
+**H: Tôi có cần nhiều khung thời gian không?**
+Đ: Bối cảnh từ H1 hoặc H4 và phân kỳ trên khung vào lệnh là mặc định của KB. Xem [Quy trình HTF/LTF](/together/htf-ltf-workflow).
+
+<KeyTakeaways items={[
+  "Phân kỳ thường và ẩn dùng cùng các số đọc; khác biệt là bối cảnh xu hướng bạn gán trước khi vào lệnh.",
+  "Phân kỳ thường kỳ vọng xu hướng kết thúc; phân kỳ ẩn kỳ vọng nó tiếp tục.",
+  "Ghi bối cảnh xu hướng ra trước; chọn nó sau kết quả khiến phân kỳ nào cũng khớp.",
+  "KB không có bằng chứng đã đo rằng phân kỳ ẩn đáng tin cậy hơn trên vàng.",
+  "Không loại nào là điểm vào tự thân; mỗi loại cần một trigger cấu trúc dựa trên giá đóng cửa."
+]} />
+
+---
+*Tài liệu tham khảo:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Brown, C. (1999). *Technical Analysis for the Trading Professional* (vùng RSI và phân kỳ). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

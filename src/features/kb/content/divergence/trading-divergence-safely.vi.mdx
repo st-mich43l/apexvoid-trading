@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Giao dịch Phân kỳ một cách An toàn', 
-  description: 'Cách kết hợp phân kỳ với Change of Character (CHoCH) cho các setup xác suất cao.' 
+  description: 'Cách kết hợp phân kỳ với Change of Character (CHoCH) dựa trên giá đóng cửa, kèm stop, mục tiêu, vô hiệu hóa và checklist.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,6 +8,8 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { DivergenceSpotter } from '../../components/DivergenceSpotter';
 
 # Giao dịch Phân kỳ một cách An toàn
@@ -25,19 +27,104 @@ Change of Character xảy ra khi giá phá vỡ điểm cấu trúc tạo ra c�
 <AnnotatedChart chartData={chartRegistry.DIVC} />
 
 <Callout type="tip">
-Các setup phân kỳ đáng tin cậy nhất xảy ra tại các Điểm quan tâm (Points of Interest - POI) ở khung thời gian lớn, chẳng hạn như các vùng support/resistance ngày hoặc tuần.
+Giảng dạy ICT/SMC ưu tiên phân kỳ tại các Điểm quan tâm (Points of Interest - POI) ở khung thời gian lớn, chẳng hạn các vùng support/resistance ngày hoặc tuần. KB không có so sánh đã đo, nhưng một mức đã đánh dấu ít nhất cho bạn biết nơi cần quan sát.
 </Callout>
 
-### Thực hành: Nhận diện Phân kỳ
+## Thiết lập từng bước
 
-Sử dụng thành phần tương tác bên dưới để thực hành nhận diện các setup phân kỳ hợp lệ.
+Đây là thiết lập đảo chiều có cấu trúc giống các trang chiến lược: luận điểm, điều kiện, trigger, điểm vào, stop, mục tiêu, vô hiệu hóa, ví dụ và checklist. Đó là quy ước của KB để giữ kỷ luật; KB không có tỷ lệ thắng đã đo cho nó trên XAU/USD.
+
+**Luận điểm.** Sau một cú đẩy kéo dài, một swing thứ hai yếu hơn (phân kỳ) cộng với một cú phá dựa trên giá đóng cửa của cấu trúc đã giữ cú đẩy (CHoCH) gợi ý động lượng đã chuyển. Giả định nó dựa vào: cú phá là thật và giá không đơn giản tiếp tục xu hướng.
+
+<StepFlow steps={[
+  "**Điều kiện:** giá ở tại hoặc gần một mức khung lớn bạn đã đánh dấu (swing H1/H4, PDH/PDL, cực trị phiên, hoặc một vùng H1). Giảng dạy ICT/SMC ưu tiên các điểm quan tâm như vậy; KB không có so sánh đã đo.",
+  "**Thiết lập:** phân kỳ thường trên khung vào lệnh (M15) theo các quy tắc vận hành trong [Phân kỳ là gì?](/divergence/what-divergence-is).",
+  "**Trigger:** giá đóng cửa vượt swing đối diện gần nhất: với thiết lập giảm, một nến M15 (hoặc M5) đóng cửa dưới swing low gần nhất; xem [CHoCH](/price-action/choch). Râu không tính.",
+  "**Điểm vào:** lệnh giới hạn ở lần retest vùng tạo bởi cú phá (order block hoặc FVG, với cạnh proximal và distal như trong [Bảng thuật ngữ](/together/glossary)). Nếu giá không retest, không có lệnh; đừng đuổi theo.",
+  "**Stop:** sau cực trị phân kỳ cộng 0,25 đến 0,5 × ATR(14). Nếu stop quá rộng so với mục tiêu gần nhất, bỏ qua; không bao giờ siết ([Stop dựa trên ATR](/volatility/atr-based-stops)).",
+  "**Mục tiêu:** trước hết là swing low gần nhất trên khung vào lệnh, rồi vùng thanh khoản cấu trúc kế tiếp. Chốt một phần và dời stop về hòa vốn sau mục tiêu đầu.",
+  "**Vô hiệu hóa:** giá đóng cửa vượt cực trị phân kỳ. Giá đóng cửa quay lại trên mức CHoCH trước khi vào sẽ hủy thiết lập."
+]} />
+
+<CompareTable
+  title="Chỉ phân kỳ so với phân kỳ cộng CHoCH"
+  headers={['', 'Chỉ phân kỳ', 'Phân kỳ + CHoCH + retest']}
+  rows={[
+    ['Thời điểm vào', 'Sớm, dựa trên giả thuyết', 'Muộn hơn, sau một cú phá dựa trên giá đóng cửa'],
+    ['Stop', 'Sau cực trị, xu hướng có thể vẫn còn', 'Sau cực trị, có bằng chứng cú phá đã xảy ra'],
+    ['Bạn đánh đổi gì', 'Không gì trước khi vào', 'Một phần nhịp đi; một số lệnh không bao giờ retest'],
+    ['Thất bại điển hình', 'Phân kỳ chồng lên nhau trong xu hướng mạnh', 'Một CHoCH bị đảo ngược sau đó; điểm vào retest thất bại']
+  ]}
+/>
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: phân kỳ giảm cộng CHoCH
+
+ATR(14) M15 là $3,00. Swing high ở 2331.00 (RSI 72) được theo sau bởi swing high cao hơn ở 2333.40 (RSI 64) lúc 12:00 UTC, ngay dưới đỉnh ngày hôm trước 2334.00 (mức đã đánh dấu). Swing low gần nhất là 2328.20. Lúc 12:45 UTC một nến M15 đóng cửa ở 2327.60, dưới mức đó: CHoCH. Cú phá bắt đầu từ một FVG giảm giữa 2330.40 và 2331.10. Giá retest nó và một sự từ chối M5 giữ dưới 2331.10.
+
+Vào lệnh 2330.60. Stop 2333.40 + 0,5 × 3,00 = 2334.90, rủi ro $4,30 = 43 pip. Mục tiêu đầu tiên 2321.00 (một swing low trước đó), $9,60 = 2,2R. Mục tiêu thứ hai 2312.00, $18,60 = 4,3R. Chốt 50% ở mục tiêu đầu, dời stop về hòa vốn, để phần còn lại chạy. Mẫu lý tưởng hóa; không phải kết quả.
+
+### Ví dụ 2: phản ví dụ, dính stop
+
+Cùng điểm vào và stop. Giá retest, rồi đóng cửa ở 2335.20 trên cực trị phân kỳ: thiết lập bị vô hiệu và lệnh đóng ở stop với −1R. Phân kỳ và CHoCH là các điều kiện thật; thị trường đơn giản là tiếp tục tăng. Chính stop, không phải câu chuyện, đã giới hạn khoản lỗ.
+
+### Ví dụ 3: bỏ qua, stop quá rộng
+
+CHoCH xảy ra rất thấp so với đỉnh phân kỳ: swing high 2333.40 nhưng swing low gần nhất là 2319.00 và điểm vào retest ở 2325.00. Stop 2334.90 cách $9,90 (99 pip). Mục tiêu đầu tiên 2318.00 cách $7,00: 0,7R. Không đạt mức tối thiểu 2R, nên không giao dịch. Dời stop xuống 2328.00 để cải thiện tỷ lệ sẽ đặt nó bên trong vùng retest, không phải sau điểm vô hiệu.
+
+### Ví dụ 4: phản ví dụ, không có retest
+
+Sau CHoCH, giá rơi thẳng xuống 2321.00 mà không quay lại vùng. Lệnh giới hạn không bao giờ khớp và thiết lập kết thúc. Đuổi theo ở 2326.00 sẽ đặt điểm vào giữa nhịp đi với stop rất xa phía trên.
+
+<Callout type="trap" title="Vào lệnh ở nến phân kỳ, trước khi CHoCH đóng cửa">
+CHoCH là sự xác nhận. Bán ở đỉnh thứ hai vì RSI thấp hơn lặp lại lỗi phân kỳ chồng lên nhau. Nếu CHoCH không bao giờ đóng cửa, phân kỳ chỉ là một ghi chú.
+</Callout>
+
+## Checklist trước lệnh
+
+Trả lời mỗi câu bằng có hoặc không. Bất kỳ câu "không" nào nghĩa là bỏ qua.
+
+1. Giá có ở tại hoặc gần một mức tôi đã đánh dấu trước phiên không?
+2. Phân kỳ có đạt các quy tắc vận hành không (swing, 0,25 × ATR(14), RSI ít nhất 2 điểm)?
+3. Có nến nào *đóng cửa* vượt swing đối diện gần nhất không (không chỉ là râu)?
+4. Có vùng retest xác định với cạnh proximal và distal không?
+5. Stop có nằm sau cực trị phân kỳ cộng đệm ATR không?
+6. Mục tiêu đầu tiên có đạt ít nhất R tối thiểu của tôi từ stop đó không?
+7. Có nằm ngoài cửa sổ ±30 phút quanh bản tin cấp 1 không ([Giao thức chờ đợi](/strategies/the-wait-protocol))?
+8. Rủi ro có cố định theo phần trăm mỗi lệnh của tôi, với số lot tính từ stop không ([Kích thước vị thế](/risk-management/position-sizing))?
+
+### Thực hành: nhận diện phân kỳ
+
+Dùng thành phần tương tác để luyện nhận diện mẫu hình trước khi áp dụng trigger.
 
 <DivergenceSpotter />
 
-<KeyTakeaways 
-  items={[
-    "Không bao giờ giao dịch phân kỳ một cách mù quáng; hãy chờ đợi sự xác nhận từ cấu trúc.",
-    "Change of Character (CHoCH) xác nhận sự thay đổi động lượng được chỉ ra bởi phân kỳ.",
-    "Vào lệnh tại nhịp retest sau một CHoCH cung cấp một tỷ lệ risk-to-reward tốt hơn."
-  ]}
-/>
+## Bài liên quan
+
+[Phân kỳ là gì?](/divergence/what-divergence-is) · [Thường vs Ẩn](/divergence/regular-vs-hidden) · [CHoCH](/price-action/choch) · [Stop dựa trên ATR](/volatility/atr-based-stops) · [Quy trình HTF/LTF](/together/htf-ltf-workflow)
+
+## Câu hỏi thường gặp
+
+**H: Tôi có giao dịch phân kỳ ẩn theo cách tương tự không?**
+Đ: Cấu trúc tương tự nhưng trigger khác: bạn chờ nhịp hồi giữ được và một giá đóng cửa theo hướng xu hướng, rồi dùng cực trị nhịp hồi làm stop. Xem [Thường vs Ẩn](/divergence/regular-vs-hidden).
+
+**H: Nếu có hai phân kỳ cùng lúc trên M15 và M5 thì sao?**
+Đ: Dùng phân kỳ của khung vào lệnh cho thiết lập. Một tín hiệu khớp ở khung nhỏ hơn có thể giúp trigger, nhưng KB không có bằng chứng rằng chồng nhiều khung thời gian cải thiện kết quả.
+
+**H: Vì sao dùng lệnh giới hạn ở retest?**
+Đ: Nó đặt điểm vào ở cạnh vùng và stop sau một điểm xác định, nên R biết trước. Lệnh thị trường sau cú phá thường có stop rộng hơn nhiều.
+
+**H: Có bao nhiêu lệnh như thế này?**
+Đ: Ít. Nhiều phân kỳ không bao giờ có CHoCH và nhiều CHoCH không bao giờ retest. Hãy chấp nhận các lần bỏ qua.
+
+<KeyTakeaways items={[
+  "Chỉ phân kỳ là một ghi chú; thiết lập cần một CHoCH dựa trên giá đóng cửa và một điểm vào retest.",
+  "Stop sau cực trị phân kỳ cộng 0,25 đến 0,5 × ATR(14); bỏ qua nếu quá rộng so với mục tiêu đầu; không bao giờ siết.",
+  "Chốt một phần ở mục tiêu đầu và dời stop về hòa vốn; phần còn lại chạy tới vùng cấu trúc kế tiếp.",
+  "Giá đóng cửa vượt cực trị phân kỳ vô hiệu hóa thiết lập; phân kỳ chồng lên nhau trong xu hướng mạnh là thất bại phổ biến.",
+  "Dùng checklist tám câu hỏi; bất kỳ câu 'không' nào nghĩa là bỏ qua."
+]} />
+
+---
+*Tài liệu tham khảo:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Park, C.-H. và Irwin, S. (2007), *Journal of Economic Surveys* 21(4). Giảng dạy của ICT/SMC về CHoCH và các điểm quan tâm (khẳng định của framework). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.
