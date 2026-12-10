@@ -50,3 +50,35 @@ test('theme and language preferences persist across feature routes', () => {
   assert.match(readFileSync(join(root, 'src/shared/contexts/ThemeContext.tsx'), 'utf8'), /localStorage\.getItem\('avt-theme'\)/);
   assert.match(readFileSync(join(root, 'src/shared/contexts/LanguageContext.tsx'), 'utf8'), /localStorage\.getItem\('kb-language'\)/);
 });
+
+
+test('ApexVoid mark preserves the reference geometry and theme gradients', () => {
+  const light = readFileSync(join(root, 'public/brand/apexvoid-mark-light.svg'), 'utf8');
+  const dark = readFileSync(join(root, 'public/brand/apexvoid-mark-dark.svg'), 'utf8');
+  for (const mark of [light, dark]) {
+    assert.ok(mark.includes('viewBox="-8 -8 888 524"'));
+    assert.ok(mark.includes('M567 267L564 267'));
+    assert.ok(mark.includes('M872 95L785 112'));
+    assert.ok(mark.includes('fill="url(#purple)"'));
+  }
+  assert.equal(light.match(/<path[^>]* d="([^"]+)"/)?.[1], dark.match(/<path[^>]* d="([^"]+)"/)?.[1]);
+  assert.ok(light.includes('#5B21B6'));
+  assert.ok(dark.includes('#A855F7'));
+  const logo = readFileSync(join(root, 'src/shared/components/ApexVoidLogo.tsx'), 'utf8');
+  assert.ok(logo.includes('888 / 524'));
+  const html = readFileSync(join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('/favicon.svg?v=0.2.2'));
+  assert.ok(!html.includes('/favicon-32.png'));
+});
+
+test('architecture uses one responsive, localized layout with independent connector tracks', () => {
+  const diagram = readFileSync(join(root, 'src/features/trading-bot/components/ArchitectureDiagram.tsx'), 'utf8');
+  const css = readFileSync(join(root, 'src/index.css'), 'utf8');
+  assert.doesNotMatch(diagram, /<text\b|overflow-hidden|DesktopDiagram/);
+  for (const service of ['cTrader Engine', 'Redis', 'Analysis Engine', 'Kafka', 'Algo Bot', 'PostgreSQL', 'Telegram']) assert.ok(diagram.includes(service));
+  for (const label of ['backEn', 'backVi', 'TradePlan V8', 'cancel intents']) assert.ok(diagram.includes(label));
+  assert.match(css, /container-type: inline-size/);
+  assert.match(css, /@container \(min-width: 1060px\)/);
+  assert.match(css, /av-arch-flow.*grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /av-arch-support-grid.*repeat\(2, minmax\(0, 1fr\)\)/);
+});
