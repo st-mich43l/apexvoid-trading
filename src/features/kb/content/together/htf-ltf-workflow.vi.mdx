@@ -20,13 +20,13 @@ Phân tích top-down là xác định hướng ở khung thời gian cao (HTF), 
 
 Mở biểu đồ M5 mà không biết H4 và D1 trông thế nào thì bạn đang đọc vài giờ giá mà không có bối cảnh. Khung thời gian thấp nhiều nhiễu hơn, nên nhiều tín hiệu của chúng thất bại hơn. Khung cao cho thấy cấu trúc lớn hơn mà các nhịp đó nằm trong.
 
-Trang này đưa ra quy trình của KB để kết hợp hai bên. Đó là một **quy ước làm việc** với các quy tắc bạn có thể kiểm tra, không phải tuyên bố rằng nó vượt trội các cách khác. Xem thêm [Khung Thời Gian & MTF](/foundations/timeframes-mtf).
+Trang này đưa ra quy trình của KB để kết hợp hai bên. Đó là một **quy ước làm việc** với các quy tắc bạn có thể kiểm tra, không phải tuyên bố rằng nó vượt trội các cách khác. Xem thêm [Khung Thời Gian & MTF](/knowledge-base/foundations/timeframes-mtf).
 
 *Nội dung giáo dục, không phải lời khuyên giao dịch.*
 
 ## Vai trò của các khung thời gian
 
-[Bảng thuật ngữ](/together/glossary) cố định các vai trò dùng xuyên suốt KB: HTF (H4 / D1) đặt thiên hướng (bias), setup được tìm trên M5, M15 và H1, còn M1 chỉ dùng để thực thi.
+[Bảng thuật ngữ](/knowledge-base/together/glossary) cố định các vai trò dùng xuyên suốt KB: HTF (H4 / D1) đặt thiên hướng (bias), setup được tìm trên M5, M15 và H1, còn M1 chỉ dùng để thực thi.
 
 <CompareTable
   title="Vai trò khung thời gian (phương pháp của KB)"
@@ -53,11 +53,11 @@ Các phong cách khác dùng bộ ba khác (nhà giao dịch swing có thể dù
 
 <AnnotatedChart chartData={chartRegistry.PD} />
 
-Bước vị trí dùng dealing range: [Premium/Discount](/smc/premium-discount-eq). Các phản ứng được định nghĩa ở trang [CHoCH](/price-action/choch) và [Quét Thanh Khoản](/smc/liquidity-sweep), còn cách vào lệnh ở [Vào Lệnh Từng Phần (Scaling In)](/risk-management/scaling-into-a-zone).
+Bước vị trí dùng dealing range: [Premium/Discount](/knowledge-base/smc/premium-discount-eq). Các phản ứng được định nghĩa ở trang [CHoCH](/knowledge-base/price-action/choch) và [Quét Thanh Khoản](/knowledge-base/smc/liquidity-sweep), còn cách vào lệnh ở [Vào Lệnh Từng Phần (Scaling In)](/knowledge-base/risk-management/scaling-into-a-zone).
 
 ## Khung thời gian thấp làm được gì và không làm được gì
 
-Khung thấp giúp bạn thấy phản ứng sớm hơn và đặt điểm vào chính xác hơn. Nó **không** dịch chuyển mức chứng minh ý tưởng sai. Mức đó đến từ cấu trúc trên khung setup, còn đệm ATR đến từ nhiễu trên khung vào lệnh. Siết dừng lỗ xuống vài pip vì biểu đồ M1 "cho thấy" một swing nhỏ là cách phổ biến khiến quy trình này hỏng: xem [Dừng Lỗ Dựa Trên ATR](/volatility/atr-based-stops). Spread cũng quan trọng hơn khi dừng lỗ càng nhỏ.
+Khung thấp giúp bạn thấy phản ứng sớm hơn và đặt điểm vào chính xác hơn. Nó **không** dịch chuyển mức chứng minh ý tưởng sai. Mức đó đến từ cấu trúc trên khung setup, còn đệm ATR đến từ nhiễu trên khung vào lệnh. Siết dừng lỗ xuống vài pip vì biểu đồ M1 "cho thấy" một swing nhỏ là cách phổ biến khiến quy trình này hỏng: xem [Dừng Lỗ Dựa Trên ATR](/knowledge-base/volatility/atr-based-stops). Spread cũng quan trọng hơn khi dừng lỗ càng nhỏ.
 
 ## Ví dụ minh họa 1: ba lớp đồng thuận (lý tưởng hóa)
 
@@ -65,7 +65,7 @@ Khung thấp giúp bạn thấy phản ứng sớm hơn và đặt điểm vào 
 
 - **Bias.** D1 và H4 tạo đỉnh cao hơn và đáy cao hơn. Thanh khoản kế tiếp là đỉnh swing H4 tại **2350.00**.
 - **Vị trí.** Dealing range H1 là 2290.00–2350.00, nên điểm cân bằng là 2320.00. Một order block tăng H1 trải từ **2306.00 đến 2311.00**, nằm trong nửa discount. Đã đặt cảnh báo.
-- **Phản ứng.** Trong killzone London ([Killzones & Các Phiên](/ict/killzones-sessions)) giá vào vùng, quét xuống **2304.00** trên M5 rồi đóng cửa trở lại trên 2306.00. Sau đó một nến M5 đóng cửa ở 2310.40, vượt đỉnh thấp hơn gần nhất (CHoCH), để lại một fair value gap 2307.60–2308.80.
+- **Phản ứng.** Trong killzone London ([Killzones & Các Phiên](/knowledge-base/ict/killzones-sessions)) giá vào vùng, quét xuống **2304.00** trên M5 rồi đóng cửa trở lại trên 2306.00. Sau đó một nến M5 đóng cửa ở 2310.40, vượt đỉnh thấp hơn gần nhất (CHoCH), để lại một fair value gap 2307.60–2308.80.
 - **Thực thi.** Lệnh chờ tại đỉnh của khoảng trống, **2308.80**. ATR(14) trên M5 là 2.00, nên đệm là 0.5 × 2.00 = 1.00 và dừng lỗ là 2304.00 − 1.00 = **2303.00**.
 
 | Mục | Giá trị | Phép tính |
@@ -100,7 +100,7 @@ Lệnh chờ mù tại vùng H1 coi vùng như một sự thật. Nó là một 
 Đáp: Ba vai trò là đủ. Mỗi biểu đồ thêm vào mang theo những kết luận mâu thuẫn, và không cái nào thay đổi nơi ý tưởng bị vô hiệu hóa.
 
 **Hỏi: Nếu bias HTF là đi ngang thì sao?**
-Đáp: Khi đó bước bias trả về "không có thiên hướng". Hoặc giao dịch vùng đi ngang bằng phương pháp phù hợp, hoặc đứng ngoài. Xem [Hoàn Khôi Về Mức Trung Bình](/strategies/mean-reversion) và [Giao Thức WAIT](/strategies/the-wait-protocol).
+Đáp: Khi đó bước bias trả về "không có thiên hướng". Hoặc giao dịch vùng đi ngang bằng phương pháp phù hợp, hoặc đứng ngoài. Xem [Hoàn Khôi Về Mức Trung Bình](/knowledge-base/strategies/mean-reversion) và [Giao Thức WAIT](/knowledge-base/strategies/the-wait-protocol).
 
 **Hỏi: Top-down có đảm bảo tỷ lệ lời/lỗ tốt hơn không?**
 Đáp: Không. Nó có thể cải thiện *vị trí* của điểm vào, nhưng dừng lỗ vẫn do cấu trúc và nhiễu quyết định. Tỷ lệ lời/lỗ phụ thuộc vào cấu trúc kế tiếp cách bao xa, không phụ thuộc khung thời gian bạn bấm nút.

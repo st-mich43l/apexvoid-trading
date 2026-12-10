@@ -23,7 +23,7 @@ Nếu bạn nạp một biểu đồ trần và chỉ vẽ hai đường—đỉ
 {/* 3. Deep Explanation */}
 ## Vì Sao Các Cực Trị Trước Đó Quan Trọng?
 
-Trong bài [Trực Giác Về Thanh Khoản](/foundations/liquidity-intuition), chúng ta thấy lệnh lớn cần đối ứng để khớp mà không trượt giá, và SMC tuyên bố người chơi lớn điều hướng giá tới các stop đang chờ. Các tuyên bố đó được nêu ở đó; trang này chỉ dùng phần quan sát được.
+Trong bài [Trực Giác Về Thanh Khoản](/knowledge-base/foundations/liquidity-intuition), chúng ta thấy lệnh lớn cần đối ứng để khớp mà không trượt giá, và SMC tuyên bố người chơi lớn điều hướng giá tới các stop đang chờ. Các tuyên bố đó được nêu ở đó; trang này chỉ dùng phần quan sát được.
 
 Các pool thanh khoản lớn nhất, rõ ràng nhất trên bất kỳ biểu đồ nào nằm ngay trên Đỉnh Ngày Trước (PDH) và ngay dưới Đáy Ngày Trước (PDL).
 Vì sao? Vì đó là nơi mọi trader trong ngày và swing ngắn hạn đặt stop-loss của họ.
@@ -47,7 +47,7 @@ Tuy nhiên, về mặt thống kê, một cú quét và đảo chiều phổ bi�
 {/* 4. Visuals */}
 ## Tương Tác: Vẽ Biên Độ Ngày
 
-Dùng Level Plotter bên dưới để xem biên độ giữa PDH và PDL. Chia nó ở mức 50% cho một nửa premium và một nửa discount (xem [Premium & Discount](/smc/premium-discount-eq)); ICT dạy rằng cách chia này dẫn dắt ý định của người chơi lớn, đó là tuyên bố của framework.
+Dùng Level Plotter bên dưới để xem biên độ giữa PDH và PDL. Chia nó ở mức 50% cho một nửa premium và một nửa discount (xem [Premium & Discount](/knowledge-base/smc/premium-discount-eq)); ICT dạy rằng cách chia này dẫn dắt ý định của người chơi lớn, đó là tuyên bố của framework.
 
 <LevelPlotter />
 
@@ -93,13 +93,13 @@ Vì xu hướng vĩ mô là bullish, PWH không chỉ là cụm thanh khoản ch
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Bẫy Phá Vỡ Sớm">
-  Một cái bẫy bán lẻ phổ biến là mua đúng khoảnh khắc giá cắt PDH. Nhiều cảnh báo và lệnh stop tập trung tại các mức dễ thấy, nên cú đẩy đầu tiên qua PDH thường là điểm vào kém. Một số cú phá đó thất bại và đảo chiều (một [sweep](/smc/liquidity-sweep)); số khác chạy tiếp. Không nguồn nào định lượng tần suất của mỗi trường hợp, nên hãy đo trên mẫu của chính bạn. Quy tắc thực hành là chờ một **nến đóng cửa** vượt mức và lý tưởng là một cú retest trước khi cam kết vào một cú phá vỡ.
+  Một cái bẫy bán lẻ phổ biến là mua đúng khoảnh khắc giá cắt PDH. Nhiều cảnh báo và lệnh stop tập trung tại các mức dễ thấy, nên cú đẩy đầu tiên qua PDH thường là điểm vào kém. Một số cú phá đó thất bại và đảo chiều (một [sweep](/knowledge-base/smc/liquidity-sweep)); số khác chạy tiếp. Không nguồn nào định lượng tần suất của mỗi trường hợp, nên hãy đo trên mẫu của chính bạn. Quy tắc thực hành là chờ một **nến đóng cửa** vượt mức và lý tưởng là một cú retest trước khi cam kết vào một cú phá vỡ.
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
 ## Diễn Giải Theo Các Framework Hiện Đại
 
-- **ICT:** Khái niệm quét PDH/PDL đồng nghĩa với [Judas Swing](/ict/judas-swing) và hồ sơ "Seek and Destroy". PDH/PDL đóng vai trò draw on liquidity chính cho thiên hướng Ngày.
+- **ICT:** Khái niệm quét PDH/PDL đồng nghĩa với [Judas Swing](/knowledge-base/ict/judas-swing) và hồ sơ "Seek and Destroy". PDH/PDL đóng vai trò draw on liquidity chính cho thiên hướng Ngày.
 - **Wyckoff:** Một cú quét PDL trong một sơ đồ tích lũy được gọi là "Spring". Một cú quét PDH trong phân phối là một "Upthrust" (UTAD).
 - **Market Profile:** Các trader dùng TPO (Time Price Opportunity) nhìn các cực trị của vùng giá trị ngày trước theo đúng cách—như các vùng then chốt cho sự chấp nhận (breakout) hoặc từ chối (sweep).
 

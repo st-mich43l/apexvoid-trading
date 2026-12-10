@@ -2,7 +2,9 @@ import { useState, type ReactNode } from 'react';
 import { Sidebar } from './Sidebar';
 import { SearchDialog } from './SearchDialog';
 import { DonateDialog } from './DonateDialog';
-import { useLanguage } from '../../../shared/contexts/LanguageContext';
+import { useLanguage } from '../../../shared/hooks/useLanguage';
+import { useTheme } from '../../../shared/hooks/useTheme';
+import { Link } from 'react-router-dom';
 
 interface AppShellProps {
   children: ReactNode;
@@ -12,6 +14,8 @@ export function AppShell({ children }: AppShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
   const { lang, toggleLang } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
+  const vi = lang === 'vi';
 
   return (
     <div className="min-h-screen flex">
@@ -26,13 +30,23 @@ export function AppShell({ children }: AppShellProps) {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setSidebarOpen(true)}
+                aria-label={vi ? 'Mở danh mục bài học' : 'Open lesson navigation'}
+                aria-expanded={sidebarOpen}
                 className="lg:hidden p-2 rounded-md hover:bg-bg-elevated text-text-muted hover:text-text transition-colors cursor-pointer"
-                aria-label="Open sidebar"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
+              <nav className="flex items-center gap-3 text-xs md:hidden" aria-label={vi ? 'Điều hướng nền tảng' : 'Platform navigation'}>
+                <Link to="/" className="text-text-muted no-underline hover:text-text">{vi ? 'Trang chủ' : 'Home'}</Link>
+                <Link to="/trading-bot" className="text-text-muted no-underline hover:text-text">Bot</Link>
+              </nav>
+              <nav className="hidden items-center gap-4 text-xs md:flex" aria-label={vi ? 'Điều hướng nền tảng' : 'Platform navigation'}>
+                <Link to="/" className="text-text-muted no-underline hover:text-text">{vi ? 'Trang chủ' : 'Home'}</Link>
+                <Link to="/knowledge-base" className="text-accent no-underline">{vi ? 'Kiến thức' : 'Knowledge Base'}</Link>
+                <Link to="/trading-bot" className="text-text-muted no-underline hover:text-text">Trading Bot</Link>
+              </nav>
             </div>
 
             <div className="flex items-center gap-2">
@@ -40,11 +54,16 @@ export function AppShell({ children }: AppShellProps) {
               <button
                 onClick={toggleLang}
                 className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-text bg-bg-elevated border border-border rounded-lg hover:border-accent/50 hover:bg-accent/10 transition-all cursor-pointer"
-                title="Toggle Language"
+                title={vi ? 'Đổi ngôn ngữ' : 'Switch language'}
+                aria-label={vi ? 'Đổi ngôn ngữ' : 'Switch language'}
               >
                 <span className={lang === 'en' ? 'text-accent' : 'text-text-muted'}>EN</span>
                 <span className="text-border">/</span>
                 <span className={lang === 'vi' ? 'text-accent' : 'text-text-muted'}>VI</span>
+              </button>
+
+              <button onClick={toggleTheme} className="rounded-lg border border-border bg-bg-elevated px-3 py-1.5 text-sm text-text hover:border-accent/50" title={vi ? 'Đổi giao diện' : 'Switch theme'} aria-label={vi ? 'Đổi giao diện' : 'Switch theme'}>
+                {theme === 'dark' ? '☼' : '◐'}
               </button>
 
               {/* Support Button */}
@@ -56,18 +75,19 @@ export function AppShell({ children }: AppShellProps) {
                 <svg className="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>
-                <span className="hidden sm:inline">Support</span>
+                <span className="hidden sm:inline">{vi ? 'Ủng hộ' : 'Support'}</span>
               </button>
 
               {/* Search trigger */}
               <button
                 onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
                 className="flex items-center gap-2 px-3 py-1.5 text-sm text-text-muted bg-bg-elevated border border-border rounded-lg hover:border-accent/30 transition-colors cursor-pointer"
+                aria-label={vi ? 'Tìm kiếm bài học' : 'Search lessons'}
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                <span className="hidden sm:inline">Search</span>
+                <span className="hidden sm:inline">{vi ? 'Tìm kiếm' : 'Search'}</span>
                 <kbd className="hidden sm:inline text-xs px-1.5 py-0.5 bg-bg-base rounded border border-border font-mono">⌘K</kbd>
               </button>
 
@@ -88,7 +108,7 @@ export function AppShell({ children }: AppShellProps) {
                 </a>
 
                 {/* GitHub */}
-                <a href="https://github.com/mach1el" target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-white transition-colors flex items-center justify-center cursor-pointer" aria-label="GitHub" title="GitHub">
+                <a href="https://github.com/st-mich43l/apexvoid-trading" target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-white transition-colors flex items-center justify-center cursor-pointer" aria-label="Knowledge Base GitHub repository" title="Knowledge Base repository">
                   <svg fill="currentColor" viewBox="0 0 24 24" className="w-4 h-4"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" /></svg>
                 </a>
               </div>
@@ -105,7 +125,7 @@ export function AppShell({ children }: AppShellProps) {
         <footer className="border-t border-border px-4 py-6">
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-xs text-text-muted">
-              Educational material only — not financial advice. © {new Date().getFullYear()} ApexVoid
+              {vi ? 'Tài liệu chỉ nhằm mục đích giáo dục, không phải lời khuyên tài chính.' : 'Educational material only — not financial advice.'} © {new Date().getFullYear()} ApexVoid
             </p>
           </div>
         </footer>

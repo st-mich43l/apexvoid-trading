@@ -23,7 +23,7 @@ Một chiến lược hiệu quả lúc 03:00 UTC có thể thất bại lúc 13
 {/* 3. Deep Explanation */}
 ## Chu Kỳ Vốn Trong Ngày
 
-Vàng giao ngay giao dịch suốt ngày, nhưng mức hoạt động không đồng đều. Biến động trong ngày của FX và vàng có một mô hình lặp lại hằng ngày gắn với các phiên chồng nhau (được ghi nhận trong tài liệu vi cấu trúc thị trường; xem bài killzone). ICT/SMC gán nó vào chu kỳ "tích lũy, thao túng, phân phối"; việc gán đó là tuyên bố của framework. Giờ các phiên dưới đây tính theo UTC; xem [bảng thuật ngữ](/together/glossary) cho bảng DST.
+Vàng giao ngay giao dịch suốt ngày, nhưng mức hoạt động không đồng đều. Biến động trong ngày của FX và vàng có một mô hình lặp lại hằng ngày gắn với các phiên chồng nhau (được ghi nhận trong tài liệu vi cấu trúc thị trường; xem bài killzone). ICT/SMC gán nó vào chu kỳ "tích lũy, thao túng, phân phối"; việc gán đó là tuyên bố của framework. Giờ các phiên dưới đây tính theo UTC; xem [bảng thuật ngữ](/knowledge-base/together/glossary) cho bảng DST.
 
 ### 1. Phiên Á (Tích Lũy - Accumulation)
 - **Đặc điểm:** Thường hoạt động thấp hơn và biên độ hẹp hơn London hoặc New York (KB đo bằng cách so sánh biên độ, không dùng khối lượng, vì khối lượng vàng là tick volume). Biên độ Á của KB: 00:00–07:00 UTC. 
@@ -33,7 +33,7 @@ Vàng giao ngay giao dịch suốt ngày, nhưng mức hoạt động không đ�
 ### 2. Phiên London (ICT gọi là "Manipulation")
 - **Đặc điểm:** Khối lượng cao, biến động cực đoan. Đây là lúc trung tâm tài chính thế giới thức giấc.
 - **Thiết lập:** London đưa hoạt động tăng vọt. ICT dạy rằng người chơi lớn cần thanh khoản để vào vị thế, và không thể làm vậy trong biên độ Á hẹp (tuyên bố của framework).
-- **Hành động:** London thường giao dịch xuyên qua đỉnh hoặc đáy Á và đôi khi đảo chiều ("London fake-out", Judas Swing của ICT; xem [Judas Swing](/ict/judas-swing)). Đôi khi nó chỉ tiếp tục. KB không có tần suất đo lường cho cả hai kết quả trên XAU/USD.
+- **Hành động:** London thường giao dịch xuyên qua đỉnh hoặc đáy Á và đôi khi đảo chiều ("London fake-out", Judas Swing của ICT; xem [Judas Swing](/knowledge-base/ict/judas-swing)). Đôi khi nó chỉ tiếp tục. KB không có tần suất đo lường cho cả hai kết quả trên XAU/USD.
 
 ### 3. Phiên New York (Phân Phối/Tiếp Diễn - Distribution/Continuation)
 - **Đặc điểm:** Hoạt động cao và biến động theo tin tức. Giờ London-New York chồng nhau (khoảng 12:00–16:00 UTC, lệch một giờ theo DST) là một trong những giai đoạn sôi động nhất của FX.
@@ -41,7 +41,7 @@ Vàng giao ngay giao dịch suốt ngày, nhưng mức hoạt động không đ�
 - **Hành động:** Nếu London tạo đáy ngày rồi tăng, New York thường kéo về và có thể tiếp tục theo hướng đó. Nếu có tin tác động mạnh, New York có thể đảo chiều nhịp London. Cả hai đều xảy ra.
 
 ### Tại Sao Các Thái Cực Của Phiên Lại Quan Trọng
-Đỉnh và đáy của một phiên là phiên bản nhỏ hơn của [Đỉnh/Đáy Ngày Hôm Trước](/key-levels/pdh-pdl-pwh-pwl). Nếu Đỉnh Á là 1.1050 và London đẩy lên 1.1055 rồi xuất hiện cái râu từ chối lớn và đóng cửa trở lại bên trong, đó là một sweep theo định nghĩa của KB; đó là lý do để tìm thiết lập đảo chiều, không phải ước tính xác suất.
+Đỉnh và đáy của một phiên là phiên bản nhỏ hơn của [Đỉnh/Đáy Ngày Hôm Trước](/knowledge-base/key-levels/pdh-pdl-pwh-pwl). Nếu Đỉnh Á là 1.1050 và London đẩy lên 1.1055 rồi xuất hiện cái râu từ chối lớn và đóng cửa trở lại bên trong, đó là một sweep theo định nghĩa của KB; đó là lý do để tìm thiết lập đảo chiều, không phải ước tính xác suất.
 
 {/* 4. Visuals */}
 ## Cấu Trúc Trong Ngày Kinh Điển
@@ -96,7 +96,7 @@ Dù New York thường tiếp tục xu hướng London, tin tác động mạnh 
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Cạm Bẫy Breakout Phiên Á">
-    Một chiến lược cũ là "Asian Box Breakout": đặt buy stop trên Đỉnh Á và sell stop dưới Đáy Á và giao dịch bên nào phá. Nhiều nhà giao dịch cho biết cú phá đầu tiên quanh giờ mở London thường thất bại, nhưng KB không có tỷ lệ thất bại đo lường. Kế hoạch an toàn hơn là chờ kết quả dựa trên giá đóng cửa: giao dịch sweep-rồi-từ-chối, hoặc cú phá dựa trên giá đóng cửa cùng retest (xem [Breakout & Retest](/strategies/breakout-retest)).
+    Một chiến lược cũ là "Asian Box Breakout": đặt buy stop trên Đỉnh Á và sell stop dưới Đáy Á và giao dịch bên nào phá. Nhiều nhà giao dịch cho biết cú phá đầu tiên quanh giờ mở London thường thất bại, nhưng KB không có tỷ lệ thất bại đo lường. Kế hoạch an toàn hơn là chờ kết quả dựa trên giá đóng cửa: giao dịch sweep-rồi-từ-chối, hoặc cú phá dựa trên giá đóng cửa cùng retest (xem [Breakout & Retest](/knowledge-base/strategies/breakout-retest)).
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -110,7 +110,7 @@ Dù New York thường tiếp tục xu hướng London, tin tác động mạnh 
 ## Câu Hỏi Thường Gặp (FAQ)
 
 **H: Thời gian các phiên có thay đổi theo Giờ Mùa Hè (Daylight Savings) không?**
-Đ: Có. Hãy quy đổi mọi giờ phiên sang UTC và kiểm tra lại hộp sau khi Mỹ (Chủ nhật thứ hai của tháng 3, Chủ nhật đầu tiên của tháng 11) và Anh (Chủ nhật cuối của tháng 3 và tháng 10) đổi giờ. Trong ba tuần mùa xuân và một tuần mùa thu hai bên lệch nhau. Xem bảng DST trong [bảng thuật ngữ](/together/glossary).
+Đ: Có. Hãy quy đổi mọi giờ phiên sang UTC và kiểm tra lại hộp sau khi Mỹ (Chủ nhật thứ hai của tháng 3, Chủ nhật đầu tiên của tháng 11) và Anh (Chủ nhật cuối của tháng 3 và tháng 10) đổi giờ. Trong ba tuần mùa xuân và một tuần mùa thu hai bên lệch nhau. Xem bảng DST trong [bảng thuật ngữ](/knowledge-base/together/glossary).
 
 **H: Chu kỳ này có hoạt động trên cổ phiếu hay chỉ Forex?**
 Đ: Chu kỳ Á-London-NY cụ thể dành riêng cho các thị trường 24 giờ (Forex, Crypto, Hàng hóa). Tuy nhiên, thị trường chứng khoán Hoa Kỳ (cổ phiếu) có chu kỳ vi mô riêng: Phiên Sáng (biến động cao, quét thanh khoản), Sự ảm đạm lúc nghỉ trưa (tích lũy), và Giờ Quyền lực - Power Hour (phân phối/xu hướng về cuối phiên).

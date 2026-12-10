@@ -43,7 +43,7 @@ The best opportunities often arise after the dust has settled.
 
 ## The KB news protocol
 
-The KB uses one rule for every tier-1 release ([list and UTC times](/gold-context/the-economic-calendar)): no new entries and no open discretionary risk inside the window from **30 minutes before to 30 minutes after**. This matches [The Wait Protocol](/strategies/the-wait-protocol). The 30-minute figure is a working convention chosen for simplicity, not a measured spread-normalization time.
+The KB uses one rule for every tier-1 release ([list and UTC times](/knowledge-base/gold-context/the-economic-calendar)): no new entries and no open discretionary risk inside the window from **30 minutes before to 30 minutes after**. This matches [The Wait Protocol](/knowledge-base/strategies/the-wait-protocol). The 30-minute figure is a working convention chosen for simplicity, not a measured spread-normalization time.
 
 <StepFlow steps={[
   "**Convert the release to UTC** and mark the window (for 13:30 UTC, 13:00 to 14:00 UTC).",
@@ -60,8 +60,8 @@ Around tier-1 events, liquidity providers widen quotes or withdraw. A stop order
 
 ## Post-news setups
 
-1. **Sweep reversal:** news spikes price beyond a marked high or low, then an M15 candle closes back inside. Treat it as a sweep candidate ([Sweeps](/liquidity/sweeps-grabs-and-stop-hunts)) and require a confirmed reaction. It is not automatic; many news spikes continue.
-2. **Continuation pullback:** news breaks structure with a close beyond the swing. Wait for a pullback into a newly formed FVG or order block and use the pullback rules of the strategy page ([Trend-Following Pullback](/strategies/trend-following-pullback)).
+1. **Sweep reversal:** news spikes price beyond a marked high or low, then an M15 candle closes back inside. Treat it as a sweep candidate ([Sweeps](/knowledge-base/liquidity/sweeps-grabs-and-stop-hunts)) and require a confirmed reaction. It is not automatic; many news spikes continue.
+2. **Continuation pullback:** news breaks structure with a close beyond the swing. Wait for a pullback into a newly formed FVG or order block and use the pullback rules of the strategy page ([Trend-Following Pullback](/knowledge-base/strategies/trend-following-pullback)).
 
 ## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
 
@@ -85,7 +85,7 @@ Pending orders around a release can fill into the spike at bad prices, on either
 
 ## Related lessons
 
-[The Economic Calendar](/gold-context/the-economic-calendar) · [The Wait Protocol](/strategies/the-wait-protocol) · [Volatility Regimes](/volatility/volatility-regimes) · [ATR-Based Stops](/volatility/atr-based-stops) · [Breakout and Retest](/strategies/breakout-retest)
+[The Economic Calendar](/knowledge-base/gold-context/the-economic-calendar) · [The Wait Protocol](/knowledge-base/strategies/the-wait-protocol) · [Volatility Regimes](/knowledge-base/volatility/volatility-regimes) · [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops) · [Breakout and Retest](/knowledge-base/strategies/breakout-retest)
 
 ## Frequently asked questions
 

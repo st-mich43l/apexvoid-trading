@@ -22,7 +22,7 @@ Cùng một setup có thể hành xử khác nhau tùy thời điểm trong ngà
 
 **Đã được xác lập (sự thật).** Hoạt động trong ngày của thị trường ngoại hối và vàng không đồng đều. Các nghiên cứu học thuật về dữ liệu ngoại hối tần suất cao (ví dụ Andersen & Bollerslev, 1997; Dacorogna và cộng sự, *An Introduction to High-Frequency Finance*, 2001) cho thấy tính mùa vụ trong ngày rõ rệt: biến động và số lượng báo giá tăng khi các trung tâm tài chính chính mở cửa và đạt đỉnh ở nơi chúng chồng lấn. Với vàng, các sự kiện theo lịch cộng thêm vào đó: dữ liệu Mỹ (08:30 giờ New York), các phiên đấu giá **LBMA Gold Price** lúc **10:30 và 15:00 giờ London**, và quyết định của FOMC.
 
-**Một tuyên bố của framework (ICT).** ICT dạy một ngày gồm ba pha lặp lại: **Tích lũy (Accumulation)** ở phiên Á, **Thao túng (Manipulation)** (một nhịp giả, tức [Judas swing](/ict/judas-swing)) lúc mở cửa London, **Phân phối (Distribution)** (nhịp thật) ở phiên New York, gọi là mô hình AMD. Ông giải thích bằng việc các ngân hàng tích lũy ở phiên Á rồi dàn dựng một nhịp giả. **Đây là lời giải thích của mô hình. Nó chưa được dữ liệu công khai chứng minh**, và "ý đồ của ngân hàng" không cần thiết để dùng mô hình giá. Là một *mô tả* về một dạng ngày phổ biến thì nó hữu ích. Là quy luật cho mọi ngày thì nó sai: nhiều ngày phá khuôn mẫu này (xem Ví dụ 2). Nguồn gốc là chu kỳ tích lũy/tăng giá và phân phối/giảm giá của Wyckoff (xem [Wyckoff](/wyckoff/phases-and-events)) áp dụng cho một ngày.
+**Một tuyên bố của framework (ICT).** ICT dạy một ngày gồm ba pha lặp lại: **Tích lũy (Accumulation)** ở phiên Á, **Thao túng (Manipulation)** (một nhịp giả, tức [Judas swing](/knowledge-base/ict/judas-swing)) lúc mở cửa London, **Phân phối (Distribution)** (nhịp thật) ở phiên New York, gọi là mô hình AMD. Ông giải thích bằng việc các ngân hàng tích lũy ở phiên Á rồi dàn dựng một nhịp giả. **Đây là lời giải thích của mô hình. Nó chưa được dữ liệu công khai chứng minh**, và "ý đồ của ngân hàng" không cần thiết để dùng mô hình giá. Là một *mô tả* về một dạng ngày phổ biến thì nó hữu ích. Là quy luật cho mọi ngày thì nó sai: nhiều ngày phá khuôn mẫu này (xem Ví dụ 2). Nguồn gốc là chu kỳ tích lũy/tăng giá và phân phối/giảm giá của Wyckoff (xem [Wyckoff](/knowledge-base/wyckoff/phases-and-events)) áp dụng cho một ngày.
 
 ### Các phiên trên vàng, theo UTC
 
@@ -39,7 +39,7 @@ Cùng một setup có thể hành xử khác nhau tùy thời điểm trong ngà
 Với **biên độ phiên Á của KB** trên vàng, chúng ta dùng khối cố định **00:00–07:00 UTC**. Nó không cần chỉnh DST và kết thúc trước giờ mở cửa London ở cả hai mùa. Các trader khác dùng 20:00–00:00 giờ New York (của ICT) hoặc chính phiên Tokyo; điều quan trọng là chọn một cách và giữ nhất quán.
 
 <Callout type="note" title="Giờ chốt ngày">
-Vàng giao ngay và CFD ngoại hối chốt ngày giao dịch lúc 17:00 giờ New York: 22:00 UTC mùa đông, 21:00 UTC mùa hè. Spread và swap thường bất thường quanh giờ chốt. Đây cũng là ranh giới KB dùng cho "đỉnh/đáy ngày trước" (xem [PDH/PDL](/key-levels/pdh-pdl-pwh-pwl)).
+Vàng giao ngay và CFD ngoại hối chốt ngày giao dịch lúc 17:00 giờ New York: 22:00 UTC mùa đông, 21:00 UTC mùa hè. Spread và swap thường bất thường quanh giờ chốt. Đây cũng là ranh giới KB dùng cho "đỉnh/đáy ngày trước" (xem [PDH/PDL](/knowledge-base/key-levels/pdh-pdl-pwh-pwl)).
 </Callout>
 
 {/* 4. Visuals */}
@@ -68,7 +68,7 @@ Chuyển giữa đồng hồ mùa đông và mùa hè của Mỹ/Anh và xem cá
 1. **Đặt biểu đồ theo UTC** (hoặc ghi nhớ độ lệch giờ máy chủ của sàn). Đánh dấu đỉnh và đáy phiên Á 00:00–07:00 UTC bằng hai đường ngang.
 2. **Quyết định bạn sẽ giao dịch khung giờ nào.** Chọn một killzone để chuyên sâu. Bạn không cần tất cả.
 3. **Ghi lại các sự kiện theo lịch** trong ngày (dữ liệu Mỹ, FOMC, phiên đấu giá LBMA theo UTC). Một killzone có tin lớn bên trong sẽ hành xử khác một killzone yên tĩnh.
-4. **Tìm phản ứng, không phải đồng hồ.** Lúc mở cửa London, hãy hỏi giá có quét đỉnh/đáy phiên Á rồi đóng cửa trở lại bên trong không (một [sweep](/smc/liquidity-sweep)), hay đóng cửa vượt qua và giữ được (một [BOS](/price-action/bos) hoặc cú phá được chấp nhận).
+4. **Tìm phản ứng, không phải đồng hồ.** Lúc mở cửa London, hãy hỏi giá có quét đỉnh/đáy phiên Á rồi đóng cửa trở lại bên trong không (một [sweep](/knowledge-base/smc/liquidity-sweep)), hay đóng cửa vượt qua và giữ được (một [BOS](/knowledge-base/price-action/bos) hoặc cú phá được chấp nhận).
 5. **Chỉ vào lệnh khi phản ứng đã được xác nhận.** Ở trong killzone không biến một thứ thành setup. Áp dụng quy tắc vào lệnh, stop và mục tiêu thông thường của bạn.
 
 {/* 6. Worked Examples */}
@@ -97,10 +97,10 @@ Cùng biên độ phiên Á. Lúc 07:20 UTC giá rơi xuyên đáy phiên Á xu�
 {/* 8. Modern Restatements / Cross-links */}
 ## Các framework liên quan
 
-- **ICT / SMC:** killzone và mô hình AMD là của ICT. Xem [Judas Swing](/ict/judas-swing) và [Session High/Low](/key-levels/session-high-low).
+- **ICT / SMC:** killzone và mô hình AMD là của ICT. Xem [Judas Swing](/knowledge-base/ict/judas-swing) và [Session High/Low](/knowledge-base/key-levels/session-high-low).
 - **Vi cấu trúc thị trường cổ điển:** hình chữ U của biến động và khối lượng trong ngày được ghi nhận độc lập với ICT (Andersen & Bollerslev, 1997).
-- **Wyckoff:** chu kỳ tích lũy → tăng → phân phối → giảm là phiên bản cũ hơn, quy mô lớn hơn của ý tưởng AMD. Xem [Wyckoff](/wyckoff/phases-and-events).
-- **Bảng thuật ngữ:** [Killzone, Judas swing, AMD](/together/glossary).
+- **Wyckoff:** chu kỳ tích lũy → tăng → phân phối → giảm là phiên bản cũ hơn, quy mô lớn hơn của ý tưởng AMD. Xem [Wyckoff](/knowledge-base/wyckoff/phases-and-events).
+- **Bảng thuật ngữ:** [Killzone, Judas swing, AMD](/knowledge-base/together/glossary).
 
 {/* 9. FAQ */}
 ## Câu hỏi thường gặp
@@ -115,7 +115,7 @@ Cùng biên độ phiên Á. Lúc 07:20 UTC giá rơi xuyên đáy phiên Á xu�
 Đ: Được, nhưng spread CFD thường rộng hơn quanh giờ chốt và swap được tính hoặc cộng. Hãy kiểm tra spread qua đêm của sàn trước khi giữ lệnh có stop chặt qua mốc này.
 
 **H: Dữ liệu 08:30 giờ New York có quan trọng không?**
-Đ: Có với vàng: đó là lúc nhiều số liệu Mỹ (CPI, việc làm) được công bố, và vàng có thể biến động mạnh trong vài phút. Xem [Trading Around News](/gold-context/trading-around-news).
+Đ: Có với vàng: đó là lúc nhiều số liệu Mỹ (CPI, việc làm) được công bố, và vàng có thể biến động mạnh trong vài phút. Xem [Trading Around News](/knowledge-base/gold-context/trading-around-news).
 
 {/* 10. Key Takeaways */}
 <KeyTakeaways items={[

@@ -32,11 +32,11 @@ The assumption it depends on is that the range holds. It fails exactly when it m
 | Volatility | Contracted or stable, ATR not expanding | Expansion out of a squeeze; news |
 | Time | Quiet phases: late Asia, pre-London, mid-session lulls | London open, New York open, scheduled data (UTC times) |
 
-Ranges on gold are frequently the Asia session's (KB Asia range 00:00 to 07:00 UTC). London often probes it; that is the territory of [Session High/Low](/key-levels/session-high-low) and [Judas Swing](/ict/judas-swing).
+Ranges on gold are frequently the Asia session's (KB Asia range 00:00 to 07:00 UTC). London often probes it; that is the territory of [Session High/Low](/knowledge-base/key-levels/session-high-low) and [Judas Swing](/knowledge-base/ict/judas-swing).
 
 ## 3. Context (HTF)
 
-The range should sit inside an H1 or H4 picture that is not strongly trending in either direction. A range that forms *against* a strong HTF trend (a flag, in effect) is more likely to break in the trend's direction, so the fade of the counter-trend edge is the weaker side. Read [Trend-Following Pullback](/strategies/trend-following-pullback) before fading anything that looks like a pause in a trend.
+The range should sit inside an H1 or H4 picture that is not strongly trending in either direction. A range that forms *against* a strong HTF trend (a flag, in effect) is more likely to break in the trend's direction, so the fade of the counter-trend edge is the weaker side. Read [Trend-Following Pullback](/knowledge-base/strategies/trend-following-pullback) before fading anything that looks like a pause in a trend.
 
 ## 4. Setup
 
@@ -48,15 +48,15 @@ Operational definition, on **M15 or H1**:
 
 ## 5. Trigger / confirmation
 
-The trigger is a **probe that closes back inside**: an M5 candle that wicks beyond the edge and **closes back inside** the range (a [liquidity sweep](/smc/liquidity-sweep) of the edge). A wick without a close back inside is not confirmation; a candle that closes beyond the edge is a breakout attempt, so stand aside. M1 is for execution only.
+The trigger is a **probe that closes back inside**: an M5 candle that wicks beyond the edge and **closes back inside** the range (a [liquidity sweep](/knowledge-base/smc/liquidity-sweep) of the edge). A wick without a close back inside is not confirmation; a candle that closes beyond the edge is a breakout attempt, so stand aside. M1 is for execution only.
 
 ## 6. Entry
 
-Enter on the close of the confirming M5 candle, or on a limit order near the back-inside edge. You can ladder inside the edge zone (see [Scaling Into a Zone](/risk-management/scaling-into-a-zone)), with the total risk fixed in advance.
+Enter on the close of the confirming M5 candle, or on a limit order near the back-inside edge. You can ladder inside the edge zone (see [Scaling Into a Zone](/knowledge-base/risk-management/scaling-into-a-zone)), with the total risk fixed in advance.
 
 ## 7. Stop
 
-The structural invalidation is the **extreme of the probe**: above the probe high for a short, below the probe low for a long. Add a noise buffer from ATR (see [ATR-Based Stops](/volatility/atr-based-stops)). A stop *inside* the probe is just a wider-than-it-looks guess.
+The structural invalidation is the **extreme of the probe**: above the probe high for a short, below the probe low for a long. Add a noise buffer from ATR (see [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)). A stop *inside* the probe is just a wider-than-it-looks guess.
 
 <Callout type="warn" title="The skip rule">
 If that stop is too wide for the mean to pay your minimum reward, **skip the trade**. Do not tighten the stop to the entry candle: a stop inside the probe gets hit by the edge being tested a second time.
@@ -70,7 +70,7 @@ If that stop is too wide for the mean to pay your minimum reward, **skip the tra
 
 ## 9. Invalidation and when not to trade
 
-- A candle **closes beyond the range** (above the high zone or below the low zone). The range has ended; see [Breakout & Retest](/strategies/breakout-retest).
+- A candle **closes beyond the range** (above the high zone or below the low zone). The range has ended; see [Breakout & Retest](/knowledge-base/strategies/breakout-retest).
 - A volatility squeeze resolves: ATR rising sharply on the breakout side.
 - Within 30 minutes of major data, or at the London and New York opens (times in UTC).
 - Only one touch on either edge (that is a level, not a range).
@@ -106,7 +106,7 @@ An M15 range has held between **2300.00 and 2320.00** for several hours, with tw
 
 ### Failed example (the range breaks)
 
-Take the bearish fade. After the entry at 2318.50, the next M5 candles hold near 2320.00, then an M15 candle closes at 2324.00, above the range. The stop at 2323.00 is hit for **−1R** ($4.50, 45 pips). Price then retests 2320.00 from above and holds: the range became support, which is the [Breakout & Retest](/strategies/breakout-retest) setup the other way.
+Take the bearish fade. After the entry at 2318.50, the next M5 candles hold near 2320.00, then an M15 candle closes at 2324.00, above the range. The stop at 2323.00 is hit for **−1R** ($4.50, 45 pips). Price then retests 2320.00 from above and holds: the range became support, which is the [Breakout & Retest](/knowledge-base/strategies/breakout-retest) setup the other way.
 
 The loss is the strategy's built-in cost. A range fade will be on the wrong side of every breakout, so the stop is what makes the strategy survivable. Moving it to "wait for the range to come back" turns a −1R into an open-ended loss.
 
@@ -145,7 +145,7 @@ A: At least two on each side by the KB definition. Fewer and you have levels, no
 A: Target 2 can go there, but stop short of the edge, and treat the mean as the primary target. The longer the trade, the more likely a breakout catches it.
 
 **Q: Is this the same as a liquidity sweep entry?**
-A: The trigger is the same observable event (wick beyond a level, close back inside). Here it is traded as a range fade with the mean as target; the ICT/SMC explanation of intent is a framework claim and is not required (see [Liquidity Sweep](/smc/liquidity-sweep)).
+A: The trigger is the same observable event (wick beyond a level, close back inside). Here it is traded as a range fade with the mean as target; the ICT/SMC explanation of intent is a framework claim and is not required (see [Liquidity Sweep](/knowledge-base/smc/liquidity-sweep)).
 
 **Q: What if the range is narrow?**
 A: A narrow range gives a small target, so the skip rule will usually reject it once spread and the ATR buffer are included.

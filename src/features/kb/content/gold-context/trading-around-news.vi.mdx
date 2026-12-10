@@ -43,7 +43,7 @@ Những cơ hội tốt nhất thường xuất hiện sau khi bụi đã lắng
 
 ## Giao thức tin tức của KB
 
-KB dùng một quy tắc cho mọi bản tin cấp 1 ([danh sách và giờ UTC](/gold-context/the-economic-calendar)): không vào lệnh mới và không giữ rủi ro tùy ý đang mở trong cửa sổ từ **30 phút trước đến 30 phút sau**. Điều này khớp với [Giao thức chờ đợi](/strategies/the-wait-protocol). Con số 30 phút là quy ước làm việc chọn cho đơn giản, không phải thời gian bình thường hóa spread đã đo.
+KB dùng một quy tắc cho mọi bản tin cấp 1 ([danh sách và giờ UTC](/knowledge-base/gold-context/the-economic-calendar)): không vào lệnh mới và không giữ rủi ro tùy ý đang mở trong cửa sổ từ **30 phút trước đến 30 phút sau**. Điều này khớp với [Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol). Con số 30 phút là quy ước làm việc chọn cho đơn giản, không phải thời gian bình thường hóa spread đã đo.
 
 <StepFlow steps={[
   "**Quy đổi bản tin sang UTC** và đánh dấu cửa sổ (với 13:30 UTC, là 13:00 đến 14:00 UTC).",
@@ -60,8 +60,8 @@ Quanh các sự kiện cấp 1, các nhà cung cấp thanh khoản nới giá ho
 
 ## Các thiết lập sau tin
 
-1. **Đảo chiều sau sweep:** tin đẩy giá vượt một đỉnh hoặc đáy đã đánh dấu, rồi một nến M15 đóng cửa quay lại bên trong. Coi đó là ứng viên sweep ([Sweep](/liquidity/sweeps-grabs-and-stop-hunts)) và yêu cầu phản ứng đã xác nhận. Nó không tự động; nhiều cú giật do tin tiếp diễn.
-2. **Pullback tiếp diễn:** tin phá cấu trúc với giá đóng cửa vượt swing. Chờ một nhịp lùi vào FVG hoặc order block mới hình thành và dùng các quy tắc pullback của trang chiến lược ([Pullback theo xu hướng](/strategies/trend-following-pullback)).
+1. **Đảo chiều sau sweep:** tin đẩy giá vượt một đỉnh hoặc đáy đã đánh dấu, rồi một nến M15 đóng cửa quay lại bên trong. Coi đó là ứng viên sweep ([Sweep](/knowledge-base/liquidity/sweeps-grabs-and-stop-hunts)) và yêu cầu phản ứng đã xác nhận. Nó không tự động; nhiều cú giật do tin tiếp diễn.
+2. **Pullback tiếp diễn:** tin phá cấu trúc với giá đóng cửa vượt swing. Chờ một nhịp lùi vào FVG hoặc order block mới hình thành và dùng các quy tắc pullback của trang chiến lược ([Pullback theo xu hướng](/knowledge-base/strategies/trend-following-pullback)).
 
 ## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
 
@@ -85,7 +85,7 @@ Lệnh chờ quanh một bản tin có thể khớp trong cú giật ở giá x�
 
 ## Bài liên quan
 
-[Lịch kinh tế](/gold-context/the-economic-calendar) · [Giao thức chờ đợi](/strategies/the-wait-protocol) · [Chế độ biến động](/volatility/volatility-regimes) · [Stop dựa trên ATR](/volatility/atr-based-stops) · [Breakout và Retest](/strategies/breakout-retest)
+[Lịch kinh tế](/knowledge-base/gold-context/the-economic-calendar) · [Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol) · [Chế độ biến động](/knowledge-base/volatility/volatility-regimes) · [Stop dựa trên ATR](/knowledge-base/volatility/atr-based-stops) · [Breakout và Retest](/knowledge-base/strategies/breakout-retest)
 
 ## Câu hỏi thường gặp
 

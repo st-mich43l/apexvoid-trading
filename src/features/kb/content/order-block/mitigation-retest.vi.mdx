@@ -12,12 +12,12 @@ import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 Đánh dấu Order Block mới chỉ là nửa công việc; lệnh diễn ra khi giá quay lại vùng đó. Việc quay lại có thể mất vài phút hay vài tuần, và nhiều khi không bao giờ xảy ra. Lần quay lại này gọi là mitigation (kiểm tra lại vùng).
 
 {/* 2. Definition */}
-**Mitigation (hoặc Retest - Kiểm tra lại)** là việc giá giao dịch trở lại vào một Order Block chưa từng được chạm. Trên trang này từ đó chỉ có nghĩa là lần quay lại ấy (xem [bảng thuật ngữ](/together/glossary)). ICT dạy một lý do cho việc này (người chơi lớn đóng các vị thế đã mở trước nhịp đẩy); lý do đó là tuyên bố của framework, được nêu bên dưới.
+**Mitigation (hoặc Retest - Kiểm tra lại)** là việc giá giao dịch trở lại vào một Order Block chưa từng được chạm. Trên trang này từ đó chỉ có nghĩa là lần quay lại ấy (xem [bảng thuật ngữ](/knowledge-base/together/glossary)). ICT dạy một lý do cho việc này (người chơi lớn đóng các vị thế đã mở trước nhịp đẩy); lý do đó là tuyên bố của framework, được nêu bên dưới.
 
 {/* 3. Deep Explanation */}
 ## Cơ Chế Của Mitigation
 
-Như trình bày trong bài [Order Block là gì](/order-block/what-is-ob), ICT dạy rằng người mua lớn bán trước để tạo thanh khoản cần thiết, và đợt bán đó chính là Order Block.
+Như trình bày trong bài [Order Block là gì](/knowledge-base/order-block/what-is-ob), ICT dạy rằng người mua lớn bán trước để tạo thanh khoản cần thiết, và đợt bán đó chính là Order Block.
 
 Lời kể của ICT tiếp tục: sau khi giá dịch chuyển, các lệnh mở đầu của người chơi đó đang thua lỗ. ICT dạy rằng giá bị kéo về điểm xuất phát của nhịp đẩy để các lệnh đó được đóng gần hòa vốn. Đây là giả định của mô hình; không có dữ liệu công khai nào về vàng giao ngay cho thấy điều này.
 
@@ -58,7 +58,7 @@ Có hai cách chính để vào lệnh trong giai đoạn mitigation:
 1. Xác định một HTF Order Block chưa bị giảm thiểu.
 2. Đặt cảnh báo giá tại cạnh trên của hộp. Không đặt lệnh limit.
 3. Khi cảnh báo kích hoạt, hãy chuyển xuống Khung thời gian nhỏ hơn (ví dụ: 5 Phút).
-4. Quan sát giá chạm vào HTF OB. Đợi biểu đồ 5 Phút in ra một [Sự Thay Đổi Tính Chất (CHoCH)](/price-action/choch) hướng lên trên.
+4. Quan sát giá chạm vào HTF OB. Đợi biểu đồ 5 Phút in ra một [Sự Thay Đổi Tính Chất (CHoCH)](/knowledge-base/price-action/choch) hướng lên trên.
 5. Vào lệnh ở cú hồi (pullback) của CHoCH 5 Phút đó.
 6. **Ưu điểm:** Stop nằm ngoài một điểm vô hiệu rõ ràng và điểm vào được lên kế hoạch trước. KB không tuyên bố tỷ lệ thắng; hãy đo trên mẫu của bạn.
 7. **Nhược điểm:** Bạn có thể bỏ lỡ giao dịch nếu giá chạm vào OB và ngay lập tức tăng vọt mà không cung cấp cú pullback trên LTF.
@@ -89,7 +89,7 @@ Có hai cách chính để vào lệnh trong giai đoạn mitigation:
 5. Bạn không bao giờ vào lệnh.
 
 **Phân Tích:**
-Đây là lý do tại sao Điểm Vào Lệnh Xác Nhận lại mạnh mẽ đến vậy. Tại sao OB lại thất bại? Có lẽ tin tức vĩ mô đã đổi hướng, hoặc có lẽ OB này chỉ là một cạm bẫy dụ dỗ (inducement trap, điều mà chúng ta sẽ đề cập tiếp theo trong bài [OB Thực vs Giả](/order-block/real-vs-fake)). Bởi vì bạn chờ đợi sự xác nhận LTF nhưng nó không bao giờ đến, bạn đã tự cứu mình khỏi một giao dịch thua lỗ.
+Đây là lý do tại sao Điểm Vào Lệnh Xác Nhận lại mạnh mẽ đến vậy. Tại sao OB lại thất bại? Có lẽ tin tức vĩ mô đã đổi hướng, hoặc có lẽ OB này chỉ là một cạm bẫy dụ dỗ (inducement trap, điều mà chúng ta sẽ đề cập tiếp theo trong bài [OB Thực vs Giả](/knowledge-base/order-block/real-vs-fake)). Bởi vì bạn chờ đợi sự xác nhận LTF nhưng nó không bao giờ đến, bạn đã tự cứu mình khỏi một giao dịch thua lỗ.
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="Ảo Ảnh Về Sự Giảm Thiểu (Hỗ Trợ Bán Lẻ)">

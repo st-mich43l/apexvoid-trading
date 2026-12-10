@@ -22,8 +22,8 @@ Giao dịch 0,50 lot ở mọi thiết lập không có nghĩa là rủi ro cùn
 ## Cách tính khối lượng từ ATR
 
 <StepFlow steps={[
-  "**Cố định rủi ro:** KB dùng một phần trăm cố định (ví dụ 1% đến 2% vốn) mỗi lệnh; xem [Kích thước vị thế](/risk-management/position-sizing).",
-  "**Dựng stop:** cấu trúc cộng đệm ATR ([Stop dựa trên ATR](/volatility/atr-based-stops)); đo bằng đô la.",
+  "**Cố định rủi ro:** KB dùng một phần trăm cố định (ví dụ 1% đến 2% vốn) mỗi lệnh; xem [Kích thước vị thế](/knowledge-base/risk-management/position-sizing).",
+  "**Dựng stop:** cấu trúc cộng đệm ATR ([Stop dựa trên ATR](/knowledge-base/volatility/atr-based-stops)); đo bằng đô la.",
   "**Kiểm tra mục tiêu:** nếu mục tiêu không đạt R tối thiểu từ stop này, hãy bỏ qua. Đừng thu hẹp stop để tăng số lot.",
   "**Tính số lot** bằng công thức và làm tròn *xuống* theo bước lot của broker (thường 0,01).",
   "**Từ chối lệnh nếu số lot làm tròn nhỏ hơn lot tối thiểu** (stop quá rộng so với tài khoản ở mức rủi ro đó).",
@@ -63,7 +63,7 @@ Trong phiên Á rất yên ắng, stop chỉ $1,25 (cấu trúc $0,50 cộng đ�
 
 ### Ví dụ 4: phản ví dụ, khoảng trống giá xuyên stop
 
-Stop ở 2314.50 không phải là sự đảm bảo. Với điểm vào ở 2318.50, khoản lỗ theo kế hoạch là $4,00 mỗi ounce. Nếu một bản tin làm thị trường nhảy từ 2316.00 xuống 2311.00, stop khớp gần 2311.00: lỗ $7,50 mỗi ounce, khoảng 1,9 lần rủi ro dự kiến. Kích thước vị thế kiểm soát rủi ro theo kế hoạch; nó không kiểm soát được trượt giá, đó là lý do KB đứng ngoài cửa sổ tin ±30 phút ([Giao thức chờ đợi](/strategies/the-wait-protocol)).
+Stop ở 2314.50 không phải là sự đảm bảo. Với điểm vào ở 2318.50, khoản lỗ theo kế hoạch là $4,00 mỗi ounce. Nếu một bản tin làm thị trường nhảy từ 2316.00 xuống 2311.00, stop khớp gần 2311.00: lỗ $7,50 mỗi ounce, khoảng 1,9 lần rủi ro dự kiến. Kích thước vị thế kiểm soát rủi ro theo kế hoạch; nó không kiểm soát được trượt giá, đó là lý do KB đứng ngoài cửa sổ tin ±30 phút ([Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol)).
 
 <Callout type="trap" title="Tăng khối lượng vì biến động thấp">
 Thị trường yên ắng cho phép nhiều lot hơn với cùng rủi ro đô la vì stop nhỏ hơn. Nó không làm khoản lỗ ít khả năng hơn, và một lần mở rộng đột ngột có thể trượt qua stop sát. Hãy giữ rủi ro đô la cố định, kiểm tra tỷ lệ spread và rủi ro khoảng trống giá, và đừng coi khối lượng tính ra lớn là dấu hiệu chất lượng.
@@ -71,7 +71,7 @@ Thị trường yên ắng cho phép nhiều lot hơn với cùng rủi ro đô 
 
 ## Bài liên quan
 
-[Stop dựa trên ATR](/volatility/atr-based-stops) · [Chế độ biến động](/volatility/volatility-regimes) · [Kích thước vị thế](/risk-management/position-sizing) · [Sụt giảm và phục hồi](/risk-management/drawdown-recovery) · [Checklist rủi ro](/risk-management/the-risk-checklist)
+[Stop dựa trên ATR](/knowledge-base/volatility/atr-based-stops) · [Chế độ biến động](/knowledge-base/volatility/volatility-regimes) · [Kích thước vị thế](/knowledge-base/risk-management/position-sizing) · [Sụt giảm và phục hồi](/knowledge-base/risk-management/drawdown-recovery) · [Checklist rủi ro](/knowledge-base/risk-management/the-risk-checklist)
 
 ## Câu hỏi thường gặp
 
@@ -85,7 +85,7 @@ Thị trường yên ắng cho phép nhiều lot hơn với cùng rủi ro đô 
 Đ: Ở cấp danh mục, nghiên cứu về các danh mục quản lý theo biến động (Moreira và Muir, 2017) báo cáo lợi ích mà các nghiên cứu khác phản bác. Bài này không dựa vào cuộc tranh luận đó; nó chỉ dùng ý tưởng để giữ rủi ro đô la mỗi lệnh không đổi.
 
 **H: Tôi có nên giảm khối lượng sau các lệnh thua không?**
-Đ: Đó là quy tắc riêng về sụt giảm vốn và chất lượng quyết định, được nói trong [Sụt giảm và phục hồi](/risk-management/drawdown-recovery). Nó không thay thế việc định cỡ theo stop.
+Đ: Đó là quy tắc riêng về sụt giảm vốn và chất lượng quyết định, được nói trong [Sụt giảm và phục hồi](/knowledge-base/risk-management/drawdown-recovery). Nó không thay thế việc định cỡ theo stop.
 
 <KeyTakeaways items={[
   "Lot = (Vốn × Rủi ro %) ÷ (Khoảng cách stop theo $ × 100) trên XAU/USD; rủi ro đô la cố định và số lot điều chỉnh.",

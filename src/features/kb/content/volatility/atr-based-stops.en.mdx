@@ -17,7 +17,7 @@ A stop that is too tight gets hit by ordinary noise; one that is too wide makes 
 <ConceptCard title="Buffer and multiplier: conventions, not laws">
   - **Buffer beyond structure:** the KB working convention is 0.25 to 0.5 × ATR(14). It exists to survive a marginal sweep of the exact level, not to widen the trade.
   - **Pure ATR stops** (entry minus N × ATR) ignore structure. Common choices are 1.5 to 3 × ATR. The Chandelier Exit, attributed to Chuck LeBeau, trails a stop at about 3 × ATR from the high.
-  - No multiplier is proven optimal. A smaller one gets hit more often by noise; a larger one risks more per trade for the same size, so the position must shrink ([Volatility and Position Sizing](/volatility/volatility-and-position-size)).
+  - No multiplier is proven optimal. A smaller one gets hit more often by noise; a larger one risks more per trade for the same size, so the position must shrink ([Volatility and Position Sizing](/knowledge-base/volatility/volatility-and-position-size)).
 </ConceptCard>
 
 <AnnotatedChart chartData={chartRegistry.ATR} />
@@ -25,12 +25,12 @@ A stop that is too tight gets hit by ordinary noise; one that is too wide makes 
 ## How to place the stop
 
 <StepFlow steps={[
-  "**Find the structural invalidation point:** the swing low (long) or swing high (short) that, if broken on a close, means the trade idea is wrong. For a zone entry, use the distal edge ([Glossary](/together/glossary)).",
+  "**Find the structural invalidation point:** the swing low (long) or swing high (short) that, if broken on a close, means the trade idea is wrong. For a zone entry, use the distal edge ([Glossary](/knowledge-base/together/glossary)).",
   "**Read ATR(14) on the entry timeframe** in dollars.",
   "**Add the buffer:** 0.25 to 0.5 × ATR beyond the structural point.",
   "**Measure the stop distance** from entry in dollars and pips (1 pip = $0.10).",
   "**Compare with the nearest target:** if the target is less than your minimum R away from this stop, skip the trade.",
-  "**Size the position from the stop**, not the other way round ([Position Sizing](/risk-management/position-sizing))."
+  "**Size the position from the stop**, not the other way round ([Position Sizing](/knowledge-base/risk-management/position-sizing))."
 ]} />
 
 <CompareTable
@@ -74,7 +74,7 @@ If you adjust the ATR multiple until the stop "fits" the target, you are tighten
 
 ## Related lessons
 
-[ATR Explained](/volatility/atr-explained) · [Volatility and Position Sizing](/volatility/volatility-and-position-size) · [Trade Management and Stops](/risk-management/trade-management-and-stops) · [Scaling Into a Zone](/risk-management/scaling-into-a-zone) · [Trend-Following Pullback](/strategies/trend-following-pullback)
+[ATR Explained](/knowledge-base/volatility/atr-explained) · [Volatility and Position Sizing](/knowledge-base/volatility/volatility-and-position-size) · [Trade Management and Stops](/knowledge-base/risk-management/trade-management-and-stops) · [Scaling Into a Zone](/knowledge-base/risk-management/scaling-into-a-zone) · [Trend-Following Pullback](/knowledge-base/strategies/trend-following-pullback)
 
 ## Frequently asked questions
 
@@ -82,7 +82,7 @@ If you adjust the ATR multiple until the stop "fits" the target, you are tighten
 A: The timeframe you enter on (the one where the setup and trigger are read). A higher-timeframe ATR describes the expected range of the move, not the noise around your entry.
 
 **Q: Should the buffer change in news?**
-A: The ATR reading already reflects recent volatility, but it lags a sudden spike. The KB's answer is to avoid entries within ±30 minutes of a tier-1 release ([The Wait Protocol](/strategies/the-wait-protocol)), not to widen the buffer to cope with them.
+A: The ATR reading already reflects recent volatility, but it lags a sudden spike. The KB's answer is to avoid entries within ±30 minutes of a tier-1 release ([The Wait Protocol](/knowledge-base/strategies/the-wait-protocol)), not to widen the buffer to cope with them.
 
 **Q: Why not just use 2 × ATR from entry?**
 A: Because it ignores where the idea is wrong. A pure ATR stop can sit in the middle of a valid pullback (hit for no structural reason) or far beyond the invalidation point (more risk than needed).

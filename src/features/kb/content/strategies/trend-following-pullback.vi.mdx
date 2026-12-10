@@ -32,19 +32,19 @@ Lý lẽ cho pullback nằm ở **rủi ro, không phải lợi thế (edge)**: 
 | Biến động | Mở rộng ở nhịp xu hướng, co lại ở pullback | Hai nhịp có kích thước như nhau |
 | Riêng với vàng | Xu hướng do một động thái vĩ mô hoặc cú đẩy phiên London/New York | Vùng giá phiên Á, hoặc giờ trước tin lớn |
 
-Nếu bạn không thể vẽ ba swing gần nhất mà không bị chồng lấn, đó không phải xu hướng; hãy xem [Hồi quy về trung bình](/strategies/mean-reversion) hoặc [Giao thức chờ đợi](/strategies/the-wait-protocol).
+Nếu bạn không thể vẽ ba swing gần nhất mà không bị chồng lấn, đó không phải xu hướng; hãy xem [Hồi quy về trung bình](/knowledge-base/strategies/mean-reversion) hoặc [Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol).
 
 ## 3. Bối cảnh (HTF)
 
-Trên H4 hoặc H1, cấu trúc phải là chuỗi đỉnh cao hơn và đáy cao hơn, **không có CHoCH đóng cửa ngược lại** (xem [CHoCH](/price-action/choch)). Lệnh không nên đâm thẳng vào một chướng ngại khung lớn: một swing high quan trọng, [PDH](/key-levels/pdh-pdl-pwh-pwl) hoặc một mức giá tròn nằm ngay phía trên điểm vào làm giảm khoảng chạy tới mục tiêu và là lý do để bỏ lệnh.
+Trên H4 hoặc H1, cấu trúc phải là chuỗi đỉnh cao hơn và đáy cao hơn, **không có CHoCH đóng cửa ngược lại** (xem [CHoCH](/knowledge-base/price-action/choch)). Lệnh không nên đâm thẳng vào một chướng ngại khung lớn: một swing high quan trọng, [PDH](/knowledge-base/key-levels/pdh-pdl-pwh-pwl) hoặc một mức giá tròn nằm ngay phía trên điểm vào làm giảm khoảng chạy tới mục tiêu và là lý do để bỏ lệnh.
 
 ## 4. Thiết lập (Setup)
 
 Định nghĩa vận hành (phía mua; phía bán lấy đối xứng), đọc trên **M15 hoặc H1**:
 
-1. Một nhịp tăng phá swing high trước đó (một [BOS](/price-action/bos)).
+1. Một nhịp tăng phá swing high trước đó (một [BOS](/knowledge-base/price-action/bos)).
 2. Một nhịp hồi mà **đóng cửa** không thấp hơn đáy cao hơn được bảo vệ gần nhất. Một lần đóng cửa xuyên qua là CHoCH và hủy thiết lập.
-3. Nhịp hồi chạm một **vùng quan tâm**: kháng cự cũ nay là hỗ trợ, một vùng cầu, hoặc [vùng từ 50% đến 78,6% của nhịp](/smc/premium-discount-eq) (trong vùng discount). Có thể thêm dải EMA làm tham chiếu, nhưng đó là đường trễ, tự nó không phải lý do.
+3. Nhịp hồi chạm một **vùng quan tâm**: kháng cự cũ nay là hỗ trợ, một vùng cầu, hoặc [vùng từ 50% đến 78,6% của nhịp](/knowledge-base/smc/premium-discount-eq) (trong vùng discount). Có thể thêm dải EMA làm tham chiếu, nhưng đó là đường trễ, tự nó không phải lý do.
 
 Hãy đánh dấu vùng là một dải giá, không phải một đường.
 
@@ -54,11 +54,11 @@ Hãy đánh dấu vùng là một dải giá, không phải một đường.
 
 ## 6. Điểm vào (Entry)
 
-Hai cách vào lệnh chấp nhận được: **lệnh thị trường ở lúc đóng nến tín hiệu**, hoặc lệnh giới hạn ở phần trên của vùng retest sau khi nến đóng. Nếu vùng rộng, bạn có thể chia lệnh trong vùng; xem [Vào lệnh từng phần](/risk-management/scaling-into-a-zone). Tổng rủi ro được giới hạn trên toàn bộ các lệnh, không phải trên từng lệnh.
+Hai cách vào lệnh chấp nhận được: **lệnh thị trường ở lúc đóng nến tín hiệu**, hoặc lệnh giới hạn ở phần trên của vùng retest sau khi nến đóng. Nếu vùng rộng, bạn có thể chia lệnh trong vùng; xem [Vào lệnh từng phần](/knowledge-base/risk-management/scaling-into-a-zone). Tổng rủi ro được giới hạn trên toàn bộ các lệnh, không phải trên từng lệnh.
 
 ## 7. Stop
 
-**Điểm vô hiệu theo cấu trúc** là một lần đóng cửa dưới đáy pullback (đáy cao hơn được bảo vệ gần nhất). Đặt stop **phía ngoài mức đó cộng một khoảng đệm nhiễu** tính từ ATR (xem [Stop dựa trên ATR](/volatility/atr-based-stops)); khoảng đệm này giúp một cái râu nến thông thường không quét bạn ra khỏi lệnh vì lý do sai.
+**Điểm vô hiệu theo cấu trúc** là một lần đóng cửa dưới đáy pullback (đáy cao hơn được bảo vệ gần nhất). Đặt stop **phía ngoài mức đó cộng một khoảng đệm nhiễu** tính từ ATR (xem [Stop dựa trên ATR](/knowledge-base/volatility/atr-based-stops)); khoảng đệm này giúp một cái râu nến thông thường không quét bạn ra khỏi lệnh vì lý do sai.
 
 <Callout type="warn" title="Quy tắc bỏ lệnh">
 Nếu stop đó quá rộng so với chướng ngại kế tiếp để trả ít nhất mức lợi nhuận tối thiểu của bạn (ví dụ 2R), hãy **bỏ lệnh**. Đừng kéo stop lại gần để các con số trông hợp lý. Stop chặt hơn cấu trúc không phải rủi ro nhỏ hơn; đó là một khoản thua có khả năng xảy ra cao hơn.
@@ -66,16 +66,16 @@ Nếu stop đó quá rộng so với chướng ngại kế tiếp để trả í
 
 ## 8. Mục tiêu và quản lý lệnh
 
-1. **Mục tiêu 1:** swing high trước đó, vùng thanh khoản đối diện gần nhất (xem [Dùng thanh khoản làm mục tiêu](/liquidity/using-liquidity-as-a-target)). Đóng khoảng một nửa ở đó.
+1. **Mục tiêu 1:** swing high trước đó, vùng thanh khoản đối diện gần nhất (xem [Dùng thanh khoản làm mục tiêu](/knowledge-base/liquidity/using-liquidity-as-a-target)). Đóng khoảng một nửa ở đó.
 2. Chỉ dời stop về hòa vốn **sau khi** chạm Mục tiêu 1, không trước đó: dời sớm biến các nhịp hồi bình thường thành lệnh hòa.
-3. **Phần chạy tiếp:** trượt stop theo từng swing low mới trên M15, hoặc thoát khi có CHoCH. Nếu một tin lớn sắp ra trong 30 phút tới, hãy đóng hoặc điều chỉnh kế hoạch trước (xem [Giao thức chờ đợi](/strategies/the-wait-protocol)).
+3. **Phần chạy tiếp:** trượt stop theo từng swing low mới trên M15, hoặc thoát khi có CHoCH. Nếu một tin lớn sắp ra trong 30 phút tới, hãy đóng hoặc điều chỉnh kế hoạch trước (xem [Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol)).
 
 ## 9. Vô hiệu và khi không nên giao dịch
 
 - Một nến đóng cửa xuyên đáy pullback (cấu trúc xu hướng không còn).
 - Một CHoCH xuất hiện trên khung thiết lập trước khi bạn vào lệnh.
 - Giá nằm trong phạm vi một ATR so với chướng ngại HTF lớn theo hướng lệnh.
-- Phiên Á, hoặc 30 phút quanh tin lớn đã lên lịch (giờ UTC; xem [Killzone & Phiên](/ict/killzones-sessions)).
+- Phiên Á, hoặc 30 phút quanh tin lớn đã lên lịch (giờ UTC; xem [Killzone & Phiên](/knowledge-base/ict/killzones-sessions)).
 - Nhịp hồi lớn và nhanh bằng nhịp xu hướng: đó là một nỗ lực đảo chiều, không phải pullback.
 
 <CompareTable
@@ -146,10 +146,10 @@ Sai lầm phổ biến nhất là vào lệnh vì giá "đã hồi đủ sâu" m
 Đ: Không. Cấu trúc xác định thiết lập. EMA có thể là tham chiếu, nhưng nó trễ, và giá thường xuyên cắt qua. Hãy coi nó là công cụ phụ để chọn vùng, không phải tín hiệu vào lệnh.
 
 **H: Chờ pullback có tốt hơn vào lệnh ở breakout không?**
-Đ: Nó đánh đổi một stop tốt hơn lấy khả năng bỏ lỡ nhịp chạy: xu hướng mạnh có thể chạy mà không có pullback. KB không có so sánh tỷ lệ thắng có nguồn. Hãy đánh giá bằng mẫu giao dịch của chính bạn với [Kỳ vọng (Expectancy)](/risk-management/expectancy).
+Đ: Nó đánh đổi một stop tốt hơn lấy khả năng bỏ lỡ nhịp chạy: xu hướng mạnh có thể chạy mà không có pullback. KB không có so sánh tỷ lệ thắng có nguồn. Hãy đánh giá bằng mẫu giao dịch của chính bạn với [Kỳ vọng (Expectancy)](/knowledge-base/risk-management/expectancy).
 
 **H: Nếu có nhiều vùng ứng viên thì chọn vùng nào?**
-Đ: Chọn vùng có nhiều lý do độc lập nhất (xem [Hội tụ (Confluence) là gì](/confluence/what-is-confluence)); hai nhãn trên cùng một cây nến chỉ tính một lần.
+Đ: Chọn vùng có nhiều lý do độc lập nhất (xem [Hội tụ (Confluence) là gì](/knowledge-base/confluence/what-is-confluence)); hai nhãn trên cùng một cây nến chỉ tính một lần.
 
 **H: Nếu pullback sâu thì sao?**
 Đ: Pullback vẫn nằm trên đáy được bảo vệ thì vẫn là pullback, nhưng nhịp sâu làm stop rộng hơn. Áp dụng quy tắc bỏ lệnh: nếu mục tiêu không còn đủ trả, hãy đứng ngoài.

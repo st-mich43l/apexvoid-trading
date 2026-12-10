@@ -17,7 +17,7 @@ Stop quá sát sẽ bị nhiễu thông thường quét; stop quá rộng khiế
 <ConceptCard title="Đệm và hệ số nhân: quy ước, không phải định luật">
   - **Đệm sau cấu trúc:** quy ước làm việc của KB là 0,25 đến 0,5 × ATR(14). Nó tồn tại để sống sót qua một cú quét nhẹ đúng mức giá, không phải để nới rộng lệnh.
   - **Stop ATR thuần** (giá vào trừ N × ATR) bỏ qua cấu trúc. Lựa chọn phổ biến là 1,5 đến 3 × ATR. Chandelier Exit, được gán cho Chuck LeBeau, kéo stop theo khoảng 3 × ATR từ đỉnh.
-  - Không có hệ số nào được chứng minh là tối ưu. Hệ số nhỏ bị nhiễu quét thường xuyên hơn; hệ số lớn rủi ro nhiều hơn cho cùng khối lượng, nên vị thế phải nhỏ lại ([Biến động và kích thước vị thế](/volatility/volatility-and-position-size)).
+  - Không có hệ số nào được chứng minh là tối ưu. Hệ số nhỏ bị nhiễu quét thường xuyên hơn; hệ số lớn rủi ro nhiều hơn cho cùng khối lượng, nên vị thế phải nhỏ lại ([Biến động và kích thước vị thế](/knowledge-base/volatility/volatility-and-position-size)).
 </ConceptCard>
 
 <AnnotatedChart chartData={chartRegistry.ATR} />
@@ -25,12 +25,12 @@ Stop quá sát sẽ bị nhiễu thông thường quét; stop quá rộng khiế
 ## Cách đặt stop
 
 <StepFlow steps={[
-  "**Tìm điểm cấu trúc làm vô hiệu:** swing low (long) hoặc swing high (short) mà nếu bị phá bằng giá đóng cửa nghĩa là ý tưởng lệnh sai. Với lệnh vào theo vùng, dùng cạnh distal ([Bảng thuật ngữ](/together/glossary)).",
+  "**Tìm điểm cấu trúc làm vô hiệu:** swing low (long) hoặc swing high (short) mà nếu bị phá bằng giá đóng cửa nghĩa là ý tưởng lệnh sai. Với lệnh vào theo vùng, dùng cạnh distal ([Bảng thuật ngữ](/knowledge-base/together/glossary)).",
   "**Đọc ATR(14) trên khung thời gian vào lệnh** theo đô la.",
   "**Thêm đệm:** 0,25 đến 0,5 × ATR sau điểm cấu trúc.",
   "**Đo khoảng cách stop** từ điểm vào theo đô la và pip (1 pip = $0,10).",
   "**So với mục tiêu gần nhất:** nếu mục tiêu cách stop này ít hơn R tối thiểu của bạn, hãy bỏ qua lệnh.",
-  "**Tính khối lượng từ stop**, không phải ngược lại ([Kích thước vị thế](/risk-management/position-sizing))."
+  "**Tính khối lượng từ stop**, không phải ngược lại ([Kích thước vị thế](/knowledge-base/risk-management/position-sizing))."
 ]} />
 
 <CompareTable
@@ -74,7 +74,7 @@ Nếu bạn chỉnh hệ số ATR cho đến khi stop "vừa" mục tiêu, bạn
 
 ## Bài liên quan
 
-[ATR được giải thích](/volatility/atr-explained) · [Biến động và kích thước vị thế](/volatility/volatility-and-position-size) · [Quản lý lệnh và Stop](/risk-management/trade-management-and-stops) · [Nhồi lệnh vào vùng](/risk-management/scaling-into-a-zone) · [Pullback theo xu hướng](/strategies/trend-following-pullback)
+[ATR được giải thích](/knowledge-base/volatility/atr-explained) · [Biến động và kích thước vị thế](/knowledge-base/volatility/volatility-and-position-size) · [Quản lý lệnh và Stop](/knowledge-base/risk-management/trade-management-and-stops) · [Nhồi lệnh vào vùng](/knowledge-base/risk-management/scaling-into-a-zone) · [Pullback theo xu hướng](/knowledge-base/strategies/trend-following-pullback)
 
 ## Câu hỏi thường gặp
 
@@ -82,7 +82,7 @@ Nếu bạn chỉnh hệ số ATR cho đến khi stop "vừa" mục tiêu, bạn
 Đ: Khung thời gian bạn vào lệnh (nơi thiết lập và trigger được đọc). ATR của khung lớn hơn mô tả biên độ kỳ vọng của nhịp đi, không phải nhiễu quanh điểm vào.
 
 **H: Đệm có nên thay đổi khi có tin không?**
-Đ: Chỉ số ATR đã phản ánh biến động gần đây, nhưng nó trễ trước một cú tăng đột biến. Câu trả lời của KB là tránh vào lệnh trong ±30 phút quanh bản tin cấp 1 ([Giao thức chờ đợi](/strategies/the-wait-protocol)), không phải nới đệm để chịu đựng chúng.
+Đ: Chỉ số ATR đã phản ánh biến động gần đây, nhưng nó trễ trước một cú tăng đột biến. Câu trả lời của KB là tránh vào lệnh trong ±30 phút quanh bản tin cấp 1 ([Giao thức chờ đợi](/knowledge-base/strategies/the-wait-protocol)), không phải nới đệm để chịu đựng chúng.
 
 **H: Sao không dùng 2 × ATR từ điểm vào?**
 Đ: Vì nó bỏ qua nơi ý tưởng sai. Stop ATR thuần có thể nằm giữa một nhịp hồi hợp lệ (bị quét mà không có lý do cấu trúc) hoặc xa hơn điểm vô hiệu (rủi ro nhiều hơn cần thiết).

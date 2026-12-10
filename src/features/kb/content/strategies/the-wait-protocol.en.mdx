@@ -19,7 +19,7 @@ Most accounts are not hurt by the trades a method takes when its conditions are 
 Two arguments support standing aside, and one cost has to be weighed against them.
 
 - **Frequency has a price.** Barber and Odean (2000, "Trading is hazardous to your wealth") studied tens of thousands of retail brokerage accounts and found that the more an account traded, the lower its net return, mainly through costs and poor timing. That is equity data, but the cost logic carries to spreads and slippage on gold.
-- **Drawdowns are asymmetric.** A loss of L% needs a gain of L/(1 − L) to recover. See the table below and [Drawdown Recovery](/risk-management/drawdown-recovery).
+- **Drawdowns are asymmetric.** A loss of L% needs a gain of L/(1 − L) to recover. See the table below and [Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery).
 - **The cost of waiting is real.** Every rule that keeps you out will sometimes keep you out of a good trade. The protocol is worth it only if the filtered periods are, on balance, worse than the average period. The KB has no data that proves this for any specific rule; the logic is that spreads, slippage and structure noise are objectively worse in those windows.
 
 <CompareTable
@@ -43,7 +43,7 @@ Two arguments support standing aside, and one cost has to be weighed against the
 | Pre-set loss limit hit | The daily loss limit you wrote down in advance has been reached | Judgment under stress is the weakest part of the process |
 | Pre-set recovery gap | The prior trade was a loss and you feel an urge to "make it back" | See the trap below |
 
-Typical tier-1 release times for gold (UTC; they shift with US daylight saving): the 08:30 New York data (NFP, CPI) is 13:30 UTC in winter and 12:30 UTC in summer; FOMC statements at 14:00 New York are 19:00 and 18:00 UTC. Check the calendar each week; see [The Economic Calendar](/gold-context/the-economic-calendar).
+Typical tier-1 release times for gold (UTC; they shift with US daylight saving): the 08:30 New York data (NFP, CPI) is 13:30 UTC in winter and 12:30 UTC in summer; FOMC statements at 14:00 New York are 19:00 and 18:00 UTC. Check the calendar each week; see [The Economic Calendar](/knowledge-base/gold-context/the-economic-calendar).
 
 ## 3. Context (HTF)
 
@@ -76,7 +76,7 @@ There is no price stop because there is no position. The equivalent is the **dai
 
 You exit the protocol when the condition clears *and* a normal setup appears:
 
-- After an event, wait for the structure to re-form: a closed M15 candle that holds beyond the event range, then follow the usual trend-pullback or breakout-retest rules ([Trend-Following Pullback](/strategies/trend-following-pullback), [Breakout & Retest](/strategies/breakout-retest)).
+- After an event, wait for the structure to re-form: a closed M15 candle that holds beyond the event range, then follow the usual trend-pullback or breakout-retest rules ([Trend-Following Pullback](/knowledge-base/strategies/trend-following-pullback), [Breakout & Retest](/knowledge-base/strategies/breakout-retest)).
 - After a loss limit, return on the next session, not the same hour.
 
 ## 9. Invalidation and when to *not* apply the protocol
@@ -93,7 +93,7 @@ If you skip more than your rules require, you have an extra rule: write it down 
 
 ### Scenario A: waiting through a release, then trading the aftermath
 
-At 12:00 UTC, a US CPI release is scheduled for 12:30 UTC (summer time). Gold sits at 2330.00 in a tight range. The protocol triggers at 12:00. No new entries. Price spikes to 2342.00 on the release, then falls back to 2334.00, a $8.00 (80-pip) whipsaw. At 13:00 UTC, an M15 candle closes at 2336.00, the first candle that holds above the pre-release high of 2335.50 (idealized). The waiting period is over, and a normal [Breakout & Retest](/strategies/breakout-retest) plan applies: wait for a retest and an M5 rejection, with the usual stop and skip rule.
+At 12:00 UTC, a US CPI release is scheduled for 12:30 UTC (summer time). Gold sits at 2330.00 in a tight range. The protocol triggers at 12:00. No new entries. Price spikes to 2342.00 on the release, then falls back to 2334.00, a $8.00 (80-pip) whipsaw. At 13:00 UTC, an M15 candle closes at 2336.00, the first candle that holds above the pre-release high of 2335.50 (idealized). The waiting period is over, and a normal [Breakout & Retest](/knowledge-base/strategies/breakout-retest) plan applies: wait for a retest and an M5 rejection, with the usual stop and skip rule.
 
 ### Scenario B: unreadable chop
 
@@ -116,7 +116,7 @@ An H1 trend with a clean pullback sets up at 11:20 UTC. A tier-1 release is at 1
 
 <StepFlow steps={[
   "**Structure:** I can mark the last three swings without overlap, or a defined range with two touches per edge.",
-  "**Strategy fit:** the setup belongs to the regime I am in (see the [Overview](/strategies/overview-no-universal-best)).",
+  "**Strategy fit:** the setup belongs to the regime I am in (see the [Overview](/knowledge-base/strategies/overview-no-universal-best)).",
   "**Events:** no tier-1 release within 30 minutes either way (UTC checked against the calendar).",
   "**Session:** the time is inside my plan.",
   "**Loss limit:** the daily limit I wrote down has not been reached.",

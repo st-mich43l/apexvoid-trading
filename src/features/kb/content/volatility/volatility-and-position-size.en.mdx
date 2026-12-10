@@ -22,8 +22,8 @@ Trading 0.50 lots on every setup does not mean risking the same amount on every 
 ## How to size from ATR
 
 <StepFlow steps={[
-  "**Fix the risk:** the KB uses a fixed percentage (for example 1% to 2% of equity) per trade; see [Position Sizing](/risk-management/position-sizing).",
-  "**Build the stop:** structure plus an ATR buffer ([ATR-Based Stops](/volatility/atr-based-stops)); measure it in dollars.",
+  "**Fix the risk:** the KB uses a fixed percentage (for example 1% to 2% of equity) per trade; see [Position Sizing](/knowledge-base/risk-management/position-sizing).",
+  "**Build the stop:** structure plus an ATR buffer ([ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)); measure it in dollars.",
   "**Check the target:** if the target does not pay your minimum R from this stop, skip. Do not shrink the stop to raise the lot size.",
   "**Compute lots** with the formula and round *down* to the broker's lot step (commonly 0.01).",
   "**Reject the trade if lots round to less than the minimum lot** (the stop is too wide for the account at that risk).",
@@ -63,7 +63,7 @@ In a very quiet Asia session the stop is only $1.25 (structure $0.50 plus a $0.7
 
 ### Example 4: counter-example, a gap through the stop
 
-A stop at 2314.50 is not a guarantee. With entry at 2318.50 the planned loss is $4.00 per ounce. If a release gaps the market from 2316.00 to 2311.00, the stop fills near 2311.00: a $7.50 loss per ounce, about 1.9 times the planned risk. Position size controls the planned risk; it cannot control slippage, which is why the KB stays out of the ±30 minute news window ([The Wait Protocol](/strategies/the-wait-protocol)).
+A stop at 2314.50 is not a guarantee. With entry at 2318.50 the planned loss is $4.00 per ounce. If a release gaps the market from 2316.00 to 2311.00, the stop fills near 2311.00: a $7.50 loss per ounce, about 1.9 times the planned risk. Position size controls the planned risk; it cannot control slippage, which is why the KB stays out of the ±30 minute news window ([The Wait Protocol](/knowledge-base/strategies/the-wait-protocol)).
 
 <Callout type="trap" title="Sizing up because volatility is low">
 A calm market allows more lots for the same dollar risk because the stop is smaller. It does not make a loss less likely, and a sudden expansion can slip past a tight stop. Keep the dollar risk fixed, check the spread share and gap risk, and do not treat a large computed size as a signal of quality.
@@ -71,7 +71,7 @@ A calm market allows more lots for the same dollar risk because the stop is smal
 
 ## Related lessons
 
-[ATR-Based Stops](/volatility/atr-based-stops) · [Volatility Regimes](/volatility/volatility-regimes) · [Position Sizing](/risk-management/position-sizing) · [Drawdown and Recovery](/risk-management/drawdown-recovery) · [The Risk Checklist](/risk-management/the-risk-checklist)
+[ATR-Based Stops](/knowledge-base/volatility/atr-based-stops) · [Volatility Regimes](/knowledge-base/volatility/volatility-regimes) · [Position Sizing](/knowledge-base/risk-management/position-sizing) · [Drawdown and Recovery](/knowledge-base/risk-management/drawdown-recovery) · [The Risk Checklist](/knowledge-base/risk-management/the-risk-checklist)
 
 ## Frequently asked questions
 
@@ -85,7 +85,7 @@ A: Skip the trade. Risking more than the plan to meet the broker's minimum break
 A: At portfolio level, research on volatility-managed portfolios (Moreira and Muir, 2017) reports benefits that other studies dispute. This lesson does not rely on that debate; it uses the idea only to keep dollar risk per trade constant.
 
 **Q: Should I also reduce size after losses?**
-A: That is a separate rule about drawdown and decision quality, covered in [Drawdown and Recovery](/risk-management/drawdown-recovery). It does not replace stop-based sizing.
+A: That is a separate rule about drawdown and decision quality, covered in [Drawdown and Recovery](/knowledge-base/risk-management/drawdown-recovery). It does not replace stop-based sizing.
 
 <KeyTakeaways items={[
   "Lots = (Account × Risk %) ÷ (Stop distance in $ × 100) on XAU/USD; dollar risk is fixed and lots adjust.",

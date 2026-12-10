@@ -23,7 +23,7 @@ A strategy that works at 03:00 UTC may fail at 13:30 UTC. Volatility is not spre
 {/* 3. Deep Explanation */}
 ## The Intraday Cycle of Capital
 
-Spot gold trades around the clock, but activity is uneven. Intraday volatility on FX and gold shows a repeating daily pattern tied to session overlaps (documented in the market microstructure literature; see the killzones lesson). ICT/SMC maps this onto an "accumulation, manipulation, distribution" cycle; that mapping is a framework claim. Session times below are in UTC; see the [glossary](/together/glossary) for the DST table.
+Spot gold trades around the clock, but activity is uneven. Intraday volatility on FX and gold shows a repeating daily pattern tied to session overlaps (documented in the market microstructure literature; see the killzones lesson). ICT/SMC maps this onto an "accumulation, manipulation, distribution" cycle; that mapping is a framework claim. Session times below are in UTC; see the [glossary](/knowledge-base/together/glossary) for the DST table.
 
 ### 1. The Asian Session (Accumulation)
 - **Characteristics:** Typically lower activity and tighter ranges than London or New York (the KB measures this by comparing ranges, not by volume, because gold volume is tick volume). KB Asia range: 00:00–07:00 UTC. 
@@ -33,7 +33,7 @@ Spot gold trades around the clock, but activity is uneven. Intraday volatility o
 ### 2. The London Session (ICT calls it "Manipulation")
 - **Characteristics:** High volume, extreme volatility. This is the financial hub of the world waking up.
 - **The Setup:** London brings a jump in activity. ICT teaches that large participants need liquidity to position, and cannot do so inside the tight Asian range (a framework claim).
-- **The Action:** London often trades through the Asian High or Low and sometimes reverses (the "London fake-out", ICT's Judas Swing; see [Judas Swing](/ict/judas-swing)). It sometimes just continues instead. The KB has no measured frequency for either outcome on XAU/USD.
+- **The Action:** London often trades through the Asian High or Low and sometimes reverses (the "London fake-out", ICT's Judas Swing; see [Judas Swing](/knowledge-base/ict/judas-swing)). It sometimes just continues instead. The KB has no measured frequency for either outcome on XAU/USD.
 
 ### 3. The New York Session (Distribution/Continuation)
 - **Characteristics:** High activity and news-driven moves. The London-New York overlap (about 12:00–16:00 UTC, shifting by an hour with DST) is among the most active periods in FX.
@@ -41,7 +41,7 @@ Spot gold trades around the clock, but activity is uneven. Intraday volatility o
 - **The Action:** If London set the low of the day and rose, New York often pulls back and may continue in that direction. If high-impact news hits, New York can reverse the London move. Both occur.
 
 ### Why Session Extremes Matter
-The high and low of a session are smaller versions of the [Previous Daily High/Low](/key-levels/pdh-pdl-pwh-pwl). If the Asian High is 1.1050 and London pushes to 1.1055 and then shows a large rejection wick and closes back inside, that is a sweep under the KB definition; it is a reason to look for a reversal setup, not a probability estimate.
+The high and low of a session are smaller versions of the [Previous Daily High/Low](/knowledge-base/key-levels/pdh-pdl-pwh-pwl). If the Asian High is 1.1050 and London pushes to 1.1055 and then shows a large rejection wick and closes back inside, that is a sweep under the KB definition; it is a reason to look for a reversal setup, not a probability estimate.
 
 {/* 4. Visuals */}
 ## The Classic Intraday Profile
@@ -96,7 +96,7 @@ While New York often continues the London trend, high-impact news can override i
 
 {/* 7. Trap Callout */}
 <Callout type="trap" title="The Asian Breakout Trap">
-    An old strategy is the "Asian Box Breakout": place buy stops above the Asian High and sell stops below the Asian Low and trade whichever breaks. Many traders report that the first break often fails around the London open, but the KB has no measured failure rate. A safer plan is to wait for the close-based outcome: trade the sweep-and-reject, or the close-based break with a retest (see [Breakout & Retest](/strategies/breakout-retest)).
+    An old strategy is the "Asian Box Breakout": place buy stops above the Asian High and sell stops below the Asian Low and trade whichever breaks. Many traders report that the first break often fails around the London open, but the KB has no measured failure rate. A safer plan is to wait for the close-based outcome: trade the sweep-and-reject, or the close-based break with a retest (see [Breakout & Retest](/knowledge-base/strategies/breakout-retest)).
 </Callout>
 
 {/* 8. Modern Restatements / Cross-links */}
@@ -110,7 +110,7 @@ While New York often continues the London trend, high-impact news can override i
 ## Frequently Asked Questions
 
 **Q: Do session times change with Daylight Savings?**
-A: Yes. Convert every session time to UTC and re-check the box after US (second Sunday of March, first Sunday of November) and UK (last Sunday of March and October) clock changes. For three weeks in spring and one week in autumn the two are out of step. See the DST table in the [glossary](/together/glossary).
+A: Yes. Convert every session time to UTC and re-check the box after US (second Sunday of March, first Sunday of November) and UK (last Sunday of March and October) clock changes. For three weeks in spring and one week in autumn the two are out of step. See the DST table in the [glossary](/knowledge-base/together/glossary).
 
 **Q: Does this cycle work on stocks or just Forex?**
 A: The specific Asia-London-NY cycle is specific to 24-hour markets (Forex, Crypto, Commodities). However, the US equity market (stocks) has its own micro-cycle: the Morning Session (high volatility, sweeps), the Lunch Doldrums (consolidation), and the Power Hour (distribution/trend into the close).

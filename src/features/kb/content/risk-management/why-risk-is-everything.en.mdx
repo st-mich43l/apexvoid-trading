@@ -18,10 +18,10 @@ You cannot control whether a given trade wins. You can control how much it costs
 
 In this KB, **risk** on a trade is the amount you lose if the stop is hit: position size × stop distance × contract value. On XAU/USD, 1 lot = 100 oz and 1 pip = $0.10, so 0.10 lot with a 5.00 stop (50 pips) risks 0.10 × 100 × 5.00 = $50.
 
-**Risk management** is the set of written rules that cap that number per trade, per day and for the account as a whole. See [Position Sizing](/risk-management/position-sizing) for the calculation.
+**Risk management** is the set of written rules that cap that number per trade, per day and for the account as a whole. See [Position Sizing](/knowledge-base/risk-management/position-sizing) for the calculation.
 
 <Callout type="warn" title="A high win rate does not protect you">
-Win rate alone says nothing about profit. Take a 60% win rate with an average win of 0.5R and an average loss of 1R. Expectancy per trade = 0.60 × 0.5 − 0.40 × 1.0 = −0.10R. The strategy wins most trades and still loses money. See [Expectancy](/risk-management/expectancy).
+Win rate alone says nothing about profit. Take a 60% win rate with an average win of 0.5R and an average loss of 1R. Expectancy per trade = 0.60 × 0.5 − 0.40 × 1.0 = −0.10R. The strategy wins most trades and still loses money. See [Expectancy](/knowledge-base/risk-management/expectancy).
 </Callout>
 
 ## Survival Comes First
@@ -40,14 +40,14 @@ The first job is to stay in the game. A loss has to be recovered from a smaller 
   ]}
 />
 
-The curve is steep rather than exponential: each extra point of drawdown costs more than the last to recover. This is why many risk guides suggest limiting a single trade to 1–2% of equity. That range is a widely taught convention, not a law. See [Drawdown Recovery](/risk-management/drawdown-recovery).
+The curve is steep rather than exponential: each extra point of drawdown costs more than the last to recover. This is why many risk guides suggest limiting a single trade to 1–2% of equity. That range is a widely taught convention, not a law. See [Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery).
 
 ## The Three Layers of a Risk Plan
 
 <StepFlow steps={[
-  "**Per trade:** a fixed percentage of equity, converted to lots from the stop distance ([Position Sizing](/risk-management/position-sizing)).",
+  "**Per trade:** a fixed percentage of equity, converted to lots from the stop distance ([Position Sizing](/knowledge-base/risk-management/position-sizing)).",
   "**Per day:** a loss limit chosen in advance. When it is hit, you stop. The KB does not prescribe the number; write yours down before the session.",
-  "**Per account:** the drawdown at which you stop trading and review. Losing streaks are a statistical certainty over a long record ([Risk of Ruin & Streaks](/risk-management/risk-of-ruin-and-streaks))."
+  "**Per account:** the drawdown at which you stop trading and review. Losing streaks are a statistical certainty over a long record ([Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks))."
 ]} />
 
 ## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
@@ -62,7 +62,7 @@ The same trade sized at 10% risks $1,000. A stop-out leaves $9,000 and needs +11
 
 ### Example 3: counter-example, the plan that was not kept
 
-A trader plans 1% risk (0.20 lot, stop at 5.00). The trade goes against them and they widen the stop to 8.00 "to give it room". The stop is hit anyway. Loss = 0.20 × 100 × 8.00 = $160, or 1.6% instead of 1%. A risk cap only works if the stop stays where the size was calculated. The KB rule is that a stop is never widened ([Trade Management & Stops](/risk-management/trade-management-and-stops)).
+A trader plans 1% risk (0.20 lot, stop at 5.00). The trade goes against them and they widen the stop to 8.00 "to give it room". The stop is hit anyway. Loss = 0.20 × 100 × 8.00 = $160, or 1.6% instead of 1%. A risk cap only works if the stop stays where the size was calculated. The KB rule is that a stop is never widened ([Trade Management & Stops](/knowledge-base/risk-management/trade-management-and-stops)).
 
 <Callout type="trap" title="Sizing up because a setup feels certain">
 The feeling of certainty comes from the trader, not from the market. A confident setup can fail to a news release, a large order or ordinary noise. Size is set by the stop distance and the risk cap, and confidence is not an input. If you want to take only your best setups, take fewer of them at the same size.
@@ -70,12 +70,12 @@ The feeling of certainty comes from the trader, not from the market. A confident
 
 ## Related Lessons
 
-[Position Sizing](/risk-management/position-sizing) · [Expectancy](/risk-management/expectancy) · [Drawdown Recovery](/risk-management/drawdown-recovery) · [Risk of Ruin & Streaks](/risk-management/risk-of-ruin-and-streaks) · [The Risk Checklist](/risk-management/the-risk-checklist)
+[Position Sizing](/knowledge-base/risk-management/position-sizing) · [Expectancy](/knowledge-base/risk-management/expectancy) · [Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery) · [Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks) · [The Risk Checklist](/knowledge-base/risk-management/the-risk-checklist)
 
 ## Frequently Asked Questions
 
 **Q: Is 1% the right number for everyone?**
-A: No. 1–2% is a common convention. The right number depends on your stop width, how many trades you run at once and how large a drawdown you can tolerate. Test it with the streak table in [Risk of Ruin & Streaks](/risk-management/risk-of-ruin-and-streaks).
+A: No. 1–2% is a common convention. The right number depends on your stop width, how many trades you run at once and how large a drawdown you can tolerate. Test it with the streak table in [Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks).
 
 **Q: Can good risk management fix a strategy with no edge?**
 A: No. It slows the loss; it cannot create a profit. A strategy with negative expectancy still loses at 0.5% risk, only more slowly.

@@ -13,19 +13,19 @@ import { CompareTable } from '../../../../shared/components/CompareTable';
 In this knowledge base a trend is not defined by a moving average or a trendline drawn at an arbitrary angle. It is defined by a mechanical chain of structural breaks. If you cannot objectively identify a Break of Structure (BOS), you cannot objectively identify the trend.
 
 {/* 2. Definition */}
-A **Break of Structure (BOS)** occurs when price successfully closes beyond the preceding major Swing High (in an uptrend) or Swing Low (in a downtrend), signaling that the prevailing trend is continuing. *KB convention:* a break counts only when a candle's **close price** is beyond the level, on the timeframe you are reading. See the [glossary](/together/glossary) for the canonical definition.
+A **Break of Structure (BOS)** occurs when price successfully closes beyond the preceding major Swing High (in an uptrend) or Swing Low (in a downtrend), signaling that the prevailing trend is continuing. *KB convention:* a break counts only when a candle's **close price** is beyond the level, on the timeframe you are reading. See the [glossary](/knowledge-base/together/glossary) for the canonical definition.
 
 {/* 3. Deep Explanation */}
 ## The Mechanics of Trend Continuation
 
-In [Market Structure](/foundations/market-structure), we learned that an uptrend consists of Higher Highs (HH) and Higher Lows (HL). The moment a new Higher High is confirmed, a Break of Structure has occurred. 
+In [Market Structure](/knowledge-base/foundations/market-structure), we learned that an uptrend consists of Higher Highs (HH) and Higher Lows (HL). The moment a new Higher High is confirmed, a Break of Structure has occurred.
 
 A BOS is the chart's record that buyers were still able to push price through the previous peak, so the trend is still intact. (The SMC/ICT explanation adds that large players are sponsoring the move. That is the framework's interpretation, not something the chart proves.) Conversely, in a downtrend, a BOS occurs when the previous Swing Low is broken, confirming that supply remains dominant.
 
 ### The Validation Rule: Body Close vs. Wick
 The most critical debate in price action trading is *how* a structural level must be broken to be considered a valid BOS. There are two camps: those who accept any wick through the level, and those who require a **close** beyond it. This is a genuinely contested point. **The KB uses the close-based rule** because it filters momentary spikes, at the cost of confirming later. Closing-price filters are a long-standing confirmation idea in classical technical analysis (see Murphy, 1999, on penetration criteria), but no source shows that any group of traders "generally" prefers one rule, so treat it as a convention you apply consistently.
 
-If a candle pushes above a Swing High but only leaves a wick (tail) above the line, and the candle **closes back below the line**, this is **NOT** a BOS under the KB rule. It is a [Liquidity Sweep](/smc/liquidity-sweep): price pierced the high, where buy-stop orders usually rest, and returned. (Whether anyone *engineered* that is a framework claim; you only need the close.) This is the same test used on the Liquidity Sweep page, so the two pages never disagree.
+If a candle pushes above a Swing High but only leaves a wick (tail) above the line, and the candle **closes back below the line**, this is **NOT** a BOS under the KB rule. It is a [Liquidity Sweep](/knowledge-base/smc/liquidity-sweep): price pierced the high, where buy-stop orders usually rest, and returned. (Whether anyone *engineered* that is a framework claim; you only need the close.) This is the same test used on the Liquidity Sweep page, so the two pages never disagree.
 
 A BOS requires the candle to **close** beyond the structural level. The close is the price at which the interval ended, so it is a better measure of acceptance than the extreme of a spike. A close with most of the body beyond the level, after a large range, is a stronger break than a close a pip beyond it.
 
@@ -46,17 +46,17 @@ Just as there are major and minor swings, there are major and minor structure br
 
 To keep your charts clean and objective, follow this mapping process:
 
-1. **Locate the Major Swings:** Using the [3-Candle Rule](/key-levels/swing-high-low), identify the most recent valid major Swing High and Swing Low on your chosen timeframe.
+1. **Locate the Major Swings:** Using the [3-Candle Rule](/knowledge-base/key-levels/swing-high-low), identify the most recent valid major Swing High and Swing Low on your chosen timeframe.
 2. **Draw the Barrier:** Draw a horizontal ray (line) originating from the extreme wick of the Swing High (if in an uptrend) or Swing Low (if in a downtrend).
 3. **Wait for the Interaction:** Monitor price as it approaches the horizontal ray.
-4. **Evaluate the Close:** When a candle interacts with the line, wait for the candle to close. 
+4. **Evaluate the Close:** When a candle interacts with the line, wait for the candle to close.
    - If the candle wicks through the line but the body closes below it, do not label it a BOS. Mark it as an 'X' or a Sweep.
    - If the candle body closes cleanly through the line, label it **BOS**.
 5. **Reset:** Once a BOS is confirmed, the lowest point of the pullback that led to the BOS becomes your new protected Swing Low. The trend continues.
 
 ### Where the BOS puts your stop
 
-The protected swing is also the **structural invalidation**. After a bullish BOS, a close below the protected swing low is a [CHoCH](/price-action/choch), so a pullback long is wrong there. A stop for a pullback entry therefore goes **beyond the pullback low (and the protected swing), plus a noise buffer based on ATR** (see [ATR-Based Stops](/volatility/atr-based-stops)). If that stop is too wide for the next target to pay, skip the trade; do not tighten the stop.
+The protected swing is also the **structural invalidation**. After a bullish BOS, a close below the protected swing low is a [CHoCH](/knowledge-base/price-action/choch), so a pullback long is wrong there. A stop for a pullback entry therefore goes **beyond the pullback low (and the protected swing), plus a noise buffer based on ATR** (see [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)). If that stop is too wide for the next target to pay, skip the trade; do not tighten the stop.
 
 {/* 6. Worked Examples */}
 ## Worked Examples
@@ -67,8 +67,8 @@ Let's examine how the close-based rule separates a break from a sweep. Both exam
 
 **Scenario:** XAU/USD is in an H1 uptrend. The most recent major Swing High is 2660.00. The protected Swing Low is 2646.00.
 1. Price rallies from 2646.00 toward 2660.00.
-2. One H1 candle pushes to 2662.50 (25 pips, 2.50, beyond the high). 
-3. The candle closes at 2661.40, which is 14 pips (1.40) above the line. 
+2. One H1 candle pushes to 2662.50 (25 pips, 2.50, beyond the high).
+3. The candle closes at 2661.40, which is 14 pips (1.40) above the line.
 4. The close is beyond the level, on the H1 timeframe we are reading.
 
 **Walkthrough:**
@@ -79,7 +79,7 @@ This is a confirmed BOS. The market closed above the previous peak. The uptrend 
 **Scenario:** XAU/USD is in an H1 uptrend. The previous Swing High is 2660.00.
 1. Price rallies toward 2660.00.
 2. A large green candle pushes through the level, reaching 2663.00 (30 pips, 3.00, beyond it). Breakout buyers enter.
-3. Selling arrives within the same hour. 
+3. Selling arrives within the same hour.
 4. The H1 candle closes as a bearish pin bar at 2658.40, which is 16 pips (1.60) *below* the line.
 
 **Walkthrough:**
@@ -93,7 +93,7 @@ Traders who bought the moment price crossed 2660.00 assumed a BOS was occurring.
 {/* 8. Modern Restatements / Cross-links */}
 ## Modern Framework Translations
 
-- **SMC/ICT:** The term BOS is universally used in SMC to denote trend continuation. It is directly contrasted against a [CHoCH (Change of Character)](/price-action/choch), which denotes a trend *reversal*.
+- **SMC/ICT:** The term BOS is universally used in SMC to denote trend continuation. It is directly contrasted against a [CHoCH (Change of Character)](/knowledge-base/price-action/choch), which denotes a trend *reversal*.
 - **Dow Theory:** Charles Dow referred to this simply as the confirmation of a trend (higher highs confirming higher lows). The core tenet that "a trend is assumed to be in effect until it gives a definitive signal of reversal" relies entirely on successive BOS formations.
 - **Classic Breakout Trading:** Traditional traders call a BOS a "Breakout." However, pure price action traders differentiate between a BOS (structural) and a Breakout (which can occur from diagonal trendlines or arbitrary chart patterns).
 
@@ -104,7 +104,7 @@ Traders who bought the moment price crossed 2660.00 assumed a BOS was occurring.
 A: Under the KB rule, the close price must be beyond the line. A larger share of the body beyond the line, after a wide range (displacement), is a stronger break in practice, but that is a quality note, not a second rule.
 
 **Q: If the 1-Hour candle sweeps the high, but the 15-Minute candle closes above it, is it a BOS?**
-A: This depends entirely on what timeframe you are mapping. If you are mapping the 1-Hour structure, you *must* wait for the 1-Hour candle close. A 15-Minute close is irrelevant to the 1-Hour structure. Mixing timeframes mid-analysis is a recipe for disaster. 
+A: This depends entirely on what timeframe you are mapping. If you are mapping the 1-Hour structure, you *must* wait for the 1-Hour candle close. A 15-Minute close is irrelevant to the 1-Hour structure. Mixing timeframes mid-analysis is a recipe for disaster.
 
 **Q: How many BOS do I need to confirm a trend?**
 A: The KB treats two successive breaks (a HH, HL, HH sequence) as the minimum to call a trend established on that timeframe. That is a convention, not a guarantee: trends end after any number of breaks.

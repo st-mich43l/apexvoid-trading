@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import { flattenNav } from '../content/nav';
-import { useLanguage } from '../../../shared/contexts/LanguageContext';
+import { useLanguage } from '../../../shared/hooks/useLanguage';
 
 const allPages = flattenNav();
 
@@ -16,6 +16,7 @@ export function SearchDialog() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const { lang } = useLanguage();
+  const vi = lang === 'vi';
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
@@ -51,10 +52,13 @@ export function SearchDialog() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[20vh]" onClick={() => setOpen(false)}>
+    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[20vh]" onClick={() => setOpen(false)} role="presentation">
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
       <div
         className="relative bg-bg-elevated border border-border rounded-xl shadow-2xl w-full max-w-lg mx-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label={vi ? 'Tìm kiếm bài học' : 'Search lessons'}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
@@ -65,7 +69,8 @@ export function SearchDialog() {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search pages…"
+            placeholder={vi ? 'Tìm bài học…' : 'Search lessons…'}
+            aria-label={vi ? 'Tìm bài học' : 'Search lessons'}
             className="flex-1 bg-transparent text-text placeholder:text-text-muted outline-none text-sm"
             onKeyDown={(e) => {
               if (e.key === 'Enter' && results.length > 0) {
@@ -97,14 +102,14 @@ export function SearchDialog() {
         )}
 
         {query.length > 0 && results.length === 0 && (
-          <div className="px-4 py-8 text-center text-text-muted text-sm">
-            No results for "{query}"
+          <div className="px-4 py-8 text-center text-text-muted text-sm" role="status">
+            {vi ? `Không có kết quả cho "${query}"` : `No results for "${query}"`}
           </div>
         )}
 
         {query.length === 0 && (
           <div className="px-4 py-8 text-center text-text-muted text-sm">
-            Start typing to search…
+            {vi ? 'Nhập từ khóa để tìm kiếm…' : 'Start typing to search…'}
           </div>
         )}
       </div>

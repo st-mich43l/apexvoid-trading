@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { flattenNav } from '../content/nav';
-import { useLanguage } from '../../../shared/contexts/LanguageContext';
+import { useLanguage } from '../../../shared/hooks/useLanguage';
 
 export function PageNavigation() {
   const location = useLocation();
@@ -27,7 +27,7 @@ export function PageNavigation() {
             </svg>
           </div>
           <div className="flex flex-col items-start text-left truncate">
-            <span className="text-[10px] text-text-muted font-medium uppercase tracking-wider">Previous</span>
+            <span className="text-[10px] text-text-muted font-medium uppercase tracking-wider">{lang === 'vi' ? 'Trước' : 'Previous'}</span>
             <span className="text-sm text-text font-semibold group-hover:text-accent transition-colors truncate w-full">
               {prevItem.label[lang]}
             </span>
@@ -43,7 +43,7 @@ export function PageNavigation() {
           className="flex-1 group flex flex-row items-center justify-end gap-3 p-3 rounded-lg border border-border bg-bg-base hover:bg-bg-elevated hover:border-accent/40 transition-colors no-underline text-right"
         >
           <div className="flex flex-col items-end text-right truncate">
-            <span className="text-[10px] text-text-muted font-medium uppercase tracking-wider">Next</span>
+            <span className="text-[10px] text-text-muted font-medium uppercase tracking-wider">{lang === 'vi' ? 'Tiếp theo' : 'Next'}</span>
             <span className="text-sm text-text font-semibold group-hover:text-accent transition-colors truncate w-full">
               {nextItem.label[lang]}
             </span>

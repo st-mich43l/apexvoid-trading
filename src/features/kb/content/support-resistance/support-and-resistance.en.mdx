@@ -40,10 +40,10 @@ No source in this KB shows that a specific level on gold has a given probability
 
 Marking is a rule, so two traders get the same level:
 
-1. **Find swing points.** Use the 3-candle fractal (see [Swing High/Low](/key-levels/swing-high-low)) on **M15 or H1**.
+1. **Find swing points.** Use the 3-candle fractal (see [Swing High/Low](/knowledge-base/key-levels/swing-high-low)) on **M15 or H1**.
 2. **Cluster them.** Two or more swing highs (or lows) within a tolerance band form a level. The KB's working tolerance is about **0.25 × ATR(14)** of the timeframe. This is a convention, not a researched figure.
 3. **Draw a zone, not a line.** Span from the outermost *body* edge to the outermost wick of the cluster.
-4. **Rank it.** Levels on higher timeframes, at round numbers ([Round Numbers](/key-levels/round-numbers)) or at session and daily highs/lows ([PDH/PDL](/key-levels/pdh-pdl-pwh-pwl)) take priority over minor ones.
+4. **Rank it.** Levels on higher timeframes, at round numbers ([Round Numbers](/knowledge-base/key-levels/round-numbers)) or at session and daily highs/lows ([PDH/PDL](/knowledge-base/key-levels/pdh-pdl-pwh-pwl)) take priority over minor ones.
 
 <AnnotatedChart chartData={chartRegistry.SRB} />
 
@@ -53,7 +53,7 @@ Marking is a rule, so two traders get the same level:
   "**Cluster** those within about 0.25 × ATR(14) of each other; need at least two.",
   "**Draw the zone** from body edge to wick extreme.",
   "**Rank** by timeframe and by confluence with round numbers or session/daily extremes.",
-  "**Retire** the level when a candle closes beyond it and holds (see [Role Reversal](/support-resistance/role-reversal-flip))."
+  "**Retire** the level when a candle closes beyond it and holds (see [Role Reversal](/knowledge-base/support-resistance/role-reversal-flip))."
 ]} />
 
 <CompareTable
@@ -72,7 +72,7 @@ Marking is a rule, so two traders get the same level:
 
 On M15, gold makes swing highs at 2319.80 and 2320.40, and swing lows at 2305.20 and 2304.60. ATR(14) on M15 is about $3.00 (30 pips), so the tolerance is roughly $0.75 (7.5 pips). Both highs fall within $0.60 of each other and both lows within $0.60, inside the tolerance. Resistance zone: 2319.80 to 2320.40 (plus wick to 2321.00). Support zone: 2304.60 to 2305.20 (plus wick to 2303.90).
 
-Price rejects the resistance zone a third time with a close back below it at 2317.00. That is a reaction at a marked level, not yet a trade: the entry rules live in [Mean Reversion](/strategies/mean-reversion).
+Price rejects the resistance zone a third time with a close back below it at 2317.00. That is a reaction at a marked level, not yet a trade: the entry rules live in [Mean Reversion](/knowledge-base/strategies/mean-reversion).
 
 ### Example 2: counter-example, not a level
 
@@ -84,7 +84,7 @@ Many beginner guides say each hold makes a level stronger. Others argue each tou
 
 ## Related lessons
 
-[Role Reversal](/support-resistance/role-reversal-flip) · [Supply & Demand Zones](/support-resistance/supply-and-demand-zones) · [Zone Quality](/support-resistance/zone-quality) · [Swing High/Low](/key-levels/swing-high-low) · [Round Numbers](/key-levels/round-numbers) · [Glossary](/together/glossary)
+[Role Reversal](/knowledge-base/support-resistance/role-reversal-flip) · [Supply & Demand Zones](/knowledge-base/support-resistance/supply-and-demand-zones) · [Zone Quality](/knowledge-base/support-resistance/zone-quality) · [Swing High/Low](/knowledge-base/key-levels/swing-high-low) · [Round Numbers](/knowledge-base/key-levels/round-numbers) · [Glossary](/knowledge-base/together/glossary)
 
 ## Frequently asked questions
 
@@ -98,7 +98,7 @@ A: Mark on M15 or H1, then check H4 and Daily for levels that sit near yours. A 
 A: Fewer than you think. If the chart is covered in zones, you are marking noise; keep only those with at least two reactions that sit near the current price or at a major reference.
 
 **Q: Is a level the same as an order block or supply/demand zone?**
-A: They overlap but are defined differently. A level is built from repeated reactions; a supply/demand zone is built from a base and a sharp departure ([Supply & Demand Zones](/support-resistance/supply-and-demand-zones)).
+A: They overlap but are defined differently. A level is built from repeated reactions; a supply/demand zone is built from a base and a sharp departure ([Supply & Demand Zones](/knowledge-base/support-resistance/supply-and-demand-zones)).
 
 <KeyTakeaways items={[
   "A level is a zone where price reacted at least twice; a line from one wick is a guess.",
