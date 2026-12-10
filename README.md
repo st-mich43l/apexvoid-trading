@@ -7,7 +7,7 @@
 ![MDX](https://img.shields.io/badge/MDX-content-%23f9ac00.svg?style=flat-square&logo=mdx&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-behind%20ingress-%230db7ed.svg?style=flat-square&logo=docker&logoColor=white)
 
-The frontend application for the ApexVoid Trading ecosystem. It provides an independent platform homepage, a **Trading Knowledge Base (KB)**, and a technical introduction to the **ApexVoid Trading Bot**. The KB is a documentation site covering
+The frontend application for the ApexVoid Trading ecosystem. It provides an independent platform homepage, a **Trading Knowledge Base (KB)**, the **Trading Toolkit** (`/tools`) and a technical introduction to the **ApexVoid Trading Bot**. The KB is a documentation site covering
 foundations, Dow Theory, Wyckoff, market structure, price action, order blocks,
 SMC, ICT, momentum/EMAs, volatility, key levels, confluence, strategies and risk
 management. Each lesson is authored in **MDX** (English and Vietnamese: `*.en.mdx`
@@ -39,6 +39,15 @@ Feature areas live under `src/features/*`; shared language, theme and interface 
 | `/knowledge-base` | Search, curriculum and learning paths |
 | `/knowledge-base/:category/:lesson` | Canonical bilingual lesson route |
 | `/trading-bot` | Verified public architecture and capability overview |
+| `/tools` | Trading Toolkit landing page |
+| `/tools/position-size` | Position size calculator |
+| `/tools/entry-zone` | Entry zone (ladder) planner |
+| `/tools/atr-stop` | ATR and structural risk planner |
+| `/tools/risk-reward` | Risk-to-reward calculator |
+| `/tools/session-clock` | Session clock |
+| `/tools/expectancy` | Expectancy lab |
+| `/tools/pip-value` | Pip and tick value calculator |
+| `/tools/drawdown` | Drawdown simulator |
 
 The Knowledge Base route tree, search index and previous/next navigation use `src/features/kb/content/nav.ts`. Existing `/:category/:lesson` lesson links redirect with history replacement and retain query strings and fragments. The former root introduction lesson now lives at `/knowledge-base/start-here/introduction`, since `/` is the platform homepage. MDX lesson text and widgets remain in the KB feature. `PlatformLayout` owns the public site header/footer; `AppShell` owns the KB sidebar and search. Both share the language and theme contexts.
 
@@ -54,7 +63,9 @@ npm run dev       # start Vite dev server
 npm run build     # type-check (tsc -b) + production build to dist/
 npm run preview   # preview the production build
 npm run lint      # oxlint
-npm test           # route/content migration regression checks
+npm test          # calculation, route and content checks (Node 22.18+)
+npx playwright install chromium   # once, before the first browser test run
+npm run test:e2e  # browser tests for the homepage, routes, navigation and calculators
 ```
 
 ## 📂 Project Structure
@@ -70,6 +81,7 @@ apexvoid-trading/
 │   ├── features/
 │   │   ├── home/           # platform homepage
 │   │   ├── trading-bot/    # public technical introduction
+│   │   ├── tools/          # Trading Toolkit: catalog.ts, pages/, components/, one file per calculator in tools/
 │   │   └── kb/             # Knowledge Base feature
 │   │       ├── components/ # 36 files: 32 interactive widgets embedded in lessons, plus
 │   │       │               #   helpers (ChartCanvas, Quiz, PageNavigation) and MarketCycleChart,
@@ -82,6 +94,7 @@ apexvoid-trading/
 │   │   ├── components/     # Callout, ConceptCard, CompareTable, StepFlow, KeyTakeaways,
 │   │   │                   #   AnnotatedChart, Term, InlineText
 │   │   ├── contexts/       # LanguageContext (EN/VI), ThemeContext
+│   │   ├── trading/        # calculation engine shared by the toolkit and lesson widgets
 │   │   └── types/          # mdx.d.ts
 │   ├── App.tsx             # route composition, layouts and legacy redirects
 │   ├── main.tsx            # entry point
@@ -121,6 +134,16 @@ ignored. Use the declared API:
 String entries in `items`, `rows` and `steps` support `**bold**`, `*italic*` and `` `code` ``.
 
 See [content-standards.md](./content-standards.md) before adding or editing lessons.
+
+## 🧮 Calculation rules
+
+- Money arithmetic lives in `src/shared/trading/`. The standalone tools and the lesson widgets call the same functions.
+- Lots round down to the broker step, order by order. A leg below the minimum volume is not executable and adds no risk.
+- A structural stop is only ever rounded away from the entry. Distance limits are reported, never enforced by moving the stop.
+- Contract specifications are editable examples, and prices shown in the tools are examples, not market data.
+- `src/shared/trading/policy.ts` is a dated copy of the public bot configuration. When the bot's entry rules change, update the values together with its date and commit.
+
+The browser tests start their own preview build. Set `E2E_BASE_URL` to run them against a running container or the production site instead.
 
 ## 🐳 Docker
 

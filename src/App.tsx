@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, type ComponentType } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { flattenNav } from './features/kb/content/nav';
+import { toolCatalog } from './features/tools/catalog';
 import { MdxLayout } from './features/kb/layouts/MdxLayout';
 import { useLanguage } from './shared/hooks/useLanguage';
 import { PlatformFooter } from './shared/components/PlatformFooter';
@@ -10,6 +11,8 @@ import { ApexVoidLogo } from './shared/components/ApexVoidLogo';
 const HomePage = lazy(() => import('./features/home/pages/HomePage'));
 const KnowledgeBasePage = lazy(() => import('./features/kb/pages/KnowledgeBasePage'));
 const TradingBotPage = lazy(() => import('./features/trading-bot/pages/TradingBotPage'));
+const ToolkitPage = lazy(() => import('./features/tools/pages/ToolkitPage'));
+const ToolPage = lazy(() => import('./features/tools/pages/ToolPage'));
 const mdxPages = import.meta.glob('./features/kb/content/**/*.mdx');
 
 function MdxPage() {
@@ -43,8 +46,10 @@ function PageMetadata() {
     const isBot = location.pathname.startsWith('/trading-bot');
     const isKb = location.pathname.startsWith('/knowledge-base');
     const lesson = flattenNav().find((item) => item.path === location.pathname);
-    const title = isHome ? (vi ? 'ApexVoid Trading — Học tập, Phân tích, Công nghệ' : 'ApexVoid Trading — Education, Analysis, Technology') : isBot ? 'Trading Bot — ApexVoid Trading' : isKb && location.pathname === '/knowledge-base' ? (vi ? 'Kiến thức giao dịch — ApexVoid Trading' : 'Trading Knowledge Base — ApexVoid Trading') : lesson ? `${lesson.label[lang]} — ApexVoid Trading` : (vi ? 'Không tìm thấy trang — ApexVoid Trading' : 'Page not found — ApexVoid Trading');
-    const description = isHome ? (vi ? 'Hệ sinh thái kiến thức giao dịch, phân tích thị trường và công nghệ thuật toán ApexVoid.' : 'An ecosystem for trading education, market understanding and algorithmic trading technology.') : isBot ? (vi ? 'Tìm hiểu kiến trúc và năng lực được tài liệu hóa của ApexVoid Trading Bot.' : 'Explore the documented architecture and capabilities of ApexVoid Trading Bot.') : lesson ? (vi ? `Bài học ${lesson.label.vi} trong thư viện kiến thức giao dịch Anh–Việt của ApexVoid.` : `${lesson.label.en}, a lesson in the bilingual ApexVoid Trading Knowledge Base.`) : (vi ? 'Học cấu trúc thị trường, hành động giá và quản lý rủi ro với thư viện bài học Anh–Việt.' : 'Study market structure, price action and risk management in a bilingual trading library.');
+    const tool = toolCatalog.find((entry) => entry.path === location.pathname);
+    const isToolkit = location.pathname === '/tools';
+    const title = tool ? `${tool.name[lang]} — ApexVoid Trading` : isToolkit ? (vi ? 'Công cụ giao dịch — ApexVoid Trading' : 'Trading Tools — ApexVoid Trading') : isHome ? (vi ? 'ApexVoid Trading — Học tập, Phân tích, Công nghệ' : 'ApexVoid Trading — Education, Analysis, Technology') : isBot ? 'Trading Bot — ApexVoid Trading' : isKb && location.pathname === '/knowledge-base' ? (vi ? 'Kiến thức giao dịch — ApexVoid Trading' : 'Trading Knowledge Base — ApexVoid Trading') : lesson ? `${lesson.label[lang]} — ApexVoid Trading` : (vi ? 'Không tìm thấy trang — ApexVoid Trading' : 'Page not found — ApexVoid Trading');
+    const description = tool ? tool.summary[lang] : isToolkit ? (vi ? 'Tính khối lượng, lập vùng vào lệnh, điểm dừng ATR, R:R, đồng hồ phiên, kỳ vọng và sụt giảm cho XAU/USD và forex.' : 'Position size, entry zone, ATR stop, risk-to-reward, session clock, expectancy and drawdown calculators for XAU/USD and forex.') : isHome ? (vi ? 'Hệ sinh thái kiến thức giao dịch, phân tích thị trường và công nghệ thuật toán ApexVoid.' : 'An ecosystem for trading education, market understanding and algorithmic trading technology.') : isBot ? (vi ? 'Tìm hiểu kiến trúc và năng lực được tài liệu hóa của ApexVoid Trading Bot.' : 'Explore the documented architecture and capabilities of ApexVoid Trading Bot.') : lesson ? (vi ? `Bài học ${lesson.label.vi} trong thư viện kiến thức giao dịch Anh–Việt của ApexVoid.` : `${lesson.label.en}, a lesson in the bilingual ApexVoid Trading Knowledge Base.`) : (vi ? 'Học cấu trúc thị trường, hành động giá và quản lý rủi ro với thư viện bài học Anh–Việt.' : 'Study market structure, price action and risk management in a bilingual trading library.');
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
@@ -74,6 +79,8 @@ export function App() {
     <Route element={<PlatformLayout />}>
       <Route path="/" element={<HomePage />} />
       <Route path="/trading-bot" element={<TradingBotPage />} />
+      <Route path="/tools" element={<ToolkitPage />} />
+      <Route path="/tools/:tool" element={<ToolPage />} />
     </Route>
     <Route path="/knowledge-base" element={<KnowledgeBaseLayout />}>
       <Route index element={<KnowledgeBasePage />} />

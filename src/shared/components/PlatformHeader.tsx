@@ -42,7 +42,7 @@ export function PlatformHeader() {
         {open ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>}
       </button>
       <nav ref={navigationRef} id="platform-navigation" aria-label={vi ? 'Điều hướng chính' : 'Main navigation'} className={`platform-navigation ${open ? 'platform-navigation-open' : ''}`}>
-        <div className="platform-navigation-links"><NavLink to="/" end className={navClass}>{vi ? 'Trang chủ' : 'Home'}</NavLink><NavLink to="/knowledge-base" className={navClass}>{vi ? 'Kiến thức' : 'Knowledge Base'}</NavLink><NavLink to="/trading-bot" className={navClass}>Trading Bot</NavLink></div>
+        <div className="platform-navigation-links"><NavLink to="/" end className={navClass}>{vi ? 'Trang chủ' : 'Home'}</NavLink><NavLink to="/knowledge-base" className={navClass}>{vi ? 'Kiến thức' : 'Knowledge Base'}</NavLink><NavLink to="/tools" className={navClass}>{vi ? 'Công cụ' : 'Trading Tools'}</NavLink><NavLink to="/trading-bot" className={navClass}>Trading Bot</NavLink></div>
         <div className="platform-header-controls">
           <div role="group" aria-label={vi ? 'Chọn ngôn ngữ' : 'Choose language'} className="language-switch rounded-lg border border-border bg-bg-surface p-1">
             <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} className={`language-option ${lang === 'en' ? 'is-selected' : ''}`}>EN</button>

@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-10
+
+### Added (AVT-3.1 Trading Toolkit)
+- `/tools` landing page and eight calculators: position size, entry zone planner, ATR and structural stop, risk-to-reward, session clock, expectancy lab, pip and tick value, and drawdown simulator. English and Vietnamese, light and dark.
+- Entry zone planner with equal-volume, equal-risk and custom volume or risk weights, per-order and aggregate lot limits, partial-fill scenarios, and an optional ApexVoid XAU/USD profile that reports pass or fail without changing the plan.
+- Session clock computed from IANA time zones, with separate daylight-saving rules per centre. It is not broker trading availability.
+- Toolkit showcase on the homepage; Trading Tools links in the header, footer, Knowledge Base sidebar and related lessons; sitemap and page metadata.
+- Playwright browser tests (`npm run test:e2e`) and calculation tests for the new engine functions.
+
+### Fixed
+- Volume rounding lost one broker step when the budget bought an exact number of steps (a $141 budget at a $3 gold stop gave 0.46 lot instead of 0.47). It never exceeded the budget.
+- Lesson calculators now use the shared engine. The position sizer, ATR stop sizer and ladder planner round lots down, so the displayed loss no longer exceeds the risk cap through rounding. The ATR lesson example changes from 0.31 to 0.30 lot.
+
+## 0.2.4 and earlier
+
 ### Changed (AVT-2.4)
 - Refined the responsive shell around a compact 64px mobile header, fluid homepage hero, consistent phone-sized actions, safe-area-aware page padding, and a two-column mobile footer with compact repository links.
 - Improved keyboard behavior for the mobile navigation and Knowledge Base curriculum drawer, including initial focus, Escape-to-close, focus return, and drawer focus containment.
