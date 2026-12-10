@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed (AVT-2.3)
+- Rebuilt the Trading Bot architecture diagram as responsive HTML service cards and dedicated connector tracks with wrapping localized text, container-aware layout, a clear execution return path and aligned supporting services.
+- Removed fixed SVG text coordinates and clipping; preserved the documented data and execution flow. Advanced version to 0.2.3.
+
 ### Fixed (AVT-2.2)
 - Synchronized the exact reference-shaped black-hole vectors from the parent ApexVoid website, replacing the unrelated simplified paths introduced by AVT-2.1.
 - Preserved the original wide mark aspect ratio in the shared brand lockup; refreshed SVG favicon URLs and removed references to obsolete raster icons.
