@@ -1,33 +1,46 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
 import { useTheme } from '../hooks/useTheme';
 
+function ThemeGlyph({ dark }: { dark: boolean }) {
+  return dark
+    ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true" className="h-4 w-4"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/></svg>;
+}
+
 export function PlatformHeader() {
-  const { lang, toggleLang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const vi = lang === 'vi';
+  useEffect(() => { setOpen(false); }, [location.pathname]);
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, []);
-  const text = lang === 'vi' ? { home: 'Trang chủ', kb: 'Kiến thức', bot: 'Trading Bot', language: 'Đổi ngôn ngữ', theme: 'Đổi giao diện', menu: 'Mở điều hướng' } : { home: 'Home', kb: 'Knowledge Base', bot: 'Trading Bot', language: 'Switch language', theme: 'Switch theme', menu: 'Open navigation' };
-  const linkClass = ({ isActive }: { isActive: boolean }) => `block border-t border-border px-4 py-3 text-sm no-underline transition-colors md:border-0 md:px-0 md:py-2 ${isActive ? 'text-accent' : 'text-text-muted hover:text-text'}`;
-  return <header className="sticky top-0 z-40 border-b border-border bg-bg-base/90 backdrop-blur-md">
-    <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-      <Link to="/" className="flex items-center gap-3 no-underline" onClick={() => setOpen(false)}>
-        <img src="/favicon.svg" alt="" className="h-8 w-8" />
-        <span className="leading-tight"><strong className="block text-sm font-semibold tracking-wide text-text">APEXVOID</strong><span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-text-muted">Trading</span></span>
+  const navClass = ({ isActive }: { isActive: boolean }) => `platform-nav-link ${isActive ? 'is-active' : ''}`;
+  return <header className="platform-header sticky top-0 z-50 h-[68px] border-b border-border bg-bg-base/90 backdrop-blur-md">
+    <div className="site-container relative flex h-full items-center justify-between gap-4">
+      <Link to="/" className="brand-lockup focus-ring flex shrink-0 items-center gap-2.5 rounded-md no-underline" aria-label="ApexVoid Trading home">
+        <img src="/brand/apexvoid-trading-mark.png" alt="" className="brand-mark h-10 w-10 rounded-lg object-cover" width="40" height="40" />
+        <span className="leading-tight"><span className="block text-[.94rem] font-bold tracking-[.035em] text-text">APEXVOID</span><span className="mt-0.5 block text-[.65rem] font-medium tracking-[.18em] text-text-muted">TRADING</span></span>
       </Link>
-      <button className="rounded-md border border-border p-2 text-text md:hidden" aria-label={text.menu} aria-expanded={open} aria-controls="platform-navigation" onClick={() => setOpen(!open)}><span className="font-mono">{open ? '×' : '☰'}</span></button>
-      <nav id="platform-navigation" className={`${open ? 'absolute left-0 right-0 top-full flex flex-col border-b border-border bg-bg-base px-5 pb-2' : 'hidden'} md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0`} aria-label="Main navigation">
-        <NavLink to="/" end className={linkClass} onClick={() => setOpen(false)}>{text.home}</NavLink>
-        <NavLink to="/knowledge-base" className={linkClass} onClick={() => setOpen(false)}>{text.kb}</NavLink>
-        <NavLink to="/trading-bot" className={linkClass} onClick={() => setOpen(false)}>{text.bot}</NavLink>
-        <div className="flex items-center gap-2 border-t border-border px-4 py-3 md:border-0 md:p-0">
-          <button onClick={toggleLang} className="rounded border border-border px-2.5 py-1.5 font-mono text-xs text-text hover:border-accent" aria-label={text.language}>{lang.toUpperCase()}</button>
-          <button onClick={toggleTheme} className="rounded border border-border px-2.5 py-1.5 text-xs text-text hover:border-accent" aria-label={text.theme}>{theme === 'dark' ? '☼' : '◐'}</button>
+      <button type="button" className="header-menu-button grid h-10 w-10 place-items-center rounded-lg border border-border bg-bg-surface text-text transition-colors hover:border-accent md:hidden" aria-label={vi ? (open ? 'Đóng điều hướng' : 'Mở điều hướng') : (open ? 'Close navigation' : 'Open navigation')} aria-expanded={open} aria-controls="platform-navigation" onClick={() => setOpen((value) => !value)}>
+        {open ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>}
+      </button>
+      <nav id="platform-navigation" aria-label={vi ? 'Điều hướng chính' : 'Main navigation'} className={`platform-navigation ${open ? 'platform-navigation-open' : ''}`}>
+        <div className="platform-navigation-links"><NavLink to="/" end className={navClass}>{vi ? 'Trang chủ' : 'Home'}</NavLink><NavLink to="/knowledge-base" className={navClass}>{vi ? 'Kiến thức' : 'Knowledge Base'}</NavLink><NavLink to="/trading-bot" className={navClass}>Trading Bot</NavLink></div>
+        <div className="platform-header-controls">
+          <div role="group" aria-label={vi ? 'Chọn ngôn ngữ' : 'Choose language'} className="language-switch rounded-lg border border-border bg-bg-surface p-1">
+            <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} className={`language-option ${lang === 'en' ? 'is-selected' : ''}`}>EN</button>
+            <button type="button" aria-pressed={lang === 'vi'} onClick={() => setLang('vi')} className={`language-option ${lang === 'vi' ? 'is-selected' : ''}`}>VI</button>
+          </div>
+          <button type="button" onClick={toggleTheme} className="theme-switch flex h-10 w-10 items-center justify-center gap-2 rounded-lg border border-border bg-bg-surface text-text transition-all hover:border-accent hover:bg-bg-elevated sm:w-auto sm:px-3" aria-label={vi ? (theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối') : (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')} title={vi ? 'Đổi giao diện' : 'Change theme'}>
+            <ThemeGlyph dark={theme === 'light'}/><span className="hidden text-xs font-medium sm:inline">{vi ? (theme === 'dark' ? 'Sáng' : 'Tối') : (theme === 'dark' ? 'Light' : 'Dark')}</span>
+          </button>
         </div>
       </nav>
     </div>

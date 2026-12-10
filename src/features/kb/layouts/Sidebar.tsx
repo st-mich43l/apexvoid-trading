@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { navigation } from '../content/nav';
+import { formatSectionLabel, navigation } from '../content/nav';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 
 interface SidebarProps {
@@ -43,24 +43,21 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       )}
 
       <aside
+        id="curriculum-sidebar"
         className={`
-          fixed top-0 left-0 h-screen w-[280px] bg-bg-base border-r border-border z-50
+          fixed top-[68px] left-0 h-[calc(100dvh-68px)] w-[280px] bg-bg-base border-r border-border z-[60]
           transition-transform duration-300 ease-in-out overflow-y-auto
-          lg:sticky lg:top-0 lg:translate-x-0 lg:z-auto
+          lg:sticky lg:top-[68px] lg:h-[calc(100vh-68px)] lg:translate-x-0 lg:z-20
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
         <button onClick={onClose} className="absolute right-3 top-3 z-10 rounded border border-border px-2 py-1 text-sm text-text lg:hidden" aria-label={lang === 'vi' ? 'Đóng danh mục bài học' : 'Close lesson navigation'}>×</button>
-        {/* Logo */}
-        <Link to="/knowledge-base" className="flex items-center gap-3 px-5 py-5 border-b border-border no-underline group" onClick={onClose}>
-          <div className="w-8 h-8 rounded-md bg-accent/20 flex items-center justify-center text-accent font-bold font-mono text-sm group-hover:bg-accent/30 transition-colors">
-            AV
-          </div>
-          <div>
-            <span className="text-text font-semibold text-sm block leading-tight">ApexVoid</span>
-            <span className="text-text-muted text-xs">{lang === 'vi' ? 'Kiến thức giao dịch' : 'Trading Knowledge'}</span>
-          </div>
-        </Link>
+        <div className="border-b border-border px-5 pb-4 pt-5">
+          <p className="m-0 text-xs font-medium text-text-muted">{lang === 'vi' ? 'THƯ VIỆN HỌC TẬP' : 'LEARNING LIBRARY'}</p>
+          <Link to="/knowledge-base" className="mt-1 inline-flex items-baseline gap-2 text-sm font-semibold text-text no-underline hover:text-accent" onClick={onClose}>
+            {lang === 'vi' ? 'Giáo trình' : 'Curriculum'} <span className="font-mono text-xs font-normal text-text-muted">{navigation.reduce((count, section) => count + section.items.length, 0)}</span>
+          </Link>
+        </div>
 
         {/* Nav */}
         <nav className="py-3 px-3">
@@ -74,10 +71,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   className={`w-full flex items-center gap-2 px-3 py-2 text-sm rounded-md transition-colors cursor-pointer
                     ${hasActive ? 'text-text bg-bg-elevated' : 'text-text-muted hover:text-text hover:bg-bg-elevated/50'}
                   `}
+                  aria-expanded={!isCollapsed}
                   onClick={() => toggleSection(section.prefix)}
                 >
                   <span className="text-base">{section.icon}</span>
-                  <span className="flex-1 text-left font-medium">{section.label[lang]}</span>
+                  <span className="flex-1 text-left font-medium">{formatSectionLabel(section.label[lang])}</span>
                   <svg
                     className={`w-4 h-4 transition-transform ${isCollapsed ? '' : 'rotate-90'}`}
                     fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -116,8 +114,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         {/* Footer */}
         <div className="px-5 py-4 border-t border-border mt-4">
           <p className="text-xs text-text-muted leading-relaxed m-0">
-            Educational material only.<br />
-            Not financial advice.
+            {lang === 'vi' ? <>Tài liệu giáo dục.<br />Không phải lời khuyên tài chính.</> : <>Educational material only.<br />Not financial advice.</>}
           </p>
         </div>
       </aside>

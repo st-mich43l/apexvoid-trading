@@ -12,6 +12,11 @@ export interface NavSection {
   items: NavItem[];
 }
 
+/** Keep curriculum ordering in the source data without exposing old numeric prefixes in the product UI. */
+export function formatSectionLabel(label: string): string {
+  return label.replace(/^\d+\.\s*/, '');
+}
+
 export const navigation: NavSection[] = [
   {
     label: { en: 'Start Here', vi: 'Bắt Đầu' },
