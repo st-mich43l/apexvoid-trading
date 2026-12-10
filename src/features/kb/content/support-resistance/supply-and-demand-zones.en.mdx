@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Supply and Demand Zones', 
-  description: 'Moving beyond single-line support/resistance to price zones.' 
+  description: 'Zones built from a base and a sharp departure: operational definition, how to draw proximal and distal edges, how they differ from levels and order blocks, and what is theory.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,36 +8,104 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Supply and Demand Zones
 
-While traditional support and resistance are often drawn as single lines on a chart, the market rarely respects an exact price point to the penny. A more robust approach is to view these areas as **zones** of Supply and Demand.
+A support or resistance level is built from repeated reactions. A supply or demand zone is built from the opposite: *one* decisive departure from a small consolidation, marked as a place price may revisit.
 
-<ConceptCard title="Why Zones?">
-Large orders are generally not filled at a single price; they are worked across a range to limit slippage. Supply/demand theory reads the base that precedes a sharp move as the footprint of such orders. That is an explanation, not an observation: the chart shows the base and the departure, not who traded. On spot gold there is no central order book, so there is no way to confirm it.
+<ConceptCard title="Definition">
+A **demand zone** is the *base* (one or more candles of consolidation) from which price departed sharply upward. A **supply zone** is the base from which price departed sharply downward. The zone is the band from the proximal edge to the distal edge of that base.
 </ConceptCard>
 
-## Identifying the Zones
+*Educational content, not trade advice. Prices on this page are idealized illustrations.*
 
-*   **Demand Zone (Base of an uptrend):** Found at the origin of a strong impulsive move upwards. Look for the last bearish candle (or consolidation range) before a strong bullish expansion that breaks structure.
-*   **Supply Zone (Origin of a downtrend):** Found at the origin of a strong impulsive move downwards. Look for the last bullish candle (or consolidation range) before a strong bearish expansion that breaks structure.
+## Where the idea comes from
+
+Wyckoff's first law is the law of supply and demand: price rises when demand exceeds supply and falls when supply exceeds demand (see [Wyckoff](/wyckoff/who-was-wyckoff-and-the-three-laws)). Zone-based trading, popularized in the 2000s (commonly credited to Sam Seiden), applies that law to *where* a strong move began. ICT's order block is the single-candle version of the same idea ([Order Block](/order-block/what-is-ob)).
+
+**What is observable:** a base, a departure, and what price does when it returns.
+**What is theory:** that the base holds unfilled orders, which the returning price will meet. We cannot see orders in spot gold, so the KB treats this as an explanation, not a fact.
+
+## Operational definition (KB convention)
+
+On **M15 or H1**:
+
+1. **Base:** one to a few small-bodied candles in a narrow band.
+2. **Departure:** the candle(s) that leave the base must be a [displacement](/price-action/displacement-imbalance): range at least 1.5 × ATR(14), closing near the extreme, and breaking a swing. A drift out of the base is not a departure.
+3. **Edges:** the **proximal edge** is the body edge facing price (the top of the bodies for a demand zone, the bottom for supply). The **distal edge** is the far wick extreme.
+4. **Spent:** the zone is spent after a candle **closes** beyond the distal edge, or after repeated touches (see [Zone Quality](/support-resistance/zone-quality)).
 
 <AnnotatedChart chartData={chartRegistry.SD} />
 
-## Drawing the Zones
+<StepFlow steps={[
+  "**Find the departure:** a displacement candle that breaks a swing.",
+  "**Walk back to the base:** the small candles just before it.",
+  "**Mark the proximal edge:** the body edge facing price.",
+  "**Mark the distal edge:** the far wick extreme of the base.",
+  "**Check the departure size:** at least 1.5 × ATR(14); otherwise there is no zone.",
+  "**Extend the zone right** until a candle closes beyond the distal edge or the zone is spent."
+]} />
 
-There are several methods for drawing zones, but the most common involve the candle just prior to the strong expansion:
-1.  **Proximal Line:** The top of the consolidation or the open/close of the base candle.
-2.  **Distal Line:** The absolute extreme (wick high/low) of the consolidation or base candle.
-
-<Callout type="warn">
-A zone is a band, not a line. Per the KB convention (see the [glossary](/together/glossary)), the zone runs from the proximal edge (body edge facing price) to the distal edge (far wick). A wick beyond the distal edge that closes back inside the zone does not invalidate it. A candle that **closes** beyond the distal edge does: the zone is spent.
-</Callout>
-
-<KeyTakeaways 
-  items={[
-    "The market moves in zones, not exact lines.",
-    "A supply/demand zone is the base before a sharp departure; the 'unfilled orders' explanation is a theory, not something the chart shows.",
-    "Draw zones using the base/consolidation prior to an impulsive expansion."
+<CompareTable
+  title="Three ways to mark the same area"
+  headers={['Tool', 'Built from', 'Edges', 'Main weakness']}
+  rows={[
+    ['Support/resistance level', 'Two or more past reactions', 'Cluster of swings, drawn as a zone', 'Needs history; slow to form'],
+    ['Supply/demand zone', 'A base and one sharp departure', 'Proximal (body) to distal (wick)', 'The departure rule is a convention; the order theory is unobservable'],
+    ['Order block', 'The last opposite candle before a displacement that broke structure', 'Same convention, single candle', 'Same unobservable theory; ICT adds intent claims']
   ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+ATR(14) on M15 is $3.00 (30 pips), so a departure needs a range of at least $4.50 (45 pips).
+
+### Example 1: a demand zone
+
+Three small M15 candles sit between 2304.90 and 2307.60, with bodies between 2305.80 and 2307.00. The next candle runs from 2307.00 to 2314.50, range $9.60, and breaks the swing high at 2313.80. That clears the $4.50 test.
+
+- Proximal edge: 2307.00. Distal edge: 2304.90. Zone: 2304.90 to 2307.00, $2.10 (21 pips) wide.
+- Later price returns to 2307.40 and an M5 candle rejects. The reaction is *at the zone*, a marked place; trading rules (stop beyond the distal edge plus buffer, skip rule) belong to the strategies.
+
+### Example 2: a supply zone
+
+A base forms between 2336.50 and 2338.90 (bodies 2336.50 to 2337.80). The next candle falls from 2336.50 to 2329.50, range $9.40, and breaks a swing low. Proximal edge: 2336.50. Distal edge: 2338.90. Zone width $2.40 (24 pips).
+
+### Example 3: counter-example, not a zone
+
+A base at 2312.00 to 2313.50 is followed by a gentle drift up to 2316.00 over twelve candles: total range $2.50, no swing break, candles smaller than ATR. The departure fails the 1.5 × ATR(14) test, so there is **no zone**. Marking it anyway would add a level with no evidence behind it.
+
+<Callout type="trap" title="Drawing a zone on every consolidation">
+Any chart has dozens of pauses. A zone exists only if the departure was sharp enough to break structure. Without that rule, every small range becomes a "zone" and the method cannot lose, because there is always a zone nearby to blame or credit.
+</Callout>
+
+## Related lessons
+
+[Zone Quality](/support-resistance/zone-quality) · [Support & Resistance](/support-resistance/support-and-resistance) · [Order Block](/order-block/what-is-ob) · [Displacement & Imbalance](/price-action/displacement-imbalance) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: Is a supply/demand zone the same as an order block?**
+A: The OB is the single-candle case. A zone may be several candles. Both use the same edges and the same death rule (a close through the distal edge).
+
+**Q: Do I draw the zone to the wick or to the body?**
+A: Both, with different jobs. The body edge facing price (proximal) is where the reaction is expected first; the far wick (distal) is where the zone is invalid.
+
+**Q: Why require a swing break?**
+A: Without it, a pause that precedes a small move is indistinguishable from noise. The break shows the departure mattered to structure.
+
+**Q: How far should I extend a zone?**
+A: Until it is spent: a close beyond the distal edge, or after repeated touches. Old zones from many days ago are lower priority than recent ones near price.
+
+<KeyTakeaways items={[
+  "A supply/demand zone is a base plus a sharp departure; the edges are proximal (body) and distal (far wick).",
+  "KB rule: the departure must be a displacement (≥ 1.5 × ATR(14), near-extreme close, breaks a swing); otherwise no zone.",
+  "A zone is dead on a close beyond the distal edge.",
+  "'Unfilled institutional orders' is an unobservable theory on spot gold; the observable facts are the base, departure and return.",
+  "An order block is the one-candle version of the same idea."
+]} />
+
+---
+*References:* Wyckoff, R. (1930s course materials; see the Wyckoff module). Seiden, S., Online Trading Academy supply/demand teaching (popularizer; no peer-reviewed evidence). Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Citations written from memory; verify before relying on them.

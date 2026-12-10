@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Support & Resistance', 
-  description: 'The fundamental building blocks of price action trading.' 
+  description: 'What a support or resistance level is, how to mark one operationally as a zone, what the evidence says, and where beginners go wrong.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,30 +8,105 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { chartRegistry } from '../chartRegistry';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Support and Resistance
 
-Support and Resistance are foundational concepts in price action trading. They represent areas on a chart where buying and selling interest is historically strong enough to halt or reverse price movements.
+Almost every other idea in this knowledge base (breakouts, order blocks, liquidity, stops, targets) is built on one question: *where on the chart does price tend to react?* Support and resistance is the oldest answer to it.
 
-<ConceptCard title="Support vs. Resistance">
-**Support:** A price level where a downtrend tends to pause due to a concentration of demand (buying interest). It acts as a "floor" for price.
-**Resistance:** A price level where an uptrend tends to pause due to a concentration of supply (selling interest). It acts as a "ceiling" for price.
+<ConceptCard title="Definition">
+**Support** is a price area where a decline has repeatedly paused or reversed. **Resistance** is a price area where an advance has repeatedly paused or reversed. Both are *observations of past reactions*, used as hypotheses about future ones.
 </ConceptCard>
 
-## How Levels Are Formed
+*Educational content, not trade advice. Prices on this page are idealized illustrations.*
 
-Support and resistance levels are created by the psychology of market participants and the memory of previous price action. When price bounces from a specific level, traders remember it. If price returns to that level, buyers (at support) or sellers (at resistance) often step in again, anticipating another reaction.
+## What a level is, and what it is not
+
+A level is not a law of the market. It is a place where price reacted more than once, which traders mark because they expect it to matter again. Two consequences follow:
+
+1. A level exists only as far as it was *observed*. A line drawn from one wick is a guess, not a level.
+2. Reactions repeat only to the extent that other traders watch the same places. That makes levels partly self-fulfilling, and it also means they fail when conditions change.
+
+### The evidence, honestly stated
+
+- **Fact:** support/resistance is among the oldest and most widely taught ideas in technical analysis (Murphy, 1999; Edwards and Magee).
+- **Some support:** Osler (2000, 2003) studied currency orders and found that published support/resistance levels (from dealing firms) were followed by trend interruptions more often than chance, and linked this to clusters of stop and take-profit orders at those prices. Brock, Lakonishok and LeBaron (1992) found trading-range-break rules had predictive power in the Dow Jones average over their sample.
+- **Contested:** whether the effect still exists after costs, whether it holds on XAU/USD at your timeframe, and whether *more touches means a stronger level*. The KB takes no side on the last point; see the trap callout below.
+
+No source in this KB shows that a specific level on gold has a given probability of holding.
+
+## How to mark a level (KB convention)
+
+Marking is a rule, so two traders get the same level:
+
+1. **Find swing points.** Use the 3-candle fractal (see [Swing High/Low](/key-levels/swing-high-low)) on **M15 or H1**.
+2. **Cluster them.** Two or more swing highs (or lows) within a tolerance band form a level. The KB's working tolerance is about **0.25 × ATR(14)** of the timeframe. This is a convention, not a researched figure.
+3. **Draw a zone, not a line.** Span from the outermost *body* edge to the outermost wick of the cluster.
+4. **Rank it.** Levels on higher timeframes, at round numbers ([Round Numbers](/key-levels/round-numbers)) or at session and daily highs/lows ([PDH/PDL](/key-levels/pdh-pdl-pwh-pwl)) take priority over minor ones.
 
 <AnnotatedChart chartData={chartRegistry.SRB} />
 
-<Callout type="note">
-The more times a support or resistance level is tested and holds, the stronger it becomes in the minds of traders. However, eventually, heavy testing can weaken a level as the resting orders (liquidity) are consumed.
-</Callout>
+<StepFlow steps={[
+  "**Pick the timeframe:** M15 or H1 for the level, with H4 for context.",
+  "**Mark swing highs and lows** with the 3-candle fractal.",
+  "**Cluster** those within about 0.25 × ATR(14) of each other; need at least two.",
+  "**Draw the zone** from body edge to wick extreme.",
+  "**Rank** by timeframe and by confluence with round numbers or session/daily extremes.",
+  "**Retire** the level when a candle closes beyond it and holds (see [Role Reversal](/support-resistance/role-reversal-flip))."
+]} />
 
-<KeyTakeaways 
-  items={[
-    "Support acts as a price floor, while resistance acts as a price ceiling.",
-    "Levels are formed by historical buying and selling interest.",
-    "Price tends to bounce between these levels until one is definitively broken."
+<CompareTable
+  title="Support or resistance? It depends on where price is"
+  headers={['Price is…', 'The level acts as…', 'Evidence of a reaction']}
+  rows={[
+    ['Above the zone, falling toward it', 'Support', 'Rejection wicks, closes back above the zone'],
+    ['Below the zone, rising toward it', 'Resistance', 'Rejection wicks, closes back below the zone'],
+    ['Closing through and holding beyond', 'Role changes (see the flip)', 'Retest from the other side holds']
   ]}
 />
+
+## Worked examples
+
+### Example 1: a clean range (Idealized XAU/USD; 1 pip = $0.10)
+
+On M15, gold makes swing highs at 2319.80 and 2320.40, and swing lows at 2305.20 and 2304.60. ATR(14) on M15 is about $3.00 (30 pips), so the tolerance is roughly $0.75 (7.5 pips). Both highs fall within $0.60 of each other and both lows within $0.60, inside the tolerance. Resistance zone: 2319.80 to 2320.40 (plus wick to 2321.00). Support zone: 2304.60 to 2305.20 (plus wick to 2303.90).
+
+Price rejects the resistance zone a third time with a close back below it at 2317.00. That is a reaction at a marked level, not yet a trade: the entry rules live in [Mean Reversion](/strategies/mean-reversion).
+
+### Example 2: counter-example, not a level
+
+Gold has one high at 2330.00 three days ago and another at 2335.00 today. They are $5.00 (50 pips) apart: far more than a $0.75 tolerance, and the highs sit on different swings with trending candles between. This is a rising sequence of highs, not a resistance level. Drawing a line at 2332.50 invents a level that has never been tested.
+
+<Callout type="trap" title="Believing 'more touches' means 'stronger'">
+Many beginner guides say each hold makes a level stronger. Others argue each touch consumes the orders defending it, so heavy testing weakens it. Both are explanations, not measured rules. The practical stance in this KB: treat a level as *valid* from two reactions, treat a third or fourth touch as information (price is pressing on it), and do not assume either that it must hold or that it must break. Wait for a closing break or a rejection before acting.
+</Callout>
+
+## Related lessons
+
+[Role Reversal](/support-resistance/role-reversal-flip) · [Supply & Demand Zones](/support-resistance/supply-and-demand-zones) · [Zone Quality](/support-resistance/zone-quality) · [Swing High/Low](/key-levels/swing-high-low) · [Round Numbers](/key-levels/round-numbers) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: Should I draw levels as lines or zones?**
+A: Zones. Price rarely reverses at one exact price, and gold quotes vary slightly between brokers. A zone also gives a structural stop: just beyond its far edge.
+
+**Q: Which timeframe do I mark levels on?**
+A: Mark on M15 or H1, then check H4 and Daily for levels that sit near yours. A level that appears on several timeframes has more reasons to matter.
+
+**Q: How many levels should be on my chart?**
+A: Fewer than you think. If the chart is covered in zones, you are marking noise; keep only those with at least two reactions that sit near the current price or at a major reference.
+
+**Q: Is a level the same as an order block or supply/demand zone?**
+A: They overlap but are defined differently. A level is built from repeated reactions; a supply/demand zone is built from a base and a sharp departure ([Supply & Demand Zones](/support-resistance/supply-and-demand-zones)).
+
+<KeyTakeaways items={[
+  "A level is a zone where price reacted at least twice; a line from one wick is a guess.",
+  "KB marking rule: cluster 3-candle-fractal swings within about 0.25 × ATR(14) and draw body-edge to wick.",
+  "Published levels have some research support (Osler, Brock et al.), but nothing here proves a given gold level holds.",
+  "Whether more touches make a level stronger or weaker is contested; wait for a closing break or a rejection.",
+  "Keep fewer, higher-quality levels, ranked by timeframe and confluence."
+]} />
+
+---
+*References:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Edwards, R., Magee, J. (1948). *Technical Analysis of Stock Trends*. Osler, C. (2000). "Support for resistance: technical analysis and intraday exchange rates." *FRBNY Economic Policy Review* 6(2). Osler, C. (2003). "Currency orders and exchange rate dynamics." *Journal of Finance* 58(5). Brock, W., Lakonishok, J., LeBaron, B. (1992). "Simple technical trading rules and the stochastic properties of stock returns." *Journal of Finance* 47(5). Citations written from memory; verify before relying on them.

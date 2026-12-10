@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Hỗ trợ & Kháng cự (Support & Resistance)', 
-  description: 'Những khối xây dựng cơ bản của giao dịch theo hành động giá (price action).' 
+  description: 'Mức hỗ trợ hoặc kháng cự là gì, cách đánh dấu thành vùng một cách có quy tắc, bằng chứng nói gì, và người mới hay sai ở đâu.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,30 +8,105 @@ import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { chartRegistry } from '../chartRegistry';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Hỗ trợ và Kháng cự
 
-Hỗ trợ và Kháng cự là các khái niệm nền tảng trong giao dịch theo hành động giá. Chúng đại diện cho các khu vực trên biểu đồ nơi mà lực mua và lực bán trong lịch sử đủ mạnh để tạm dừng hoặc đảo ngược các chuyển động của giá.
+Gần như mọi ý tưởng khác trong kho kiến thức này (breakout, order block, thanh khoản, stop, mục tiêu) đều xây trên một câu hỏi: *giá thường phản ứng ở đâu trên biểu đồ?* Hỗ trợ và kháng cự là câu trả lời lâu đời nhất.
 
-<ConceptCard title="Hỗ trợ vs. Kháng cự">
-**Hỗ trợ (Support):** Một mức giá nơi một xu hướng giảm có xu hướng tạm dừng do sự tập trung của lực cầu (lực mua). Nó đóng vai trò như một "sàn nhà" đối với giá.
-**Kháng cự (Resistance):** Một mức giá nơi một xu hướng tăng có xu hướng tạm dừng do sự tập trung của lực cung (lực bán). Nó đóng vai trò như một "trần nhà" đối với giá.
+<ConceptCard title="Định nghĩa">
+**Hỗ trợ (support)** là vùng giá nơi một đợt giảm đã nhiều lần dừng lại hoặc đảo chiều. **Kháng cự (resistance)** là vùng giá nơi một đợt tăng đã nhiều lần dừng lại hoặc đảo chiều. Cả hai đều là *quan sát về các phản ứng trong quá khứ*, được dùng làm giả thuyết về các phản ứng tương lai.
 </ConceptCard>
 
-## Các Mức (Levels) Được Hình Thành Như Thế Nào
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Giá trên trang này là minh họa lý tưởng hóa.*
 
-Các mức hỗ trợ và kháng cự được tạo ra bởi tâm lý của những người tham gia thị trường và bộ nhớ về hành động giá trước đó. Khi giá bật lên từ một mức cụ thể, các nhà giao dịch sẽ ghi nhớ nó. Nếu giá quay trở lại mức đó, người mua (tại hỗ trợ) hoặc người bán (tại kháng cự) thường sẽ nhảy vào một lần nữa, dự đoán về một phản ứng tiếp theo.
+## Mức giá là gì, và không phải là gì
+
+Mức giá không phải quy luật của thị trường. Đó là nơi giá đã phản ứng hơn một lần, được trader đánh dấu vì họ kỳ vọng nó sẽ lại quan trọng. Hai hệ quả:
+
+1. Một mức chỉ tồn tại trong chừng mực nó *đã được quan sát*. Một đường kẻ từ một cái râu nến là phỏng đoán, không phải một mức.
+2. Phản ứng chỉ lặp lại trong chừng mực những trader khác cùng nhìn vào các điểm đó. Điều này khiến các mức phần nào tự ứng nghiệm, và cũng có nghĩa chúng thất bại khi điều kiện thay đổi.
+
+### Bằng chứng, nói thẳng
+
+- **Sự thật:** hỗ trợ/kháng cự là một trong những ý tưởng lâu đời và được dạy rộng rãi nhất trong phân tích kỹ thuật (Murphy, 1999; Edwards và Magee).
+- **Có chút ủng hộ:** Osler (2000, 2003) nghiên cứu các lệnh ngoại hối và thấy các mức hỗ trợ/kháng cự được công bố (từ các công ty giao dịch) được theo sau bởi sự gián đoạn xu hướng nhiều hơn ngẫu nhiên, và gắn điều này với các cụm lệnh stop và chốt lời tại các mức giá đó. Brock, Lakonishok và LeBaron (1992) thấy các quy tắc phá vỡ vùng giao dịch có khả năng dự báo trên chỉ số Dow Jones trong mẫu của họ.
+- **Còn tranh cãi:** liệu hiệu ứng còn tồn tại sau chi phí, liệu nó đúng trên XAU/USD ở khung thời gian của bạn, và liệu *càng nhiều lần chạm thì mức càng mạnh*. KB không đứng về phía nào ở điểm cuối; xem hộp cảnh báo bên dưới.
+
+Không nguồn nào trong KB cho thấy một mức cụ thể trên vàng có một xác suất giữ nào đó.
+
+## Cách đánh dấu một mức (quy ước KB)
+
+Đánh dấu là một quy tắc, để hai trader ra cùng một mức:
+
+1. **Tìm các điểm swing.** Dùng fractal 3 nến (xem [Swing High/Low](/key-levels/swing-high-low)) trên **M15 hoặc H1**.
+2. **Gom cụm.** Hai swing high (hoặc low) trở lên trong một dải dung sai tạo thành một mức. Dung sai làm việc của KB khoảng **0,25 × ATR(14)** của khung thời gian. Đây là quy ước, không phải con số đã nghiên cứu.
+3. **Vẽ vùng, không phải đường.** Kéo từ cạnh thân nến ngoài cùng đến cái râu ngoài cùng của cụm.
+4. **Xếp hạng.** Các mức ở khung lớn hơn, tại mức giá tròn ([Mức giá tròn](/key-levels/round-numbers)) hoặc tại đỉnh/đáy phiên và ngày ([PDH/PDL](/key-levels/pdh-pdl-pwh-pwl)) được ưu tiên hơn các mức nhỏ.
 
 <AnnotatedChart chartData={chartRegistry.SRB} />
 
-<Callout type="note">
-Một mức hỗ trợ hoặc kháng cự càng được kiểm tra (test) nhiều lần và giữ vững, nó càng trở nên mạnh mẽ trong tâm trí của các nhà giao dịch. Tuy nhiên, cuối cùng, việc kiểm tra quá nhiều có thể làm suy yếu một mức vì các lệnh đang chờ (thanh khoản) bị tiêu thụ hết.
-</Callout>
+<StepFlow steps={[
+  "**Chọn khung thời gian:** M15 hoặc H1 cho mức, với H4 làm bối cảnh.",
+  "**Đánh dấu swing high và low** bằng fractal 3 nến.",
+  "**Gom cụm** những điểm trong khoảng 0,25 × ATR(14) của nhau; cần ít nhất hai.",
+  "**Vẽ vùng** từ cạnh thân nến đến cực trị của râu.",
+  "**Xếp hạng** theo khung thời gian và theo sự hội tụ với mức giá tròn hoặc đỉnh/đáy phiên/ngày.",
+  "**Loại bỏ** mức khi một nến đóng cửa vượt qua và giữ được (xem [Đảo vai trò](/support-resistance/role-reversal-flip))."
+]} />
 
-<KeyTakeaways 
-  items={[
-    "Hỗ trợ đóng vai trò như một mức sàn giá, trong khi kháng cự đóng vai trò như một mức trần giá.",
-    "Các mức được hình thành bởi lực mua và bán trong lịch sử.",
-    "Giá có xu hướng bật lại giữa các mức này cho đến khi một mức bị phá vỡ dứt khoát."
+<CompareTable
+  title="Hỗ trợ hay kháng cự? Tùy vào vị trí của giá"
+  headers={['Giá đang…', 'Mức hoạt động như…', 'Bằng chứng của phản ứng']}
+  rows={[
+    ['Ở trên vùng, giảm xuống gần vùng', 'Hỗ trợ', 'Nến râu từ chối, đóng cửa lại phía trên vùng'],
+    ['Ở dưới vùng, tăng lên gần vùng', 'Kháng cự', 'Nến râu từ chối, đóng cửa lại phía dưới vùng'],
+    ['Đóng cửa xuyên qua và giữ bên kia', 'Vai trò đổi (xem sự đảo vai)', 'Retest từ phía bên kia giữ được']
   ]}
 />
+
+## Ví dụ thực hành
+
+### Ví dụ 1: một vùng đi ngang sạch (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+Trên M15, vàng tạo swing high ở 2319.80 và 2320.40, và swing low ở 2305.20 và 2304.60. ATR(14) trên M15 khoảng $3,00 (30 pip), nên dung sai khoảng $0,75 (7,5 pip). Hai đỉnh cách nhau $0,60 và hai đáy cách nhau $0,60, nằm trong dung sai. Vùng kháng cự: 2319.80 đến 2320.40 (cộng râu đến 2321.00). Vùng hỗ trợ: 2304.60 đến 2305.20 (cộng râu đến 2303.90).
+
+Giá từ chối vùng kháng cự lần thứ ba với một lần đóng cửa quay lại phía dưới ở 2317.00. Đó là một phản ứng tại mức đã đánh dấu, chưa phải một lệnh: quy tắc vào lệnh nằm ở [Hồi quy về trung bình](/strategies/mean-reversion).
+
+### Ví dụ 2: phản ví dụ, không phải một mức
+
+Vàng có một đỉnh ở 2330.00 ba ngày trước và một đỉnh khác ở 2335.00 hôm nay. Chúng cách nhau $5,00 (50 pip): xa hơn nhiều so với dung sai $0,75, và hai đỉnh nằm trên các swing khác nhau với các nến theo xu hướng ở giữa. Đây là chuỗi đỉnh tăng dần, không phải một mức kháng cự. Vẽ đường ở 2332.50 là bịa ra một mức chưa từng được kiểm tra.
+
+<Callout type="trap" title="Tin rằng 'nhiều lần chạm hơn' nghĩa là 'mạnh hơn'">
+Nhiều hướng dẫn cho người mới nói mỗi lần giữ được làm mức mạnh thêm. Những người khác lập luận mỗi lần chạm tiêu thụ các lệnh bảo vệ mức, nên kiểm tra nhiều sẽ làm nó yếu đi. Cả hai đều là lời giải thích, không phải quy luật đã đo. Lập trường thực dụng của KB: coi một mức là *hợp lệ* từ hai phản ứng, coi lần chạm thứ ba hoặc thứ tư là thông tin (giá đang ép vào nó), và đừng giả định rằng nó phải giữ hay phải vỡ. Hãy chờ một cú phá đóng cửa hoặc một sự từ chối rồi mới hành động.
+</Callout>
+
+## Bài liên quan
+
+[Đảo vai trò](/support-resistance/role-reversal-flip) · [Vùng Cung & Cầu](/support-resistance/supply-and-demand-zones) · [Chất lượng vùng](/support-resistance/zone-quality) · [Swing High/Low](/key-levels/swing-high-low) · [Mức giá tròn](/key-levels/round-numbers) · [Bảng thuật ngữ](/together/glossary)
+
+## Câu hỏi thường gặp
+
+**H: Tôi nên vẽ mức là đường hay vùng?**
+Đ: Vùng. Giá hiếm khi đảo chiều tại một mức giá chính xác, và báo giá vàng khác nhau đôi chút giữa các broker. Vùng còn cho một stop theo cấu trúc: ngay ngoài cạnh xa của nó.
+
+**H: Tôi đánh dấu mức trên khung thời gian nào?**
+Đ: Đánh dấu trên M15 hoặc H1, rồi kiểm tra H4 và Daily xem có mức nào gần mức của bạn không. Một mức xuất hiện trên nhiều khung có nhiều lý do hơn để quan trọng.
+
+**H: Biểu đồ nên có bao nhiêu mức?**
+Đ: Ít hơn bạn nghĩ. Nếu biểu đồ phủ đầy vùng, bạn đang đánh dấu nhiễu; chỉ giữ những vùng có ít nhất hai phản ứng và nằm gần giá hiện tại hoặc ở một mốc lớn.
+
+**H: Mức giá có giống order block hay vùng cung/cầu không?**
+Đ: Chúng chồng lấn nhưng được định nghĩa khác nhau. Một mức được xây từ các phản ứng lặp lại; vùng cung/cầu được xây từ một cơ sở và một nhịp rời vùng mạnh ([Vùng Cung & Cầu](/support-resistance/supply-and-demand-zones)).
+
+<KeyTakeaways items={[
+  "Một mức là vùng mà giá đã phản ứng ít nhất hai lần; một đường kẻ từ một cái râu nến là phỏng đoán.",
+  "Quy tắc đánh dấu của KB: gom các swing fractal 3 nến trong khoảng 0,25 × ATR(14) và vẽ từ cạnh thân đến râu.",
+  "Các mức được công bố có chút ủng hộ nghiên cứu (Osler, Brock và cộng sự), nhưng không có gì ở đây chứng minh một mức vàng cụ thể sẽ giữ.",
+  "Việc nhiều lần chạm làm mức mạnh hơn hay yếu hơn còn tranh cãi; hãy chờ một cú phá đóng cửa hoặc một sự từ chối.",
+  "Giữ ít mức hơn nhưng chất lượng hơn, xếp hạng theo khung thời gian và sự hội tụ."
+]} />
+
+---
+*Tài liệu tham khảo:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Edwards, R., Magee, J. (1948). *Technical Analysis of Stock Trends*. Osler, C. (2000). "Support for resistance: technical analysis and intraday exchange rates." *FRBNY Economic Policy Review* 6(2). Osler, C. (2003). "Currency orders and exchange rate dynamics." *Journal of Finance* 58(5). Brock, W., Lakonishok, J., LeBaron, B. (1992). "Simple technical trading rules and the stochastic properties of stock returns." *Journal of Finance* 47(5). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

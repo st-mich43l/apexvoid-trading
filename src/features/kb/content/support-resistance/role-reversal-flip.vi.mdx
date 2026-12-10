@@ -1,36 +1,114 @@
 export const frontmatter = { 
   title: 'Đảo vai trò (S/R Flip)', 
-  description: 'Cách hỗ trợ bị phá vỡ trở thành kháng cự và kháng cự bị phá vỡ trở thành hỗ trợ.' 
+  description: 'Khi một mức đã bị phá và giữ được ở phía bên kia đổi vai trò, cách phân biệt đảo vai được chấp nhận với phá giả, và điều gì đã và chưa được xác lập.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
-# Đảo vai trò (S/R Flip)
+# Đảo vai trò (The S/R Flip)
 
-Một trong những hiện tượng đáng tin cậy nhất và có thể giao dịch được trong phân tích kỹ thuật là khái niệm đảo vai trò (role reversal). Khi một mức hỗ trợ hoặc kháng cự quan trọng bị phá vỡ, vai trò của nó sẽ đảo ngược.
+Một mức từng giữ giá xuống, sau khi giá đã đi xuyên qua và ở lại, có thể bắt đầu giữ giá lên. Trader theo dõi sự đổi vai trò này vì lần retest mức cũ cho một nơi gần, hợp lý để chấp nhận sai.
 
-*   **Kháng cự bị phá vỡ trở thành Hỗ trợ.**
-*   **Hỗ trợ bị phá vỡ trở thành Kháng cự.**
+<ConceptCard title="Định nghĩa">
+**Đảo vai trò** (S/R flip) là khi một vùng hỗ trợ hoặc kháng cự *bị phá và được chấp nhận*, rồi sau đó hoạt động với vai trò ngược lại: kháng cự bị phá hoạt động như hỗ trợ, hỗ trợ bị phá hoạt động như kháng cự.
+</ConceptCard>
 
-## Tâm lý của sự Đảo vai trò (The Flip)
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Giá trên trang này là minh họa lý tưởng hóa.*
 
-Khi giá xuyên phá một mức kháng cự mạnh, những nhà giao dịch đã bán khống (short) tại mức kháng cự đó giờ đây bị mắc kẹt trong các vị thế thua lỗ. Khi giá tất yếu quay trở lại để retest mức bị phá vỡ đó, những người bán khống bị mắc kẹt sẽ mua vào để đóng vị thế của họ ở mức hòa vốn (breakeven). Đồng thời, những nhà giao dịch đã bỏ lỡ đợt breakout ban đầu cũng mua tại nhịp retest. Sự gia tăng áp lực mua này biến mức kháng cự cũ thành hỗ trợ mới.
+## Vì sao nó có thể xảy ra (và ta chắc đến đâu)
 
-Tâm lý ngược lại được áp dụng khi hỗ trợ bị phá vỡ, biến nó thành kháng cự.
+Có hai lời giải thích thường được đưa ra. Cả hai đều hợp lý, và không cái nào được chứng minh cho XAU/USD:
+
+- **Vị thế:** những trader đã bán tại kháng cự giờ giữ lệnh short đang lỗ sau cú phá; một số thoát gần giá vào lệnh khi giá quay lại, tức là mua ở mức cũ. Những trader bỏ lỡ cú phá chờ retest. Kết quả là lực mua gần kháng cự cũ.
+- **Trí nhớ và sự chú ý:** mức vẫn còn trên mọi biểu đồ. Những trader từng theo dõi nó như kháng cự vẫn tiếp tục theo dõi, nên nó vẫn thu hút lệnh, nay ở phía bên kia.
+
+Câu chuyện thứ nhất là kiểu lời giải thích của khung lý thuyết (ta không thấy vị thế của ai trên vàng giao ngay). Câu chuyện thứ hai chỉ nói rằng mọi người nhìn cùng những nơi. Hãy coi cả hai là lý do mô hình *có thể* xảy ra, không phải lý do nó *sẽ* xảy ra. Điều quan sát được là chuỗi: một cú phá, một lần đóng cửa vượt vùng, và một retest giữ được hoặc không.
+
+Đây cũng không phải một thiết lập hiếm và "đáng tin cậy nhất". KB không có nguồn nào xếp nó trên các mô hình khác; nhiều cú phá không bao giờ retest, và một số retest thất bại.
 
 <AnnotatedChart chartData={chartRegistry.SR} />
 
-## Giao dịch S/R Flip
+## Định nghĩa vận hành
 
-S/R flip là một kỹ thuật vào lệnh cơ bản dành cho các nhà giao dịch theo xu hướng và giao dịch breakout. Thay vì mua breakout một cách mù quáng (điều thường dẫn đến việc bị mắc kẹt trong một cú fakeout), việc chờ đợi nhịp retest và sự đảo vai trò cung cấp một sự xác nhận về cấu trúc và một vùng cắt lỗ (stop-loss) chặt chẽ.
+KB dùng định nghĩa **dựa trên giá đóng cửa** (cùng định nghĩa dùng cho [BOS](/price-action/bos) và [Breakout & Retest](/strategies/breakout-retest)):
 
-<KeyTakeaways 
-  items={[
-    "Các mức hỗ trợ và kháng cự hoán đổi vai trò một khi bị phá vỡ.",
-    "Tâm lý của các nhà giao dịch bị mắc kẹt và những người mua breakout thúc đẩy hiện tượng này.",
-    "Giao dịch nhịp retest (flip) nhìn chung an toàn hơn giao dịch đợt breakout ban đầu."
+1. **Có một mức.** Ít nhất hai phản ứng trước đó tại cùng một vùng ([Hỗ trợ & Kháng cự](/support-resistance/support-and-resistance)).
+2. **Nó bị phá.** Một nến trên khung thiết lập (M15 hoặc H1) **đóng cửa** vượt vùng. Râu nến xuyên qua không phải cú phá.
+3. **Được chấp nhận.** Giá giữ bên kia vùng trong vài nến mà không đóng cửa quay lại xuyên qua.
+4. **Được retest.** Giá quay lại vùng từ phía mới.
+5. **Giữ được.** Retest tạo ra một sự từ chối (đóng cửa lại theo hướng cú phá). Chỉ khi đó mức mới thực sự *hoạt động* với vai trò mới.
+
+<StepFlow steps={[
+  "**Mức:** hai phản ứng trở lên tại một vùng đã đánh dấu.",
+  "**Phá:** một lần đóng cửa vượt vùng trên M15 hoặc H1.",
+  "**Chấp nhận:** vài nến bên kia vùng, không nến nào đóng cửa quay lại xuyên qua.",
+  "**Retest:** giá quay lại vùng từ phía mới.",
+  "**Phản ứng:** một sự từ chối M5 đóng cửa rời xa vùng. Không có điều này, chưa có sự đảo vai nào được chứng minh.",
+  "**Điều kiện thất bại:** bất kỳ lần đóng cửa nào quay lại xuyên vùng đều hủy sự đảo vai."
+]} />
+
+<CompareTable
+  title="Đảo vai được chấp nhận so với phá giả"
+  headers={['Quan sát', 'Đảo vai được chấp nhận', 'Phá giả (đảo vai thất bại)']}
+  rows={[
+    ['Nến phá', 'Đóng cửa vượt vùng', 'Chỉ có râu vượt, hoặc đóng cửa vượt rồi đảo chiều nhanh'],
+    ['Sau cú phá', 'Giữ bên kia trong vài nến', 'Sớm đóng cửa quay lại trong vùng cũ'],
+    ['Retest', 'Chậm lại ở vùng, nến nhỏ, râu bị từ chối', 'Nến lớn đóng cửa quay lại xuyên vùng'],
+    ['Ý nghĩa', 'Vùng đã đổi vai trò', 'Cú phá là một cú quét stop; mức cũ vẫn còn nguyên']
   ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: kháng cự thành hỗ trợ
+
+Một vùng kháng cự M15 ở 2319.50 đến 2320.40 có hai phản ứng. Một nến M15 đóng cửa ở 2323.00, trên vùng, và các nến tiếp theo giữ trên 2320.40. Giá rồi giảm về 2320.60 và một nến M5 có râu xuống 2319.90, đóng cửa ở 2322.20. Vùng đã hoạt động như hỗ trợ: một sự đảo vai.
+
+Quy tắc giao dịch (stop ngoài đáy retest cộng khoảng đệm, quy tắc bỏ lệnh, mục tiêu) nằm ở [Breakout & Retest](/strategies/breakout-retest).
+
+### Ví dụ 2: hỗ trợ thành kháng cự
+
+Một vùng hỗ trợ M15 ở 2300.00 đến 2300.60 có hai phản ứng. Một nến đóng cửa ở 2297.40 và giá ở lại phía dưới. Giá hồi lên 2300.30, một nến M5 đóng cửa ở 2298.10, bị từ chối. Vùng giờ hoạt động như kháng cự.
+
+### Phản ví dụ: cú phá hóa ra là cú quét
+
+Lấy Ví dụ 1: giá có râu lên 2322.00 nhưng nến M15 đóng cửa ở 2319.80, quay lại trong vùng. Đó không phải cú phá; đó là một cú quét kháng cự (xem [Liquidity Sweep](/smc/liquidity-sweep)). Giao dịch một "sự đảo vai" từ nến đó là giao dịch một mức chưa hề đổi vai trò.
+
+<Callout type="trap" title="Gọi lần retest đầu tiên là sự đảo vai chắc chắn">
+Retest là một phép thử, không phải một kết quả. Mức chỉ đã đảo vai nếu retest tạo ra một sự từ chối. Nếu một nến đóng cửa quay lại xuyên vùng, sự đảo vai bị hủy và vị thế lẽ ra đã thoát ở stop theo cấu trúc ngay ngoài vùng retest.
+</Callout>
+
+## Bài liên quan
+
+[Hỗ trợ & Kháng cự](/support-resistance/support-and-resistance) · [Breakout & Retest](/strategies/breakout-retest) · [BOS](/price-action/bos) · [Liquidity Sweep](/smc/liquidity-sweep) · [Bảng thuật ngữ](/together/glossary)
+
+## Câu hỏi thường gặp
+
+**H: Giá phải ở bên kia vùng bao lâu thì được coi là chấp nhận?**
+Đ: Không có con số đã nghiên cứu. KB yêu cầu vài nến trên khung thiết lập mà không đóng cửa quay lại xuyên qua. Hãy nêu con số của riêng bạn trước phiên và giữ nó.
+
+**H: Một sự đảo vai có cần retest mới thật không?**
+Đ: Sự đảo vai chỉ mới được *chứng minh* khi một retest giữ được. Nhiều cú phá không bao giờ retest; chúng cứ thế tiếp tục, và khi đó không có gì để giao dịch theo phương pháp này.
+
+**H: Vùng đã đảo vai có giống "flip zone" trong playbook không?**
+Đ: Trang này nói về khái niệm cổ điển. Các quy tắc giao dịch riêng của playbook tách biệt với bài này.
+
+**H: Một mức có thể đảo vai nhiều lần không?**
+Đ: Có. Mỗi lần nó bị phá và được chấp nhận, vai trò đổi, và nó có thể đổi ngược lại. Một vùng đảo vai liên tục thường là dấu hiệu của vùng đi ngang, không phải xu hướng.
+
+<KeyTakeaways items={[
+  "Đảo vai trò nghĩa là một vùng bị phá và được chấp nhận sau đó hoạt động với vai trò ngược lại; nó chỉ được chứng minh khi một retest giữ được.",
+  "Định nghĩa của KB dựa trên giá đóng cửa: đóng cửa vượt vùng, được chấp nhận bên kia, một retest và một sự từ chối.",
+  "Râu nến xuyên vùng rồi đóng cửa quay lại là cú quét, không phải cú phá.",
+  "Lời giải thích về vị thế (trader bị mắc kẹt) là một câu chuyện hợp lý, không phải cơ chế đã chứng minh trên vàng giao ngay.",
+  "Bất kỳ lần đóng cửa nào quay lại xuyên vùng đều hủy sự đảo vai; stop nằm ngay ngoài vùng retest."
+]} />
+
+---
+*Tài liệu tham khảo:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*, về sự đảo vai hỗ trợ/kháng cự. Osler, C. (2003). "Currency orders and exchange rate dynamics." *Journal of Finance* 58(5). Bulkowski, T. (2021). *Encyclopedia of Chart Patterns*, 3rd ed., về throwback và pullback (dữ liệu cổ phiếu; không phải vàng). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

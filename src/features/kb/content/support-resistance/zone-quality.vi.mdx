@@ -1,39 +1,109 @@
 export const frontmatter = { 
-  title: 'Đánh giá Chất lượng Vùng (Zone Quality)', 
-  description: 'Cách xác định các vùng cung và cầu nào có khả năng giữ vững cao nhất.' 
+  title: 'Đánh giá Chất lượng Vùng', 
+  description: 'Bảng chấm điểm minh bạch cho vùng cung và cầu: sức mạnh nhịp rời vùng, phá cấu trúc, độ mới, kích thước cơ sở và sự hội tụ, cùng giới hạn của những gì việc chấm điểm chứng minh.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { LevelStrengthRater } from '../../components/LevelStrengthRater';
 
 # Đánh giá Chất lượng Vùng
 
-Không phải tất cả các vùng cung và cầu đều được tạo ra như nhau. Đánh dấu mọi vùng hình thành trên biểu đồ sẽ cho quá nhiều ứng viên. KB chấm điểm một vùng trước khi giao dịch; các yếu tố dưới đây là quy tắc kinh nghiệm từ lý thuyết cung/cầu, không phải thống kê đã đo.
+Đánh dấu mọi vùng cho quá nhiều ứng viên. Chấm điểm biến "trông có vẻ tốt" thành một danh sách câu hỏi ngắn mà bạn trả lời theo cùng một cách mỗi lần.
 
-## Các Yếu tố Chính quyết định Sức mạnh Vùng
+<ConceptCard title="Định nghĩa">
+**Điểm vùng (zone grade)** là điểm từ một checklist cố định áp dụng cho một vùng *trước khi* bạn xem tín hiệu. Nó xếp hạng các thiết lập theo số tiêu chí chúng đáp ứng. Nó **không** đo xác suất một vùng giữ được.
+</ConceptCard>
 
-1.  **Sức mạnh của Nhịp Di chuyển (Sự mất cân bằng - Imbalance):** Giá đã rời khỏi vùng đó mạnh mẽ đến mức nào? Một nhịp rời vùng lớn, gần như thẳng đứng (xem [Displacement](/price-action/displacement-imbalance): tối thiểu 1,5×ATR(14)) được lý thuyết cung/cầu diễn giải là lệnh chưa khớp còn lại. Đó là một lời giải thích, không phải điều biểu đồ chứng minh. Nhịp rời vùng chậm chạp là bằng chứng yếu hơn.
-2.  **Phá vỡ Cấu trúc (BOS / CHoCH):** Nhịp di chuyển xuất phát từ vùng đó có phá vỡ một mức cấu trúc quan trọng nào không? Một vùng gây ra sự phá vỡ cấu trúc lớn mạnh hơn đáng kể so với một vùng chỉ tạo ra một swing nhỏ.
-3.  **Độ tươi mới (Freshness):** Đây có phải là lần đầu tiên giá quay trở lại vùng này không? KB ưu tiên lần quay lại đầu tiên. Lý thuyết cho rằng các lần chạm sau tiêu thụ lệnh đang chờ và làm vùng yếu đi; điều này được dạy rộng rãi nhưng ở đây chưa được kiểm chứng.
-4.  **Thời gian tại Cơ sở (Time at Base):** Giá đã tích lũy trong bao lâu trước khi xảy ra nhịp mở rộng (impulsive move)? Phần cơ sở ngắn (một đến vài nến) cho vùng hẹp hơn, nên stop hẹp hơn. Cơ sở dài, lộn xộn cho vùng rộng và mơ hồ. KB coi đây là ưu tiên thực dụng, không phải thống kê.
-5.  **Dàn xếp Thanh khoản (Liquidity Engineering):** Có thanh khoản rõ ràng (như các đáy bằng nhau hoặc một đường xu hướng - trendline) nằm ngay *trước* vùng đó không? Nếu có, giá có thể quét (sweep) nó trên đường vào vùng của bạn. Điều này có thể có lợi hoặc bất lợi: vùng nằm sau thanh khoản rõ ràng dễ được chạm tới hơn, nhưng một cú quét mà đóng cửa xuyên qua cạnh xa (distal) của vùng thì vùng đó coi như đã hết.
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Bảng chấm điểm là một ví dụ làm việc của KB, không phải chuẩn ngành, và không có tỷ lệ thắng nào được nêu cho bất kỳ hạng nào.*
 
-<Callout type="tip">
-Luôn căn chỉnh các vùng của bạn với xu hướng trên khung thời gian lớn hơn. Việc thực hiện một giao dịch tại vùng cung khung 5 phút trong một xu hướng tăng khung ngày là công thức dẫn đến việc bị dính stop loss.
-</Callout>
+## Điểm số dùng để làm gì, và không dùng để làm gì
 
-### Thực hành: Đánh giá Vùng
+Chấm điểm giúp bạn (1) loại các vùng yếu, (2) phân bổ sự chú ý, và (3) nhất quán. Nó không chứng minh vùng hạng "A" thắng nhiều hơn vùng hạng "C": KB không có dữ liệu về điều đó. Hãy coi điểm số là bộ lọc cho quy trình *của bạn*, rồi đối chiếu với nhật ký của chính mình ([Kỳ vọng](/risk-management/expectancy)).
 
-Sử dụng thành phần tương tác bên dưới để đánh giá sức mạnh của các mức thị trường khác nhau dựa trên các tiêu chí trên.
+## Các tiêu chí
+
+1. **Sức mạnh nhịp rời vùng.** Giá có rời đi bằng displacement không (biên độ ≥ 1,5 × ATR(14), đóng cửa gần cực trị; xem [Displacement](/price-action/displacement-imbalance))? Một nhịp rời vùng lớn, một chiều là bằng chứng tốt hơn một đợt trôi chậm. Lời giải thích "lệnh chưa khớp" là lý thuyết; điều quan sát được là độ lớn của nhịp đi.
+2. **Phá cấu trúc.** Nhịp rời vùng có phá một swing quan trọng không ([BOS](/price-action/bos))? Vùng tạo ra cú phá lớn xếp trên vùng chỉ tạo swing nhỏ.
+3. **Độ mới.** Đây có phải lần quay lại đầu tiên không? KB ưu tiên lần quay lại đầu tiên; lý thuyết nói mỗi lần chạm tiêu thụ lệnh đang chờ, dù điều này chưa được kiểm chứng ở đây. Vùng bị chạm quá hai lần được coi là đã hết.
+4. **Kích thước cơ sở.** Cơ sở ngắn (một đến vài nến) cho vùng hẹp hơn và stop hẹp hơn. Cơ sở dài, lộn xộn cho vùng rộng, mơ hồ. Đây là ưu tiên thực dụng.
+5. **Thanh khoản và sự hội tụ.** Có thanh khoản ngay trước vùng (các đáy bằng nhau, một đường xu hướng) mà giá có thể quét trên đường vào không? Vùng có trùng với một yếu tố *độc lập*: mức giá tròn, đỉnh/đáy phiên hoặc ngày, mức HTF? Hai nhãn trên cùng một nến chỉ tính một ([Hội tụ](/confluence/what-is-confluence)).
+6. **Đồng hướng HTF.** Vùng thuận thiên hướng HTF (vùng cầu trong xu hướng tăng HTF) xếp trên vùng ngược xu hướng.
+
+<StepFlow steps={[
+  "**Nhịp rời vùng:** ít nhất 1,5 × ATR(14) và đóng cửa gần cực trị; nếu không thì bỏ.",
+  "**Cấu trúc:** có phá một swing không?",
+  "**Độ mới:** lần quay lại đầu tiên điểm cao nhất; hơn hai lần chạm là đã hết.",
+  "**Cơ sở:** dải hẹp, vài nến.",
+  "**Hội tụ:** ít nhất một yếu tố độc lập thêm.",
+  "**HTF:** thuận thiên hướng, không ngược."
+]} />
+
+<CompareTable
+  title="Bảng chấm điểm ví dụ (ví dụ làm việc của KB)"
+  headers={['Tiêu chí', 'Đạt (1 điểm)', 'Không đạt (0)']}
+  rows={[
+    ['Nhịp rời vùng là displacement', 'Biên độ ≥ 1,5 × ATR(14), đóng cửa gần cực trị', 'Nhịp rời chậm hoặc nhỏ'],
+    ['Phá một swing', 'Có', 'Không'],
+    ['Mới (lần quay lại đầu)', 'Có', 'Đã có lần chạm trước'],
+    ['Cơ sở gọn', '≤ 3 nến', 'Cơ sở dài hoặc lộn xộn'],
+    ['Hội tụ độc lập', 'Ít nhất một', 'Không có'],
+    ['Đồng hướng HTF', 'Có', 'Ngược xu hướng']
+  ]}
+/>
+
+Tổng 5 đến 6: **A**; 4: **B**; 2 đến 3: **C**; 0 đến 1: bỏ. Các ngưỡng là quy ước chọn cho bài tập, không phải thang đo đã được kiểm chứng.
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+ATR(14) trên M15 là $3,00, nên displacement cần biên độ ít nhất $4,50.
+
+### Ví dụ 1: hạng A
+
+Một vùng cầu từ cơ sở hai nến ở 2304.90 đến 2307.00. Nến rời vùng có biên độ $9,60 và đóng cửa ở đỉnh, phá một swing. Đây là lần quay lại đầu tiên. Vùng nằm ngay dưới mức giá tròn 2300.00 và theo sau một xu hướng tăng H1. Điểm: nhịp rời 1, swing 1, mới 1, gọn 1, hội tụ 1 (mức giá tròn), HTF 1 = 6. **A.**
+
+### Ví dụ 2: hạng C
+
+Một vùng cung từ cơ sở năm nến lộn xộn ở 2338.00 đến 2341.50, biên độ nhịp rời $4,60 (vừa trên phép thử $4,50), không phá swing nào, lần chạm thứ hai, không có hội tụ, ngược xu hướng tăng H1. Điểm: nhịp rời 1, swing 0, mới 0 (lần chạm thứ hai), gọn 0, hội tụ 0, HTF 0 = 1. **Bỏ.** Vùng có trên biểu đồ, và bảng chấm điểm là thứ ngăn nó bị giao dịch bốc đồng.
+
+### Phản ví dụ: hạng cao vẫn thua
+
+Một vùng đạt hạng A và giá từ chối nó, rồi quay lại và đóng cửa vượt cạnh distal. Điểm số đo *vùng đáp ứng checklist tốt đến đâu*, không phải việc nó có giữ hay không. Chấp nhận điều này là lý do stop nằm ngay ngoài cạnh distal.
 
 <LevelStrengthRater />
 
-<KeyTakeaways 
-  items={[
-    "Đánh giá các vùng dựa trên sức mạnh của nhịp rời đi, sự phá vỡ cấu trúc và độ tươi mới.",
-    "Lần chạm đầu tiên của một vùng là đáng tin cậy nhất.",
-    "Bối cảnh khung thời gian lớn hơn quyết định tính hợp lệ của các vùng khung thời gian nhỏ hơn."
-  ]}
-/>
+<Callout type="trap" title="Coi điểm số là xác suất">
+"A" không có nghĩa là "xác suất cao". Một bảng chấm điểm sắp xếp sự chú ý của bạn; nó không biến giả thuyết thành thống kê. Nếu bạn tăng khối lượng cho hạng A, bạn đang cược rằng checklist có khả năng dự báo, điều mà bạn chưa kiểm chứng. Hãy đặt khối lượng theo rủi ro (xem [Định kích thước vị thế](/risk-management/position-sizing)), không theo điểm số.
+</Callout>
+
+## Bài liên quan
+
+[Vùng Cung & Cầu](/support-resistance/supply-and-demand-zones) · [Hỗ trợ & Kháng cự](/support-resistance/support-and-resistance) · [Hội tụ là gì](/confluence/what-is-confluence) · [Chấm điểm mức giá](/confluence/grading-levels) · [Bảng thuật ngữ](/together/glossary)
+
+## Câu hỏi thường gặp
+
+**H: Vì sao "quá hai lần chạm là đã hết"?**
+Đ: Đó là quy ước của KB rút ra từ lý thuyết rằng mỗi lần chạm tiêu thụ lệnh đang chờ. Bằng chứng cho nó còn mỏng, vì vậy trang này yêu cầu bạn đối chiếu với nhật ký của chính mình.
+
+**H: Tôi có thể dùng tiêu chí của riêng mình không?**
+Đ: Có, nếu bạn viết chúng ra và áp dụng giống nhau mỗi lần. Một bảng chấm điểm mà bạn đổi sau khi thấy kết quả lệnh thì không phải là bảng chấm điểm.
+
+**H: Còn vùng từ biểu đồ Daily thì sao?**
+Đ: Vùng HTF có trọng lượng hơn ở tiêu chí đồng hướng HTF và thường rộng hơn, nên hãy kiểm tra stop vẫn trả đủ ở mục tiêu của bạn. Nếu không, bỏ lệnh thay vì siết stop.
+
+**H: Hạng B có giao dịch không?**
+Đ: Đó là quyết định chính sách. Hãy quyết định trước phiên những hạng nào bạn hành động, và áp dụng nhất quán.
+
+<KeyTakeaways items={[
+  "Điểm vùng xếp hạng các thiết lập theo một checklist cố định; nó không phải xác suất thành công.",
+  "Tiêu chí: sức mạnh nhịp rời vùng, phá cấu trúc, độ mới, kích thước cơ sở, hội tụ độc lập, đồng hướng HTF.",
+  "Các ngưỡng (A, B, C) là quy ước cho bài tập, không phải thang đo đã kiểm chứng.",
+  "Một hạng cao vẫn có thể thua; stop ngoài cạnh distal xử lý điều đó.",
+  "Đặt khối lượng theo rủi ro, không theo điểm số."
+]} />
+
+---
+*Tài liệu tham khảo:* Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Bảng chấm điểm là ví dụ làm việc của riêng KB. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

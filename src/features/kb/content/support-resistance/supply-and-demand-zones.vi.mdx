@@ -1,6 +1,6 @@
 export const frontmatter = { 
   title: 'Vùng Cung và Cầu (Supply and Demand Zones)', 
-  description: 'Vượt ra khỏi các đường hỗ trợ/kháng cự đơn lẻ để đến với các vùng giá.' 
+  description: 'Vùng được xây từ một cơ sở và một nhịp rời vùng mạnh: định nghĩa vận hành, cách vẽ cạnh proximal và distal, khác gì mức giá và order block, và phần nào là lý thuyết.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
@@ -8,36 +8,104 @@ import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Vùng Cung và Cầu
 
-Mặc dù hỗ trợ và kháng cự truyền thống thường được vẽ dưới dạng các đường đơn lẻ trên biểu đồ, nhưng thị trường hiếm khi tôn trọng một mức giá chính xác đến từng xu. Một cách tiếp cận mạnh mẽ hơn là xem những khu vực này như những **vùng** Cung (Supply) và Cầu (Demand).
+Một mức hỗ trợ hoặc kháng cự được xây từ các phản ứng lặp lại. Một vùng cung hoặc cầu được xây theo cách ngược lại: *một* nhịp rời vùng dứt khoát từ một đoạn tích lũy nhỏ, được đánh dấu là nơi giá có thể quay lại.
 
-<ConceptCard title="Tại sao lại là Vùng (Zones)?">
-Lệnh lớn thường không được khớp tại một mức giá duy nhất; chúng được chia ra trong một phạm vi giá để hạn chế trượt giá (slippage). Lý thuyết cung/cầu đọc phần cơ sở đứng trước một nhịp mạnh là dấu vết của những lệnh như vậy. Đó là một lời giải thích, không phải quan sát: biểu đồ chỉ cho thấy cơ sở và nhịp rời vùng, không cho thấy ai đã giao dịch. Vàng giao ngay không có sổ lệnh tập trung, nên không có cách nào xác nhận điều này.
+<ConceptCard title="Định nghĩa">
+**Vùng cầu (demand zone)** là *cơ sở* (base: một hoặc vài nến tích lũy) mà từ đó giá rời đi mạnh lên trên. **Vùng cung (supply zone)** là cơ sở mà từ đó giá rời đi mạnh xuống dưới. Vùng là dải từ cạnh proximal đến cạnh distal của cơ sở đó.
 </ConceptCard>
 
-## Nhận diện các Vùng
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Giá trên trang này là minh họa lý tưởng hóa.*
 
-*   **Vùng Cầu (Demand Zone - Khởi nguồn của xu hướng tăng):** Được tìm thấy tại điểm khởi nguồn của một đợt mở rộng tăng giá mạnh. Tìm kiếm cây nến giảm cuối cùng (hoặc phạm vi tích lũy) trước một đợt mở rộng tăng giá (bullish expansion) phá vỡ cấu trúc.
-*   **Vùng Cung (Supply Zone - Khởi nguồn của xu hướng giảm):** Được tìm thấy tại điểm khởi nguồn của một đợt mở rộng giảm giá mạnh. Tìm kiếm cây nến tăng cuối cùng (hoặc phạm vi tích lũy) trước một đợt mở rộng giảm giá (bearish expansion) phá vỡ cấu trúc.
+## Ý tưởng đến từ đâu
+
+Quy luật đầu tiên của Wyckoff là quy luật cung và cầu: giá tăng khi cầu vượt cung và giảm khi cung vượt cầu (xem [Wyckoff](/wyckoff/who-was-wyckoff-and-the-three-laws)). Giao dịch theo vùng, được phổ biến vào những năm 2000 (thường được gán cho Sam Seiden), áp dụng quy luật đó vào *nơi* một nhịp mạnh bắt đầu. Order block của ICT là phiên bản một nến của cùng ý tưởng ([Order Block](/order-block/what-is-ob)).
+
+**Quan sát được:** một cơ sở, một nhịp rời vùng, và điều giá làm khi quay lại.
+**Lý thuyết:** cơ sở chứa các lệnh chưa khớp, mà giá quay lại sẽ gặp. Ta không thấy lệnh trên vàng giao ngay, nên KB coi đó là lời giải thích, không phải sự thật.
+
+## Định nghĩa vận hành (quy ước KB)
+
+Trên **M15 hoặc H1**:
+
+1. **Cơ sở:** một đến vài nến thân nhỏ trong một dải hẹp.
+2. **Nhịp rời vùng:** các nến rời khỏi cơ sở phải là một [displacement](/price-action/displacement-imbalance): biên độ ít nhất 1,5 × ATR(14), đóng cửa gần cực trị, và phá một swing. Trôi chậm ra khỏi cơ sở không phải nhịp rời vùng.
+3. **Cạnh:** **cạnh proximal** là cạnh thân nến hướng về phía giá (đỉnh các thân với vùng cầu, đáy các thân với vùng cung). **Cạnh distal** là cực trị của râu nến xa nhất.
+4. **Hết hiệu lực:** vùng hết hiệu lực khi một nến **đóng cửa** vượt cạnh distal, hoặc sau nhiều lần chạm (xem [Chất lượng vùng](/support-resistance/zone-quality)).
 
 <AnnotatedChart chartData={chartRegistry.SD} />
 
-## Vẽ các Vùng
+<StepFlow steps={[
+  "**Tìm nhịp rời vùng:** một nến displacement phá một swing.",
+  "**Đi ngược về cơ sở:** các nến nhỏ ngay trước đó.",
+  "**Đánh dấu cạnh proximal:** cạnh thân nến hướng về phía giá.",
+  "**Đánh dấu cạnh distal:** cực trị râu nến xa nhất của cơ sở.",
+  "**Kiểm tra độ lớn nhịp rời vùng:** ít nhất 1,5 × ATR(14); nếu không thì không có vùng.",
+  "**Kéo dài vùng sang phải** cho đến khi một nến đóng cửa vượt cạnh distal hoặc vùng hết hiệu lực."
+]} />
 
-Có một số phương pháp để vẽ các vùng, nhưng phổ biến nhất là liên quan đến cây nến ngay trước đợt mở rộng mạnh:
-1.  **Đường Cận biên (Proximal Line):** Đỉnh của vùng tích lũy hoặc giá mở/đóng cửa của nến cơ sở (base candle).
-2.  **Đường Viễn biên (Distal Line):** Điểm cực trị tuyệt đối (râu nến cao/thấp) của vùng tích lũy hoặc nến cơ sở.
-
-<Callout type="warn">
-Một vùng là một dải giá, không phải một đường. Theo quy ước KB (xem [bảng thuật ngữ](/together/glossary)), vùng chạy từ cạnh gần (proximal, cạnh thân nến hướng về phía giá) đến cạnh xa (distal, râu nến xa nhất). Râu nến vượt qua cạnh xa nhưng đóng cửa ngược vào trong vùng thì chưa vô hiệu hóa vùng. Một nến **đóng cửa** vượt qua cạnh xa thì có: vùng đã hết hiệu lực.
-</Callout>
-
-<KeyTakeaways 
-  items={[
-    "Thị trường di chuyển theo các vùng, không phải các đường chính xác.",
-    "Vùng cung/cầu là phần cơ sở đứng trước một nhịp rời vùng mạnh; lời giải thích 'lệnh chưa khớp' là một lý thuyết, không phải điều biểu đồ cho thấy.",
-    "Vẽ các vùng sử dụng nến cơ sở/tích lũy ngay trước một đợt mở rộng mạnh mẽ (impulsive expansion)."
+<CompareTable
+  title="Ba cách đánh dấu cùng một khu vực"
+  headers={['Công cụ', 'Xây từ', 'Cạnh', 'Điểm yếu chính']}
+  rows={[
+    ['Mức hỗ trợ/kháng cự', 'Hai phản ứng trở lên trong quá khứ', 'Cụm swing, vẽ thành vùng', 'Cần lịch sử; hình thành chậm'],
+    ['Vùng cung/cầu', 'Một cơ sở và một nhịp rời vùng mạnh', 'Proximal (thân) đến distal (râu)', 'Quy tắc nhịp rời vùng là quy ước; lý thuyết về lệnh không quan sát được'],
+    ['Order block', 'Nến ngược chiều cuối cùng trước một displacement phá cấu trúc', 'Cùng quy ước, một nến', 'Cùng lý thuyết không quan sát được; ICT thêm các khẳng định về ý đồ']
   ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+ATR(14) trên M15 là $3,00 (30 pip), nên nhịp rời vùng cần biên độ ít nhất $4,50 (45 pip).
+
+### Ví dụ 1: một vùng cầu
+
+Ba nến M15 nhỏ nằm giữa 2304.90 và 2307.60, thân nến nằm giữa 2305.80 và 2307.00. Nến kế tiếp chạy từ 2307.00 lên 2314.50, biên độ $9,60, và phá swing high ở 2313.80. Vượt phép thử $4,50.
+
+- Cạnh proximal: 2307.00. Cạnh distal: 2304.90. Vùng: 2304.90 đến 2307.00, rộng $2,10 (21 pip).
+- Sau đó giá quay lại 2307.40 và một nến M5 bị từ chối. Phản ứng xảy ra *tại vùng*, một nơi đã đánh dấu; quy tắc giao dịch (stop ngoài cạnh distal cộng khoảng đệm, quy tắc bỏ lệnh) thuộc về các chiến lược.
+
+### Ví dụ 2: một vùng cung
+
+Một cơ sở hình thành giữa 2336.50 và 2338.90 (thân nến từ 2336.50 đến 2337.80). Nến kế tiếp giảm từ 2336.50 xuống 2329.50, biên độ $9,40, và phá một swing low. Cạnh proximal: 2336.50. Cạnh distal: 2338.90. Vùng rộng $2,40 (24 pip).
+
+### Ví dụ 3: phản ví dụ, không phải vùng
+
+Một cơ sở ở 2312.00 đến 2313.50 được theo sau bởi một đợt trôi nhẹ lên 2316.00 trong mười hai nến: tổng biên độ $2,50, không phá swing, nến nhỏ hơn ATR. Nhịp rời vùng không đạt phép thử 1,5 × ATR(14), nên **không có vùng**. Đánh dấu nó vẫn là thêm một mức không có bằng chứng đứng sau.
+
+<Callout type="trap" title="Vẽ vùng trên mọi đoạn tích lũy">
+Biểu đồ nào cũng có hàng chục đoạn nghỉ. Một vùng chỉ tồn tại nếu nhịp rời vùng đủ mạnh để phá cấu trúc. Không có quy tắc đó, mọi vùng đi ngang nhỏ đều thành "vùng" và phương pháp không bao giờ có thể sai, vì luôn có một vùng gần đó để đổ lỗi hay ghi công.
+</Callout>
+
+## Bài liên quan
+
+[Chất lượng vùng](/support-resistance/zone-quality) · [Hỗ trợ & Kháng cự](/support-resistance/support-and-resistance) · [Order Block](/order-block/what-is-ob) · [Displacement & Imbalance](/price-action/displacement-imbalance) · [Bảng thuật ngữ](/together/glossary)
+
+## Câu hỏi thường gặp
+
+**H: Vùng cung/cầu có giống order block không?**
+Đ: OB là trường hợp một nến. Một vùng có thể gồm nhiều nến. Cả hai dùng cùng cạnh và cùng quy tắc hết hiệu lực (đóng cửa xuyên cạnh distal).
+
+**H: Tôi vẽ vùng đến râu hay đến thân?**
+Đ: Cả hai, với vai trò khác nhau. Cạnh thân hướng về phía giá (proximal) là nơi phản ứng được kỳ vọng trước; râu xa nhất (distal) là nơi vùng mất hiệu lực.
+
+**H: Vì sao yêu cầu phá swing?**
+Đ: Không có nó, một đoạn nghỉ đứng trước một nhịp nhỏ không khác gì nhiễu. Cú phá cho thấy nhịp rời vùng có ý nghĩa với cấu trúc.
+
+**H: Nên kéo dài vùng bao xa?**
+Đ: Đến khi nó hết hiệu lực: một lần đóng cửa vượt cạnh distal, hoặc sau nhiều lần chạm. Các vùng cũ nhiều ngày trước có ưu tiên thấp hơn các vùng gần giá.
+
+<KeyTakeaways items={[
+  "Vùng cung/cầu là một cơ sở cộng một nhịp rời vùng mạnh; các cạnh là proximal (thân) và distal (râu xa nhất).",
+  "Quy tắc KB: nhịp rời vùng phải là displacement (≥ 1,5 × ATR(14), đóng cửa gần cực trị, phá một swing); nếu không thì không có vùng.",
+  "Vùng chết khi có một lần đóng cửa vượt cạnh distal.",
+  "'Lệnh tổ chức chưa khớp' là lý thuyết không quan sát được trên vàng giao ngay; những gì quan sát được là cơ sở, nhịp rời vùng và lần quay lại.",
+  "Order block là phiên bản một nến của cùng ý tưởng."
+]} />
+
+---
+*Tài liệu tham khảo:* Wyckoff, R. (tài liệu khóa học thập niên 1930; xem module Wyckoff). Seiden, S., giảng dạy cung/cầu của Online Trading Academy (người phổ biến; không có bằng chứng bình duyệt). Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Wilder, J.W. (1978). *New Concepts in Technical Trading Systems* (ATR). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.
