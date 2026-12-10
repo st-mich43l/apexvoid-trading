@@ -1,7 +1,15 @@
 import { type FC } from 'react';
 import { requiredWinRate } from '../../../shared/trading/risk.ts';
+import { useLanguage } from '../../../shared/hooks/useLanguage';
+
+const COPY = {
+  en: { title: 'Win rate vs reward:risk: the breakeven line', lead: 'Minimum win rate to break even before costs:', axis: 'reward : risk →', read: 'Read', body: 'At 1:1 the line sits at 50%; at 3:1 it sits at 25%. Points above the line have positive expectancy before costs, and only if the win rate and average win really hold. Spread, commission and slippage raise the line.' },
+  vi: { title: 'Tỷ lệ thắng và lợi nhuận:rủi ro: đường hòa vốn', lead: 'Tỷ lệ thắng tối thiểu để hòa vốn trước chi phí:', axis: 'lợi nhuận : rủi ro →', read: 'Cách đọc', body: 'Ở 1:1 đường nằm tại 50%; ở 3:1 tại 25%. Điểm nằm trên đường có kỳ vọng dương trước chi phí, và chỉ khi tỷ lệ thắng cùng mức lãi trung bình thực sự giữ được. Spread, phí và trượt giá đẩy đường này lên.' },
+} as const;
 
 export const BreakevenCurve: FC = () => {
+  const { lang } = useLanguage();
+  const text = COPY[lang];
   const W = 440;
   const H = 260;
   const l = 48, r = 16, t = 18, b = 34;
@@ -30,9 +38,9 @@ export const BreakevenCurve: FC = () => {
   return (
     <div className="w-full bg-bg-surface border border-border rounded-lg p-6 my-6">
       <div className="mb-4">
-        <h3 className="text-lg font-bold text-text m-0">Win rate vs Reward:Risk — the breakeven line</h3>
+        <h3 className="text-lg font-bold text-text m-0">{text.title}</h3>
         <p className="text-sm text-text-muted mt-1">
-          The minimum win rate to break even is <code>1 / (1 + R:R)</code>.
+          {text.lead} <code>1 / (1 + R:R)</code>
         </p>
       </div>
       
@@ -69,13 +77,13 @@ export const BreakevenCurve: FC = () => {
             );
           })}
           
-          <text x={l} y={H-1} fontFamily="monospace" fontSize="10" fill="var(--color-text-muted)">reward : risk →</text>
+          <text x={l} y={H-1} fontFamily="monospace" fontSize="10" fill="var(--color-text-muted)">{text.axis}</text>
         </svg>
       </div>
       
       <div className="mt-4 border-l-2 border-accent bg-accent/5 p-3 rounded-r text-sm text-text-muted leading-relaxed">
-        <b className="text-xs font-mono text-accent uppercase tracking-wider block mb-1">Read</b>
-        At 1:1 you need {'>'}50% just to break even; at 3:1 you only need {'>'}25%. Anything above the curve is a profitable edge, below it bleeds.
+        <b className="text-xs font-mono text-accent uppercase tracking-wider block mb-1">{text.read}</b>
+        {text.body}
       </div>
     </div>
   );

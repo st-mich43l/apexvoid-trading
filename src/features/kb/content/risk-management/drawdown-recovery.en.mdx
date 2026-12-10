@@ -1,109 +1,98 @@
 export const frontmatter = {
-  title: 'Drawdown Asymmetry (The Mathematics of Ruin)',
-  description: 'Why a 50% loss requires a 100% gain just to break even. Understanding the exponential mathematics of capital preservation.'
+  title: 'Drawdown Recovery',
+  description: 'Why a 50% loss needs a 100% gain, how drawdown is measured, what changing size does to recovery, and limits worth writing down.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { Sources } from '../../../../shared/components/Sources';
 import { DrawdownAsymmetry } from '../../components/DrawdownAsymmetry';
+import { Quiz } from '../../components/Quiz';
 
-{/* 1. Hook */}
-If you lose $10, you only have to make $10 to get it back, right? Yes, in nominal dollars. But trading is a game of percentages. If you start with $10,000 and lose 50% of your account, you now have $5,000. To get back to $10,000, you don't need a 50% gain on that $5,000. You need a 100% gain. The hole you dug is twice as steep to climb out of. This mathematical asymmetry destroys more careers than bad technical analysis ever will.
+# Drawdown Recovery
 
-{/* 2. Definition */}
-A **Drawdown** is the peak-to-trough decline in your trading account equity. It measures how much money you have lost from your all-time high balance.
-**Drawdown Asymmetry** is the mathematical law that states: as your drawdown increases, the percentage gain required to recover from that drawdown increases at an *exponential* rate.
+Lose half of $10,000 and you have $5,000. A 50% gain returns only $7,500. Getting back needs 100%.
 
-{/* 3. Deep Explanation */}
-## The Asymmetric Curve
+## Definition
 
-The math of drawdown recovery is brutal and unforgiving. 
-The formula to calculate the required gain to recover from a drawdown is:
-`Required Gain = Drawdown / (1 - Drawdown)`
+A **drawdown** is the fall from an equity peak to a later low, as a share of the peak. The peak is the highest equity reached, not the starting balance.
 
-Let's look at how this plays out in reality:
-- **A 10% Drawdown:** You drop from $10,000 to $9,000. To get back to $10k, you need to make $1,000 on a $9,000 balance. That is an **11% gain**. A 10% loss requires an 11% gain. Barely noticeable.
-- **A 20% Drawdown:** You drop to $8,000. You need to make $2,000 on an $8,000 balance. That is a **25% gain**. The gap is widening.
-- **A 50% Drawdown:** You drop to $5,000. You need to make $5,000 on a $5,000 balance. That is a **100% gain**. You have to double your remaining money just to break even.
-- **A 90% Drawdown:** You drop to $1,000. You need to make $9,000 on a $1,000 balance. That is a **900% gain**. Your account is functionally dead.
+`gain needed = drawdown ÷ (1 − drawdown)`
 
-### The Survival Imperative
-This asymmetry is the single reason why professional traders obsess over capital preservation. If you can keep your drawdowns under 15%, your required recovery is virtually 1-to-1. But if you tilt, revenge trade, and allow your account to slide into a 40%+ drawdown, the math essentially guarantees you will never recover without injecting new capital.
-
-{/* 4. Visuals */}
-## Interactive: The Asymmetry Curve
-
-Study the curve below. Notice how the line stays relatively flat for the first 20%, and then goes completely vertical. Your job as a trader is to never let your account reach the vertical part of the curve.
+<Evidence kind="mechanics">This is arithmetic. The curve is not exponential: it is d ÷ (1 − d), which climbs ever faster and grows without bound as the drawdown approaches 100%.</Evidence>
 
 <DrawdownAsymmetry />
 
-{/* 5. How to see it on a chart */}
-## How to Cap Your Drawdown
+## What Controls the Depth
 
-You cannot control when losing streaks happen. But you *can* control how deep the hole gets when they do happen.
+1. **Size per trade.** After *n* losses at risk *r* of current equity, the drawdown is 1 − (1 − r)ⁿ.
+2. **Streak length.** Longer runs become likely as the number of trades grows ([Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks)).
+3. **Open risk.** Several positions that lose together act like one large position.
 
-1. **Use Strict Position Sizing:** Never risk more than 1-2% of your account per trade (see [Position Sizing](/knowledge-base/risk-management/position-sizing)). If you risk 1% per trade, you must lose 10 trades in a row to hit a 10% drawdown.
-2. **Implement a Daily Loss Limit:** Set a hard rule: if you lose 3% of your account in a single day, you shut the screens off and walk away. This prevents revenge trading and tilting.
-3. **Scale Down During Streaks:** If you enter a drawdown (e.g., you are down 5%), cut your risk in half. If you normally risk 1%, start risking 0.5%. Your goal in a drawdown is not to make the money back immediately; it is to stop the bleeding until market conditions align with your strategy again.
+<Evidence kind="convention">Cutting risk in half after a set drawdown, or stopping for the day at a set loss, are common rules. Their thresholds are choices, not research results. Smaller size makes further losses smaller and also makes recovery slower.</Evidence>
 
-{/* 6. Worked Examples */}
 ## Worked Examples
 
-### Example 1: The Professional (Controlled Descent)
+Synthetic accounts. Starting equity $10,000 unless stated.
 
-**Scenario:** A trader hits a massive losing streak. They lose 7 trades in a row. 
-1. They were strictly risking 1% per trade.
-2. They are now in a **7% drawdown**.
-3. According to the formula `0.07 / (1 - 0.07)`, they need a **7.5% gain** to recover.
-4. Because they trade with a 2:1 [Reward:Risk](/knowledge-base/risk-management/breakeven-math), they only need 4 winning trades to completely erase the 7-trade losing streak and hit new all-time highs.
+### 1. Seven losses at 1%
 
-**Walkthrough:**
-The trader took a heavy statistical beating, but because they controlled their risk, they never entered the exponential part of the drawdown curve. Recovery was mathematical, calm, and inevitable.
+Each loss is 1% of current equity: 1 − 0.99⁷ = 6.8% drawdown, needing +7.3%. At 2R per win (+2% each), four wins in a row would recover it. Nothing makes those four wins arrive.
 
-### Example 2: The Gambler (The Death Spiral)
+### 2. Escalating after losses
 
-**Scenario:** A trader hits the same losing streak. They lose 3 trades in a row risking 2%. They are down 6%.
-1. They get angry and decide to "make it back" on the next trade.
-2. They risk 10% of their account on trade #4. It loses. They are down 16%.
-3. They full-port margin into trade #5, risking 34% of their account. It loses.
-4. They are now in a **50% drawdown**.
-5. The market finally aligns. They take a trade and win. But because they only have half their money left, a "normal" win barely moves the needle. They realize they need a 100% return just to get back to where they started yesterday.
+Three losses at 2%, then 10%, then 34% of current equity. Equity: 0.98³ = 94.1%, then 84.7%, then 55.9%. The drawdown is 44.1% and needs +78.9%. The first three losses cost under 6%.
 
-**Walkthrough:**
-By abandoning fixed risk, the trader fell into the vertical slope of the asymmetry curve. Even when their technical edge returned, the mathematical damage was too severe to overcome.
+### 3. The cost of reducing size
 
-{/* 7. Trap Callout */}
-<Callout type="trap" title="The Prop Firm Drawdown Trap">
-  Proprietary trading firms (funded accounts) often enforce a 10% Maximum Drawdown rule. If you hit -10%, you lose the account. Many traders fail to realize that this fundamentally changes the math. If you have a "$100,000 account" with a $10,000 max drawdown, you do not have $100k. You have a $10,000 account with 10:1 leverage. If you risk 1% of $100k ($1,000), you are actually risking **10%** of your true capital per trade. You will blow the account in 10 losses. Adjust your sizing to reflect your *drawdown limit*, not your nominal balance.
+From a 10% drawdown (+11.1% needed) with 2R wins: at 1% risk, six straight wins recover it; at 0.5% risk, eleven. Halving size protects against the next loss and slows the way back.
+
+### 4. A firm's drawdown limit
+
+A $100,000 funded account with a $10,000 loss limit. Risking $1,000 per trade, ten straight losses end it. At $250, forty. Read the rules: some limits trail the peak or reset daily.
+
+### 5. Measured from the peak
+
+Equity rises from $10,000 to $12,000 and falls to $10,200. The account is up 2% overall and in a 15% drawdown, needing +17.6% to reach the peak again.
+
+### 6. No trade
+
+A daily limit of 3% was written before the session. After losses totalling 3%, a setup that meets every rule appears. The answer is still no trade.
+
+<Callout type="trap" title="Raising size to win it back">
+Larger size after losses means the next loss is larger, from a smaller account. If the reason for the drawdown has not changed, this deepens it.
 </Callout>
 
-{/* 8. Modern Restatements / Cross-links */}
-## Modern Framework Translations
+## Check Yourself
 
-- **Hedge Funds:** Professional funds typically have risk limits that cut position size as drawdown deepens; the specific thresholds vary by fund and none is sourced here. The point carries over: because recovery is asymmetric, shrinking size early is cheaper than recovering later.
-- **Retail Trading Culture:** Social media glorifies "diamond handing" massive drawdowns. Mathematically, holding a -80% position in the hopes it bounces is statistically suicidal.
+<Quiz
+  question="An account is 30% below its peak. What gain from here returns it to the peak?"
+  options={[
+    { id: 'a', label: '30%', isCorrect: false, explanation: '30% of the smaller balance restores only 91% of the peak.' },
+    { id: 'b', label: '42.9%', isCorrect: true, explanation: '0.30 ÷ 0.70 = 42.9%.' },
+    { id: 'c', label: '60%', isCorrect: false, explanation: 'The formula is d ÷ (1 − d), not 2d.' }
+  ]}
+/>
 
-{/* 9. FAQ */}
 ## Frequently Asked Questions
 
-**Q: If I'm in a deep drawdown, shouldn't I increase my risk to get out faster?**
-A: This is the Martingale fallacy, and it is how accounts go from -50% to -100%. If your strategy is currently out of sync with the market (causing the drawdown), betting *more* money on an out-of-sync strategy guarantees ruin. You must decrease risk, not increase it.
+**Q: Is a back-test's maximum drawdown the worst I should expect?**
+A: No. It is the worst in that sample. A longer record has more chances to produce a deeper one, and costs or changed conditions add to it. Decide what you can tolerate and size so that a worse case than the back-test stays inside it.
 
-**Q: How do I emotionally handle a drawdown?**
-A: By accepting the math before the trade is placed. If you truly accept that you have a 40% win rate, you must mathematically accept that a 5-trade losing streak is a statistical certainty. If you sized your position so that a 5-trade losing streak only costs you 5%, there is no emotional pain.
+**Q: Does a deep drawdown mean the strategy is broken?**
+A: Not by itself. Compare it with what the win rate and size would predict, and review before changing anything.
 
-**Q: What is a "Max Drawdown" (MDD) in backtesting?**
-A: It is the largest peak-to-trough drop your strategy ever experienced in history. A backtest's MDD is an optimistic estimate of the future worst case: a longer live history gives more room for a deeper drawdown, and slippage and spreads add to it. Some practitioners plan for a drawdown 1.5 to 2 times the backtest figure. That is a rule of thumb, not a derived number. Decide in advance what drawdown you can tolerate, and size so that a plausible worse case stays inside it.
-
-{/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Losses and gains are not symmetrical. A 50% loss requires a 100% gain to recover.",
-  "Drawdown recovery is exponential. The deeper the hole, the steeper the climb.",
-  "The primary goal of risk management is to keep drawdowns below 15%, where recovery is still linear.",
-  "Never increase your risk during a losing streak. Cut your risk in half.",
-  "Capital preservation is more important than capital appreciation. You cannot play the game if you have no chips."
+  "Gain needed = drawdown ÷ (1 − drawdown).",
+  "Measure from the peak, not from the start.",
+  "Size per trade sets how deep a streak takes you.",
+  "Reducing size slows both further loss and recovery.",
+  "Write the limits before they are needed."
 ]} />
 
----
-*References:*
-The mathematics of ruin. Asymmetric return profiles in portfolio management.
+## Related Lessons
+
+[Why Risk is Everything](/knowledge-base/risk-management/why-risk-is-everything) · [Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks) · [Position Sizing](/knowledge-base/risk-management/position-sizing)
+
+<Sources ids={['vince-1992', 'cftc-forex-advisory']} />

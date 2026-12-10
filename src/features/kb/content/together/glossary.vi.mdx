@@ -92,7 +92,7 @@ Một nhịp đẩy mạnh so với biến động gần đây. *Quy ước KB:*
 Tên ICT dùng cho vùng thanh khoản mà giá "đang hướng tới" (mục tiêu của nhịp hiện tại). **Tuyên bố của framework:** giá bị hút về thanh khoản. Trong thực hành, nó nghĩa là: gọi tên mục tiêu có ý nghĩa gần nhất (swing đối diện, PDH/PDL, đỉnh/đáy phiên) trước khi vào lệnh. Xem [Using Liquidity as a Target](/knowledge-base/liquidity/using-liquidity-as-a-target).
 
 **Drawdown (DD – Mức sụt giảm)**
-Mức giảm từ đỉnh vốn của tài khoản xuống đáy sau đó, tính theo phần trăm của đỉnh.
+Mức giảm từ đỉnh vốn của tài khoản xuống đáy sau đó, tính theo phần trăm của đỉnh. Mức lãi cần để gỡ là sụt giảm ÷ (1 − sụt giảm). Xem [Phục hồi sụt giảm](/knowledge-base/risk-management/drawdown-recovery).
 
 ## E
 
@@ -103,7 +103,7 @@ Mức giữa 50% của phạm vi giao dịch (dealing range) hiện tại (xem *
 Hai hay nhiều swing high (hoặc low) nằm trong một dung sai nhỏ của nhau. *Quy ước KB:* trong khoảng 0,1–0,25 × ATR(14) của cùng khung thời gian. Chúng đánh dấu một vùng stop dễ thấy, vì thế việc quét chúng khá phổ biến.
 
 **Expectancy (Kỳ vọng)**
-Kết quả trung bình mỗi lệnh tính theo R: (tỷ lệ thắng × lãi trung bình) − (tỷ lệ thua × lỗ trung bình). Xem [Expectancy](/knowledge-base/risk-management/expectancy).
+Kết quả trung bình mỗi lệnh tính theo R: (tỷ lệ thắng × lãi trung bình) − (tỷ lệ thua × lỗ trung bình) − chi phí. Nó mô tả một mẫu và không bảo đảm có lãi trong tương lai. Xem [Expectancy](/knowledge-base/risk-management/expectancy).
 
 ## F
 
@@ -153,6 +153,10 @@ Giá quay trở lại một vùng trước đó (OB hoặc FVG). Trên site này
 **MSS (Market Structure Shift)**
 Xem *CHoCH*.
 
+**Margin (Ký quỹ)**
+Tài sản bảo đảm broker giữ để duy trì vị thế có đòn bẩy. Nó không phải số tiền rủi ro. Xem [Khối lượng vị thế](/knowledge-base/risk-management/position-sizing).
+
+
 ## O
 
 **OB (Order Block – Khối lệnh)**
@@ -184,7 +188,14 @@ Lấy **dealing range**: từ swing low đến swing high của nhịp gần nh�
 **R / Bội số R**
 Một R là số tiền bạn chấp nhận rủi ro trong một lệnh. Kết quả +2R là gấp đôi số đó. R:R là lợi nhuận kế hoạch chia cho rủi ro kế hoạch.
 
+**Risk of ruin (Rủi ro phá sản)**
+Xác suất theo mô hình rằng tài khoản rơi tới mức phải dừng giao dịch. Nó phụ thuộc hoàn toàn vào giả định của mô hình. Xem [Rủi ro phá sản và chuỗi thua](/knowledge-base/risk-management/risk-of-ruin-and-streaks).
+
+
 ## S
+
+**Slippage (Trượt giá)**
+Chênh lệch giữa giá dự kiến của lệnh và giá khớp thật. Nó có thể làm khoản lỗ lớn hơn kế hoạch. Xem [Quản lý lệnh và stop](/knowledge-base/risk-management/trade-management-and-stops).
 
 **S/R flip (Đảo vai trò hỗ trợ/kháng cự)**
 Một hỗ trợ hoặc kháng cự mà giá đã **được chấp nhận vượt qua** (đóng cửa vượt qua, rồi giá giữ được phía bên kia) và sau đó đóng vai trò ngược lại khi được kiểm tra lại. Hỗ trợ bị phá trở thành kháng cự, và ngược lại. *Flip zone* là phiên bản dạng vùng của cùng hiện tượng tại một mức then chốt. Xem [Role Reversal](/knowledge-base/support-resistance/role-reversal-flip).

@@ -1,115 +1,154 @@
-export const frontmatter = { 
-  title: 'Trade Management & Stops', 
-  description: 'Write the stop, targets and breakeven rule before the order: stop placement, the KB scalp rule, structural trailing, and the cost of common errors.' 
+export const frontmatter = {
+  title: 'Trade Management & Stops',
+  description: 'Where the stop goes, how stop orders execute, partial exits and breakeven rules, with the trade-offs of each and examples that fail.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { StepFlow } from '../../../../shared/components/StepFlow';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { RiskGeometry } from '../../../../shared/components/RiskGeometry';
+import { Sources } from '../../../../shared/components/Sources';
+import { Quiz } from '../../components/Quiz';
 
 # Trade Management & Stops
 
-Entry decides where the trade starts; management decides how much of the move you keep and how much capital a failure costs. The best management plan is the one written **before** the order, because decisions made while profit or loss is floating are the ones most distorted by emotion.
+Entry decides where a trade starts; management decides how much of a move you keep and how much a failure costs. Write the plan before the order, because decisions made while profit or loss is floating are the ones most affected by emotion.
 
 ## Definitions
 
-- **Initial stop:** the level that proves the trade idea wrong, placed beyond structure plus an ATR buffer (0.25–0.5 × ATR(14) on the entry timeframe, a KB convention). See [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops).
-- **R:** the initial risk. A trade that moves in your favor by the stop distance is +1R.
-- **Breakeven (BE):** moving the stop to the entry price after the trade has moved in your favor.
-- **Trail:** moving the stop behind newly formed structure as the trade progresses.
+- **Initial stop:** the price at which the trade idea is considered wrong.
+- **R:** the initial risk. A move in your favour equal to the stop distance is +1R.
+- **Breakeven stop:** the stop moved to the entry price.
+- **Trail:** the stop moved behind newly formed structure.
 
-<Callout type="note" title="The golden rule of stops">
-The initial stop goes where the thesis is proven wrong, not at an arbitrary dollar or pip distance. It is never widened after entry. If the stop is too wide for the target, skip the trade; never tighten the stop to make the ratio work.
-</Callout>
+<Evidence kind="convention">This site places the initial stop beyond structure plus a buffer of 0.25–0.5 × ATR(14) on the entry timeframe, never widens it after entry, and does not tighten it to make a ratio pass.</Evidence>
 
-## Stop Placement
+## How a Stop Executes
 
-- **Structural stop:** beyond the swing high or low that created the setup. If it is breached, the structure is broken.
-- **Zone stop:** beyond the far edge of the zone (an FVG or order block). If price closes through the distal edge, the zone is dead ([Glossary](/knowledge-base/together/glossary)).
+<Evidence kind="mechanics">A stop order becomes a market order when its price is reached. A stop-limit order becomes a limit order instead: it fills only at its limit or better, so it may not fill at all.</Evidence>
 
-Either kind carries an ATR buffer so that an ordinary wick does not take you out.
+<CompareTable
+  title="Stop and stop-limit"
+  headers={['', 'Stop (market)', 'Stop-limit']}
+  rows={[
+    ['Exit', 'Expected once triggered', 'Not assured'],
+    ['Price', 'Not assured: gaps and thin markets slip', 'Limit or better, if filled'],
+    ['Worst case', 'Loss somewhat larger than planned', 'Position still open while price runs']
+  ]}
+/>
 
-## The Management Plan
+Brokers choose which price triggers a stop. On many retail platforms a short position's stop is triggered by the **ask**, so a widening spread can trigger it even though the bid on the chart never reached the level. Check your broker's rule.
+
+## The Plan
 
 <StepFlow steps={[
-  "**Before entry,** write the stop, the targets (the KB's standard ladder spans 1R to 4R) and the breakeven trigger.",
-  "**At the first target,** take the planned partial. For scalps the KB rule is 50% at 1R, stop to breakeven, remainder at 2R.",
-  "**Trail only on structure:** after a close-based BOS, move the stop beneath the new higher low (above the new lower high for shorts) minus the ATR buffer.",
-  "**Exit by plan:** at the final target, at the stop, or when the invalidation condition is met. Do not add new rules mid-trade."
+  "**Before entry,** write the stop, the targets and the breakeven rule.",
+  "**At the first target,** take the planned partial, if the plan has one.",
+  "**Trail on structure:** after a close-based break of structure, move the stop beyond the new swing, plus the buffer.",
+  "**Exit by plan:** at a target, at the stop, or when the written invalidation occurs."
 ]} />
 
 <CompareTable
   title="Breakeven approaches"
-  headers={['Approach', 'Advantage', 'Disadvantage']}
+  headers={['Approach', 'Gain', 'Cost']}
   rows={[
-    ['Early BE (at 1R)', 'Removes the risk of a full loss once 1R is reached', 'A normal retracement can stop you out before the move continues'],
-    ['Structural BE (after a new swing forms)', 'Lets the trade pull back without stopping it', 'More of the open profit can be given back before the stop moves'],
-    ['No BE', 'Never cut off by a pullback to entry', 'A trade that was in profit can turn into a full 1R loss']
+    ['At 1R', 'A full 1R loss becomes unlikely afterwards, though a gap can still pass the stop', 'Normal retracements close trades that later reach the target'],
+    ['After a new swing', 'Room to pull back', 'More open profit can be returned'],
+    ['Never', 'No exit caused by a pullback to entry', 'A winning trade can become a full loss']
   ]}
 />
 
-No row is better in general. The KB has no measured comparison on XAU/USD, so pick one rule, write it down and test it on your logged trades.
+No row is better in general. This site has no measured comparison on gold.
 
-## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
+<RiskGeometry
+  title={{ en: 'The long used in the examples', vi: 'Lệnh mua dùng trong các ví dụ' }}
+  levels={[
+    { kind: 'target', price: 2326, note: { en: '2R', vi: '2R' } },
+    { kind: 'target', price: 2319, note: { en: '1R', vi: '1R' } },
+    { kind: 'entry', price: 2312, note: { en: '0.14 lot', vi: '0.14 lot' } },
+    { kind: 'stop', price: 2305, note: { en: '$98 planned', vi: '$98 kế hoạch' } },
+  ]}
+/>
 
-Setup: long at 2312.00, stop 2305.00 (structure 2307.00 minus $2.00 buffer; 70 pips = 7.00), 0.14 lot. 1R = 0.14 × 100 × 7.00 = $98.
+## Worked Examples
 
-### Example 1: the scalp rule (50% at 1R, stop to BE, rest at 2R)
+Synthetic prices. Account $10,000. Long 2312.00, stop 2305.00 (structure 2307.00 minus a 2.00 buffer), 0.14 lot, so 1R = 0.14 × 100 × 7.00 = $98. Costs ignored unless stated.
 
-1R target = 2319.00; 2R target = 2326.00. Take 0.07 lot at 2319.00: 0.07 × 100 × 7.00 = $49. Move the stop to 2312.00. The remaining 0.07 lot at 2326.00 earns 0.07 × 100 × 14.00 = $98. Total = $147 = +1.5R.
+### 1. Partial plan, target reached
+
+Close 0.07 lot at 2319.00 (+$49), move the stop to 2312.00, close 0.07 lot at 2326.00 (+$98). Total $147 = 1.5R. Holding everything to 2326.00 would have earned $196 = 2R.
+
+### 2. Ambiguous: 1R, back to entry, then 2R
+
+After the partial, price returns to 2312.00 and takes out the breakeven stop, then rallies to 2326.00. The partial plan made +0.5R; holding with the original stop made +2R. Had price instead fallen to 2305.00, the results would have been +0.5R and −1R.
 
 <CompareTable
-  title="Same trade, three outcomes (partial plan versus holding everything to 2R with no BE)"
-  headers={['Outcome', 'Partial plan (50% at 1R, BE, rest at 2R)', 'Hold all to 2R, stop unchanged']}
+  title="One trade, four paths"
+  headers={['Path', '50% at 1R then breakeven', 'Hold all to 2R']}
   rows={[
-    ['Stopped before 1R', '−1R (−$98)', '−1R (−$98)'],
-    ['Reaches 1R, then reverses to the original stop level', '+0.5R (+$49)', '−1R (−$98)'],
-    ['Reaches 2R', '+1.5R (+$147)', '+2.0R (+$196)']
+    ['Stopped before 1R', '−1R', '−1R'],
+    ['1R, then falls to 2305.00', '+0.5R', '−1R'],
+    ['1R, back to 2312.00, then 2R', '+0.5R', '+2R'],
+    ['Straight to 2R', '+1.5R', '+2R']
   ]}
 />
 
-The partial plan gives up 0.5R on the best outcome and gains 1.5R on the middle one. Whether that helps depends on how often each occurs, which you must measure on your own trades. Scaling out lowers expectancy if the target would usually be hit; it raises it if many trades reverse after 1R.
+Which plan averages more depends on how often each path occurs in your trades.
 
-### Example 2: a trail on structure
+### 3. Trail on structure
 
-After a close-based BOS, the new higher low is 2316.00. With a buffer of 0.5 × $4.00 = $2.00, the stop moves to 2314.00, which locks 2.00 above entry: 0.14 × 100 × 2.00 = $28, or +0.29R. A trail locks in profit only after structure confirms; trailing to every pullback low turns it into a tight stop.
+A close-based break of structure leaves a higher low at 2316.00. With a 2.00 buffer the stop moves to 2314.00, 2.00 above entry: +$28, or 0.29R, if it fills at that price.
 
-### Example 3: counter-example, two common errors
+### 4. Short, mirrored
 
-**Breakeven too early.** At 1R the stop moves to 2312.00. A normal pullback to 2311.90 stops you out for about zero, and price then reaches 2326.00. The cost is the 2R missed.
+Short 2312.00, stop 2319.00, target 2298.00: 2R. Spread 0.40. The bid peaks at 2318.80, so the ask reaches 2319.20 and the stop triggers, although the bid chart never touched 2319.00.
 
-**Widening the stop.** Price drops toward 2305.00 and the stop is moved to 2301.00 "to give it room". The stop is hit anyway. Loss = 0.14 × 100 × 11.00 = $154, or 1.57R instead of 1R. Widening turned a planned loss into a larger one.
+### 5. Failure: widening the stop
+
+Price nears 2305.00 and the stop is moved to 2301.00. It is hit: 0.14 × 100 × 11.00 = $154, or 1.57R.
+
+### 6. Failure: a gap
+
+The market reopens at 2301.00. The stop at 2305.00 fills near 2301.00: the same $154, with no rule broken.
+
+### 7. No trade
+
+The first structural target is 2316.00, 0.57R away. Moving the stop closer would improve the ratio and place it inside ordinary noise. Skip.
 
 <Callout type="trap" title="Moving to breakeven the moment you are up 1R">
-Breakeven feels safe, but it often places the stop where a normal retracement ends. Move it on a structural event (a new swing forms) or on a pre-set rule you have tested, not on the emotion of seeing profit.
+It feels safe, and it often puts the stop where an ordinary pullback ends. Use a rule written in advance and tested on your records.
 </Callout>
 
-## Related Lessons
+## Check Yourself
 
-[Position Sizing](/knowledge-base/risk-management/position-sizing) · [Breakeven Math](/knowledge-base/risk-management/breakeven-math) · [Scaling Into a Zone](/knowledge-base/risk-management/scaling-into-a-zone) · [The Risk Checklist](/knowledge-base/risk-management/the-risk-checklist) · [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)
+<Quiz
+  question="A stop-limit sell has its stop and limit at 2305.00. The market gaps from 2308.00 to 2301.00. What happens?"
+  options={[
+    { id: 'a', label: 'You are sold at 2305.00', isCorrect: false, explanation: 'There was no trade at 2305.00 to fill against.' },
+    { id: 'b', label: 'The order triggers but may not fill, leaving the position open', isCorrect: true, explanation: 'A limit sell fills at 2305.00 or higher. The market is below it.' },
+    { id: 'c', label: 'It fills at 2301.00', isCorrect: false, explanation: 'That is how a stop-market order behaves, not a stop-limit.' }
+  ]}
+/>
 
 ## Frequently Asked Questions
 
 **Q: Should I always scale out?**
-A: No. It reduces variance and can reduce expectancy. Use it if you will otherwise close winners too early, and test the effect on your own trades.
+A: No. It narrows the range of results and can lower the average. Test it.
 
-**Q: Can I move a stop after news?**
-A: A stop is not widened because of news. Skip the trade or stand aside before a Tier-1 release ([Trading Around News](/knowledge-base/gold-context/trading-around-news)).
-
-**Q: Where do I trail on a short?**
-A: Above the newly formed lower high, plus the ATR buffer, after a close-based BOS to the downside.
-
-**Q: What if the trade stalls and goes nowhere?**
-A: A time limit is a valid pre-written rule. If you use one, define it in advance (for example, close if no progress after a set number of bars) and keep it consistent.
+**Q: What if the trade stalls?**
+A: A time limit is a valid rule if written before entry.
 
 <KeyTakeaways items={[
-  "Write the stop, targets and breakeven rule before the order; management decided mid-trade is distorted by emotion.",
-  "The initial stop goes beyond structure plus an ATR buffer and is never widened or tightened.",
-  "Scaling out trades expectancy for lower variance; whether that helps depends on how often trades reverse after 1R.",
-  "Trail on confirmed structure, not on every pullback.",
-  "Breakeven is a rule to test, not a reflex when you are up 1R."
+  "Write stop, targets and breakeven rule before the order.",
+  "A stop-market exits but not at a guaranteed price; a stop-limit protects price and may not exit.",
+  "Partial exits and breakeven stops trade average result for a narrower range.",
+  "Do not widen the stop, and do not tighten it to pass a ratio."
 ]} />
 
----
-*References:* Elder, A. (2002). *Come Into My Trading Room* (exits and stops). Tharp, V. K. (2007). *Trade Your Way to Financial Freedom* (R-multiples). Wilder, J. W. (1978). *New Concepts in Technical Trading Systems* (ATR). Arithmetic in examples is computed from the stated numbers. Citations written from memory; verify before relying on them.
+## Related Lessons
+
+[Position Sizing](/knowledge-base/risk-management/position-sizing) · [Win Rate vs Reward:Risk](/knowledge-base/risk-management/breakeven-math) · [Scaling Into a Zone](/knowledge-base/risk-management/scaling-into-a-zone) · [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops)
+
+<Sources ids={['cftc-glossary', 'wilder-1978', 'tharp-1999']} />

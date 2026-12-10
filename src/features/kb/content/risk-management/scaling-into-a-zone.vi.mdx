@@ -1,6 +1,6 @@
-export const frontmatter = { 
-  title: 'Vào Lệnh Từng Phần Trong Một Vùng (Bậc Thang Lệnh Limit)', 
-  description: 'Cách rải lệnh limit theo bậc thang vào một Điểm Quan Tâm mà vẫn giữ tổng rủi ro bằng Σ(khối lượng mỗi bậc × khoảng cách tới stop).' 
+export const frontmatter = {
+  title: 'Vào Lệnh Từng Phần Trong Một Vùng (Bậc Thang Lệnh Limit)',
+  description: 'Rải lệnh limit trong một vùng với một stop: rủi ro cộng dồn thế nào, vì sao dính stop thường là lỗ trọn, và khi nào khớp một phần mới có ý nghĩa.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -8,135 +8,166 @@ import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { RiskGeometry } from '../../../../shared/components/RiskGeometry';
+import { Sources } from '../../../../shared/components/Sources';
 import { ScaleInPlanner } from '../../components/ScaleInPlanner';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { Quiz } from '../../components/Quiz';
 
 # Vào Lệnh Từng Phần Trong Một Vùng
 
 <AnnotatedChart chartData={chartRegistry.SCALE} />
 
-Giá hiếm khi đảo chiều đúng mép của một vùng cấu trúc như Khoảng trống giá trị hợp lý (Fair Value Gap — FVG) hay Khối lệnh (Order Block — OB). Nó có thể phản ứng ở đầu vùng, giữa vùng, hoặc chỉ sau khi đã chạy gần hết vùng. Thay vì đặt cược vào một mức giá, bạn có thể đặt một **bậc thang lệnh limit** trải khắp vùng, tất cả dùng **chung một stop** đặt vượt ra ngoài vùng.
+Giá không nhất thiết quay đầu ngay mép vùng. **Bậc thang** đặt nhiều lệnh limit trải trong vùng, dùng **chung một stop** bên ngoài mép xa.
 
-<Callout type="note" title="Không phải 'Zone DCA'">
-Một số trader gọi cách này là "Zone DCA". Đó là gọi sai. Dollar-cost averaging (bình quân giá theo thời gian) là mua một lượng cố định theo **các khoảng thời gian đều đặn** bất kể giá. Bậc thang là một tập **lệnh limit được lên kế hoạch trước tại các mức giá đã chọn**, có stop cứng, và được định cỡ để tổng khoản lỗ bị giới hạn. Site này gọi là **vào lệnh limit theo bậc thang**.
+<Callout type="note" title="Không phải bình quân giá theo thời gian">
+Dollar-cost averaging là mua một lượng cố định theo khoảng thời gian đều đặn bất kể giá. Bậc thang là tập lệnh limit tại các giá đã chọn, lên kế hoạch cùng với stop. Trang này gọi là vào lệnh limit theo bậc thang.
 </Callout>
 
-## Toán rủi ro (phần quan trọng)
+## Số học rủi ro
 
-Mỗi bậc được khớp sẽ cộng thêm rủi ro. Nếu stop bị chạm sau khi tất cả các bậc đã khớp, khoản lỗ là:
+**Rủi ro kế hoạch = Σ (khối lượng mỗi bậc × khoảng cách từ bậc đó tới stop) × giá trị hợp đồng**
 
-**Tổng rủi ro = Σ (khối lượng mỗi bậc × khoảng cách từ giá vào của bậc đó tới stop)**
+Chọn khối lượng sao cho tổng của **mọi** bậc bằng mức tối đa, trước khi đặt lệnh đầu tiên.
 
-tính bằng tiền tài khoản, theo giá trị hợp đồng (trên XAU/USD, 1 lot chuẩn = 100 oz, nên giá đi 1,00 trên 1 lot là $100). Hai hệ quả:
+### Bậc thang ví dụ (bán XAU/USD giả lập)
 
-1. **Định cỡ bậc thang từ trường hợp khớp đủ.** Chọn khối lượng các bậc sao cho tổng trên bằng mức rủi ro tối đa của bạn (ví dụ 1% hoặc 2% vốn) *trước khi* đặt lệnh đầu tiên.
-2. **Chỉ khớp bậc đầu nghĩa là vị thế nhỏ hơn và lỗ nhỏ hơn.** Nếu giá đảo chiều chỉ sau bậc đầu, bạn chỉ giữ một bậc, không phải tổng kế hoạch. Rủi ro thực tế là rủi ro của bậc đó. Lợi nhuận kế hoạch cũng nhỏ hơn: bậc thang đổi giá vào trung bình tốt hơn lấy việc bị thiếu khối lượng ở những nhịp không chạm tới các bậc sâu.
+Tài khoản $18,000, mức tối đa 1% = $180. Vùng cung 2660.00–2664.00. Các bậc 0.10 lot tại 2660.00, 2662.00 và 2664.00. Một stop tại 2668.00.
 
-### Ví dụ (số liệu minh họa, bán XAU/USD)
-
-Tài khoản $18.000. Rủi ro tối đa 1% = $180. Vùng cung 2660,00–2664,00 (rộng 40 pip). Ba bậc 0,10 lot tại 2660,00, 2662,00 và 2664,00. Một stop duy nhất tại 2668,00, phía trên vùng.
-
-| Các bậc đã khớp | Vị thế | Khoảng cách tới stop của từng bậc đã khớp | Rủi ro nếu chạm stop |
-|---|---|---|---|
-| Chỉ bậc đầu (2660,00) | 0,10 lot | 80 pip (8,00) | 0,10 × 100 × 8,00 = $80 |
-| Bậc đầu + giữa | 0,20 lot | 80 và 60 pip (8,00; 6,00) | 0,10 × 100 × (8,00 + 6,00) = $140 |
-| Cả ba bậc | 0,30 lot | 80, 60, 40 pip (8,00; 6,00; 4,00) | 0,10 × 100 × (8,00 + 6,00 + 4,00) = $180 |
-
-Giá vào trung bình có trọng số khi khớp đủ ba bậc là 2662,00, nên phép kiểm tra là 0,30 lot × 100 × 6,00 = $180, khớp với kết quả. Lưu ý rủi ro thực tế là $80 hoặc $140 khi giá quay đầu sớm, và chỉ chạm mức tối đa $180 khi khớp đủ.
-
-Stop phải nằm **ngoài vùng**. Nếu stop nằm trong vùng, các bậc sâu được vào lệnh vượt qua điểm vô hiệu hóa của bạn, và setup không hợp lệ.
-
-## Bậc thang lệnh limit và Martingale
-
-Trung bình giá xuống không giống một bậc thang có kế hoạch.
-
-<CompareTable 
-  title="Bậc thang có kế hoạch và trung bình giá độc hại"
-  headers={['Vào lệnh limit theo bậc thang', 'Martingale / trung bình giá xuống']}
-  rows={[
-    ['Mọi bậc và stop được cố định trước lệnh đầu tiên', 'Thêm lệnh theo phản xạ, vì hoảng sợ hoặc hy vọng'],
-    ['Tổng rủi ro bị giới hạn (Σ khối lượng bậc × khoảng cách)', 'Rủi ro nở ra theo mỗi lần thêm'],
-    ['Một stop cấu trúc, được tuân thủ', 'Stop bị dời hoặc bị xóa'],
-    ['Các bậc tại các mức giá cấu trúc trong vùng', 'Các bậc tại mức ngẫu nhiên ("nó phải bật lên thôi")'],
-    ['Khối lượng không tăng sau khi thua', 'Khối lượng được nhân đôi sau khi thua']
+<RiskGeometry
+  title={{ en: 'Three legs, one stop', vi: 'Ba bậc, một điểm dừng' }}
+  levels={[
+    { kind: 'stop', price: 2668, note: { en: 'all legs', vi: 'mọi bậc' } },
+    { kind: 'entry', price: 2664, note: { en: '0.10 lot · $40', vi: '0.10 lot · $40' } },
+    { kind: 'entry', price: 2662, note: { en: '0.10 lot · $60', vi: '0.10 lot · $60' } },
+    { kind: 'entry', price: 2660, note: { en: '0.10 lot · $80', vi: '0.10 lot · $80' } },
+    { kind: 'target', price: 2650 },
   ]}
 />
 
-## Công cụ lập kế hoạch bậc thang lệnh limit
+<CompareTable
+  title="Rủi ro, lợi nhuận và tỷ số theo mức khớp"
+  headers={['Đã khớp', 'Giá vào trung bình', 'Rủi ro đang mở tới 2668.00', 'Lãi tại 2650.00', 'Lãi ÷ rủi ro đang mở']}
+  rows={[
+    ['Chỉ bậc đầu', '2660.00', '$80', '$100', '1.25R'],
+    ['Hai bậc', '2661.00', '$140', '$220', '1.57R'],
+    ['Cả ba', '2662.00', '$180', '$360', '2.00R']
+  ]}
+/>
 
-Dùng công cụ bên dưới. Bảng cho thấy, với mỗi bậc, khoảng cách tới stop tính bằng pip và **tổng lot và rủi ro cộng dồn nếu giá chỉ khớp tới bậc đó**. Hãy so sánh các cột "khớp đến đây" với mức tối đa khi khớp đủ.
+## Dính stop thường là lỗ trọn số tiền
+
+Muốn đi từ bậc đầu tới stop 2668.00, giá phải giao dịch qua 2662.00 và 2664.00. Hai lệnh đó khớp trên đường đi. Vì vậy hàng $80 và $140 là **rủi ro đang mở tại thời điểm đó**, không phải khoản lỗ điển hình.
+
+Lỗ nhỏ hơn chỉ xảy ra nếu bạn hủy các bậc chưa khớp trước, rồi giá mới quay lại stop.
+
+Điều này tạo ra mất cân đối: lệnh thua là trọn khối lượng, còn lệnh thắng thường nhỏ hơn vì giá rời đi trước khi các bậc sâu khớp.
+
+<CompareTable
+  title="Hai cách phân bố của cùng mười lệnh (mục tiêu 2650.00, stop 2668.00)"
+  headers={['Phân bố', 'Phép tính', 'Kết quả']}
+  rows={[
+    ['4 lần dính stop, 4 lần thắng chỉ khớp bậc đầu, 2 lần thắng khớp đủ', '4 × −$180 + 4 × $100 + 2 × $360', '+$400'],
+    ['5 lần dính stop, 5 lần thắng chỉ khớp bậc đầu', '5 × −$180 + 5 × $100', '−$400']
+  ]}
+/>
+
+Phân bố thứ hai thắng một nửa số lệnh, mỗi lệnh thắng là "1.25R", mà vẫn lỗ. Hãy đo kết quả theo rủi ro **kế hoạch** $180, không theo rủi ro của những bậc tình cờ được khớp.
+
+<Evidence kind="mechanics">Lệnh limit chờ có thể khớp một phần hoặc không khớp. Stop trở thành lệnh thị trường và có thể khớp xấu hơn giá đặt.</Evidence>
+
+## Bậc thang và Martingale
+
+<CompareTable
+  title="Bậc thang có kế hoạch không phải trung bình giá xuống"
+  headers={['Bậc thang có kế hoạch', 'Martingale / trung bình giá xuống']}
+  rows={[
+    ['Mọi bậc và stop cố định trước lệnh đầu tiên', 'Thêm lệnh để phản ứng với khoản lỗ'],
+    ['Tổng rủi ro kế hoạch cố định', 'Rủi ro tăng sau mỗi lần thêm'],
+    ['Stop giữ nguyên', 'Stop bị dời hoặc xóa'],
+    ['Không tăng khối lượng sau khi thua', 'Tăng khối lượng sau khi thua']
+  ]}
+/>
+
+## Công cụ lập kế hoạch
 
 <ScaleInPlanner />
 
-<Callout type="trap" title="Dùng bậc thang để né một quyết định">
-Bậc thang không sửa được một vùng xấu. Nếu stop quá rộng để mục tiêu trả được, **hãy bỏ lệnh**. Đừng ép stop vào trong vùng hay thêm bậc để "trung bình" ra khỏi khoản lỗ. Áp dụng cùng quy tắc vùng vào lệnh, stop và mục tiêu như với một lệnh đơn.
+## Dựng một bậc thang
+
+<StepFlow steps={[
+  "**Đánh dấu hai mép vùng** và chấm chất lượng ([Chất lượng vùng](/knowledge-base/support-resistance/zone-quality)).",
+  "**Đặt một stop** ngoài mép xa, cộng khoảng đệm biến động.",
+  "**Định cỡ mọi bậc** sao cho lỗ khi khớp đủ bằng mức tối đa.",
+  "**Viết quy tắc hủy:** khi nào gỡ các bậc chưa khớp, ví dụ khi hết khung thời gian của setup hoặc giá đã tới mục tiêu."
+]} />
+
+## Ví dụ có lời giải
+
+Giá giả lập; dùng bậc thang ở trên nếu không nói khác. Không ví dụ nào cho biết vùng giữ được thường xuyên đến đâu.
+
+### 1. Bán, khớp đủ, chạm mục tiêu
+
+Cả ba bậc khớp và giá rơi về 2650.00. Lãi $360 = 2.00R của kế hoạch $180.
+
+### 2. Bán, chỉ khớp bậc đầu, chạm mục tiêu
+
+Giá quay đầu tại 2660.50 và rơi về 2650.00. Lãi $100, bằng 0.56 của $180 kế hoạch, dù là 1.25R trên bậc đã khớp.
+
+### 3. Mua, đối xứng
+
+Vùng cầu 2340.00–2344.00. Các bậc 0.10 lot tại 2344.00, 2342.00 và 2340.00, stop 2336.00. Khoảng cách 8.00, 6.00, 4.00. Rủi ro khớp đủ $180.
+
+### 4. Thất bại: dính stop xuyên vùng
+
+Mọi bậc khớp và giá đi tiếp tới 2668.00. Lỗ $180. Ý tưởng về vùng đã vô hiệu; không thêm bậc nào.
+
+### 5. Thất bại: giá nhảy qua stop
+
+Thị trường mở lại tại 2672.00 khi mọi bậc đã khớp. Lỗ = 0.30 × 100 × (2672.00 − 2662.00) = $300, tức 1.67R.
+
+### 6. Mơ hồ: hủy các bậc
+
+Chỉ bậc đầu khớp, giá đi ngang quá khung thời gian của setup, bạn hủy hai bậc còn lại. Nếu sau đó giá chạy tới stop, lỗ là $80. Hủy bậc cũng bỏ luôn cơ hội có giá trung bình tốt hơn. Quyết định quy tắc từ trước, không phải giữa chừng.
+
+### 7. Không vào lệnh
+
+Mục tiêu cấu trúc duy nhất là 2658.00. Khớp đủ lãi 4.00 × 100 × 0.30 = $120 so với rủi ro $180, 0.67R. Đừng kéo stop vào trong vùng để làm đẹp tỷ số. Bỏ lệnh.
+
+<Callout type="trap" title="Thêm bậc để né khoản lỗ">
+Bậc thang không sửa được một vùng xấu. Đặt thêm lệnh thứ tư sau khi giá phá qua là trung bình giá xuống, dù gọi bằng tên gì.
 </Callout>
 
-## Phía Lợi Nhuận: Bội Số R Theo Mức Khớp (lý tưởng hóa, bán XAU/USD; tài khoản $18.000)
+## Tự kiểm tra
 
-Dùng cùng bậc thang như trên: các bậc 0,10 lot tại 2660,00, 2662,00 và 2664,00, stop 2668,00, và mục tiêu tại 2650,00 (dưới vùng).
-
-<CompareTable
-  title="Rủi ro, lợi nhuận và R ở từng mức khớp"
-  headers={['Các bậc đã khớp', 'Giá vào trung bình', 'Rủi ro nếu bị dừng', 'Lợi nhuận tại 2650,00', 'R']}
-  rows={[
-    ['Chỉ bậc đầu (0,10 lot)', '2660,00', '$80', '0,10 × 100 × 10,00 = $100', '1,25R'],
-    ['Bậc đầu + giữa (0,20 lot)', '2661,00', '$140', '0,20 × 100 × 11,00 = $220', '1,57R'],
-    ['Cả ba bậc (0,30 lot)', '2662,00', '$180', '0,30 × 100 × 12,00 = $360', '2,00R']
+<Quiz
+  question="Bậc thang ba bậc có stop nằm sau mọi bậc. Mới khớp bậc đầu và không hủy lệnh nào. Nếu sau đó dính stop, lỗ kế hoạch là bao nhiêu?"
+  options={[
+    { id: 'a', label: 'Chỉ rủi ro của bậc đầu', isCorrect: false, explanation: 'Giá không thể tới stop mà không đi qua hai giá limit còn lại, và chúng khớp trên đường đi.' },
+    { id: 'b', label: 'Trọn số tiền của ba bậc', isCorrect: true, explanation: 'Mọi bậc đều khớp trước khi chạm stop, nên phải tính trọn, cộng thêm trượt giá nếu có.' },
+    { id: 'c', label: 'Không mất gì vì vùng chưa khớp đủ', isCorrect: false, explanation: 'Bậc đã khớp là vị thế đang mở và có stop.' }
   ]}
 />
 
-Tỷ lệ tốt nhất khi các bậc sâu khớp, vì giá vào trung bình tốt hơn. Khi chỉ bậc đầu khớp, vị thế nhỏ hơn và tỷ lệ thấp hơn. Hãy kiểm tra trường hợp *chỉ bậc đầu* vẫn đạt mức tối thiểu của bạn trước khi đặt bậc thang.
+## Câu hỏi thường gặp
 
-## Dựng Bậc Thang Trong Năm Bước
+**Hỏi: Nên chia mấy bậc?**
+Đáp: Hai hoặc ba bậc hợp với phần lớn vùng. Nhiều hơn chỉ thêm việc quản lý mà không đổi số học, và lot tối thiểu của broker giới hạn độ nhỏ của mỗi bậc.
 
-<StepFlow steps={[
-  "**Đánh dấu các mép** của vùng (gần và xa) và chấm điểm vùng ([Chất Lượng Vùng](/knowledge-base/support-resistance/zone-quality)).",
-  "**Đặt một lệnh dừng** ngoài mép xa, cộng vùng đệm ATR.",
-  "**Tính kích thước cho trường hợp khớp đủ** sao cho Σ (khối lượng bậc × khoảng cách tới stop) bằng giới hạn rủi ro.",
-  "**Đặt các bậc** tại các mức giá cấu trúc trong vùng, không nhiều bậc hơn mức vùng có thể tách ra.",
-  "**Hủy các bậc chưa khớp** nếu giá đóng cửa xuyên mép xa hoặc cửa sổ thời gian của setup kết thúc."
-]} />
-
-## Thêm Ví Dụ Thực Hành
-
-### Ví dụ 2: toàn bộ bậc thang bị dừng
-
-Cả ba bậc khớp và giá chạy xuyên 2668,00. Lỗ = $180, tức 1% của $18.000. Giới hạn được giữ. Bậc thang không làm lệnh thua nhỏ hơn kế hoạch; nó giữ chúng ở mức bằng hoặc thấp hơn kế hoạch.
-
-### Ví dụ 3: phản ví dụ, thị trường không bao giờ chạm bậc thang
-
-Giá quay đầu tại 2659,00 mà không chạm bậc đầu tại 2660,00. Không lệnh nào khớp và không có giao dịch. Việc cải thiện giá của bậc thang có cái giá này: một số nhịp đi bị bỏ lỡ. Nếu sau đó bạn đuổi theo nhịp đi bằng lệnh thị trường, bạn không còn chạy theo kế hoạch.
-
-<Callout type="note" title="Bậc thang và kỳ vọng">
-KB không có phép so sánh đã đo giữa một lệnh limit đơn và một bậc thang trên vàng. Bậc thang thay đổi giá vào trung bình và kích thước vị thế theo mức khớp, nên tác động tới kỳ vọng phụ thuộc vào tần suất mỗi bậc khớp. Hãy kiểm tra trên các lệnh đã ghi của chính bạn trước khi coi nó là một cải thiện.
-</Callout>
-
-## Bài Liên Quan
-
-[Kích Thước Vị Thế](/knowledge-base/risk-management/position-sizing) · [Quản Lý Giao Dịch & Dừng Lỗ](/knowledge-base/risk-management/trade-management-and-stops) · [Dừng Lỗ Dựa Trên ATR](/knowledge-base/volatility/atr-based-stops) · [Vùng Cung & Cầu](/knowledge-base/support-resistance/supply-and-demand-zones) · [Danh Sách Kiểm Tra Rủi Ro](/knowledge-base/risk-management/the-risk-checklist)
-
-## Câu Hỏi Thường Gặp
-
-**H: Một bậc thang nên có bao nhiêu bậc?**
-Đ: Hai hoặc ba bậc là đủ cho hầu hết các vùng. Nhiều bậc hơn chỉ thêm việc quản lý lệnh mà không đổi số học, và một vùng hẹp ít chỗ để tách chúng.
-
-**H: Bậc thang có cải thiện kết quả không?**
-Đ: Nó thay đổi giá vào trung bình và kích thước theo mức khớp. Việc đó có cải thiện kết quả hay không chưa được KB kiểm chứng, nên hãy coi đó là một lựa chọn cần đánh giá trên dữ liệu của bạn.
-
-**H: Tôi có thể thêm một bậc sau khi đã đặt stop không?**
-Đ: Không. Mọi bậc và lệnh dừng được cố định trước lệnh đầu tiên. Thêm khối lượng sau đó là trung bình giá xuống.
-
-**H: Nếu stop phải nằm trong vùng thì sao?**
-Đ: Khi đó vùng quá hẹp hoặc stop quá chặt cho kế hoạch. Hãy bỏ qua lệnh; không dời stop vào trong vùng.
+**Hỏi: Chia bậc có cải thiện kết quả không?**
+Đáp: Nó đổi giá vào trung bình và khối lượng theo mức khớp. Trang này không có số đo so sánh với một lệnh đơn trên vàng. Hãy kiểm tra trên nhật ký lệnh của bạn.
 
 <KeyTakeaways items={[
-  "Bậc thang là một tập lệnh limit lên kế hoạch trước với một stop vượt ngoài vùng. Nó không phải dollar-cost averaging.",
-  "Tổng rủi ro = Σ (khối lượng bậc × khoảng cách tới stop). Định cỡ toàn bộ bậc thang theo giới hạn rủi ro trước khi đặt lệnh đầu tiên.",
-  "Chỉ khớp bậc đầu là vị thế nhỏ hơn với tỷ lệ lợi nhuận thấp hơn (1,25R so với 2,00R trong ví dụ); hãy kiểm tra cả trường hợp đó.",
-  "Stop nằm ngoài vùng và không bao giờ dời. Thêm khối lượng sau khi kế hoạch đã chốt là Martingale.",
-  "Bậc thang không có lợi thế đã đo trong KB; hãy đánh giá nó trên các lệnh đã ghi của bạn."
+  "Định cỡ bậc thang theo khoản lỗ khi khớp đủ.",
+  "Stop nằm sau mọi bậc thì thường chỉ tới được khi tất cả đã khớp: dính stop là trọn khối lượng.",
+  "Lệnh thắng thường chỉ khớp một phần. Đo kết quả theo rủi ro kế hoạch.",
+  "Viết quy tắc hủy trước khi đặt lệnh.",
+  "Giá nhảy có thể vượt kế hoạch; thêm bậc sau đó là trung bình giá xuống."
 ]} />
 
----
-*Tài liệu tham khảo:* Số học định cỡ vị thế chuẩn (rủi ro = khối lượng × khoảng cách stop × giá trị hợp đồng). Vince, R. (1992). *The Mathematics of Money Management*. Về định nghĩa dollar-cost averaging: bất kỳ giáo trình đầu tư chuẩn nào, ví dụ Bodie, Kane & Marcus, *Investments*. Các phép tính trong ví dụ được tính từ các con số nêu rõ. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.
+## Bài liên quan
+
+[Khối lượng vị thế](/knowledge-base/risk-management/position-sizing) · [Quản lý lệnh và stop](/knowledge-base/risk-management/trade-management-and-stops) · [Vùng cung và cầu](/knowledge-base/support-resistance/supply-and-demand-zones) · [Bảng kiểm rủi ro](/knowledge-base/risk-management/the-risk-checklist)
+
+<Sources ids={['cftc-glossary', 'cftc-forex-advisory']} />

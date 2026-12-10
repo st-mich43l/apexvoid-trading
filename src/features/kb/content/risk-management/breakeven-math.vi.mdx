@@ -1,117 +1,125 @@
 export const frontmatter = {
-  title: 'Tỷ Lệ Thắng và Reward:Risk (Đường Cong Hòa Vốn)',
-  description: 'Mối quan hệ toán học giữa tần suất bạn thắng và độ lớn mỗi lần thắng. Vì sao tỷ lệ thắng cao là ảo ảnh nếu thiếu một tỷ lệ reward-to-risk mạnh.'
+  title: 'Tỷ Lệ Thắng và Lợi Nhuận:Rủi Ro (Đường Hòa Vốn)',
+  description: 'Tỷ lệ thắng cần để hòa vốn với một tỷ số lợi nhuận trên rủi ro, chi phí đẩy nó lên thế nào, và vì sao tỷ số kế hoạch chưa phải tỷ số thực.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { RiskGeometry } from '../../../../shared/components/RiskGeometry';
+import { Sources } from '../../../../shared/components/Sources';
 import { BreakevenCurve } from '../../components/BreakevenCurve';
+import { Quiz } from '../../components/Quiz';
 
-{/* 1. Hook */}
-Mọi trader mới đều ám ảnh việc tìm một chiến lược có "tỷ lệ thắng 90%". Họ lùng sục YouTube tìm những chỉ báo không bao giờ thua. Nỗi ám ảnh này bắt nguồn từ hệ thống trường học truyền thống, nơi đạt 50% nghĩa là bạn trượt bài kiểm tra. Trong giao dịch, đạt 50% có thể biến bạn thành triệu phú, miễn là các lệnh thắng lớn gấp đôi các lệnh thua. Việc theo đuổi tỷ lệ thắng mà không tính tới độ lớn phần thưởng là hiểu lầm lớn nhất trong giao dịch bán lẻ.
+# Tỷ Lệ Thắng và Lợi Nhuận:Rủi Ro
 
-{/* 2. Definition */}
-Lợi thế giao dịch của bạn được xác định bởi mối quan hệ giữa hai chỉ số:
-1. **Tỷ Lệ Thắng (Win Rate):** Phần trăm lệnh chạm chốt lời so với chạm stop-loss.
-2. **Tỷ Lệ Reward:Risk (R:R):** Độ lớn của lệnh thắng trung bình so với lệnh thua trung bình. Nếu bạn rủi ro $100 để kiếm $300, R:R của bạn là 3:1.
+Tỷ lệ thắng 90% vẫn có thể lỗ, và 30% vẫn có thể lãi. Con số này không có nghĩa nếu thiếu con số kia.
 
-**Đường Cong Hòa Vốn (Breakeven Curve)** là đường toán học cho biết chính xác bạn cần tỷ lệ thắng bao nhiêu để sống sót dựa trên R:R của mình.
+## Định nghĩa
 
-{/* 3. Deep Explanation */}
-## Toán Học Của Lợi Thế
+- **Tỷ lệ thắng:** phần lệnh đóng có lãi.
+- **Lợi nhuận:rủi ro (R:R):** lãi trung bình chia cho lỗ trung bình. "3R" là lãi gấp ba số tiền rủi ro.
+- **Tỷ lệ thắng hòa vốn:** tỷ lệ thắng khiến kỳ vọng bằng không.
 
-Để xác định một chiến lược có khả thi hay không, bạn phải tính điểm hòa vốn của nó.
-Công thức tính tỷ lệ thắng hòa vốn cần thiết là:
-`Tỷ Lệ Thắng Hòa Vốn = 1 / (1 + Reward:Risk)`
+## Công thức
 
-### Mối Quan Hệ Nghịch Đảo
-Nếu chiến lược của bạn nhắm R:R 1:1 (rủi ro $100 để kiếm $100), bạn phải thắng hơn 50% số lần chỉ để hòa vốn sau spread và hoa hồng.
+Với lãi trung bình *W* và lỗ trung bình *L* (đều tính bằng R), chi phí *c* mỗi lệnh:
 
-Tuy nhiên, nếu chiến lược nhắm R:R 3:1 (rủi ro $100 để kiếm $300), phép tính thay đổi mạnh:
-`1 / (1 + 3) = 1 / 4 = 0.25`
-Ở R:R 3:1, bạn chỉ cần thắng **25%** số lệnh để hòa vốn. Nếu bạn thắng 30% số lệnh, bạn cực kỳ có lãi, dù bạn "sai" 70% thời gian.
+`hòa vốn gộp = L ÷ (W + L)` và `hòa vốn ròng = (L + c) ÷ (W + L)`
 
-Đây là chứng minh toán học đằng sau câu ngạn ngữ giao dịch cũ: *"Cắt lỗ nhanh và để lãi chạy."*
+Với L = 1, dạng gộp là 1 ÷ (1 + R:R).
 
-{/* 4. Visuals */}
-## Tương Tác: Đường Cong Hòa Vốn
+<CompareTable
+  title="Tỷ lệ thắng hòa vốn, lỗ 1R"
+  headers={['Lãi trung bình', 'Trước chi phí', 'Với chi phí 0.1R mỗi lệnh']}
+  rows={[
+    ['0.33R', '75.0%', '82.5%'],
+    ['1R', '50.0%', '55.0%'],
+    ['2R', '33.3%', '36.7%'],
+    ['3R', '25.0%', '27.5%']
+  ]}
+/>
 
-Biểu đồ bên dưới vẽ Đường Cong Hòa Vốn. Bất kỳ tổ hợp Tỷ Lệ Thắng và R:R nào nằm *phía trên* đường màu xanh đều đại diện cho một hệ thống giao dịch có lãi. Bất cứ điểm nào *dưới* đường sẽ chầm chậm rút cạn tài khoản của bạn về không.
+<Evidence kind="mechanics">Đây là đẳng thức: chúng cho biết một bộ mức trả cần tỷ lệ thắng bao nhiêu. Chúng không thể cho biết chiến lược sẽ thắng bao nhiêu.</Evidence>
 
 <BreakevenCurve />
 
-{/* 5. How to see it on a chart */}
-## Thiết Kế R:R Của Bạn
+## Kế hoạch chưa phải thực tế
 
-Bạn không thể ép thị trường cho bạn một lệnh 3:1. Bạn phải thiết kế nó bằng cách tìm những setup cấu trúc mang lại sự bất đối xứng đó.
+3R kế hoạch chỉ thành 3R thực khi giá tới mục tiêu và bạn giữ được tới đó. Thoát sớm, chốt từng phần, trượt giá và chi phí đều làm đổi mức trung bình thực. Mục tiêu càng xa thường càng ít khi tới, nên tỷ lệ thắng và tỷ số đi cùng nhau.
 
-Đây là lúc [Cấu Trúc Thị Trường](/knowledge-base/foundations/market-structure) và [PD Arrays](/knowledge-base/ict/pd-arrays) trở nên then chốt:
-1. **Điểm Vô Hiệu Hóa (Rủi Ro):** Bạn đặt stop loss ngay dưới một Swing Low cấu trúc. Đây là một ranh giới toán học cứng.
-2. **Mục Tiêu (Phần Thưởng):** Bạn đặt chốt lời tại pool thanh khoản lớn tiếp theo (một Đỉnh Cũ).
-3. **Bộ Lọc:** Bạn đo khoảng cách. Nếu khoảng cách tới mục tiêu không ít nhất gấp 2 lần khoảng cách tới stop loss (R:R 2:1), **bạn không vào lệnh.**
+Stop đến từ nơi ý tưởng thất bại, mục tiêu đến từ nơi giá có thể đi tới hợp lý. Nếu hai thứ đó cho tỷ số kém thì bỏ lệnh; đừng dời cái nào để làm đẹp con số.
 
-Bạn bỏ qua lệnh. Bạn chờ một setup mà cấu trúc tự thân mang lại phần thưởng bất đối xứng 2:1 hoặc 3:1.
+<RiskGeometry
+  title={{ en: 'A 2R long: entry, stop and target', vi: 'Lệnh mua 2R: giá vào, stop và mục tiêu' }}
+  levels={[
+    { kind: 'target', price: 2346, note: { en: '+6.00 = 2R', vi: '+6.00 = 2R' } },
+    { kind: 'entry', price: 2340 },
+    { kind: 'stop', price: 2337, note: { en: '-3.00 = 1R', vi: '-3.00 = 1R' } },
+  ]}
+/>
 
-{/* 6. Worked Examples */}
-## Ví Dụ Thực Hành
+## Ví dụ có lời giải
 
-### Ví Dụ 1: Hệ Thống R:R Cao (Người Chuyên Nghiệp)
+Lệnh giả lập. Mẫu mười lệnh là phép tính, không phải bằng chứng về lợi thế.
 
-**Kịch bản:** Một trader dùng framework [Optimal Trade Entry](/knowledge-base/ict/ote). Quy tắc nghiêm ngặt của họ là chỉ vào lệnh mang lại R:R 3:1.
-- Họ vào 10 lệnh tháng này.
-- Họ có một tháng tồi tệ và thua 7 trên 10 lệnh (tỷ lệ thắng 30%).
-- **Các Khoản Thua:** 7 lệnh × 1R rủi ro = -7R.
-- **Các Khoản Thắng:** 3 lệnh × 3R phần thưởng = +9R.
-- **Kết Quả Ròng:** +2R lãi.
+### 1. Thắng ít, lãi lớn
 
-**Diễn giải:**
-Dù sai 70% thời gian, trader vẫn rời đi với lãi. Vì các lệnh thắng lớn gấp ba lần các lệnh thua, toán học hấp thụ chuỗi thua một cách dễ dàng.
+Mười lệnh: 3 lệnh lãi 3R, 7 lệnh lỗ 1R. Gộp +2R. Chi phí 0.1R mỗi lệnh, ròng +1R.
 
-### Ví Dụ 2: Bẫy Của Scalper (Nghiệp Dư)
+### 2. Thắng nhiều, lãi nhỏ
 
-**Kịch bản:** Một trader mới dùng chiến lược scalping 1 phút. Họ muốn "chốt lời nhanh", nên chốt ở 5 pip, nhưng dùng stop loss rộng 15 pip để tránh bị quét.
-- R:R của họ là 0.33:1 (rủi ro $3 để kiếm $1).
-- Dựa trên công thức `1 / (1 + 0.33)`, tỷ lệ thắng hòa vốn của họ là **75%**.
-- Họ vào 10 lệnh. Họ có một tháng "tuyệt vời" và thắng 6 trên 10 lệnh (tỷ lệ thắng 60%).
-- **Các Khoản Thắng:** 6 lệnh × 0.33R phần thưởng = +2R.
-- **Các Khoản Thua:** 4 lệnh × 1R rủi ro = -4R.
-- **Kết Quả Ròng:** -2R lỗ.
+Mục tiêu 5 pip, stop 15 pip, nên một lệnh thắng là 0.33R. Sáu thắng bốn thua: gộp −2R, và −3R sau chi phí 0.1R, dù 60% lệnh thắng.
 
-**Diễn giải:**
-Trader đúng 60% thời gian—tốt hơn tung đồng xu! Vậy mà họ vẫn mất tiền. Khi rủi ro của bạn lớn hơn phần thưởng, bạn phải duy trì một tỷ lệ thắng gần như hoàn hảo để sống sót. Khi (chứ không phải nếu) một chuỗi thua ập tới, tài khoản bị tàn phá.
+### 3. Tỷ số kế hoạch của lệnh mua và lệnh bán
 
-{/* 7. Trap Callout */}
-<Callout type="trap" title="Ảo Ảnh Tỷ Lệ Thắng Cao">
-  Các chiến lược bán online với "Tỷ Lệ Thắng 90%" hầu như luôn dùng R:R âm (ví dụ rủi ro 50 pip để kiếm 5 pip). Đúng, chúng sẽ thắng 9 trên 10 lần, khiến bạn cảm thấy như thiên tài. Nhưng 1 lần thua đó sẽ xóa sạch toàn bộ lợi nhuận của 9 lần thắng. Chúng là những hệ thống mong manh về cấu trúc đội lốt an toàn.
+Mua: giá vào 2340.00, stop 2337.00, mục tiêu 2346.00 là 2R, hòa vốn 33.3%. Bán: giá vào 2340.00, stop 2343.00, mục tiêu 2331.00 là 3R, hòa vốn 25.0%. Lệnh bán chỉ cần ít lệnh thắng hơn nếu mục tiêu của nó được chạm đủ thường xuyên.
+
+### 4. Mơ hồ: chỉ nhỉnh hơn đường hòa vốn
+
+Tỷ lệ thắng 45%, lãi 1.5R. Gộp +0.125R, trừ chi phí 0.1R còn +0.025R. Hòa vốn ròng 44.0%. Một điểm phần trăm nằm sâu trong sai số lấy mẫu; không thể gọi đây là lợi thế.
+
+### 5. Không vào lệnh
+
+Giá vào 2340.00, stop 2337.00, vật cản cấu trúc đầu tiên ở 2342.00: 0.67R, cần 60% trước chi phí. Không có bằng chứng setup này thắng nhiều đến vậy thì bỏ.
+
+### 6. Thất bại: làm khác kế hoạch
+
+Kế hoạch 3R nhưng chốt non, trung bình chỉ 1.5R. Điểm hòa vốn thật sự phải đạt là 40%, không phải 25%.
+
+<Callout type="trap" title="Nêu tỷ lệ thắng mà không nêu mức trả">
+Chiến lược quảng cáo chỉ bằng tỷ lệ thắng đã bỏ qua độ lớn khoản lỗ. Hãy hỏi cùng lúc lãi trung bình, lỗ trung bình, chi phí và cỡ mẫu.
 </Callout>
 
-{/* 8. Modern Restatements / Cross-links */}
-## Diễn Giải Theo Các Framework Hiện Đại
+## Tự kiểm tra
 
-- **Trend Following:** Các hệ thống theo xu hướng thường được mô tả là có tỷ lệ thắng dưới 50% với một vài lệnh thắng lớn bù cho nhiều khoản thua nhỏ. KB không có số liệu có nguồn cho bất kỳ hệ thống cụ thể nào nên không đưa ra con số; hãy xem bảng hòa vốn ở trên để biết một tỷ lệ thắng nhất định đòi hỏi gì.
-- **SMC / ICT:** Cách dạy SMC/ICT ưu tiên vào lệnh tại một vùng (như [Order Block](/knowledge-base/order-block/what-is-ob)) với stop phía ngoài vùng và mục tiêu ở một vùng thanh khoản xa, cho tỷ lệ R:R kế hoạch cao. Tỷ lệ theo kế hoạch không phải tỷ lệ thực hiện được: không nguồn nào trong KB đo tần suất các mục tiêu đó được chạm.
+<Quiz
+  question="Lãi trung bình 2R, lỗ 1R, chi phí 0.1R mỗi lệnh. Tỷ lệ thắng nào thì hòa vốn?"
+  options={[
+    { id: 'a', label: '33.3%', isCorrect: false, explanation: 'Đó là con số trước chi phí.' },
+    { id: 'b', label: '36.7%', isCorrect: true, explanation: '(1 + 0.1) ÷ (2 + 1) = 36.7%.' },
+    { id: 'c', label: '50%', isCorrect: false, explanation: '50% là con số gộp khi lãi và lỗ bằng nhau.' }
+  ]}
+/>
 
-{/* 9. FAQ */}
-## Câu Hỏi Thường Gặp
+## Câu hỏi thường gặp
 
-**Hỏi: Tỷ lệ R:R "tốt nhất" là bao nhiêu?**
-Đáp: Không có cái tốt nhất phổ quát, nhưng tiêu chuẩn ngành cho day trading tùy nghi là tối thiểu **2:1**. Nếu một lệnh không mang lại ít nhất gấp đôi phần thưởng so với rủi ro, hầu hết chuyên gia sẽ lọc nó ra.
+**Hỏi: Có tỷ số nào tốt nhất không?**
+Đáp: Không. Bảng kiểm của trang này yêu cầu ít nhất 2R, một quy ước giữ tỷ lệ thắng cần thiết ở mức vừa phải.
 
-**Hỏi: Tôi có thể chỉ đặt chốt lời cách 100 pip để có R:R 10:1 không?**
-Đáp: Không. Thị trường không quan tâm tới phép tính của bạn. Nếu kháng cự cấu trúc tiếp theo chỉ cách 30 pip, đặt mục tiêu ở 100 pip là hy vọng hão. Mục tiêu của bạn phải dựa trên thanh khoản cấu trúc, không phải lòng tham. Nếu cấu trúc chỉ cho 1:1, bạn bỏ qua lệnh.
+**Hỏi: Tôi đẩy mục tiêu ra xa để tỷ số cao hơn được không?**
+Đáp: Tỷ số tăng còn cơ hội chạm mục tiêu giảm. Đánh đổi đó có lợi hay không chỉ nhật ký của bạn mới trả lời được.
 
-**Hỏi: Tỷ lệ thắng cao có xấu không?**
-Đáp: Hoàn toàn không! Tỷ lệ thắng 60% với R:R 2:1 là chén thánh của giao dịch. Nhưng trong thực tế, khi R:R bạn nhắm tăng lên, tỷ lệ thắng tự nhiên giảm (vì giá phải đi xa hơn để chạm mục tiêu, làm tăng khả năng đảo chiều). Bạn phải tìm điểm cân bằng phù hợp với tâm lý của mình.
-
-{/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Tỷ lệ thắng là chỉ số vô nghĩa nếu bạn không biết tỷ lệ Reward:Risk.",
-  "Một chiến lược với tỷ lệ thắng 30% có thể cực kỳ có lãi nếu các lệnh thắng lớn gấp 3 lần các lệnh thua.",
-  "Công Thức Hòa Vốn là: 1 / (1 + Reward:Risk).",
-  "Đừng vào lệnh chỉ để có mặt trên thị trường. Lọc những setup cấu trúc mang lại phần thưởng ít nhất 2:1.",
-  "Bảo vệ mặt trái và để lãi chạy là một tất yếu toán học, không chỉ là khẩu hiệu bắt tai."
+  "Hòa vốn = (lỗ trung bình + chi phí) ÷ (lãi trung bình + lỗ trung bình).",
+  "Chi phí đẩy đường hòa vốn lên, rõ nhất khi mục tiêu nhỏ.",
+  "Tỷ số kế hoạch chưa phải tỷ số thực.",
+  "Nhỉnh hơn hòa vốn một chút thì không phân biệt được với may rủi."
 ]} />
 
----
-*Tài liệu tham khảo:*
-Toán học kỳ vọng và mô hình rủi ro cháy tài khoản. Lý thuyết R-multiple được Tiến sĩ Van Tharp phổ biến.
+## Bài liên quan
+
+[Kỳ vọng](/knowledge-base/risk-management/expectancy) · [Khối lượng vị thế](/knowledge-base/risk-management/position-sizing) · [Bảng kiểm rủi ro](/knowledge-base/risk-management/the-risk-checklist) · [Cấu trúc thị trường](/knowledge-base/foundations/market-structure)
+
+<Sources ids={['tharp-1999', 'aronson-2006']} />

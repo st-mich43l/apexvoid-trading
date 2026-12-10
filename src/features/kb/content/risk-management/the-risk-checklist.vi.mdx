@@ -7,16 +7,21 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { StepFlow } from '../../../../shared/components/StepFlow';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { Sources } from '../../../../shared/components/Sources';
+import { Quiz } from '../../components/Quiz';
 
 # Danh Sách Kiểm Tra Rủi Ro
 
 Phi công dùng danh sách kiểm tra vì trí nhớ hỏng dưới áp lực. Trader gặp cùng vấn đề: trong khoảnh khắc đó, tâm trí sẽ biện minh cho một setup yếu vì nó muốn hành động. Danh sách kiểm tra là một bộ lọc bằng văn bản được áp dụng trước lệnh, không phải sau.
 
-Danh sách của KB có tám cổng có/không. Một lệnh chỉ được vào nếu mọi cổng đều "có". Bất kỳ "không" nào nghĩa là bỏ qua; không bao giờ nghĩa là "chỉnh con số cho tới khi qua".
+Danh sách của trang này có tám cổng có/không. Một lệnh chỉ được vào nếu mọi cổng đều "có". Bất kỳ "không" nào nghĩa là bỏ qua; không bao giờ nghĩa là "chỉnh con số cho tới khi qua".
 
 <Callout type="note" title="Câu hỏi WAIT">
 Trước danh sách, hãy hỏi: **Why Am I Trading? (Tại sao tôi giao dịch?)** Nếu câu trả lời trung thực là chán, giận, hay muốn gỡ lại khoản lỗ thay vì "setup đã viết của tôi đang hiện diện", hãy đóng biểu đồ.
 </Callout>
+
+<Evidence kind="convention">Tám cổng, khung tin ±30 phút và mức tối thiểu 2R là quy tắc của trang này. Chúng là lựa chọn cần kiểm chứng, không phải sự thật của thị trường.</Evidence>
 
 ## Cổng Trước Giao Dịch
 
@@ -29,13 +34,13 @@ Trước danh sách, hãy hỏi: **Why Am I Trading? (Tại sao tôi giao dịch
     ['3. Điều kiện kích hoạt', 'Xác nhận dựa trên đóng nến đã hình thành, không phải đoán trước', 'Chờ nến đóng'],
     ['4. Tin tức', 'Không có bản tin Tier-1 trong ±30 phút ([Giao Dịch Quanh Tin Tức](/knowledge-base/gold-context/trading-around-news))', 'Chờ cho tới khi cửa sổ qua đi'],
     ['5. Lệnh dừng', 'Ở cấu trúc cộng vùng đệm ATR, và không bị siết lại để cải thiện tỷ lệ ([Dừng Lỗ Dựa Trên ATR](/knowledge-base/volatility/atr-based-stops))', 'Bỏ qua; không siết lại'],
-    ['6. Rủi ro', 'Rủi ro bằng hoặc dưới giới hạn, bao gồm rủi ro đang mở ở các lệnh khác', 'Giảm kích thước hoặc bỏ qua'],
+    ['6. Rủi ro', 'Rủi ro bằng hoặc dưới giới hạn, đã gồm chi phí và rủi ro đang mở; đủ ký quỹ', 'Giảm kích thước hoặc bỏ qua'],
     ['7. Lợi nhuận', 'Ít nhất 2R tới mục tiêu cấu trúc đầu tiên (quy ước KB)', 'Bỏ qua; không dời mục tiêu'],
     ['8. Trạng thái', 'Không trả thù, chán hay mệt; chưa chạm giới hạn lỗ trong ngày', 'Dừng cho ngày hôm đó']
   ]}
 />
 
-Mức tối thiểu 2R ở cổng 7 là một quy ước khiến tỷ lệ thắng 40% khả thi trên giấy. Chỉ đổi nó khi có bằng chứng từ nhật ký của chính bạn.
+Ở mức 2R, tỷ lệ thắng 40% có kỳ vọng dương trên giấy trước chi phí. Chỉ đổi nó khi có bằng chứng từ nhật ký của chính bạn.
 
 ## Dùng Nó Trong Bốn Bước
 
@@ -46,25 +51,48 @@ Mức tối thiểu 2R ở cổng 7 là một quy ước khiến tỷ lệ thắ
   "**Xem lại hàng tuần:** đếm số lần bỏ qua theo cổng. Cổng thất bại nhiều nhất cho thấy quy trình của bạn rò rỉ ở đâu."
 ]} />
 
-## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; tài khoản $10.000; 1 pip = $0,10)
+## Ví Dụ Thực Hành (lý tưởng hóa XAU/USD; tài khoản $10,000; 1 pip = $0.10)
 
 ### Ví dụ 1: một lệnh qua được
 
-Mua tại 2312,00. Đáy cấu trúc 2307,00; ATR(14) H1 = $4,00, nên vùng đệm là 0,5 × $4,00 = $2,00 và dừng lỗ là 2305,00 (70 pip, $7,00). Rủi ro 1% = $100, nên lot = 100 ÷ (7,00 × 100) = 0,14 lot, rủi ro thực 0,14 × 100 × 7,00 = $98.
+Mua tại 2312.00. Đáy cấu trúc 2307.00; ATR(14) H1 = $4.00, nên vùng đệm là 0.5 × $4.00 = $2.00 và dừng lỗ là 2305.00 (70 pip, $7.00). Rủi ro 1% = $100, nên lot = 100 ÷ (7.00 × 100) = 0.14 lot, rủi ro thực 0.14 × 100 × 7.00 = $98.
 
-Mục tiêu cấu trúc đầu tiên 2326,00 cho 14,00 ÷ 7,00 = 2,0R. Cổng 7 qua với đúng mức tối thiểu. Cả tám cổng đều là có.
+Mục tiêu cấu trúc đầu tiên 2326.00 cho 14.00 ÷ 7.00 = 2.0R. Cổng 7 qua với đúng mức tối thiểu. Cả tám cổng đều là có.
 
 ### Ví dụ 2: một lệnh không qua cổng 7
 
-Cùng điểm vào và dừng lỗ, nhưng mục tiêu cấu trúc đầu tiên là 2320,00. Lợi nhuận 8,00 ÷ 7,00 = 1,14R, dưới 2R. Dời dừng lên 2309,00 sẽ cho 2,67R, nhưng dừng đó cách 3,00, gần hơn một ATR ($4,00), nên nhiễu thông thường có thể chạm tới. Đó là siết lệnh dừng để qua cổng. Câu trả lời của danh sách là bỏ qua.
+Cùng điểm vào và dừng lỗ, nhưng mục tiêu cấu trúc đầu tiên là 2320.00. Lợi nhuận 8.00 ÷ 7.00 = 1.14R, dưới 2R. Dời dừng lên 2309.00 sẽ cho 2.67R, nhưng dừng đó cách 3.00, gần hơn một ATR ($4.00), nên nhiễu thông thường có thể chạm tới. Đó là siết lệnh dừng để qua cổng. Câu trả lời của danh sách là bỏ qua.
 
 ### Ví dụ 3: phản ví dụ, qua hết mà vẫn thua
 
-Mọi cổng đều qua và giá chạm 2305,00. Lỗ = $98. Danh sách kiểm tra không dự đoán kết quả của một lệnh. Nó kiểm soát độ lớn khoản lỗ và giữ quy trình nhất quán. Hãy đánh giá danh sách bằng chất lượng quyết định qua nhiều lệnh, không phải một kết quả.
+Mọi cổng đều qua và giá chạm 2305.00. Lỗ = $98. Danh sách kiểm tra không dự đoán kết quả của một lệnh. Nó kiểm soát độ lớn khoản lỗ và giữ quy trình nhất quán. Hãy đánh giá danh sách bằng chất lượng quyết định qua nhiều lệnh, không phải một kết quả.
+
+### Ví dụ 4: lệnh bán, trượt cổng tin tức
+
+Bán 2340.00, stop 2344.00, mục tiêu 2330.00 là 2.5R và mọi cổng khác đều đạt, nhưng còn 15 phút nữa có tin Tier-1. Bỏ qua. Spread và trượt giá quanh giờ tin có thể vượt kế hoạch.
+
+### Ví dụ 5: trượt vì rủi ro đang mở
+
+Lệnh mua mới rủi ro $100, trần tổng rủi ro đang mở là $200 và đã mở sẵn $150. Chỉ còn $50: giảm nửa khối lượng hoặc bỏ qua.
+
+### Ví dụ 6: mơ hồ, chỉ đạt 2R trước chi phí
+
+Thêm vào ví dụ 1 spread và trượt giá 0.30. Lãi ròng 13.70 và lỗ ròng 7.30: 1.88R. Kế hoạch viết sẵn phải nói rõ cổng 7 xét trước hay sau chi phí. Xét sau chi phí là cách chặt hơn, và theo cách đó lệnh này trượt.
 
 <Callout type="trap" title="Điền danh sách sau khi đã vào lệnh">
 Một danh sách điền sau khi bạn bấm mua là bản ghi lời biện minh, không phải bộ lọc. Câu trả lời của các cổng phải được viết trước lệnh. Nếu bạn thấy mình uốn điều kiện qua, đó là tín hiệu lệnh không đạt.
 </Callout>
+
+## Tự kiểm tra
+
+<Quiz
+  question="Bảy cổng đã đạt. Mục tiêu cấu trúc đầu tiên chỉ cho 1.6R. Làm gì?"
+  options={[
+    { id: 'a', label: 'Kéo stop lại gần cho đủ 2R', isCorrect: false, explanation: 'Làm vậy là đổi điểm vô hiệu của ý tưởng và trượt cổng stop.' },
+    { id: 'b', label: 'Bỏ lệnh', isCorrect: true, explanation: 'Trượt một cổng là bỏ.' },
+    { id: 'c', label: 'Vào nửa khối lượng', isCorrect: false, explanation: 'Khối lượng không làm đổi tỷ số lợi nhuận trên rủi ro.' }
+  ]}
+/>
 
 ## Bài Liên Quan
 
@@ -92,5 +120,4 @@ Một danh sách điền sau khi bạn bấm mua là bản ghi lời biện minh
   "Một lệnh qua danh sách vẫn có thể thua; danh sách kiểm soát quy trình và độ lớn khoản lỗ, không phải kết quả."
 ]} />
 
----
-*Tài liệu tham khảo:* Gawande, A. (2009). *The Checklist Manifesto*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. Steenbarger, B. (2003). *The Psychology of Trading*. Các phép tính trong ví dụ được tính từ các con số nêu rõ. Trích dẫn viết từ trí nhớ; hãy kiểm chứng trước khi dựa vào.
+<Sources ids={['cftc-glossary', 'cftc-forex-advisory', 'tharp-1999']} />

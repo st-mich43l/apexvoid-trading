@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### AVT-4A: audit inventory, sources and risk management
+- Audit inventory for all 89 lesson pairs (`content-audit/`); the nine risk management pairs are reviewed.
+- Research source registry (`src/shared/research/sources.ts`) distinguishing pages that were read from citations only confirmed.
+- Rewrote `content-standards.md` around evidence categories, verified sources and worked-example rules.
+- Content tests for lesson pairs, links, chart geometry, source ids, audit coverage, EN/VI figures and risk example arithmetic.
+
+#### Corrected
+- A ladder stop beyond every leg is normally hit only after all legs fill; the lesson, ladder widget and Entry Zone Planner note presented smaller partial losses as typical.
+- Position sizing no longer says a stop-out loses exactly the budget, or that risking over 1% guarantees failing a funded-account challenge.
+- Drawdown recovery is not exponential, and the escalation example compounds to 44.1%, not 50%.
+- Expectancy no longer says long-run profit is certain; breakeven now includes costs.
+- Risk lesson widgets follow the language switch; quizzes can be retried and are bilingual.
+- Step lists no longer draw the step number over the text, and mobile tables scroll instead of splitting prices mid-number (all lessons).
+
 ## 0.3.0 - 2026-12-10
 
 ### Added (AVT-3.1 Trading Toolkit)

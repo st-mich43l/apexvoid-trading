@@ -92,7 +92,7 @@ An impulsive move that is large relative to recent volatility. *KB convention:* 
 ICT's name for the pool that price is "reaching for" (the target of the current leg). **Framework claim:** price is drawn to liquidity. In practice it means: name the nearest meaningful target (opposing swing, PDH/PDL, session high/low) before you enter. See [Using Liquidity as a Target](/knowledge-base/liquidity/using-liquidity-as-a-target).
 
 **Drawdown (DD)**
-The decline from an account's equity peak to a later trough, as a percentage of the peak.
+The decline from an account's equity peak to a later trough, as a percentage of the peak. The gain needed to recover is drawdown ÷ (1 − drawdown). See [Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery).
 
 ## E
 
@@ -103,7 +103,7 @@ The 50% midpoint of the current dealing range (see *Premium / Discount*).
 Two or more swing highs (or lows) within a small tolerance of each other. *KB convention:* within roughly 0.1–0.25 × ATR(14) of the same timeframe. They mark an obvious pool of stops, which is why a sweep of them is common.
 
 **Expectancy**
-Average result per trade in R: (win rate × average win) − (loss rate × average loss). See [Expectancy](/knowledge-base/risk-management/expectancy).
+Average result per trade in R: (win rate × average win) − (loss rate × average loss) − costs. It describes a sample and does not guarantee future profit. See [Expectancy](/knowledge-base/risk-management/expectancy).
 
 ## F
 
@@ -153,6 +153,10 @@ Price returning into an earlier zone (an OB or FVG). On this site "mitigation" m
 **MSS (Market Structure Shift)**
 See *CHoCH*.
 
+**Margin**
+Collateral the broker holds to keep a leveraged position open. It is not the amount at risk. See [Position Sizing](/knowledge-base/risk-management/position-sizing).
+
+
 ## O
 
 **OB (Order Block)**
@@ -184,7 +188,14 @@ Take the **dealing range**: from the swing low to the swing high of the most rec
 **R / R-multiple**
 One R is the amount you risk on a trade. A result of +2R is twice that amount. R:R is the planned reward divided by the planned risk.
 
+**Risk of ruin**
+The modeled probability that an account falls to a level where trading stops. It depends entirely on the model's assumptions. See [Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks).
+
+
 ## S
+
+**Slippage**
+The difference between the expected price of an order and the price it actually fills at. It can make a loss larger than planned. See [Trade Management & Stops](/knowledge-base/risk-management/trade-management-and-stops).
 
 **S/R flip (role reversal)**
 A support or resistance that price has **accepted through** (a close beyond it, and then price holds beyond it) and that then acts as the opposite role when retested. Support that breaks becomes resistance, and vice versa. A *flip zone* is the zone version of the same thing at a key level. See [Role Reversal](/knowledge-base/support-resistance/role-reversal-flip).

@@ -7,6 +7,9 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { StepFlow } from '../../../../shared/components/StepFlow';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { Sources } from '../../../../shared/components/Sources';
+import { Quiz } from '../../components/Quiz';
 
 # The Risk Checklist
 
@@ -17,6 +20,8 @@ The KB checklist has eight yes/no gates. A trade is taken only if every gate is 
 <Callout type="note" title="The WAIT question">
 Before the checklist, ask: **Why Am I Trading?** If the honest answer is boredom, anger or a wish to recover a loss rather than "my written setup is present", close the chart.
 </Callout>
+
+<Evidence kind="convention">The eight gates, the ±30-minute news window and the 2R minimum are this site's rules. They are choices to test, not market facts.</Evidence>
 
 ## The Pre-Trade Gate
 
@@ -29,13 +34,13 @@ Before the checklist, ask: **Why Am I Trading?** If the honest answer is boredom
     ['3. Trigger', 'The close-based confirmation has printed, not been anticipated', 'Wait for the close'],
     ['4. News', 'No Tier-1 release within ±30 minutes ([Trading Around News](/knowledge-base/gold-context/trading-around-news))', 'Wait until the window passes'],
     ['5. Stop', 'At structure plus an ATR buffer, and not tightened to improve the ratio ([ATR-Based Stops](/knowledge-base/volatility/atr-based-stops))', 'Skip; do not tighten'],
-    ['6. Risk', 'Risk at or below the cap, including risk already open in other trades', 'Reduce size or skip'],
+    ['6. Risk', 'Risk at or below the cap, costs included, together with risk already open; margin is available', 'Reduce size or skip'],
     ['7. Reward', 'At least 2R to the first structural target (KB convention)', 'Skip; do not move the target'],
     ['8. State', 'Not revenge, boredom or fatigue; the daily loss limit is not hit', 'Stop for the day']
   ]}
 />
 
-The 2R minimum at gate 7 is a convention that makes a 40% win rate viable on paper. Change it only with your own logged evidence.
+At 2R, a 40% win rate has positive expectancy on paper before costs. Change it only with your own logged evidence.
 
 ## Using It in Four Steps
 
@@ -62,9 +67,32 @@ Same entry and stop, but the first structural target is 2320.00. Reward 8.00 ÷ 
 
 All gates pass and price hits 2305.00. Loss = $98. The checklist does not predict the result of one trade. It controls the size of the loss and keeps the process the same. Judge the checklist by the quality of decisions over many trades, not by one outcome.
 
+### Example 4: short, fails the news gate
+
+Short 2340.00, stop 2344.00, target 2330.00 is 2.5R and every other gate passes, but a Tier-1 release is 15 minutes away. Skip. Spread and slippage around releases can exceed the plan.
+
+### Example 5: fails on open risk
+
+A new long risks $100 and the cap for total open risk is $200, with $150 already open. Only $50 is available: halve the size or skip.
+
+### Example 6: ambiguous, 2R before costs only
+
+In example 1 add 0.30 of spread and slippage. Net reward is 13.70 and net loss 7.30: 1.88R. The written plan must say whether gate 7 is judged before or after costs. After costs is the stricter reading, and under it this trade fails.
+
 <Callout type="trap" title="Filling the checklist in after the entry">
 A checklist completed after you click buy is a record of your justification, not a filter. Gate answers must be written before the order. If you find yourself bending a pass condition, that is the signal the trade fails.
 </Callout>
+
+## Check Yourself
+
+<Quiz
+  question="Seven gates pass. The first structural target gives 1.6R. What now?"
+  options={[
+    { id: 'a', label: 'Move the stop closer until the ratio is 2R', isCorrect: false, explanation: 'That changes where the idea is invalidated and fails the stop gate.' },
+    { id: 'b', label: 'Skip the trade', isCorrect: true, explanation: 'One failed gate means skip.' },
+    { id: 'c', label: 'Take it at half size', isCorrect: false, explanation: 'Size does not change the reward-to-risk ratio.' }
+  ]}
+/>
 
 ## Related Lessons
 
@@ -92,5 +120,4 @@ A: It is a KB convention that keeps the required win rate near 33% before costs.
   "A passing trade can still lose; the checklist controls process and loss size, not outcome."
 ]} />
 
----
-*References:* Gawande, A. (2009). *The Checklist Manifesto*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. Steenbarger, B. (2003). *The Psychology of Trading*. Arithmetic in examples is computed from the stated numbers. Citations written from memory; verify before relying on them.
+<Sources ids={['cftc-glossary', 'cftc-forex-advisory', 'tharp-1999']} />
