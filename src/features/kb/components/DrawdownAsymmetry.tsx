@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { recovery } from '../../../shared/trading/risk.ts';
 
 export const DrawdownAsymmetry: FC = () => {
   const W = 440, H = 260, l = 48, r = 16, t = 18, b = 34;
@@ -7,7 +8,7 @@ export const DrawdownAsymmetry: FC = () => {
   const x = (v: number) => l + (v - x0) / (x1 - x0) * (W - l - r);
   const y = (v: number) => t + (y1 - v) / (y1 - y0) * (H - t - b);
   
-  const fn = (dd: number) => dd / (1 - dd) * 100;
+  const fn = (dd: number) => (recovery(dd) ?? Infinity) * 100;
   
   let pathD = "";
   for(let i = 0; i <= 120; i++) {
@@ -72,7 +73,7 @@ export const DrawdownAsymmetry: FC = () => {
             </thead>
             <tbody>
               {rows.map(dd => {
-                const g = dd / (1 - dd) * 100;
+                const g = fn(dd);
                 return (
                   <tr key={dd} className="border-b border-border/50">
                     <td className="text-left py-2 px-3 text-text">{Math.round(dd * 100)}%</td>

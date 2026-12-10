@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { requiredWinRate } from '../../../shared/trading/risk.ts';
 
 export const BreakevenCurve: FC = () => {
   const W = 440;
@@ -10,7 +11,7 @@ export const BreakevenCurve: FC = () => {
   const x = (v: number) => l + (v - x0) / (x1 - x0) * (W - l - r);
   const y = (v: number) => t + (y1 - v) / (y1 - y0) * (H - t - b);
   
-  const fn = (rr: number) => 100 / (1 + rr);
+  const fn = (rr: number) => (requiredWinRate(rr, 1) ?? 1) * 100;
   
   // Curve points
   let pathD = "";

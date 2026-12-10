@@ -1,4 +1,5 @@
 import { useState, type FC } from 'react';
+import { dayRange, killzones, sessions, windowsBetween } from '../../../shared/trading/sessions.ts';
 
 type Season = 'winter' | 'summer';
 type Focus = 'all' | 'asia' | 'london' | 'ny';
@@ -13,33 +14,39 @@ interface Bar {
   color: string;
 }
 
-// All values are UTC. "winter" = US on EST (UTC-5) and UK on GMT (UTC+0).
-// "summer" = US on EDT (UTC-4) and UK on BST (UTC+1).
-// Killzones follow the commonly quoted ICT New York-clock windows:
-//   Asian range 20:00-00:00, London 02:00-05:00, New York 07:00-10:00, London close 10:00-12:00 (NY time).
-// Sources differ by about an hour at the edges, so treat the edges as soft.
-const DATA: Record<Season, Bar[]> = {
-  winter: [
-    { id: 'asia', focus: 'asia', label: 'Tokyo hours 00:00–09:00', start: 0, end: 9, kind: 'session', color: 'var(--color-warn)' },
-    { id: 'london', focus: 'london', label: 'London hours 08:00–16:30', start: 8, end: 16.5, kind: 'session', color: 'var(--color-accent)' },
-    { id: 'ny', focus: 'ny', label: 'New York hours 13:00–22:00', start: 13, end: 22, kind: 'session', color: 'var(--color-bull)' },
-    { id: 'asiaRange', focus: 'asia', label: 'ICT Asian range 01:00–05:00', start: 1, end: 5, kind: 'killzone', color: 'var(--color-warn)' },
-    { id: 'london', focus: 'london', label: 'London killzone 07:00–10:00', start: 7, end: 10, kind: 'killzone', color: 'var(--color-accent)' },
-    { id: 'ny', focus: 'ny', label: 'New York killzone 12:00–15:00', start: 12, end: 15, kind: 'killzone', color: 'var(--color-bull)' },
-    { id: 'lclose', focus: 'london', label: 'London close killzone 15:00–17:00', start: 15, end: 17, kind: 'killzone', color: 'var(--color-accent)' },
+// All values are UTC, computed by the same engine as /tools/session-clock from each centre's local clock.
+// "winter" = US on EST and UK on GMT; "summer" = US on EDT and UK on BST. Representative dates stand for each season.
+// Killzones follow the commonly quoted ICT New York-clock windows; sources differ by about an hour at the edges.
+const hhmm = (hours: number) => `${String(Math.floor(hours) % 24).padStart(2, '0')}:${String(Math.round((hours % 1) * 60)).padStart(2, '0')}`;
+
+function utcHours(definition: { zone: string; open: number; close: number; weekdays?: readonly number[] }, date: string) {
+  const day = dayRange(date, 'UTC');
+  const [window] = windowsBetween(definition, day.start, day.end);
+  return { start: (window.open - day.start) / 3600000, end: (window.close - day.start) / 3600000 };
+}
+
+function barsFor(date: string): Bar[] {
+  const session = (id: Bar['id'], sessionId: 'tokyo' | 'london' | 'newyork', focus: Bar['focus'], name: string, color: string): Bar => {
+    const { start, end } = utcHours(sessions.find(s => s.id === sessionId)!, date);
+    return { id, focus, label: `${name} ${hhmm(start)}–${hhmm(end)}`, start, end, kind: 'session', color };
+  };
+  const killzone = (id: Bar['id'], zoneId: (typeof killzones)[number]['id'], focus: Bar['focus'], name: string, color: string): Bar => {
+    const { start, end } = utcHours(killzones.find(k => k.id === zoneId)!, date);
+    return { id, focus, label: `${name} ${hhmm(start)}–${hhmm(end)}`, start, end, kind: 'killzone', color };
+  };
+  return [
+    session('asia', 'tokyo', 'asia', 'Tokyo hours', 'var(--color-warn)'),
+    session('london', 'london', 'london', 'London hours', 'var(--color-accent)'),
+    session('ny', 'newyork', 'ny', 'New York hours', 'var(--color-bull)'),
+    killzone('asiaRange', 'asia', 'asia', 'ICT Asian range', 'var(--color-warn)'),
+    killzone('london', 'london', 'london', 'London killzone', 'var(--color-accent)'),
+    killzone('ny', 'newyork', 'ny', 'New York killzone', 'var(--color-bull)'),
+    killzone('lclose', 'london-close', 'london', 'London close killzone', 'var(--color-accent)'),
     { id: 'asiaRange', focus: 'asia', label: 'KB Asia range 00:00–07:00', start: 0, end: 7, kind: 'kbRange', color: 'var(--color-warn)' },
-  ],
-  summer: [
-    { id: 'asia', focus: 'asia', label: 'Tokyo hours 00:00–09:00', start: 0, end: 9, kind: 'session', color: 'var(--color-warn)' },
-    { id: 'london', focus: 'london', label: 'London hours 07:00–15:30', start: 7, end: 15.5, kind: 'session', color: 'var(--color-accent)' },
-    { id: 'ny', focus: 'ny', label: 'New York hours 12:00–21:00', start: 12, end: 21, kind: 'session', color: 'var(--color-bull)' },
-    { id: 'asiaRange', focus: 'asia', label: 'ICT Asian range 00:00–04:00', start: 0, end: 4, kind: 'killzone', color: 'var(--color-warn)' },
-    { id: 'london', focus: 'london', label: 'London killzone 06:00–09:00', start: 6, end: 9, kind: 'killzone', color: 'var(--color-accent)' },
-    { id: 'ny', focus: 'ny', label: 'New York killzone 11:00–14:00', start: 11, end: 14, kind: 'killzone', color: 'var(--color-bull)' },
-    { id: 'lclose', focus: 'london', label: 'London close killzone 14:00–16:00', start: 14, end: 16, kind: 'killzone', color: 'var(--color-accent)' },
-    { id: 'asiaRange', focus: 'asia', label: 'KB Asia range 00:00–07:00', start: 0, end: 7, kind: 'kbRange', color: 'var(--color-warn)' },
-  ],
-};
+  ];
+}
+
+const DATA: Record<Season, Bar[]> = { winter: barsFor('2026-01-15'), summer: barsFor('2026-07-15') };
 
 const pct = (h: number) => `${(h / 24) * 100}%`;
 
