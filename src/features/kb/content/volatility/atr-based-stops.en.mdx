@@ -1,49 +1,102 @@
-export const frontmatter = { title: 'ATR-Based Stop Placement', description: 'Using ATR to objectively place stop losses that accommodate market noise.' };
+export const frontmatter = { title: 'ATR-Based Stop Placement', description: 'Place stops beyond structure plus an ATR buffer, skip trades whose stop is too wide for the target, and never tighten to fit.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { ATRStopSizer } from '../../components/ATRStopSizer';
 
 # ATR-Based Stop Placement
 
-Placing stop losses based on arbitrary pip or dollar amounts exposes traders to the risk of being stopped out prematurely due to standard market noise. ATR provides a dynamic framework for stop placement that adapts to current volatility.
+A stop that is too tight gets hit by ordinary noise; one that is too wide makes the trade not worth taking. ATR lets you size the noise allowance from the market instead of from a guess.
 
-## The Logic of Volatility Stops
+**The KB rule:** structure sets the stop, noise sets the buffer. The stop goes beyond the structural point that invalidates the trade (for a long, below the swing low or the zone's distal edge), plus a buffer of a fraction of ATR(14) on the entry timeframe. If that stop is too wide for the nearest sensible target, the trade is skipped. The stop is never tightened to improve the reward-to-risk ratio.
 
-If a market typically moves 15 pips in a 5-minute candle, placing a 10-pip stop guarantees a high probability of execution simply due to random walk variance. A stop loss should ideally be placed outside the expected noise threshold so that execution only occurs when the premise of the trade is invalidated.
-
-<ConceptCard title="The ATR Multiplier">
-  Traders typically apply a multiplier to the current ATR to set stops.
-  - **1x ATR**: Tight, assumes immediate continuation. High risk of noiseouts.
-  - **1.5x - 2x ATR**: Standard. Accommodates normal pullbacks while protecting capital.
-  - **3x ATR**: Wide, suited for trend-following strategies aiming to capture major swings.
+<ConceptCard title="Buffer and multiplier: conventions, not laws">
+  - **Buffer beyond structure:** the KB working convention is 0.25 to 0.5 × ATR(14). It exists to survive a marginal sweep of the exact level, not to widen the trade.
+  - **Pure ATR stops** (entry minus N × ATR) ignore structure. Common choices are 1.5 to 3 × ATR. The Chandelier Exit, attributed to Chuck LeBeau, trails a stop at about 3 × ATR from the high.
+  - No multiplier is proven optimal. A smaller one gets hit more often by noise; a larger one risks more per trade for the same size, so the position must shrink ([Volatility and Position Sizing](/volatility/volatility-and-position-size)).
 </ConceptCard>
-
-## Implementing ATR Stops in Structure
-
-While pure ATR trailing stops (like Chandelier Exits) are common, ATR is best used in conjunction with market structure.
 
 <AnnotatedChart chartData={chartRegistry.ATR} />
 
-<Callout type="note">
-  When placing a stop below a swing low, subtract 1x or 0.5x ATR from the absolute low price. This ensures your stop isn't triggered by a marginal liquidity sweep of the exact low.
+## How to place the stop
+
+<StepFlow steps={[
+  "**Find the structural invalidation point:** the swing low (long) or swing high (short) that, if broken on a close, means the trade idea is wrong. For a zone entry, use the distal edge ([Glossary](/together/glossary)).",
+  "**Read ATR(14) on the entry timeframe** in dollars.",
+  "**Add the buffer:** 0.25 to 0.5 × ATR beyond the structural point.",
+  "**Measure the stop distance** from entry in dollars and pips (1 pip = $0.10).",
+  "**Compare with the nearest target:** if the target is less than your minimum R away from this stop, skip the trade.",
+  "**Size the position from the stop**, not the other way round ([Position Sizing](/risk-management/position-sizing))."
+]} />
+
+<CompareTable
+  title="Three ways to place a stop"
+  headers={['', 'Fixed (e.g. 40 pips)', 'Pure ATR (entry − 1.5 × ATR)', 'Structure + ATR buffer (KB)']}
+  rows={[
+    ['Tied to the trade idea?', 'No', 'No', 'Yes: beyond the invalidation point'],
+    ['Adapts to volatility?', 'No', 'Yes', 'Yes, through the buffer'],
+    ['Typical failure', 'Too tight in news, too loose in Asia', 'Sits inside a pullback that is still valid', 'Stop too wide for the target (so skip)'],
+    ['Response to failure', 'Widen or tighten arbitrarily', 'Move to structure', 'Skip the trade; never tighten']
+  ]}
+/>
+
+## Interactive ATR Stop Sizer
+
+<ATRStopSizer />
+
+Static version (the sizer's default inputs, so the page still reads without the widget): entry 2340.00, structure distance $2.00, ATR $2.50, buffer 0.5 × ATR = $1.25, stop distance $3.25 (33 pips, rounded), long stop at 2336.75, target $8.00 away = 2.46R, risk 1% of $10,000 = $100, position 0.31 lots.
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: long
+
+M15 ATR(14) is $3.00. A pullback holds above the swing low at 2316.00. Buffer 0.5 × 3.00 = $1.50, so the stop is 2314.50. Entry 2318.50 gives a stop distance of $4.00 (40 pips). The nearest target, the prior swing high at 2328.00, is $9.50 away: 2.4R. Risk 1% of $10,000 = $100; position = 100 / (4.00 × 100) = 0.25 lots.
+
+### Example 2: short
+
+M15 ATR(14) is $3.00. A rally stalls under a swing high at 2344.00. Stop 2344.00 + 1.50 = 2345.50. Entry 2341.50 gives $4.00 (40 pips). The target, a prior low at 2331.00, is $10.50 away: 2.6R.
+
+### Example 3: skip, the stop is too wide for the target
+
+Entry 2318.50, but the structure that justifies the long is a deeper swing low at 2310.00. With the 0.5 × ATR buffer, the stop is 2308.50: $10.00 (100 pips) of risk. The nearest target at 2326.00 is $7.50 away: 0.75R. This fails a 2R minimum. Using the shallower low at 2316.00 would give a $4.00 stop, but that low is not the invalidation point of this idea; the trade would be stopped inside the structure it relies on. The correct response is to pass.
+
+### Example 4: counter-example, the stop with no buffer
+
+A long has its stop exactly on the swing low at 2316.00. A minor sweep takes price to 2315.60, the stop fires, and price then rallies to 2328.00. With a 0.5 × ATR buffer the stop at 2314.50 survives. The reverse also happens: sometimes price closes through the swing low and keeps falling, and the buffer simply adds $1.50 to the loss. A buffer reduces noise-outs; it does not make the trade right.
+
+<Callout type="trap" title="Choosing the multiplier after seeing the result">
+If you adjust the ATR multiple until the stop "fits" the target, you are tightening the stop in disguise. Fix the buffer (0.25 to 0.5 × ATR) and the minimum R before the trade, apply them mechanically, and accept the skips.
 </Callout>
 
-<CompareTable 
-  headers={['Fixed Stop (e.g. 20 pips)', 'ATR Stop (e.g. 1.5x ATR)']}
-  rows={[
-    ['Static regardless of market conditions', 'Expands and contracts with volatility'],
-    ['High risk of noiseout during news', 'Adapts to widened ranges'],
-    ['Simple to calculate quickly', 'Requires indicator or mental estimation']
-  ]}
-/>
+## Related lessons
 
-<KeyTakeaways 
-  items={[
-    "ATR stops remove arbitrary numbers from risk management.",
-    "Applying a multiplier to ATR allows you to size stops for different strategy types (scalp vs swing).",
-    "Combining ATR offsets with structural swing points provides robust invalidation levels."
-  ]}
-/>
+[ATR Explained](/volatility/atr-explained) · [Volatility and Position Sizing](/volatility/volatility-and-position-size) · [Trade Management and Stops](/risk-management/trade-management-and-stops) · [Scaling Into a Zone](/risk-management/scaling-into-a-zone) · [Trend-Following Pullback](/strategies/trend-following-pullback)
+
+## Frequently asked questions
+
+**Q: Which ATR timeframe do I use?**
+A: The timeframe you enter on (the one where the setup and trigger are read). A higher-timeframe ATR describes the expected range of the move, not the noise around your entry.
+
+**Q: Should the buffer change in news?**
+A: The ATR reading already reflects recent volatility, but it lags a sudden spike. The KB's answer is to avoid entries within ±30 minutes of a tier-1 release ([The Wait Protocol](/strategies/the-wait-protocol)), not to widen the buffer to cope with them.
+
+**Q: Why not just use 2 × ATR from entry?**
+A: Because it ignores where the idea is wrong. A pure ATR stop can sit in the middle of a valid pullback (hit for no structural reason) or far beyond the invalidation point (more risk than needed).
+
+**Q: What about trailing stops?**
+A: Trailing with ATR (such as a Chandelier Exit) is a management technique. Move to structure first (new swing points), and treat ATR trails as a fallback when structure is unclear.
+
+<KeyTakeaways items={[
+  "Structure sets the stop and noise sets the buffer: beyond the invalidation point plus 0.25 to 0.5 × ATR(14) on the entry timeframe (a KB convention).",
+  "If the stop is too wide for the nearest sensible target, skip the trade; never tighten it to improve R.",
+  "A pure ATR stop ignores the idea behind the trade and can sit in the middle of a valid pullback.",
+  "Size the position from the stop distance; a wider stop means fewer lots.",
+  "No multiplier is proven optimal; fix it before the trade and apply it mechanically."
+]} />
+
+---
+*References:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. LeBeau, C. (Chandelier Exit), as described in Elder, A., *Come Into My Trading Room* (2002). Citations written from memory; verify before relying on them.

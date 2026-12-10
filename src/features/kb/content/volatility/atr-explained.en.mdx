@@ -1,43 +1,105 @@
-export const frontmatter = { title: 'Average True Range (ATR) Explained', description: 'A deep dive into the ATR indicator and how it measures market volatility.' };
+export const frontmatter = { title: 'Average True Range (ATR) Explained', description: 'How the Average True Range is calculated, how to read it in dollars and pips on XAU/USD, and what it cannot tell you.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Average True Range (ATR) Explained
 
-The Average True Range (ATR) is a technical indicator introduced by J. Welles Wilder Jr. that measures market volatility by decomposing the entire range of an asset price for that period.
+Every other lesson in this module uses one number: how far price typically moves per candle right now. The Average True Range (ATR) is the standard way to get it.
+
+**ATR** is J. Welles Wilder Jr.'s volatility measure, introduced in *New Concepts in Technical Trading Systems* (1978). It averages the **True Range** of recent bars. It measures size, never direction.
 
 ## Calculating the True Range
 
-The foundation of ATR is the True Range (TR), which accounts for overnight gaps and limit moves that a simple high-low range might miss. TR is defined as the greatest of the following:
+True Range (TR) widens the plain high-low range to include a gap from the previous close. It is the largest of:
 
-1. Current High minus Current Low
-2. Absolute value of Current High minus Previous Close
-3. Absolute value of Current Low minus Previous Close
+1. Current high minus current low
+2. Absolute value of current high minus previous close
+3. Absolute value of current low minus previous close
 
-<ConceptCard title="ATR Calculation">
-  The ATR is an exponential moving average (or smoothed moving average) of the True Range over a specified number of periods (commonly 14).
-  
-  `ATR_t = ((ATR_{t-1} * 13) + TR_t) / 14`
+<ConceptCard title="ATR(14), Wilder's smoothing">
+  The first ATR is the simple average of the first 14 TR values. After that:
+
+  `ATR_t = (ATR_(t-1) × 13 + TR_t) / 14`
+
+  Some platforms (for example MetaTrader's built-in indicator) average TR with a plain simple moving average instead, so two platforms can show slightly different values on the same chart. Check which one yours uses, and use the same one every time. (This is written from memory; verify against your platform's documentation.)
 </ConceptCard>
-
-## Interpreting ATR Values
-
-ATR is absolute, not relative. A higher ATR indicates higher volatility, while a lower ATR indicates lower volatility. However, ATR is proportional to the asset's price; a $2000 asset will inherently have a larger ATR than a $50 asset, assuming similar percentage volatility.
 
 <AnnotatedChart chartData={chartRegistry.ATRX} />
 
-<Callout type="warn">
-  ATR is a measure of volatility, not direction. It will expand during sharp sell-offs just as it will during aggressive rallies.
-</Callout>
+## How to read it
 
-<KeyTakeaways 
-  items={[
-    "ATR accounts for gaps by incorporating the previous close into its True Range calculation.",
-    "It provides a raw, absolute measure of expected price movement per period.",
-    "A 14-period lookback is standard, but intraday traders may adjust this based on the time horizon."
+<StepFlow steps={[
+  "**Add ATR(14)** on the timeframe you enter on.",
+  "**Read the last closed bar's value**, not the forming bar's: the forming bar's TR is still growing.",
+  "**Convert to dollars and pips:** ATR $3.11 is 31 pips (1 pip = $0.10).",
+  "**Compare with the recent average** (ATR(14) ÷ its own 50-bar average) to place it in a regime ([Volatility Regimes](/volatility/volatility-regimes)).",
+  "**Use the number:** buffer for the stop ([ATR-Based Stops](/volatility/atr-based-stops)), the displacement test (a candle of at least 1.5 × ATR(14) in the glossary definition), and position size."
+]} />
+
+<CompareTable
+  title="Choosing the ATR period"
+  headers={['Period', 'Reacts to', 'Cost']}
+  rows={[
+    ['7', 'A spike within the last few bars', 'Noisy; swings a lot after a single large candle'],
+    ['14 (KB default)', 'The last 14 bars: about 3.5 hours on M15, 14 hours on H1', 'Balanced; the common standard, so numbers are comparable between traders'],
+    ['21', 'A slower baseline', 'Lags a real shift in conditions']
   ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: one True Range with a gap
+
+The previous M15 close is 2338.00. The next bar opens at 2339.50 and trades 2339.00 to 2342.50.
+
+- High − low = 3.50
+- |High − previous close| = |2342.50 − 2338.00| = 4.50
+- |Low − previous close| = |2339.00 − 2338.00| = 1.00
+
+TR = 4.50, larger than the bar's own $3.50 range because the bar opened above the prior close. If the previous ATR was 3.00, the update is (3.00 × 13 + 4.50) / 14 = 3.107, about $3.11 or 31 pips.
+
+### Example 2: scaling between timeframes, with a caveat
+
+M15 ATR(14) is $3.00. A rough random-walk rule of thumb says H1 ATR should be near √4 × 3.00 = $6.00. Real data often differs: trends make the larger timeframe bigger, mean reversion makes it smaller. Treat the rule as a sanity check and read the H1 value from the chart.
+
+### Example 3: counter-example, a spike that inflates the buffer
+
+One news candle with TR $9.00 enters the average. If the previous ATR(M5) was $1.20, the next value is (1.20 × 13 + 9.00) / 14 = $1.76, and it stays raised for about 14 bars while the spike decays out. A 0.5 × ATR buffer becomes $0.88 instead of $0.60 for the next hour. The buffer is therefore wider after the event than the typical noise justifies. The right response is not to shrink the stop; if the resulting stop is too wide for the target, skip the trade.
+
+<Callout type="trap" title="Reading direction or 'danger' into ATR">
+Rising ATR means ranges are getting bigger, in either direction. It does not say a trend has started or that a reversal is due. A falling ATR after a spike simply means the spike is leaving the window.
+</Callout>
+
+## Related lessons
+
+[What is Volatility?](/volatility/what-is-volatility) · [ATR-Based Stops](/volatility/atr-based-stops) · [Volatility Regimes](/volatility/volatility-regimes) · [Volatility and Position Sizing](/volatility/volatility-and-position-size) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: Why does ATR include the previous close?**
+A: Because price can gap or jump between bars (a weekend gap, a news repricing, the daily rollover). A plain high-low range would ignore that part of the move.
+
+**Q: Is ATR in pips, points or dollars?**
+A: It is in price units. On XAU/USD that is dollars. Divide by $0.10 for pips. Some platforms label gold "points" differently, so check the instrument's tick size.
+
+**Q: Can I compare ATR between instruments?**
+A: Not directly; it scales with price. Divide by price (ATR %) for a comparison across instruments.
+
+**Q: Why do my numbers differ from another trader's?**
+A: Different timeframes, different periods, a different averaging method, or a different broker's feed (spot gold is quoted over the counter, so bars differ slightly between brokers).
+
+<KeyTakeaways items={[
+  "ATR(14) is a smoothed average of True Range, which includes gaps from the previous close; it measures size, not direction.",
+  "Convert it to dollars and pips (1 pip = $0.10) and read it on the timeframe you enter on.",
+  "Platforms differ in the averaging method; use one consistently and verify yours.",
+  "A single spike inflates ATR for about 14 bars; if the resulting stop is too wide for the target, skip rather than tighten.",
+  "ATR rising or falling carries no directional information."
+]} />
+
+---
+*References:* Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. Trend Research. Engle, R. (1982), *Econometrica* 50(4), on persistence of volatility. Citations written from memory; verify before relying on them.

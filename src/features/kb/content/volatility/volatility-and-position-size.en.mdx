@@ -1,41 +1,99 @@
-export const frontmatter = { title: 'Volatility and Position Sizing', description: 'Normalizing risk across different volatility regimes by dynamically adjusting position size.' };
+export const frontmatter = { title: 'Volatility and Position Sizing', description: 'Size positions from the stop distance so dollar risk stays fixed as volatility changes, with the XAU/USD arithmetic and the cases where the formula misleads.' };
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { ATRStopSizer } from '../../components/ATRStopSizer';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Volatility and Position Sizing
 
-Constant volume sizing (trading the same lot size on every setup) ignores the changing risk environment. When volatility expands, fixed lot sizes expose a portfolio to exponentially higher dollar risk per trade.
+Trading 0.50 lots on every setup does not mean risking the same amount on every setup. The dollars at risk are lots times stop distance, and the stop distance changes with volatility.
 
-## Risk Normalization
+**Risk normalization** means fixing the dollars you lose if the stop is hit (a percentage of account equity) and letting the lot size adjust to the stop distance. On XAU/USD, 1 lot is 100 oz, so a $1.00 move on 1 lot is $100, and 1 pip ($0.10) on 1 lot is $10.
 
-The objective of dynamic position sizing is risk normalization: ensuring that the dollar amount risked on any given trade remains constant relative to account equity, regardless of how wide the stop loss needs to be.
+<ConceptCard title="The sizing formula (XAU/USD)">
+  `Lots = (Account × Risk %) ÷ (Stop distance in $ × 100)`
 
-<ConceptCard title="The Sizing Formula">
-  `Position Size = (Account Equity * Risk %) / Stop Loss Distance`
-  
-  If the Stop Loss Distance is determined by ATR (e.g., 2x ATR), then as ATR increases, the Position Size must decrease to maintain the same monetary risk.
+  The stop distance is in dollars of price. If ATR doubles and the stop distance doubles with it, lots halve. The relationship is linear: a stop twice as wide with the same lots risks twice as much, not exponentially more.
 </ConceptCard>
 
-## Interactive ATR Sizer
+## How to size from ATR
+
+<StepFlow steps={[
+  "**Fix the risk:** the KB uses a fixed percentage (for example 1% to 2% of equity) per trade; see [Position Sizing](/risk-management/position-sizing).",
+  "**Build the stop:** structure plus an ATR buffer ([ATR-Based Stops](/volatility/atr-based-stops)); measure it in dollars.",
+  "**Check the target:** if the target does not pay your minimum R from this stop, skip. Do not shrink the stop to raise the lot size.",
+  "**Compute lots** with the formula and round *down* to the broker's lot step (commonly 0.01).",
+  "**Reject the trade if lots round to less than the minimum lot** (the stop is too wide for the account at that risk).",
+  "**Check the spread:** if it takes a large share of the stop, the stop is effectively tighter than it looks. Write down a maximum share (for example 20%) before the session."
+]} />
+
+## Interactive ATR Stop Sizer
 
 <ATRStopSizer />
 
-## Psychological Benefits
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
 
-Adjusting position size based on volatility protects capital during chaotic markets. It also removes the psychological strain of facing massive PnL swings during high-volatility events. A 50-pip stop with 1 lot carries the exact same financial weight as a 25-pip stop with 2 lots.
+Account $10,000, risk 2% = $200 per trade.
 
-<Callout type="warn">
-  Failing to reduce position size when ATR doubles means you are effectively doubling your risk profile without conscious consent. This is a primary cause of account blowouts during regime shifts.
-</Callout>
+### Example 1: lot size follows the stop
 
-<KeyTakeaways 
-  items={[
-    "Position size must be inversely proportional to the required stop loss distance.",
-    "Risk normalization ensures consistent equity curves.",
-    "Higher volatility mandates smaller position sizing in volume terms."
+<CompareTable
+  title="Same structure ($2.00 to the swing), different ATR"
+  headers={['ATR(14) M15', 'Buffer (0.5 × ATR)', 'Stop distance', 'Pips', 'Lots for $200 risk']}
+  rows={[
+    ['$2.00', '$1.00', '$3.00', '30', '0.66'],
+    ['$3.00', '$1.50', '$3.50', '35', '0.57'],
+    ['$4.50', '$2.25', '$4.25', '43', '0.47'],
+    ['$6.00', '$3.00', '$5.00', '50', '0.40']
   ]}
 />
+
+The buffer is only part of the stop, so lots fall more slowly than ATR rises. When the structure itself is far away, the stop widens more and lots fall further.
+
+### Example 2: fixed lots versus normalized risk
+
+A trader holds 0.50 lots on every trade. At a $4.00 stop the risk is 4.00 × 100 × 0.50 = $200 (2%). When volatility doubles and the stop is $8.00, the same 0.50 lots risk $400 (4%). Normalizing to $200 gives 200 / (8.00 × 100) = 0.25 lots.
+
+### Example 3: counter-example, a tiny stop and a huge size
+
+In a very quiet Asia session the stop is only $1.25 (structure $0.50 plus a $0.75 buffer). The formula gives 200 / (1.25 × 100) = 1.60 lots. If the spread is $0.30, it takes 24% of the stop, so the trade is much more likely to be stopped by ordinary spread movement than the arithmetic suggests. A large lot count also raises margin use. Skip or reduce rather than treating a formula result as permission.
+
+### Example 4: counter-example, a gap through the stop
+
+A stop at 2314.50 is not a guarantee. With entry at 2318.50 the planned loss is $4.00 per ounce. If a release gaps the market from 2316.00 to 2311.00, the stop fills near 2311.00: a $7.50 loss per ounce, about 1.9 times the planned risk. Position size controls the planned risk; it cannot control slippage, which is why the KB stays out of the ±30 minute news window ([The Wait Protocol](/strategies/the-wait-protocol)).
+
+<Callout type="trap" title="Sizing up because volatility is low">
+A calm market allows more lots for the same dollar risk because the stop is smaller. It does not make a loss less likely, and a sudden expansion can slip past a tight stop. Keep the dollar risk fixed, check the spread share and gap risk, and do not treat a large computed size as a signal of quality.
+</Callout>
+
+## Related lessons
+
+[ATR-Based Stops](/volatility/atr-based-stops) · [Volatility Regimes](/volatility/volatility-regimes) · [Position Sizing](/risk-management/position-sizing) · [Drawdown and Recovery](/risk-management/drawdown-recovery) · [The Risk Checklist](/risk-management/the-risk-checklist)
+
+## Frequently asked questions
+
+**Q: Why round the lot size down?**
+A: Rounding up risks more than the plan. A 0.66 result becomes 0.66 or 0.65, never 0.67.
+
+**Q: What if my calculated size is below the minimum lot?**
+A: Skip the trade. Risking more than the plan to meet the broker's minimum breaks the rule.
+
+**Q: Is volatility-scaled sizing proven to improve returns?**
+A: At portfolio level, research on volatility-managed portfolios (Moreira and Muir, 2017) reports benefits that other studies dispute. This lesson does not rely on that debate; it uses the idea only to keep dollar risk per trade constant.
+
+**Q: Should I also reduce size after losses?**
+A: That is a separate rule about drawdown and decision quality, covered in [Drawdown and Recovery](/risk-management/drawdown-recovery). It does not replace stop-based sizing.
+
+<KeyTakeaways items={[
+  "Lots = (Account × Risk %) ÷ (Stop distance in $ × 100) on XAU/USD; dollar risk is fixed and lots adjust.",
+  "Risk scales linearly with lots and with stop distance; fixed lots mean the risk silently changes with the stop.",
+  "Round lots down, and skip the trade if the result is below the minimum lot or if the stop is too wide for the target.",
+  "A very small stop in quiet conditions gives a large size, but spread share and gap risk grow; check both.",
+  "Position size controls planned risk, not slippage or gaps."
+]} />
+
+---
+*References:* Moreira, A. and Muir, T. (2017). "Volatility-managed portfolios." *Journal of Finance* 72(4); critiques include Cederburg, O'Doherty, Wang and Yan (2020), *Journal of Financial Economics*. Wilder, J. W. (1978). Citations written from memory; verify before relying on them.
