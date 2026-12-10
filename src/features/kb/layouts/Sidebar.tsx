@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { formatSectionLabel, navigation } from '../content/nav';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
+import { ApexVoidLogo } from '../../../shared/components/ApexVoidLogo';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -54,8 +55,9 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         <button onClick={onClose} className="absolute right-3 top-3 z-10 rounded border border-border px-2 py-1 text-sm text-text lg:hidden" aria-label={lang === 'vi' ? 'Đóng danh mục bài học' : 'Close lesson navigation'}>×</button>
         <div className="border-b border-border px-5 pb-4 pt-5">
           <p className="m-0 text-xs font-medium text-text-muted">{lang === 'vi' ? 'THƯ VIỆN HỌC TẬP' : 'LEARNING LIBRARY'}</p>
-          <Link to="/knowledge-base" className="mt-1 inline-flex items-baseline gap-2 text-sm font-semibold text-text no-underline hover:text-accent" onClick={onClose}>
-            {lang === 'vi' ? 'Giáo trình' : 'Curriculum'} <span className="font-mono text-xs font-normal text-text-muted">{navigation.reduce((count, section) => count + section.items.length, 0)}</span>
+          <Link to="/knowledge-base" className="mt-1 inline-flex items-center gap-2.5 text-sm font-semibold text-text no-underline hover:text-accent" onClick={onClose}>
+            <ApexVoidLogo variant="symbol" size={24} label="ApexVoid" />
+            <span>{lang === 'vi' ? 'Giáo trình' : 'Curriculum'}</span><span className="font-mono text-xs font-normal text-text-muted">{navigation.reduce((count, section) => count + section.items.length, 0)}</span>
           </Link>
         </div>
 

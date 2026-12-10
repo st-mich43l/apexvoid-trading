@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
 import { useTheme } from '../hooks/useTheme';
+import { ApexVoidLogo } from './ApexVoidLogo';
 
 function ThemeGlyph({ dark }: { dark: boolean }) {
   return dark
@@ -24,9 +25,8 @@ export function PlatformHeader() {
   const navClass = ({ isActive }: { isActive: boolean }) => `platform-nav-link ${isActive ? 'is-active' : ''}`;
   return <header className="platform-header sticky top-0 z-50 h-[68px] border-b border-border bg-bg-base/90 backdrop-blur-md">
     <div className="site-container relative flex h-full items-center justify-between gap-4">
-      <Link to="/" className="brand-lockup focus-ring flex shrink-0 items-center gap-2.5 rounded-md no-underline" aria-label="ApexVoid Trading home">
-        <img src="/brand/apexvoid-trading-mark.png" alt="" className="brand-mark h-10 w-10 rounded-lg object-cover" width="40" height="40" />
-        <span className="leading-tight"><span className="block text-[.94rem] font-bold tracking-[.035em] text-text">APEXVOID</span><span className="mt-0.5 block text-[.65rem] font-medium tracking-[.18em] text-text-muted">TRADING</span></span>
+      <Link to="/" className="brand-lockup focus-ring flex shrink-0 items-center rounded-md no-underline" aria-label="ApexVoid Trading home">
+        <ApexVoidLogo variant="lockup" size={40} />
       </Link>
       <button type="button" className="header-menu-button grid h-10 w-10 place-items-center rounded-lg border border-border bg-bg-surface text-text transition-colors hover:border-accent md:hidden" aria-label={vi ? (open ? 'Đóng điều hướng' : 'Mở điều hướng') : (open ? 'Close navigation' : 'Open navigation')} aria-expanded={open} aria-controls="platform-navigation" onClick={() => setOpen((value) => !value)}>
         {open ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>}
