@@ -7,6 +7,8 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { SweepSpotter } from '../../components/SweepSpotter';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
@@ -44,10 +46,69 @@ Một cú sweep Buy-side Liquidity (BSL) ở trên cùng của một biên độ
 Một cú sweep trên biểu đồ 15 phút sẽ trông giống như một bóng nến dài. Tuy nhiên, nếu bạn phóng to vào biểu đồ 1 phút, cú sweep đó có thể trông giống như một xu hướng với nhiều thân nến đóng phía trên mức cấu trúc trước khi đảo chiều. Luôn xác nhận các cú sweep trên khung thời gian mà bạn đã xác định vùng liquidity.
 </Callout>
 
-<KeyTakeaways items={[
-        "Sweep là một cái râu vượt qua mức với giá đóng cửa quay lại trong biên độ; stop hunt thêm một tuyên bố về ý định (tuyên bố của framework).",
-        "Đặc điểm nhận dạng của sweep là một cái râu bị từ chối ở mức quan trọng với giá đóng cửa quay lại bên trong.",
-        "Một cú sweep của SSL giống với Wyckoff Spring (phép so sánh, không phải sự đồng nhất).",
-        "Một cú sweep của BSL giống với Wyckoff Upthrust (phép so sánh, không phải sự đồng nhất)."
-  ]} 
+## Định nghĩa vận hành và phép thử sweep so với phá
+
+KB dùng một phép thử cho mọi cú sweep, trên khung thời gian nơi mức được đánh dấu (M15 hoặc H1 cho hầu hết công việc XAU/USD):
+
+<StepFlow steps={[
+  "**Đánh dấu mức** (swing, đỉnh/đáy bằng nhau, PDH/PDL hoặc cực trị phiên) trước sự kiện, kèm thời gian theo UTC.",
+  "**Chờ một nến giao dịch vượt qua nó.** Râu bất kỳ kích thước nào đều tính là chạm; chưa làm gì cả.",
+  "**Đọc giá đóng cửa của nến đó (và nến kế tiếp).** Đóng cửa quay lại trong range cũ: ứng viên sweep. Đóng cửa vượt và nến kế tiếp cũng giữ bên kia: phá.",
+  "**Yêu cầu phản ứng đã xác nhận** cho lệnh sweep: một CHoCH dựa trên giá đóng cửa trên M5 hoặc M15 theo hướng ngược lại.",
+  "**Đặt stop sau cực trị của sweep cộng đệm ATR.** Nếu stop đó quá rộng so với mục tiêu gần nhất, hãy bỏ qua lệnh; không bao giờ siết stop."
+]} />
+
+<CompareTable
+  title="Sweep so với phá (BOS)"
+  headers={['', 'Sweep', 'Phá (BOS / được chấp nhận)']}
+  rows={[
+    ['Giá đóng cửa so với mức', 'Quay lại trong range cũ', 'Vượt qua mức'],
+    ['Nến kế tiếp', 'Ở lại bên trong hoặc rời xa mức', 'Giữ bên kia, thường retest mức từ phía còn lại'],
+    ['Cách đọc điển hình', 'Ứng viên đảo chiều, cần phản ứng đã xác nhận', 'Tiếp diễn; mức cũ có thể đổi vai ([Đảo vai trò](/support-resistance/role-reversal-flip))'],
+    ['Thất bại thế nào', 'Giá đóng cửa vượt cực trị của sweep ("sweep" thực ra là phá)', 'Giá đóng cửa quay lại xuyên mức (phá giả)'],
+    ['Khẳng định về ý đồ', 'Hunt hay grab hàm ý có ý đồ (khẳng định của framework)', 'Không có']
+  ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: sweep đỉnh phiên Á lúc London mở cửa
+
+Đỉnh của range Á (00:00 đến 07:00 UTC) là 2321.00. Lúc 07:45 UTC một nến M5 có râu tới 2322.10 và đóng cửa ở 2319.80. Nến kế tiếp mở ở 2319.60. Giá đã lấy đỉnh và đóng cửa quay lại bên trong. Lúc 08:00 UTC một nến M5 đóng cửa ở 2318.40 dưới swing low nhỏ ở 2318.90 (CHoCH giảm). Short ở 2318.20, stop trên đỉnh sweep 2322.10 cộng đệm ATR $0,70 là 2322.80 (rủi ro $4,60 = 46 pip). Mục tiêu đầu tiên là đáy Á 2312.50 ($5,70, khoảng 1,2R: quá nhỏ để là mục tiêu duy nhất; mục tiêu thứ hai là đáy ngày hôm trước 2308.00, khoảng 2,2R). Lệnh chỉ chấp nhận được nếu kế hoạch đặt stop và mục tiêu trước khi vào. Trong mẫu lý tưởng hóa này mục tiêu đầu tiên đã đạt; đó là một mẫu, không phải một tỷ lệ.
+
+### Ví dụ 2: phản ví dụ, cú sweep hóa ra là một cú phá
+
+Cùng thiết lập, nhưng nến M5 lúc 07:45 UTC đóng cửa ở 2322.40 và nến kế tiếp giữ trên 2321.00. Đây là cú phá đỉnh Á. Short khi retest 2321.00 với stop ở 2322.80 là giao dịch ngược một cú phá đã được chấp nhận. Stop bị chạm nếu giá đóng cửa vượt cực trị của "sweep", đó là quy tắc cho biết cách đọc sweep đã sai. Hãy tôn trọng nó; đừng nới stop.
+
+<Callout type="trap" title="Vào lệnh theo râu thay vì giá đóng cửa">
+Bán ở đỉnh khi râu còn đang hình thành trông giống một lệnh vào sau sweep và thường chỉ là một cú breakout đang diễn ra. Râu chỉ trở thành sweep khi nến đóng cửa quay lại bên trong. Hãy chờ giá đóng cửa, rồi chờ phản ứng đã xác nhận.
+</Callout>
+
+## Bài liên quan
+
+[Thanh khoản là gì](/liquidity/what-liquidity-is) · [Phía mua vs Phía bán](/liquidity/buy-side-vs-sell-side) · [Inducement](/liquidity/inducement-and-becoming-liquidity) · [Liquidity Sweep (SMC)](/smc/liquidity-sweep) · [Spring và Upthrust của Wyckoff](/wyckoff/the-spring-and-upthrust)
+
+## Câu hỏi thường gặp
+
+**H: "Sweep", "grab" và "stop hunt" có phải là các mẫu khác nhau không?**
+Đ: Không trong KB. Cả ba cùng chỉ một mẫu quan sát được. Các giáo viên dùng chúng để gợi ý về ý đồ, thứ mà biểu đồ không thể cho thấy.
+
+**H: Sweep đáng tin cậy đến đâu như một tín hiệu đảo chiều?**
+Đ: KB không có số đo nào cho XAU/USD. Nhiều cú sweep được theo sau bởi một cú phá cấu trúc thay vì đảo chiều, vì vậy cần có phản ứng đã xác nhận.
+
+**H: Kích thước râu có quan trọng không?**
+Đ: Râu dài dễ thấy hơn, nhưng giá đóng cửa quan trọng hơn. Râu nhỏ đóng cửa quay lại và râu lớn đóng cửa vượt kể hai câu chuyện ngược nhau.
+
+**H: Vì sao xác nhận trên cùng khung thời gian?**
+Đ: Trên khung nhỏ hơn, một cú sweep có thể trông như vài nến đóng cửa vượt mức trước khi quay lại, nên cùng một sự kiện bị đọc thành một cú phá. Hãy đánh giá trên khung thời gian nơi mức được đánh dấu.
+
+<KeyTakeaways items={[
+  "Sweep là râu vượt một mức đã đánh dấu với giá đóng cửa quay lại bên trong; 'stop hunt' thêm một khẳng định về ý đồ (khẳng định của framework).",
+  "Đọc giá đóng cửa, rồi nến kế tiếp: quay lại bên trong gợi ý sweep, vượt và giữ là một cú phá.",
+  "Lệnh sweep cần phản ứng đã xác nhận (CHoCH dựa trên giá đóng cửa), stop sau cực trị sweep cộng đệm ATR, và mục tiêu được đặt trước khi vào.",
+  "Nếu stop quá rộng so với mục tiêu, bỏ qua lệnh. Nếu giá đóng cửa vượt cực trị của sweep, cách đọc sweep đã sai.",
+  "Spring và Upthrust của Wyckoff là phép so sánh cho cùng một hình dạng, không phải các khái niệm giống hệt."
+]} />
+
+---
+*Tài liệu tham khảo:* Wyckoff, R. (các khái niệm Spring, Upthrust, shakeout). Osler, C. (2003). *Journal of Finance* 58(5). Giảng dạy của ICT/SMC về liquidity sweep (khẳng định của framework). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

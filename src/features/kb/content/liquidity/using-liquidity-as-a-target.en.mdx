@@ -1,35 +1,38 @@
 export const frontmatter = { 
   title: 'Using Liquidity as a Target', 
-  description: 'How to utilize liquidity pools for high-probability take-profit levels.' 
+  description: 'How to use liquidity pools as objective take-profit levels, and where the approach fails.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Using Liquidity as a Target
 
-We have focused heavily on how to avoid being trapped by liquidity sweeps. But liquidity has a second, equally important function in a trading plan: **it is the ultimate take-profit target.**
+We have focused heavily on how to avoid being trapped by liquidity sweeps. But liquidity has a second, equally important function in a trading plan: **it can serve as an objective take-profit target.**
 
-Because price is magnetically drawn to liquidity pools, targeting these pools gives you a high-probability destination for your trades.
+Price often stalls or reverses near obvious swing highs and lows, so a nearby pool gives a concrete, checkable place to take profit. This is a planning heuristic: the KB has no measured hit rate for pool targets on XAU/USD.
 
 ## The Draw on Liquidity (DOL)
 
 The **Draw on Liquidity (DOL)** is a concept that asks: *Where is price being drawn to right now?* 
 
-When the market reverses (e.g., after sweeping SSL and creating a bullish CHoCH), it doesn't just wander randomly. It moves with purpose toward the nearest, most significant pool of opposing liquidity (BSL). 
+ICT/SMC teaches that after a reversal (for example, a sweep of SSL followed by a bullish CHoCH) price tends to run toward the nearest significant pool of opposing liquidity (BSL). That is a framework claim; what you can observe is whether it did.
 
-If you are long, your primary goal is to identify the most obvious resting BSL pool above you. That is your target.
+If you are long, identify the nearest unbroken swing high or session high above you as a candidate target.
 
 <AnnotatedChart chartData={chartRegistry.TARGETLIQ} />
 
-## Why Target Liquidity?
+## Pool Targets Compared with Fixed Multiples
 
-Why is a liquidity pool a better target than a fixed Risk:Reward ratio (like a rigid 1:3) or a random Fibonacci extension?
+How does a pool target compare with a fixed Risk:Reward ratio (like a rigid 1:3) or a Fibonacci extension?
 
-Because when your take-profit order (which is a sell order if you are long) is triggered at a BSL pool, it is matching perfectly with the flood of buy orders (short stops) being triggered in that pool. 
+A take-profit placed slightly inside a pool is more likely to fill than one placed exactly at, or beyond, the level, because price can turn before it reaches the level.
 
 If you target arbitrary levels in the middle of a range, a limit order there may not fill before price reverses. A nearby swing high or low is a clearer, more objective target than an arbitrary R multiple, and orders are assumed to rest there; this is a heuristic, not a guarantee.
 
@@ -37,10 +40,75 @@ If you target arbitrary levels in the middle of a range, a limit order there may
 If the market has just swept a major External liquidity pool (e.g., Daily Low), the immediate draw on liquidity is often Internal (e.g., an unmitigated FVG within the range). Once internal liquidity is rebalanced, the draw shifts to the opposing External pool (e.g., Daily High).
 </Callout>
 
-<KeyTakeaways items={[
-    "Liquidity pools are the highest-probability take-profit targets.",
-    "The 'Draw on Liquidity' is the magnetic pull toward the next pool.",
-    "When long, target obvious BSL. When short, target obvious SSL.",
-    "A nearby swing high or low is an objective target; price does not always reach it."
-  ]} 
+## How to set a pool target
+
+<StepFlow steps={[
+  "**Find the nearest unbroken pool in the direction of the trade:** swing high/low, session extreme or PDH/PDL (UTC).",
+  "**Set the take-profit just inside the pool**, for example $0.50 to $1.00 before the level (5 to 10 pips), so the order can fill if price turns right at the level.",
+  "**Compute the distance in R** from your structural stop (beyond structure plus an ATR buffer). If it is below the minimum R in your plan, either use a farther pool or skip the trade.",
+  "**Never compress the stop to improve R.** If the stop is too wide for the pool, skip the trade ([ATR-Based Stops](/volatility/atr-based-stops)).",
+  "**Manage with the pools in mind:** take part of the position at the first pool, move the stop to breakeven, and use the next pool as the second target."
+]} />
+
+<CompareTable
+  title="Pool target versus fixed multiple"
+  headers={['', 'Pool target', 'Fixed R multiple', 'Fibonacci extension']}
+  rows={[
+    ['Basis', 'A level other traders also see', 'The size of your own stop', 'A ratio of a prior move'],
+    ['Strength', 'Objective, checkable, tied to structure', 'Simple, consistent', 'Gives a projection when no level exists'],
+    ['Weakness', 'Distance may not fit your stop; price can reverse before it', 'Ignores where price tends to stop', 'Many levels, little evidence on gold'],
+    ['Use', 'Primary or second target', 'Minimum acceptable R', 'Context only']
+  ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: long with a pool target
+
+An M5 candle swept the sell-side pool (equal lows at 2310.00) and closed back inside at 2311.40, followed by a bullish CHoCH. Entry 2312.60, stop 2309.40 (below the sweep low 2308.90 with a $0.50 buffer, risk $3.20 = 32 pips). The nearest buy-side pool is the Asia high at 2321.00. Target 2320.30, just inside the pool, distance $7.70, about 2.4R. The second pool is the previous day high at 2324.00, which would be about 3.5R if the first partial has been taken and the stop moved to breakeven. Both targets are at known levels; neither is a prediction.
+
+### Example 2: skipped because the stop is too wide
+
+Same sweep, but the nearest pool is only $2.50 above entry, while the structural stop would risk $4.50 (about 0.6R). The pool is too close for the stop it needs. The options are a farther pool or no trade; compressing the stop to $1.50 so the numbers look better would put it inside the noise (ATR(M5) about $1.80), where normal movement can take it out.
+
+### Example 3: counter-example, the target was never reached
+
+A long targets the Asia high at 2321.00 and sets the limit at 2320.30. Price reaches 2320.00, prints a long upper wick and reverses. A target set at 2321.00 exactly would also have missed; a target set above the pool would have missed by more. The trade closes at the stop or, with a plan that moved the stop to breakeven after the first partial, at around breakeven. Pools are objective, not guaranteed.
+
+<Callout type="trap" title="Treating the pool as a magnet">
+A pool is a place where orders probably rest and where price may stall, not a place price must reach. If your plan only works when the pool is hit, the plan has no margin. Size the position for the stop, define the exit if the pool is not reached (for example, close if the structure that justified the trade breaks), and accept the misses.
+</Callout>
+
+<FrameworkClaim
+  observable="Obvious swing highs and lows, session extremes and PDH/PDL are visible, checkable levels where other traders place orders, and price often pauses or reverses near them."
+  claim="That price is 'drawn' to the next pool of opposing liquidity (the Draw on Liquidity) because that is where large participants find counterparties. This is ICT/SMC's explanation and is not documented in public XAU/USD data."
+/>
+
+## Related lessons
+
+[The Liquidity Map](/liquidity/the-liquidity-map) · [Buy-side vs Sell-side](/liquidity/buy-side-vs-sell-side) · [ATR-Based Stops](/volatility/atr-based-stops) · [Scaling Into a Zone](/risk-management/scaling-into-a-zone) · [Trade Management & Stops](/risk-management/trade-management-and-stops)
+
+## Frequently asked questions
+
+**Q: Is the draw on liquidity an observable thing?**
+A: Only after the fact: you can see which pool price went to. The statement that price is drawn there is ICT/SMC's explanation.
+
+**Q: Should the target be exactly at the level?**
+A: Slightly inside it is more practical, because a limit order exactly at the level can be missed by a few cents when price turns.
+
+**Q: What if there is no pool before my minimum R?**
+A: Use the next pool, or skip the trade. Do not invent a target between pools.
+
+**Q: Can I always take the first pool and the second pool?**
+A: As a plan, yes, but the second one is only available if price keeps going. The rule is to define both before entry and move the stop to breakeven after the first partial.
+
+<KeyTakeaways items={[
+  "A nearby unbroken swing high or low, session extreme or PDH/PDL is an objective, checkable target; price does not have to reach it.",
+  "Set the take-profit just inside the pool and compute R from a structural stop (structure plus an ATR buffer).",
+  "If the stop is too wide for the nearest pool, use a farther pool or skip the trade; never compress the stop.",
+  "'Draw on liquidity' is an ICT/SMC explanation; the observable fact is that price often stalls near obvious levels.",
+  "Define the exit before entry for the case where the pool is not reached."
+]} />
+
+---
+*References:* Osler, C. (2000). *FRBNY Economic Policy Review* 6(2), on support and resistance levels and reversals. Harris, L. (2003). *Trading and Exchanges* (limit and stop orders). ICT/SMC teaching on draw on liquidity (framework claim). Citations written from memory; verify before relying on them.

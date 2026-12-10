@@ -7,6 +7,8 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
@@ -35,7 +37,7 @@ Mức kháng cự nhỏ đó hoàn toàn là inducement.
 
 ## Quy tắc vàng về Liquidity
 
-Bài học quan trọng nhất trong toàn bộ cơ sở kiến thức này là: **Đừng đặt Stop Loss của bạn ở nơi mà những người khác đều đặt.**
+Một quy tắc cốt lõi khi đặt stop: **đừng đặt Stop Loss của bạn ở nơi mà những người khác đều đặt.**
 
 Nếu bạn mua ở một mức hỗ trợ đã được chạm bốn lần và trông hoàn hảo, và stop của bạn nằm ngay dưới đường đó, thì stop của bạn là một phần của cụm lệnh bán dưới mức giá. Có ai nhắm vào nó hay không là tuyên bố của framework; việc đó là một cụm lệnh hiển nhiên thì không. Hãy đặt stop sau cấu trúc cộng đệm theo ATR, không phải ở chỗ hiển nhiên.
 
@@ -47,10 +49,69 @@ Làm thế nào để tránh trở thành liquidity?
 1. **Chờ cú sweep (quét thanh khoản):** Hãy để mức hiển nhiên bị quét, chờ đảo chiều (CHoCH dựa trên giá đóng cửa) rồi vào lệnh sau đó. Cách này giảm khả năng bạn là người bị quét, và không loại bỏ hoàn toàn.
 2. **Ẩn stop của bạn:** Đặt Stop Loss của bạn phía sau một điểm cấu trúc chính *đã* quét một vùng liquidity.
 
-<KeyTakeaways items={[
-        "ICT/SMC gọi một mức nhỏ hiển nhiên là inducement: vùng được kỳ vọng thu hút lệnh vào sớm trước khi giá quét qua (tuyên bố của framework).",
-        "Các mức hỗ trợ/kháng cự bán lẻ hiển nhiên thường bị quét; việc chúng bị cố ý tạo ra là tuyên bố của framework.",
-        "Nếu bạn không thấy các stop nằm ở đâu, hãy giả định stop của bạn cũng nằm trong cụm đó.",
-        "Ưu tiên vào lệnh sau cú quét và phản ứng đã xác nhận, không phải trước."
-  ]} 
+## Định nghĩa vận hành trong KB này
+
+Inducement là thuật ngữ của framework và không có một định nghĩa thống nhất. KB dùng một phiên bản có thể kiểm tra:
+
+<StepFlow steps={[
+  "**Xác định vùng mục tiêu ở khung thời gian lớn** (vùng bạn sẽ giao dịch từ đó, ví dụ order block hoặc FVG trên H1).",
+  "**Đánh dấu một swing nhỏ trên M15/M5 nằm giữa giá và vùng đó**, mà một trader sẽ dùng làm tham chiếu vào lệnh hoặc stop.",
+  "**Ứng viên inducement:** giá lấy swing nhỏ đó (râu vượt, đóng cửa quay lại) *trước khi* tới vùng mục tiêu.",
+  "**Chỉ xác nhận sau đó:** nếu giá phản ứng tại vùng mục tiêu bằng một CHoCH dựa trên giá đóng cửa, cú sweep nhỏ có thể được gắn nhãn inducement. Nếu không, nhãn đó là sai."
+]} />
+
+Nhãn được gán sau chuỗi sự kiện, nên không thể dùng làm tín hiệu vào lệnh một mình. Nó là cách mô tả vì sao không nên hành động ở mức hiển nhiên đầu tiên.
+
+<CompareTable
+  title="Inducement so với sweep thường so với nhịp hồi thường"
+  headers={['', 'Inducement (thuật ngữ framework)', 'Sweep', 'Nhịp hồi']}
+  rows={[
+    ['Mức liên quan', 'Mức nhỏ trước một vùng lớn hơn', 'Bất kỳ vùng thanh khoản hiển nhiên', 'Không cần vùng thanh khoản'],
+    ['Quan sát được gì', 'Swing nhỏ bị lấy, rồi phản ứng ở vùng lớn', 'Râu vượt, đóng cửa quay lại', 'Một nhịp hồi vào vùng giá trị'],
+    ['Khẳng định về ý đồ', 'Được dàn dựng để bẫy các lệnh vào sớm (khẳng định của framework)', 'Stop hunt hàm ý có ý đồ (khẳng định của framework)', 'Không có'],
+    ['Dùng làm trigger được không?', 'Không, là nhãn gán sau', 'Có, khi có phản ứng đã xác nhận', 'Có, theo quy tắc của một chiến lược']
+  ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: inducement, rồi vùng lớn phản ứng
+
+Xu hướng giảm H1. Một bearish order block (supply) trên H1 trải từ 2335.00 đến 2338.00 (proximal 2335.00, distal 2338.00). Giá hồi lên từ 2320.00. Trên M15 nó tạo swing high nhỏ ở 2331.50 rồi lùi về 2329.00; nhiều trader sẽ short ở đây và đặt stop trên 2331.50. Lúc 14:20 UTC giá có râu tới 2332.30 và đóng cửa ở 2330.40: đỉnh nhỏ bị quét. Sau đó giá tăng vào order block H1, chạm 2335.60 lúc 14:55 UTC, và một nến M5 đóng cửa dưới cạnh proximal với CHoCH giảm. Vào lệnh ở 2334.00, stop ở 2338.60 (trên distal 2338.00 cộng đệm $0,60, rủi ro $4,60 = 46 pip). Mục tiêu đầu tiên là đáy M15 ở 2326.00 ($8,00, khoảng 1,7R). Sau đó cú sweep trước ở 2331.50 có thể gọi là inducement. Một trader short ở 2331.00 với stop ở 2332.50 đã bị quét stop bởi chính nhịp đó.
+
+### Ví dụ 2: phản ví dụ, gắn nhãn sau sự việc
+
+Vào một ngày khác giá quét một đỉnh nhỏ, tiếp tục tăng và đóng cửa xuyên cạnh distal của vùng H1. Trader đã gắn nhãn cú sweep đầu là "inducement" và short tại vùng bị dính stop. Không có gì ở cú sweep đầu cho biết sẽ có phản ứng theo sau. Bài học: không thể gán nhãn trước, và đóng cửa xuyên cạnh distal nghĩa là vùng đã thất bại.
+
+<Callout type="trap" title="Gắn nhãn inducement cho mọi mức nhỏ">
+Biểu đồ nào cũng có hàng chục swing nhỏ; gọi cái đã bị quét là "inducement" sau sự việc thì lúc nào cũng đúng. Hãy dùng nó như một lời cảnh báo (đừng vào lệnh ở mức hiển nhiên đầu tiên), không phải một tín hiệu. Nếu bạn không thể nói trước phiên vùng nào bạn kỳ vọng sẽ phản ứng và bạn sẽ xác nhận thế nào, bạn không có lệnh inducement.
+</Callout>
+
+## Bài liên quan
+
+[Sweep, Grab & Stop Hunt](/liquidity/sweeps-grabs-and-stop-hunts) · [Bản đồ Thanh khoản](/liquidity/the-liquidity-map) · [Order Block](/order-block/what-is-ob) · [CHoCH](/price-action/choch) · [Stop dựa trên ATR](/volatility/atr-based-stops)
+
+## Câu hỏi thường gặp
+
+**H: Inducement là thuật ngữ của ICT hay của SMC?**
+Đ: Nó được dùng trong các bài giảng bắt nguồn từ ICT, với vài nghĩa hơi khác nhau giữa các giáo viên. Phiên bản của KB ở trên là một lựa chọn vận hành, không phải bản chuẩn.
+
+**H: Inducement khác sweep ở điểm nào?**
+Đ: Sweep là sự kiện quan sát được. Inducement là vai trò mà cú sweep đóng trong một chuỗi lớn hơn, được gán sau sự việc.
+
+**H: Tôi có thể giao dịch chính inducement không?**
+Đ: Không theo định nghĩa này. Hãy giao dịch phản ứng đã xác nhận tại vùng, và coi cú sweep nhỏ là thông tin.
+
+**H: Nếu chờ vùng mà stop sẽ quá rộng thì sao?**
+Đ: Bỏ qua lệnh. Đừng siết stop cho vừa mục tiêu.
+
+<KeyTakeaways items={[
+  "Inducement là thuật ngữ của framework: một mức nhỏ bị lấy trước khi giá phản ứng ở vùng lớn hơn. Nhãn được gán sau đó.",
+  "Định nghĩa của KB có thể kiểm tra: swing nhỏ bị lấy, rồi một CHoCH dựa trên giá đóng cửa tại vùng ở khung thời gian lớn.",
+  "Ý đồ (mức bị dàn dựng) là khẳng định của framework; việc các mức hiển nhiên thu hút stop thì quan sát được.",
+  "Đừng đặt stop ở mức hiển nhiên; đặt sau cấu trúc cộng đệm ATR. Nếu quá rộng so với mục tiêu, bỏ qua lệnh.",
+  "Vào lệnh sau khi có sweep và phản ứng đã xác nhận, không phải ở mức hiển nhiên đầu tiên."
+]} />
+
+---
+*Tài liệu tham khảo:* Giảng dạy của ICT/SMC về inducement (khẳng định của framework; định nghĩa khác nhau giữa các giáo viên). Osler, C. (2003). *Journal of Finance* 58(5), về các cụm lệnh. Wyckoff, R. (khái niệm shakeout/spring) cho điểm tương đồng cổ điển. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

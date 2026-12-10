@@ -7,6 +7,8 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { LiquidityMapper } from '../../components/LiquidityMapper';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
@@ -42,10 +44,76 @@ Liquidity can be broadly categorized into two types:
 
 <LiquidityMapper />
 
-<KeyTakeaways items={[
-    "Liquidity equals clustered resting orders (stop losses and pending entries).",
-        "Slippage is real; the claim that large institutions steer price into these pools to avoid it is a framework claim.",
-    "Price is naturally drawn toward these pools of liquidity.",
-    "External liquidity rests outside ranges; internal liquidity rests inside ranges."
-  ]} 
+## Two meanings of "liquidity"
+
+The word is used for two different things, and mixing them up causes confusion:
+
+- **Market liquidity (depth):** how easily you can trade size without moving price. It shows up as tight spreads and small slippage. On spot gold (an over-the-counter market with no central order book) it varies by broker and by session, and it is thinner late in the New York session and in the middle of the Asia session.
+- **ICT/SMC "liquidity":** *clustered resting orders*, especially stops and breakout orders sitting beyond obvious highs and lows. This is the meaning used on the rest of this page and module.
+
+## How to see it on a chart
+
+<StepFlow steps={[
+  "**Mark swing highs and lows** on M15 and H1 with the 3-candle fractal ([Swing High/Low](/key-levels/swing-high-low)).",
+  "**Mark equal highs/lows:** two or more swings within about 0.25 × ATR(14) of each other.",
+  "**Mark the reference extremes:** previous day high/low and the Asia, London and New York session highs/lows, in UTC ([PDH/PDL](/key-levels/pdh-pdl-pwh-pwl), [Session High/Low](/key-levels/session-high-low)).",
+  "**Mark round numbers:** the $50 and $100 handles ([Round Numbers](/key-levels/round-numbers)).",
+  "**Mark internal liquidity:** unfilled FVGs and minor swings inside the current range ([FVG](/smc/fvg)).",
+  "**Label each pool** as external (beyond the range) or internal (inside it), buy-side or sell-side."
+]} />
+
+<CompareTable
+  title="External versus internal liquidity"
+  headers={['', 'External', 'Internal']}
+  rows={[
+    ['Where it rests', 'Beyond the extremes of a defined range', 'Inside the range'],
+    ['Typical markers', 'Swing highs/lows, equal highs/lows, PDH/PDL, session extremes', 'Unfilled FVGs, minor swings, the range midpoint'],
+    ['What ICT/SMC says', 'Taking it often precedes a move back toward internal liquidity', 'Rebalancing it often precedes expansion toward external liquidity'],
+    ['What you can check', 'Whether price wicked beyond and closed back, or closed beyond and held', 'Whether price returned into the gap and reacted']
+  ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: mapping pools and a sweep
+
+Before the London open the Asia range (00:00 to 07:00 UTC) is 2312.50 to 2321.00. The previous day high is 2324.00. Two M15 highs at 2320.20 and 2320.60 sit within $0.40 of each other, inside a $0.75 tolerance (ATR(14) on M15 about $3.00). The round number 2325.00 sits above. The map: buy-side pools at 2321.00 (Asia high, plus the equal highs just under it), 2324.00 and 2325.00; sell-side at 2312.50.
+
+At 08:10 UTC an M5 candle wicks to 2321.80 and closes at 2319.50: it went beyond the Asia high and closed back inside. That is an observable sweep of the nearest pool. In this idealized sample price then fell to 2313.00. One sample is an illustration, not a statistic, and the KB has no measured frequency for how often this happens on gold.
+
+### Example 2: counter-example, the pool that was a breakout
+
+Same map, but the M5 candle closes at 2322.30 and the next candles hold above 2321.00. Price accepted beyond the level. This is a break of the high (a [BOS](/price-action/bos) if it is with the trend), not a sweep, and the "pool" simply became a broken level. The mapping did not fail; it told you where to watch, and the close told you what happened.
+
+<Callout type="trap" title="Assuming every obvious high must be taken">
+Pools describe where orders probably rest, not where price must go. Many trends never revisit the swing they left behind. Using a map as a forecast ("price will go to the equal highs next") turns a reference into a prediction. Use it to decide where you do *not* want your stop and where to watch for a reaction.
+</Callout>
+
+## Related lessons
+
+[The Liquidity Map](/liquidity/the-liquidity-map) · [Buy-side vs Sell-side](/liquidity/buy-side-vs-sell-side) · [Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts) · [Using Liquidity as a Target](/liquidity/using-liquidity-as-a-target) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: Is this the same "liquidity" a broker talks about?**
+A: No. A broker means depth and spread. The ICT/SMC sense is clustered orders. Both matter, but only the second is a charting idea.
+
+**Q: Can I see the orders on a chart?**
+A: No. Spot gold has no public order book. You see swings and levels where stops are *assumed* to rest, because many traders use them for stops. That assumption is plausible (Osler, 2003, finds clustered orders at round numbers and published levels in FX), but it is an assumption.
+
+**Q: Does price always go to the nearest pool?**
+A: No. The nearest pool is a candidate for a reaction, not a destination.
+
+**Q: Why does the KB insist on the close?**
+A: Because the close separates a sweep (wick beyond, close back inside) from an accepted break (close beyond and hold). They imply opposite trades.
+
+<KeyTakeaways items={[
+  "ICT/SMC liquidity means clustered resting orders beyond obvious highs and lows; market liquidity (depth) is a different thing.",
+  "Orders are not visible on spot gold; pools are assumed from where traders commonly place stops.",
+  "Mark swings, equal highs/lows, PDH/PDL, session extremes (UTC), round numbers and unfilled FVGs; label external versus internal.",
+  "A wick beyond a pool with a close back inside is a sweep; a close beyond that holds is a break.",
+  "A liquidity map is a reference for where to watch, not a forecast of where price must go."
+]} />
+
+---
+*References:* Harris, L. (2003). *Trading and Exchanges: Market Microstructure for Practitioners* (orders, stops, depth). Osler, C. (2003). "Currency orders and exchange rate dynamics." *Journal of Finance* 58(5). ICT/SMC teaching on liquidity pools (framework claims, labelled). Citations written from memory; verify before relying on them.

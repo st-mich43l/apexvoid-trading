@@ -1,35 +1,38 @@
 export const frontmatter = { 
   title: 'Sử dụng Liquidity làm Mục tiêu (Target)', 
-  description: 'Cách tận dụng các vùng liquidity để làm các mức chốt lời (take-profit) xác suất cao.' 
+  description: 'Cách tận dụng các vùng liquidity để làm các mức chốt lời (take-profit) khách quan, và nơi cách tiếp cận này thất bại.' 
 };
 
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Sử dụng Liquidity làm Mục tiêu (Target)
 
-Chúng ta đã tập trung rất nhiều vào cách tránh bị sập bẫy bởi các cú quét thanh khoản (liquidity sweeps). Nhưng liquidity có một chức năng thứ hai, quan trọng không kém trong một kế hoạch giao dịch: **nó là mục tiêu chốt lời tối thượng.**
+Chúng ta đã tập trung rất nhiều vào cách tránh bị sập bẫy bởi các cú quét thanh khoản (liquidity sweeps). Nhưng liquidity có một chức năng thứ hai, quan trọng không kém trong một kế hoạch giao dịch: **nó có thể là một mục tiêu chốt lời khách quan.**
 
-Bởi vì giá bị hút vào các vùng liquidity như nam châm, việc nhắm mục tiêu vào các vùng này cung cấp cho bạn một điểm đến có xác suất cao cho các giao dịch của bạn.
+Giá thường chững lại hoặc đảo chiều gần các swing high và low rõ ràng, nên một vùng gần đó cho bạn một nơi cụ thể, kiểm tra được để chốt lời. Đây là kinh nghiệm lập kế hoạch: KB không có tỷ lệ trúng đã đo cho mục tiêu theo vùng trên XAU/USD.
 
 ## Lực hút về phía Liquidity (Draw on Liquidity - DOL)
 
 **Draw on Liquidity (DOL)** là một khái niệm đặt câu hỏi: *Hiện tại giá đang bị hút về đâu?*
 
-Khi thị trường đảo chiều (ví dụ: sau khi quét SSL và tạo ra một cấu trúc CHoCH tăng giá), nó không chỉ đi lang thang một cách ngẫu nhiên. Nó di chuyển có mục đích hướng tới vùng liquidity đối lập lớn nhất, gần nhất (BSL).
+ICT/SMC dạy rằng sau một cú đảo chiều (ví dụ: quét SSL rồi có CHoCH tăng), giá có xu hướng chạy về vùng liquidity đối lập đáng kể gần nhất (BSL). Đó là khẳng định của framework; điều bạn quan sát được là nó có xảy ra hay không.
 
-Nếu bạn đang long, mục tiêu chính của bạn là xác định vùng BSL đang chờ rõ ràng nhất phía trên bạn. Đó là mục tiêu của bạn.
+Nếu bạn đang long, hãy xác định swing high hoặc đỉnh phiên chưa bị phá gần nhất phía trên làm mục tiêu ứng viên.
 
 <AnnotatedChart chartData={chartRegistry.TARGETLIQ} />
 
-## Tại sao lại nhắm mục tiêu vào Liquidity?
+## Mục tiêu theo vùng so với bội số cố định
 
-Tại sao một vùng liquidity lại là một mục tiêu tốt hơn một tỷ lệ Risk:Reward cố định (như 1:3 cứng nhắc) hoặc một mức mở rộng Fibonacci ngẫu nhiên?
+Mục tiêu theo vùng so với tỷ lệ Risk:Reward cố định (như 1:3 cứng nhắc) hoặc mức mở rộng Fibonacci thì thế nào?
 
-Bởi vì khi lệnh chốt lời của bạn (là một lệnh sell nếu bạn đang long) được kích hoạt tại vùng BSL, nó sẽ khớp hoàn hảo với làn sóng các lệnh buy (lệnh stop của vị thế short) đang được kích hoạt trong vùng đó.
+Lệnh chốt lời đặt hơi bên trong một vùng có nhiều khả năng khớp hơn lệnh đặt đúng tại mức hoặc vượt mức, vì giá có thể quay đầu trước khi chạm mức.
 
 Nếu bạn nhắm mục tiêu vào các mức tùy ý ở giữa một phạm vi (range), một lệnh giới hạn ở đó có thể không khớp trước khi giá đảo chiều. Một swing high hoặc low gần đó là mục tiêu rõ ràng và khách quan hơn một bội số R tùy ý, và người ta giả định có lệnh chờ ở đó; đây là kinh nghiệm, không phải sự đảm bảo.
 
@@ -37,10 +40,75 @@ Nếu bạn nhắm mục tiêu vào các mức tùy ý ở giữa một phạm v
 Nếu thị trường vừa quét một vùng External liquidity chính (ví dụ: Daily Low), lực hút liquidity ngay lập tức thường là Internal (ví dụ: một FVG chưa được giảm thiểu bên trong range). Một khi internal liquidity được cân bằng lại, lực hút sẽ chuyển sang vùng External đối lập (ví dụ: Daily High).
 </Callout>
 
-<KeyTakeaways items={[
-    "Các vùng liquidity là mục tiêu chốt lời có xác suất cao nhất.",
-    "'Draw on Liquidity' là lực hút từ tính về phía vùng thanh khoản tiếp theo.",
-    "Khi long, nhắm mục tiêu vào BSL rõ ràng. Khi short, nhắm mục tiêu vào SSL rõ ràng.",
-    "Một swing high hoặc low gần đó là mục tiêu khách quan; giá không phải lúc nào cũng chạm tới."
-  ]} 
+## Cách đặt mục tiêu theo vùng thanh khoản
+
+<StepFlow steps={[
+  "**Tìm vùng chưa bị phá gần nhất theo hướng lệnh:** swing high/low, cực trị phiên hoặc PDH/PDL (UTC).",
+  "**Đặt chốt lời ngay bên trong vùng**, ví dụ $0,50 đến $1,00 trước mức (5 đến 10 pip), để lệnh có thể khớp nếu giá quay đầu ngay tại mức.",
+  "**Tính khoảng cách theo R** từ stop cấu trúc (sau cấu trúc cộng đệm ATR). Nếu thấp hơn R tối thiểu trong kế hoạch, dùng vùng xa hơn hoặc bỏ qua lệnh.",
+  "**Không bao giờ siết stop để cải thiện R.** Nếu stop quá rộng so với vùng, bỏ qua lệnh ([Stop dựa trên ATR](/volatility/atr-based-stops)).",
+  "**Quản lý lệnh theo các vùng:** chốt một phần tại vùng đầu tiên, dời stop về hòa vốn, và dùng vùng kế tiếp làm mục tiêu thứ hai."
+]} />
+
+<CompareTable
+  title="Mục tiêu theo vùng so với bội số cố định"
+  headers={['', 'Mục tiêu theo vùng', 'Bội số R cố định', 'Fibonacci mở rộng']}
+  rows={[
+    ['Cơ sở', 'Một mức mà các trader khác cũng thấy', 'Kích thước stop của chính bạn', 'Một tỷ lệ của nhịp trước đó'],
+    ['Điểm mạnh', 'Khách quan, kiểm tra được, gắn với cấu trúc', 'Đơn giản, nhất quán', 'Cho một phép chiếu khi không có mức nào'],
+    ['Điểm yếu', 'Khoảng cách có thể không khớp với stop; giá có thể đảo chiều trước đó', 'Bỏ qua nơi giá thường dừng', 'Nhiều mức, ít bằng chứng trên vàng'],
+    ['Dùng để', 'Mục tiêu chính hoặc thứ hai', 'R tối thiểu chấp nhận được', 'Chỉ để tham khảo bối cảnh']
+  ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: lệnh long với mục tiêu theo vùng
+
+Một nến M5 quét vùng phía bán (các đáy bằng nhau ở 2310.00) và đóng cửa quay lại bên trong ở 2311.40, theo sau là CHoCH tăng. Vào lệnh 2312.60, stop 2309.40 (dưới đáy sweep 2308.90 cộng đệm $0,50, rủi ro $3,20 = 32 pip). Vùng phía mua gần nhất là đỉnh Á ở 2321.00. Mục tiêu 2320.30, ngay bên trong vùng, khoảng cách $7,70, khoảng 2,4R. Vùng thứ hai là đỉnh ngày hôm trước ở 2324.00, khoảng 3,5R nếu đã chốt phần đầu và dời stop về hòa vốn. Cả hai mục tiêu nằm ở các mức đã biết; không cái nào là dự đoán.
+
+### Ví dụ 2: bỏ qua vì stop quá rộng
+
+Cùng cú sweep, nhưng vùng gần nhất chỉ cao hơn điểm vào $2,50, trong khi stop cấu trúc sẽ rủi ro $4,50 (khoảng 0,6R). Vùng quá gần so với stop cần có. Các lựa chọn là một vùng xa hơn hoặc không giao dịch; siết stop xuống $1,50 cho số liệu đẹp hơn sẽ đặt nó trong vùng nhiễu (ATR(M5) khoảng $1,80), nơi biến động bình thường có thể quét nó.
+
+### Ví dụ 3: phản ví dụ, mục tiêu không bao giờ đạt tới
+
+Một lệnh long nhắm đỉnh Á ở 2321.00 và đặt lệnh giới hạn ở 2320.30. Giá chạm 2320.00, in một râu trên dài và đảo chiều. Mục tiêu đặt đúng 2321.00 cũng sẽ trượt; mục tiêu đặt trên vùng sẽ trượt xa hơn. Lệnh đóng ở stop hoặc, với kế hoạch dời stop về hòa vốn sau lần chốt một phần đầu, khoảng hòa vốn. Các vùng là khách quan, không phải được đảm bảo.
+
+<Callout type="trap" title="Coi vùng thanh khoản như nam châm">
+Một vùng là nơi các lệnh có khả năng nằm và nơi giá có thể chững lại, không phải nơi giá bắt buộc phải tới. Nếu kế hoạch chỉ hiệu quả khi vùng bị chạm thì kế hoạch không có biên độ an toàn. Hãy tính kích thước vị thế theo stop, xác định cách thoát nếu vùng không đạt tới (ví dụ đóng lệnh nếu cấu trúc biện minh cho lệnh bị phá), và chấp nhận các lần trượt.
+</Callout>
+
+<FrameworkClaim
+  observable="Swing high/low rõ ràng, cực trị phiên và PDH/PDL là các mức nhìn thấy được, kiểm tra được, nơi các trader khác đặt lệnh, và giá thường dừng hoặc đảo chiều gần đó."
+  claim="Rằng giá bị 'hút' về vùng thanh khoản đối lập kế tiếp (Draw on Liquidity) vì đó là nơi người chơi lớn tìm được đối ứng. Đây là lời giải thích của ICT/SMC và không có trong dữ liệu công khai của XAU/USD."
+/>
+
+## Bài liên quan
+
+[Bản đồ Thanh khoản](/liquidity/the-liquidity-map) · [Phía mua vs Phía bán](/liquidity/buy-side-vs-sell-side) · [Stop dựa trên ATR](/volatility/atr-based-stops) · [Nhồi lệnh vào vùng](/risk-management/scaling-into-a-zone) · [Quản lý lệnh & Stop](/risk-management/trade-management-and-stops)
+
+## Câu hỏi thường gặp
+
+**H: Draw on liquidity có phải là thứ quan sát được không?**
+Đ: Chỉ sau sự việc: bạn thấy giá đã đi tới vùng nào. Việc nói rằng giá bị hút về đó là lời giải thích của ICT/SMC.
+
+**H: Mục tiêu có nên đặt đúng tại mức không?**
+Đ: Đặt hơi bên trong thì thực tế hơn, vì lệnh giới hạn đúng tại mức có thể bị trượt vài cent khi giá quay đầu.
+
+**H: Nếu không có vùng nào trước R tối thiểu của tôi thì sao?**
+Đ: Dùng vùng kế tiếp, hoặc bỏ qua lệnh. Đừng tự bịa mục tiêu giữa các vùng.
+
+**H: Tôi có luôn chốt ở vùng đầu và vùng thứ hai được không?**
+Đ: Như một kế hoạch thì được, nhưng vùng thứ hai chỉ có nếu giá tiếp tục đi. Quy tắc là xác định cả hai trước khi vào và dời stop về hòa vốn sau lần chốt một phần đầu.
+
+<KeyTakeaways items={[
+  "Swing high/low chưa bị phá gần đó, cực trị phiên hoặc PDH/PDL là mục tiêu khách quan, kiểm tra được; giá không bắt buộc phải tới.",
+  "Đặt chốt lời ngay bên trong vùng và tính R từ stop cấu trúc (cấu trúc cộng đệm ATR).",
+  "Nếu stop quá rộng so với vùng gần nhất, dùng vùng xa hơn hoặc bỏ qua lệnh; không bao giờ siết stop.",
+  "'Draw on liquidity' là lời giải thích của ICT/SMC; sự thật quan sát được là giá thường chững lại gần các mức hiển nhiên.",
+  "Xác định cách thoát trước khi vào lệnh cho trường hợp vùng không đạt tới."
+]} />
+
+---
+*Tài liệu tham khảo:* Osler, C. (2000). *FRBNY Economic Policy Review* 6(2), về các mức hỗ trợ, kháng cự và đảo chiều. Harris, L. (2003). *Trading and Exchanges* (lệnh limit và stop). Giảng dạy của ICT/SMC về draw on liquidity (khẳng định của framework). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

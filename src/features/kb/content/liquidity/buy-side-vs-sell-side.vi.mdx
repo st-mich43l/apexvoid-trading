@@ -7,6 +7,8 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
@@ -43,10 +45,75 @@ Khi giá chạm đến SSL, nó kích hoạt một làn sóng **lệnh SELL** v�
 Theo mô hình của ICT, người mua lớn đẩy giá vào Sell-side Liquidity (SSL), còn người bán lớn đẩy giá vào Buy-side Liquidity (BSL). Hãy coi đây là tuyên bố của mô hình, không phải sự thật đã đo lường.
 </Callout>
 
-<KeyTakeaways items={[
-    "BSL nằm phía trên các đỉnh và bao gồm các lệnh buy (stop của lệnh short + vào lệnh breakout).",
-    "SSL nằm phía dưới các đáy và bao gồm các lệnh sell (stop của lệnh long + vào lệnh breakdown).",
-        "BSL nằm trên các đỉnh; stop của lệnh short bị kích hoạt và buy-stop breakout là lệnh mua. ICT dạy rằng người bán lớn dùng chúng làm đối ứng (tuyên bố của framework).",
-        "SSL nằm dưới các đáy; stop của lệnh long bị kích hoạt và sell-stop breakout là lệnh bán. ICT dạy rằng người mua lớn dùng chúng làm đối ứng (tuyên bố của framework)."
-  ]} 
+## Cơ chế lệnh trong một bảng
+
+Phần này là cơ chế lệnh thông thường, không phải tuyên bố của khung lý thuyết: đóng một vị thế là một lệnh theo hướng ngược lại.
+
+<CompareTable
+  title="Cái gì nằm sau một đỉnh và sau một đáy"
+  headers={['', 'Thanh khoản phía mua (BSL)', 'Thanh khoản phía bán (SSL)']}
+  rows={[
+    ['Nằm ở đâu', 'Trên swing high, đỉnh bằng nhau, PDH, đỉnh phiên', 'Dưới swing low, đáy bằng nhau, PDL, đáy phiên'],
+    ['Loại lệnh được kích hoạt', 'Lệnh mua: stop-loss của các lệnh short, lệnh buy-stop vào breakout', 'Lệnh bán: stop-loss của các lệnh long, lệnh sell-stop vào breakdown'],
+    ['Ai giữ vị thế', 'Người short (stop) và người chưa có vị thế đang chờ mua khi phá', 'Người long (stop) và người chưa có vị thế đang chờ bán khi phá'],
+    ['Kết quả quan sát được', 'Râu trên và đóng cửa quay lại (sweep), hoặc đóng cửa trên và giữ (BOS)', 'Râu dưới và đóng cửa quay lại (sweep), hoặc đóng cửa dưới và giữ (BOS)'],
+    ['Cách đọc của ICT/SMC (khẳng định của khung)', 'Một người bán lớn có thể dùng dòng lệnh mua làm đối ứng', 'Một người mua lớn có thể dùng dòng lệnh bán làm đối ứng']
+  ]}
 />
+
+## Cách nhìn thấy nó trên biểu đồ
+
+<StepFlow steps={[
+  "**Tìm swing high và swing low chưa bị phá gần nhất** trên H1 hoặc M15 (fractal 3 nến).",
+  "**Gắn nhãn phía:** mọi thứ trên giá là phía mua, mọi thứ dưới giá là phía bán. Nhãn phụ thuộc vào vị trí giá hiện tại; khi giá đã đi xuyên một mức thì nó không còn là vùng thanh khoản, mà là một mức đã bị phá.",
+  "**Kiểm tra xu hướng:** trong xu hướng tăng, các vùng phía bán bên dưới là những vùng bạn ít muốn thấy bị quét ngược lại mình; trong xu hướng giảm thì là các vùng phía mua bên trên.",
+  "**Ghi lại vùng gần nhất mỗi phía** và khoảng cách bằng đô la và pip (1 pip = $0,10).",
+  "**Chờ sự kiện, rồi đọc giá đóng cửa:** sweep hay phá (xem [Sweep, Grab & Stop Hunt](/liquidity/sweeps-grabs-and-stop-hunts))."
+]} />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: vùng phía mua bị quét trong một range
+
+Giá giao dịch trong một range với swing high ở 2330.00. Vùng phía mua gần nhất: ngay trên 2330.00 (khoảng cách từ giá 2326.00 là $4,00 = 40 pip). Lúc 13:55 UTC một nến M5 có râu tới 2330.90 và đóng cửa ở 2328.80. Nó lấy đỉnh và đóng cửa quay lại bên trong. Trader bán sau khi có xác nhận CHoCH trên M5 đặt stop trên đỉnh của cú sweep, ví dụ 2331.40, cộng đệm ATR. Vào lệnh 2327.00, stop 2331.90 (rủi ro $4,90 = 49 pip), mục tiêu đầu tiên là vùng phía bán ở 2318.00 ($9,00, khoảng 1,8R). Trong mẫu lý tưởng hóa này giá đã tới 2318.00; một mẫu chỉ là minh họa, không phải thống kê.
+
+### Ví dụ 2: vùng phía bán bị quét trong xu hướng tăng
+
+Xu hướng tăng H1 với đáy cao hơn ở 2305.00 và các đáy bằng nhau ở 2305.00 và 2305.30. Lúc 12:40 UTC giá có râu tới 2304.30 và một nến M5 đóng cửa ở 2306.10. Lệnh long sau khi có CHoCH tăng vào ở 2307.00 với stop ở 2303.60 (dưới đáy của râu cộng đệm, rủi ro $3,40 = 34 pip) và mục tiêu đầu tiên ở vùng phía mua, swing high trước đó ở 2314.50 (khoảng 2,2R).
+
+### Ví dụ 3: phản ví dụ, BSL "bị lấy" rồi giá tiếp diễn
+
+Cùng đỉnh range ở 2330.00, nhưng một nến M5 đóng cửa ở 2331.60 và hai nến tiếp theo giữ trên đó. Đây là cú phá dựa trên giá đóng cửa, không phải sweep. Trader bán vì "thanh khoản phía mua đã bị lấy" đang short ngược một cú breakout với stop đặt trên một mức không còn quan trọng. Nhãn phía cho biết các lệnh nằm ở đâu; chỉ giá đóng cửa cho biết giá đã làm gì với chúng.
+
+<Callout type="trap" title="Đọc mỗi lần chạm là 'thanh khoản đã bị lấy, giờ đảo chiều'">
+Một vùng bị chạm không phải là tín hiệu đảo chiều. Các lệnh buy-stop được kích hoạt cũng đẩy giá lên, và đó chính là cách một cú breakout tiếp diễn. Hãy yêu cầu giá đóng cửa quay lại bên trong và một phản ứng đã xác nhận trước khi giao dịch đảo chiều, và chấp nhận rằng kết quả còn lại (một cú phá) là phổ biến.
+</Callout>
+
+## Bài liên quan
+
+[Thanh khoản là gì](/liquidity/what-liquidity-is) · [Bản đồ Thanh khoản](/liquidity/the-liquidity-map) · [Sweep, Grab & Stop Hunt](/liquidity/sweeps-grabs-and-stop-hunts) · [Dùng thanh khoản làm mục tiêu](/liquidity/using-liquidity-as-a-target) · [Liquidity Sweep (SMC)](/smc/liquidity-sweep)
+
+## Câu hỏi thường gặp
+
+**H: Thanh khoản phía mua là "người mua" hay "lệnh mua"?**
+Đ: Là lệnh mua. Tên gọi chỉ loại lệnh được kích hoạt (lệnh mua), và chúng chủ yếu đến từ các lệnh short đóng vị thế và người mua breakout, không phải từ những người muốn giữ long.
+
+**H: Vì sao một cú quét BSL có thể dẫn tới giảm giá?**
+Đ: Khi các lệnh mua đã khớp hết, áp lực mua đẩy giá lên có thể đã cạn. Đây là lời giải thích cơ chế, và cũng là điều ICT/SMC dạy. Biểu đồ chỉ cho thấy giá quay lại bên trong; nó không cho thấy ai đã bán.
+
+**H: Tôi nên giao dịch phía nào?**
+Đ: Phía của vùng không cho hướng. Hướng đến từ cấu trúc khung thời gian lớn và phản ứng đã xác nhận. Xem [Quy trình HTF/LTF](/together/htf-ltf-workflow).
+
+**H: Tôi có cần đánh dấu cả hai phía không?**
+Đ: Có. Vùng gần nhất ở phía đối diện thường là mục tiêu đầu tiên của bạn, và vùng gần nhất ở phía bạn là nơi stop của bạn không nên nằm.
+
+<KeyTakeaways items={[
+  "BSL nằm trên các đỉnh và gồm các lệnh mua: stop-loss của lệnh short cộng buy-stop vào breakout. SSL là hình ảnh đối xứng.",
+  "Đây là cơ chế lệnh. Việc người chơi lớn dùng các vùng này làm đối ứng là khẳng định của khung lý thuyết.",
+  "Phía phụ thuộc vào vị trí giá hiện tại; một mức giá đã đi xuyên qua là mức đã bị phá, không phải vùng thanh khoản.",
+  "Một vùng bị chạm không phải là tín hiệu: đóng cửa quay lại bên trong gợi ý sweep, đóng cửa vượt và giữ gợi ý một cú phá.",
+  "Dùng vùng gần nhất ở phía đối diện làm mục tiêu đầu tiên và giữ stop của bạn xa vùng gần nhất ở phía bạn."
+]} />
+
+---
+*Tài liệu tham khảo:* Harris, L. (2003). *Trading and Exchanges* (các loại lệnh, lệnh stop và limit). Osler, C. (2003). *Journal of Finance* 58(5). Giảng dạy của ICT/SMC về thanh khoản phía mua và phía bán (khẳng định của khung lý thuyết). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

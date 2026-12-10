@@ -7,18 +7,20 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # The Liquidity Map
 
-Before executing any trade, a professional trader maps the battlefield. **The Liquidity Map** is the process of identifying exactly where large clusters of resting orders (liquidity pools) have accumulated on the chart. 
+Before trading a session, map where stops are likely to sit. **The Liquidity Map** is the process of identifying exactly where large clusters of resting orders (liquidity pools) have accumulated on the chart. 
 
 If you do not know where the obvious liquidity is, your stop is likely to sit in the same place as everyone else's. SMC says that is where a sweep is engineered; whether or not that is true, it is where price often goes.
 
 ## Where Do Pools Form?
 
-Retail trading education has taught millions of traders to place their stop losses in the exact same, predictable locations. These obvious technical levels become massive magnets for price.
+Many traders are taught to place stops at the same obvious spots, and price often trades to those levels. Treat them as reference points, not as magnets.
 
 1.  **Equal Highs (EQH) & Equal Lows (EQL):** Two or more swing points at nearly the same price. A classic chartist sees a "strong double top or bottom"; SMC sees a concentrated pool of stops just beyond it. Both can be true: stops do rest there.
 2.  **Major Swing Highs and Lows:** The most common location for trailing stop losses and breakout orders.
@@ -44,10 +46,73 @@ Once enough stops sit above the resistance, price may spike through, trigger the
 If a level looks perfectly clean and obvious to everyone, treat it as a likely stop cluster: do not put your own stop on it, and wait for the sweep-or-BOS outcome before acting.
 </Callout>
 
-<KeyTakeaways items={[
-    "Mapping liquidity is a mandatory pre-trade routine.",
-    "Equal highs/lows are the most potent liquidity pools.",
-    "Previous day and session extremes attract massive liquidity.",
-        "If a level looks 'too perfect', many stops probably sit beyond it; wait for the close to tell you whether it is swept or broken."
-  ]} 
+## Ranking the pools
+
+Not every pool is equally likely to matter. The ranking below is a working convention for planning, not a measured result; the KB has no XAU/USD data on which pool types get hit most often.
+
+<CompareTable
+  title="Pool types, how to mark them, and what to watch"
+  headers={['Pool', 'How to mark it (operational)', 'Timeframe', 'Watch for']}
+  rows={[
+    ['Previous day high/low', 'High and low of the previous trading day (day rolls 17:00 New York, 22:00 UTC EST / 21:00 UTC EDT)', 'D1 level, traded on M15/M5', 'Wick beyond and close back inside, or close beyond and hold'],
+    ['Session extremes', 'Asia (KB range 00:00 to 07:00 UTC), London and New York highs/lows', 'M15', 'London sweeping the Asia range'],
+    ['Equal highs/lows', 'Two or more swings within about 0.25 × ATR(14)', 'M15 / H1', 'A close beyond them (BOS) versus a wick (sweep)'],
+    ['Major swing highs/lows', '3-candle fractal on H1, the most recent unbroken ones', 'H1 / H4', 'Reaction at the level after the touch'],
+    ['Round numbers', 'The $50 and $100 handles', 'Any', 'Often coincides with other pools; weak alone'],
+    ['Trendline touches', 'A line through 3 or more swings, drawn the same way each time', 'H1', 'Subjective; a line can be drawn several ways']
+  ]}
 />
+
+## Pre-session routine
+
+<StepFlow steps={[
+  "**Before London (about 06:30 UTC):** mark the Asia high/low (00:00 to 07:00 UTC), the previous day high/low and any equal highs/lows from the last 24 hours.",
+  "**Add the H1 swings** that are still unbroken, and the nearest round numbers.",
+  "**Rank by distance and confluence:** a pool that coincides with another (Asia high near an equal high near PDH) is more likely to matter, as a convention, not a measurement.",
+  "**Write the two scenarios** for each nearby pool: sweep (wick beyond, close back inside) or break (close beyond and hold), and what you would do in each.",
+  "**Check the news calendar** for tier-1 releases in the session and keep out of the ±30 minute window.",
+  "**Place your own stops** away from the marked pools: beyond structure plus an ATR buffer, not on the obvious level."
+]} />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: a mapped session
+
+At 06:30 UTC the map reads: Asia high 2321.00, Asia low 2312.50, PDH 2324.00, PDL 2308.00, equal lows on M15 at 2313.10 and 2313.40, round number 2325.00. The nearest sell-side pool is the equal lows at about 2313.25, only $0.75 above the Asia low. London opens, price drifts down, wicks to 2312.10 at 07:35 UTC and an M5 candle closes at 2314.20: it took the Asia low and the equal lows and closed back inside. The map said where to watch; the close said it was a sweep. A buyer who waited for the sweep and a confirming CHoCH on M5 could then set the stop below 2312.10 plus an ATR buffer. If the stop would be too wide for the nearest target, skip the trade; never tighten it to fit.
+
+### Example 2: counter-example, an over-crowded map
+
+On another morning the trader marks 14 levels on M15 and M5, with no ranking. Price touches three of them in 40 minutes, the trader reads each as a "sweep", and takes three entries with stops at the next obvious level each time. Two stop out. The failure is the map, not the concept: too many marks means every candle looks meaningful. Limit the map to the pools in the ranking table, within about 2 × ATR(14) of current price, and write down the expected outcome before the session.
+
+<Callout type="trap" title="Treating a longer list as a better map">
+A map with every possible level on it cannot say what to watch. Rank the pools, drop the ones far from price, and note which two or three matter for this session.
+</Callout>
+
+## Related lessons
+
+[What Liquidity Is](/liquidity/what-liquidity-is) · [Buy-side vs Sell-side](/liquidity/buy-side-vs-sell-side) · [Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts) · [PDH/PDL](/key-levels/pdh-pdl-pwh-pwl) · [Session High/Low](/key-levels/session-high-low)
+
+## Frequently asked questions
+
+**Q: How often should I redraw the map?**
+A: Once before each session, and update it after a pool is swept or broken. A swept pool is spent; a broken one becomes a normal level.
+
+**Q: Do trendline touches belong on the map?**
+A: They can, but they are the weakest entry in the table because two traders rarely draw the same line. Treat them as secondary.
+
+**Q: Is a coinciding pool stronger?**
+A: As a working convention, a pool that coincides with another is more likely to be noticed and traded. The KB has no measurement of that on gold.
+
+**Q: What about tick volume?**
+A: Spot gold volume is tick volume (count of price changes), not traded size. It cannot confirm a pool; use the price reaction.
+
+<KeyTakeaways items={[
+  "Mapping is a pre-session routine: mark the pools, rank them, write the sweep-or-break scenario for each.",
+  "Use operational definitions: equal highs/lows within about 0.25 × ATR(14), session ranges in UTC, PDH/PDL on the 17:00 New York roll.",
+  "Rank by proximity to price and by coincidence of pools; the ranking is a convention, not a measurement.",
+  "A long, unranked map makes every candle look meaningful; keep two or three pools in play.",
+  "Place your own stop beyond structure plus an ATR buffer, not on the obvious level."
+]} />
+
+---
+*References:* Osler, C. (2000). "Support for resistance: technical analysis and intraday exchange rates." *FRBNY Economic Policy Review* 6(2). Osler, C. (2003), *Journal of Finance* 58(5). Harris, L. (2003), *Trading and Exchanges*. ICT/SMC teaching on pools and "engineering" (framework claims). Citations written from memory; verify before relying on them.

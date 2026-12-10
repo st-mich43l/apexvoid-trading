@@ -7,6 +7,8 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { LiquidityMapper } from '../../components/LiquidityMapper';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
@@ -42,10 +44,76 @@ Liquidity có thể được phân loại rộng rãi thành hai loại:
 
 <LiquidityMapper />
 
-<KeyTakeaways items={[
-    "Liquidity bằng với các lệnh chờ tập trung (Stop Loss và lệnh chờ vào lệnh).",
-        "Trượt giá là có thật; tuyên bố rằng các tổ chức lớn điều hướng giá vào các cụm này để tránh nó là tuyên bố của framework.",
-    "Giá tự nhiên bị thu hút về phía các vùng liquidity này.",
-    "External liquidity nằm ngoài các phạm vi; internal liquidity nằm bên trong các phạm vi."
-  ]} 
+## Hai nghĩa của "thanh khoản"
+
+Từ này được dùng cho hai thứ khác nhau, và nhầm lẫn giữa chúng gây rối:
+
+- **Thanh khoản thị trường (độ sâu):** khả năng giao dịch khối lượng lớn mà không làm giá dịch chuyển. Biểu hiện qua spread hẹp và trượt giá nhỏ. Trên vàng giao ngay (thị trường OTC không có sổ lệnh tập trung) nó khác nhau giữa các broker và các phiên, và mỏng hơn vào cuối phiên New York và giữa phiên Á.
+- **"Thanh khoản" theo ICT/SMC:** *các lệnh chờ tập trung*, đặc biệt là stop và lệnh breakout nằm ngoài các đỉnh và đáy rõ ràng. Đây là nghĩa được dùng ở phần còn lại của trang và module này.
+
+## Cách nhìn thấy nó trên biểu đồ
+
+<StepFlow steps={[
+  "**Đánh dấu swing high và low** trên M15 và H1 bằng fractal 3 nến ([Swing High/Low](/key-levels/swing-high-low)).",
+  "**Đánh dấu đỉnh/đáy bằng nhau:** hai swing trở lên trong khoảng 0,25 × ATR(14) của nhau.",
+  "**Đánh dấu các cực trị tham chiếu:** đỉnh/đáy ngày hôm trước và đỉnh/đáy các phiên Á, London, New York, theo UTC ([PDH/PDL](/key-levels/pdh-pdl-pwh-pwl), [Đỉnh/Đáy Phiên](/key-levels/session-high-low)).",
+  "**Đánh dấu mức giá tròn:** các mốc $50 và $100 ([Mức giá tròn](/key-levels/round-numbers)).",
+  "**Đánh dấu thanh khoản bên trong:** các FVG chưa lấp và swing nhỏ bên trong vùng giá hiện tại ([FVG](/smc/fvg)).",
+  "**Gắn nhãn từng vùng** là bên ngoài (ngoài range) hay bên trong, phía mua hay phía bán."
+]} />
+
+<CompareTable
+  title="Thanh khoản bên ngoài so với bên trong"
+  headers={['', 'Bên ngoài', 'Bên trong']}
+  rows={[
+    ['Nằm ở đâu', 'Ngoài các cực trị của một range đã xác định', 'Bên trong range'],
+    ['Điểm đánh dấu điển hình', 'Swing high/low, đỉnh/đáy bằng nhau, PDH/PDL, cực trị phiên', 'FVG chưa lấp, swing nhỏ, điểm giữa range'],
+    ['ICT/SMC nói gì', 'Lấy nó thường đi trước một nhịp quay về phía thanh khoản bên trong', 'Cân bằng lại nó thường đi trước một nhịp mở rộng về phía thanh khoản bên ngoài'],
+    ['Bạn có thể kiểm tra gì', 'Giá có râu vượt và đóng cửa quay lại, hay đóng cửa vượt và giữ', 'Giá có quay lại vào khoảng trống và phản ứng không']
+  ]}
 />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: lập bản đồ các vùng và một cú quét
+
+Trước khi London mở cửa, vùng Á (00:00 đến 07:00 UTC) là 2312.50 đến 2321.00. Đỉnh ngày hôm trước là 2324.00. Hai đỉnh M15 ở 2320.20 và 2320.60 cách nhau $0,40, nằm trong dung sai $0,75 (ATR(14) M15 khoảng $3,00). Mức giá tròn 2325.00 nằm phía trên. Bản đồ: vùng thanh khoản phía mua ở 2321.00 (đỉnh Á, cộng các đỉnh bằng nhau ngay dưới), 2324.00 và 2325.00; phía bán ở 2312.50.
+
+Lúc 08:10 UTC, một nến M5 có râu lên 2321.80 và đóng cửa ở 2319.50: nó vượt đỉnh Á và đóng cửa quay lại bên trong. Đó là một cú quét quan sát được của vùng gần nhất. Trong mẫu lý tưởng hóa này giá sau đó giảm xuống 2313.00. Một mẫu chỉ là minh họa, không phải thống kê, và KB không có tần suất đã đo cho việc điều này xảy ra thường xuyên đến đâu trên vàng.
+
+### Ví dụ 2: phản ví dụ, vùng hóa ra là một cú breakout
+
+Cùng bản đồ, nhưng nến M5 đóng cửa ở 2322.30 và các nến tiếp theo giữ trên 2321.00. Giá đã chấp nhận ở bên kia mức. Đây là cú phá đỉnh (một [BOS](/price-action/bos) nếu thuận xu hướng), không phải cú quét, và "vùng thanh khoản" đơn giản trở thành một mức đã bị phá. Bản đồ không sai; nó cho bạn biết nơi cần quan sát, còn giá đóng cửa cho bạn biết điều gì đã xảy ra.
+
+<Callout type="trap" title="Giả định mọi đỉnh rõ ràng đều phải bị lấy">
+Các vùng thanh khoản mô tả nơi các lệnh có khả năng nằm, không phải nơi giá bắt buộc phải đến. Nhiều xu hướng không bao giờ quay lại swing mà chúng bỏ lại. Dùng bản đồ như một dự báo ("giá sẽ đến các đỉnh bằng nhau tiếp theo") biến một tham chiếu thành một dự đoán. Hãy dùng nó để quyết định nơi bạn *không* muốn đặt stop và nơi cần quan sát phản ứng.
+</Callout>
+
+## Bài liên quan
+
+[Bản đồ Thanh khoản](/liquidity/the-liquidity-map) · [Phía mua vs Phía bán](/liquidity/buy-side-vs-sell-side) · [Sweep, Grab & Stop Hunt](/liquidity/sweeps-grabs-and-stop-hunts) · [Dùng thanh khoản làm mục tiêu](/liquidity/using-liquidity-as-a-target) · [Bảng thuật ngữ](/together/glossary)
+
+## Câu hỏi thường gặp
+
+**H: Đây có phải "thanh khoản" mà broker nói đến không?**
+Đ: Không. Broker nói về độ sâu và spread. Nghĩa của ICT/SMC là các lệnh tập trung. Cả hai đều quan trọng, nhưng chỉ nghĩa thứ hai là một ý tưởng về biểu đồ.
+
+**H: Tôi có thấy các lệnh trên biểu đồ không?**
+Đ: Không. Vàng giao ngay không có sổ lệnh công khai. Bạn thấy swing và các mức nơi stop được *giả định* nằm, vì nhiều trader dùng chúng để đặt stop. Giả định đó hợp lý (Osler, 2003, tìm thấy các cụm lệnh tại mức giá tròn và mức được công bố trong ngoại hối), nhưng nó vẫn là một giả định.
+
+**H: Giá có luôn đi tới vùng gần nhất không?**
+Đ: Không. Vùng gần nhất là một ứng viên cho phản ứng, không phải điểm đến.
+
+**H: Vì sao KB nhấn mạnh giá đóng cửa?**
+Đ: Vì giá đóng cửa phân biệt một cú quét (râu vượt, đóng cửa quay lại) với một cú phá được chấp nhận (đóng cửa vượt và giữ). Chúng ngụ ý hai lệnh ngược nhau.
+
+<KeyTakeaways items={[
+  "Thanh khoản theo ICT/SMC là các lệnh chờ tập trung ngoài các đỉnh và đáy rõ ràng; thanh khoản thị trường (độ sâu) là thứ khác.",
+  "Không thấy được lệnh trên vàng giao ngay; các vùng được giả định từ nơi trader thường đặt stop.",
+  "Đánh dấu swing, đỉnh/đáy bằng nhau, PDH/PDL, cực trị phiên (UTC), mức giá tròn và FVG chưa lấp; gắn nhãn bên ngoài so với bên trong.",
+  "Râu vượt một vùng mà đóng cửa quay lại là cú quét; đóng cửa vượt và giữ là cú phá.",
+  "Bản đồ thanh khoản là tham chiếu để biết nơi cần quan sát, không phải dự báo nơi giá bắt buộc phải đến."
+]} />
+
+---
+*Tài liệu tham khảo:* Harris, L. (2003). *Trading and Exchanges: Market Microstructure for Practitioners* (lệnh, stop, độ sâu). Osler, C. (2003). "Currency orders and exchange rate dynamics." *Journal of Finance* 58(5). Giảng dạy của ICT/SMC về các vùng thanh khoản (khẳng định của khung lý thuyết, có gắn nhãn). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

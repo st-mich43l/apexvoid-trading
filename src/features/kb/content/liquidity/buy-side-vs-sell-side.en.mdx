@@ -7,6 +7,8 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
@@ -43,10 +45,75 @@ When price reaches SSL, it triggers a flood of **SELL orders** into the market. 
 In ICT's model a large buyer drives price into Sell-side Liquidity (SSL), and a large seller drives price into Buy-side Liquidity (BSL). Treat this as the model's claim, not as a measured fact.
 </Callout>
 
-<KeyTakeaways items={[
-    "BSL rests above highs and consists of buy orders (short stops + breakout entries).",
-    "SSL rests below lows and consists of sell orders (long stops + breakdown entries).",
-        "BSL rests above highs; triggered short stops and breakout buy-stops are buy orders. ICT teaches large sellers use them as counterparty (framework claim).",
-        "SSL rests below lows; triggered long stops and breakout sell-stops are sell orders. ICT teaches large buyers use them as counterparty (framework claim)."
-  ]} 
+## Order mechanics in one table
+
+This part is ordinary order mechanics, not a framework claim: closing a position is an order in the opposite direction.
+
+<CompareTable
+  title="What sits beyond a high and beyond a low"
+  headers={['', 'Buy-side liquidity (BSL)', 'Sell-side liquidity (SSL)']}
+  rows={[
+    ['Where it rests', 'Above swing highs, equal highs, PDH, session highs', 'Below swing lows, equal lows, PDL, session lows'],
+    ['Order type triggered', 'Buy: stop-losses of shorts, buy-stop breakout entries', 'Sell: stop-losses of longs, sell-stop breakdown entries'],
+    ['Who holds the position', 'Shorts (stops) and flat traders waiting to buy a break', 'Longs (stops) and flat traders waiting to sell a break'],
+    ['Observable outcomes', 'Wick above and close back inside (sweep), or close above and hold (BOS)', 'Wick below and close back inside (sweep), or close below and hold (BOS)'],
+    ['ICT/SMC reading (framework claim)', 'A large seller can use the buy flow as counterparty', 'A large buyer can use the sell flow as counterparty']
+  ]}
 />
+
+## How to see it on a chart
+
+<StepFlow steps={[
+  "**Find the last unbroken swing high and swing low** on H1 or M15 (3-candle fractal).",
+  "**Label the side:** anything above price is buy-side, anything below is sell-side. The label depends on where price is now; once price trades through a level it is no longer a pool, it is a broken level.",
+  "**Check the trend:** in an uptrend the sell-side pools below are the ones you are less likely to want to see swept against you; in a downtrend the buy-side pools above are.",
+  "**Note the nearest pool on each side** and the distance in dollars and pips (1 pip = $0.10).",
+  "**Wait for the event, then read the close:** sweep or break (see [Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts))."
+]} />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: buy-side pool swept in a range
+
+Price trades in a range with a swing high at 2330.00. Nearest buy-side pool: just above 2330.00 (the distance from price at 2326.00 is $4.00 = 40 pips). At 13:55 UTC an M5 candle wicks to 2330.90 and closes at 2328.80. It took the high and closed back inside. A trader who sells after a CHoCH confirmation on M5 puts the stop above the sweep high, for example 2331.40, plus an ATR buffer. Entry 2327.00, stop 2331.90 (risk $4.90 = 49 pips), first target the sell-side pool at 2318.00 ($9.00, about 1.8R). In this idealized sample price reached 2318.00; one sample is an illustration, not a statistic.
+
+### Example 2: sell-side pool swept in an uptrend
+
+H1 uptrend with a higher low at 2305.00 and equal lows at 2305.00 and 2305.30. At 12:40 UTC price wicks to 2304.30 and an M5 candle closes at 2306.10. A long after a bullish CHoCH enters at 2307.00 with the stop at 2303.60 (below the wick low with a buffer, risk $3.40 = 34 pips) and a first target at the buy-side pool, the prior swing high at 2314.50 (about 2.2R).
+
+### Example 3: counter-example, BSL "taken" and continuation
+
+Same range top at 2330.00, but an M5 candle closes at 2331.60 and the next two candles hold above it. This is a close-based break, not a sweep. A trader who sold because "buy-side liquidity was taken" is short against a breakout with the stop above a level that no longer matters. The side label said where the orders were; only the close said what price did with them.
+
+<Callout type="trap" title="Reading every touch as 'liquidity taken, now reverse'">
+A pool being touched is not a reversal signal. Buy stops triggering also push price up, which is exactly how a breakout continues. Require a close back inside and a confirmed reaction before you trade the reversal, and accept that the other outcome (a break) is common.
+</Callout>
+
+## Related lessons
+
+[What Liquidity Is](/liquidity/what-liquidity-is) · [The Liquidity Map](/liquidity/the-liquidity-map) · [Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts) · [Using Liquidity as a Target](/liquidity/using-liquidity-as-a-target) · [Liquidity Sweep (SMC)](/smc/liquidity-sweep)
+
+## Frequently asked questions
+
+**Q: Is buy-side liquidity "buyers" or "buy orders"?**
+A: Buy orders. The name refers to the order that gets triggered (a buy), and those come mostly from shorts covering and breakout buyers, not from people who want to hold long.
+
+**Q: Why can a sweep of BSL lead to a drop?**
+A: Once the buy orders are filled, the buying pressure that pushed price up may be spent. This is an explanation of the mechanism, and it is also what ICT/SMC teaches. The chart only shows that price came back inside; it does not show who sold.
+
+**Q: Which side should I trade?**
+A: The pool side does not give direction. Direction comes from higher-timeframe structure and the confirmed reaction. See [HTF/LTF Workflow](/together/htf-ltf-workflow).
+
+**Q: Do I need both sides marked?**
+A: Yes. The nearest pool on the other side is usually your first target, and the nearest pool on your side is where your stop should not sit.
+
+<KeyTakeaways items={[
+  "BSL rests above highs and is made of buy orders: stop-losses of shorts plus breakout buy-stops. SSL is the mirror.",
+  "These are order mechanics. That large players use the pools as counterparty is a framework claim.",
+  "The side depends on where price is now; a level price has traded through is a broken level, not a pool.",
+  "A pool being touched is not a signal: a close back inside suggests a sweep, a close beyond that holds suggests a break.",
+  "Use the nearest pool on the opposite side as the first target and keep your own stop off the nearest pool on your side."
+]} />
+
+---
+*References:* Harris, L. (2003). *Trading and Exchanges* (order types, stop and limit orders). Osler, C. (2003). *Journal of Finance* 58(5). ICT/SMC teaching on buy-side and sell-side liquidity (framework claims). Citations written from memory; verify before relying on them.

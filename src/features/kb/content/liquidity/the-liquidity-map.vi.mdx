@@ -7,18 +7,20 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
 # Bản đồ Liquidity (The Liquidity Map)
 
-Trước khi thực hiện bất kỳ giao dịch nào, một nhà giao dịch chuyên nghiệp phải vẽ ra chiến trường. **The Liquidity Map** (Bản đồ Liquidity) là quá trình xác định chính xác nơi các cụm lệnh chờ lớn (các vùng liquidity) đã tích lũy trên biểu đồ.
+Trước khi giao dịch một phiên, hãy lập bản đồ nơi các stop có khả năng nằm. **The Liquidity Map** (Bản đồ Liquidity) là quá trình xác định chính xác nơi các cụm lệnh chờ lớn (các vùng liquidity) đã tích lũy trên biểu đồ.
 
 Nếu bạn không biết liquidity hiển nhiên nằm ở đâu, stop của bạn nhiều khả năng nằm cùng chỗ với stop của mọi người. SMC nói đó là nơi một cú sweep được dàn dựng; dù đúng hay không, đó là nơi giá thường đi tới.
 
 ## Các vùng Liquidity hình thành ở đâu?
 
-Giáo dục giao dịch cho các nhà giao dịch nhỏ lẻ đã dạy hàng triệu người đặt Stop Loss của họ ở những vị trí hoàn toàn giống nhau, có thể dự đoán được. Những mức kỹ thuật rõ ràng này trở thành những thỏi nam châm khổng lồ thu hút giá.
+Nhiều trader được dạy đặt stop ở cùng những điểm hiển nhiên, và giá thường giao dịch tới các mức đó. Hãy coi chúng là điểm tham chiếu, không phải nam châm.
 
 1.  **Equal Highs (EQH) & Equal Lows (EQL) (Các đỉnh / đáy bằng nhau):** Hai hoặc nhiều swing point ở mức giá gần như nhau. Nhà chartist cổ điển thấy "hai đỉnh/đáy mạnh"; SMC thấy một cụm stop tập trung ngay phía ngoài. Cả hai đều có thể đúng: stop quả thật nằm ở đó.
 2.  **Các Swing Highs và Lows chính:** Vị trí phổ biến nhất cho trailing stop loss và các lệnh đột phá (breakout).
@@ -44,10 +46,73 @@ Khi đủ stop nằm phía trên kháng cự, giá có thể xuyên qua, kích h
 Nếu một mức trông hoàn toàn sạch và hiển nhiên với mọi người, hãy coi nó là cụm stop có khả năng: đừng đặt stop của bạn lên đó, và chờ kết quả sweep-hay-BOS trước khi hành động.
 </Callout>
 
-<KeyTakeaways items={[
-    "Lập bản đồ liquidity là một thói quen bắt buộc trước khi giao dịch.",
-    "Equal highs/lows là những vùng liquidity mạnh mẽ nhất.",
-    "Các mức cực trị của ngày trước đó và của các phiên giao dịch thu hút liquidity khổng lồ.",
-        "Nếu một mức giá trông 'quá hoàn hảo', nhiều khả năng có stop nằm phía ngoài; hãy chờ giá đóng cửa cho biết nó bị quét hay bị phá."
-  ]} 
+## Xếp hạng các vùng
+
+Không phải vùng nào cũng có khả năng quan trọng như nhau. Bảng xếp hạng dưới đây là quy ước làm việc để lập kế hoạch, không phải kết quả đã đo; KB không có dữ liệu XAU/USD về loại vùng nào bị chạm nhiều nhất.
+
+<CompareTable
+  title="Các loại vùng, cách đánh dấu và điều cần quan sát"
+  headers={['Vùng', 'Cách đánh dấu (vận hành)', 'Khung thời gian', 'Cần quan sát']}
+  rows={[
+    ['Đỉnh/đáy ngày hôm trước', 'Đỉnh và đáy của ngày giao dịch trước (ngày chuyển lúc 17:00 New York, 22:00 UTC EST / 21:00 UTC EDT)', 'Mức D1, giao dịch trên M15/M5', 'Râu vượt và đóng cửa quay lại, hoặc đóng cửa vượt và giữ'],
+    ['Cực trị phiên', 'Phiên Á (range KB 00:00 đến 07:00 UTC), đỉnh/đáy London và New York', 'M15', 'London quét range Á'],
+    ['Đỉnh/đáy bằng nhau', 'Hai swing trở lên trong khoảng 0,25 × ATR(14)', 'M15 / H1', 'Đóng cửa vượt (BOS) so với râu (sweep)'],
+    ['Swing high/low lớn', 'Fractal 3 nến trên H1, các swing gần nhất chưa bị phá', 'H1 / H4', 'Phản ứng tại mức sau khi chạm'],
+    ['Mức giá tròn', 'Các mốc $50 và $100', 'Bất kỳ', 'Thường trùng với các vùng khác; yếu nếu đứng một mình'],
+    ['Điểm chạm đường xu hướng', 'Đường đi qua 3 swing trở lên, luôn vẽ theo cùng một cách', 'H1', 'Chủ quan; một đường có thể vẽ nhiều cách']
+  ]}
 />
+
+## Quy trình trước phiên
+
+<StepFlow steps={[
+  "**Trước London (khoảng 06:30 UTC):** đánh dấu đỉnh/đáy Á (00:00 đến 07:00 UTC), đỉnh/đáy ngày hôm trước và các đỉnh/đáy bằng nhau trong 24 giờ qua.",
+  "**Thêm các swing H1** chưa bị phá và các mức giá tròn gần nhất.",
+  "**Xếp hạng theo khoảng cách và sự trùng nhau:** vùng trùng với vùng khác (đỉnh Á gần đỉnh bằng nhau gần PDH) có khả năng quan trọng hơn, theo quy ước chứ không phải số đo.",
+  "**Viết ra hai kịch bản** cho mỗi vùng gần giá: sweep (râu vượt, đóng cửa quay lại) hoặc phá (đóng cửa vượt và giữ), và bạn sẽ làm gì trong mỗi trường hợp.",
+  "**Kiểm tra lịch tin** cho các bản tin cấp 1 trong phiên và tránh cửa sổ ±30 phút.",
+  "**Đặt stop của bạn** cách xa các vùng đã đánh dấu: sau cấu trúc cộng đệm ATR, không đặt đúng mức hiển nhiên."
+]} />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: một phiên đã được lập bản đồ
+
+Lúc 06:30 UTC bản đồ ghi: đỉnh Á 2321.00, đáy Á 2312.50, PDH 2324.00, PDL 2308.00, đáy bằng nhau trên M15 ở 2313.10 và 2313.40, mức giá tròn 2325.00. Vùng phía bán gần nhất là các đáy bằng nhau ở khoảng 2313.25, chỉ cao hơn đáy Á $0,75. London mở cửa, giá trôi xuống, có râu tới 2312.10 lúc 07:35 UTC và một nến M5 đóng cửa ở 2314.20: nó lấy đáy Á và các đáy bằng nhau rồi đóng cửa quay lại bên trong. Bản đồ cho biết nơi cần quan sát; giá đóng cửa cho biết đó là một cú sweep. Người mua chờ sweep và một CHoCH xác nhận trên M5 có thể đặt stop dưới 2312.10 cộng đệm ATR. Nếu stop quá rộng so với mục tiêu gần nhất, hãy bỏ qua lệnh; không bao giờ siết stop cho vừa.
+
+### Ví dụ 2: phản ví dụ, bản đồ quá đông
+
+Vào một buổi sáng khác, trader đánh dấu 14 mức trên M15 và M5 mà không xếp hạng. Giá chạm ba trong số đó trong 40 phút, trader đọc mỗi lần là một "sweep" và vào ba lệnh, mỗi lần đặt stop tại mức hiển nhiên kế tiếp. Hai lệnh dính stop. Lỗi nằm ở bản đồ, không phải ở khái niệm: quá nhiều dấu khiến nến nào cũng có vẻ quan trọng. Hãy giới hạn bản đồ ở các vùng trong bảng xếp hạng, trong khoảng 2 × ATR(14) so với giá hiện tại, và ghi trước kết quả mong đợi trước phiên.
+
+<Callout type="trap" title="Coi danh sách dài hơn là bản đồ tốt hơn">
+Một bản đồ có mọi mức có thể có không cho biết cần quan sát gì. Hãy xếp hạng các vùng, bỏ những vùng xa giá và ghi lại hai hoặc ba vùng quan trọng cho phiên này.
+</Callout>
+
+## Bài liên quan
+
+[Thanh khoản là gì](/liquidity/what-liquidity-is) · [Phía mua vs Phía bán](/liquidity/buy-side-vs-sell-side) · [Sweep, Grab & Stop Hunt](/liquidity/sweeps-grabs-and-stop-hunts) · [PDH/PDL](/key-levels/pdh-pdl-pwh-pwl) · [Đỉnh/Đáy Phiên](/key-levels/session-high-low)
+
+## Câu hỏi thường gặp
+
+**H: Tôi nên vẽ lại bản đồ bao lâu một lần?**
+Đ: Một lần trước mỗi phiên, và cập nhật sau khi một vùng bị quét hoặc bị phá. Vùng đã bị quét coi như đã dùng; vùng bị phá trở thành một mức bình thường.
+
+**H: Điểm chạm đường xu hướng có thuộc bản đồ không?**
+Đ: Có thể, nhưng đó là mục yếu nhất trong bảng vì hiếm khi hai trader vẽ cùng một đường. Hãy coi chúng là thứ yếu.
+
+**H: Vùng trùng nhau có mạnh hơn không?**
+Đ: Theo quy ước làm việc, vùng trùng với vùng khác có nhiều khả năng bị chú ý và giao dịch hơn. KB không có số đo nào về điều đó trên vàng.
+
+**H: Còn khối lượng tick thì sao?**
+Đ: Khối lượng vàng giao ngay là khối lượng tick (số lần giá thay đổi), không phải quy mô giao dịch. Nó không xác nhận được một vùng; hãy dùng phản ứng của giá.
+
+<KeyTakeaways items={[
+  "Lập bản đồ là quy trình trước phiên: đánh dấu các vùng, xếp hạng, viết kịch bản sweep-hoặc-phá cho từng vùng.",
+  "Dùng định nghĩa vận hành: đỉnh/đáy bằng nhau trong khoảng 0,25 × ATR(14), range phiên theo UTC, PDH/PDL theo mốc chuyển ngày 17:00 New York.",
+  "Xếp hạng theo độ gần giá và sự trùng nhau của các vùng; thứ hạng là quy ước, không phải số đo.",
+  "Bản đồ dài và không xếp hạng khiến nến nào cũng có vẻ quan trọng; chỉ giữ hai hoặc ba vùng.",
+  "Đặt stop của bạn sau cấu trúc cộng đệm ATR, không đặt đúng mức hiển nhiên."
+]} />
+
+---
+*Tài liệu tham khảo:* Osler, C. (2000). "Support for resistance: technical analysis and intraday exchange rates." *FRBNY Economic Policy Review* 6(2). Osler, C. (2003), *Journal of Finance* 58(5). Harris, L. (2003), *Trading and Exchanges*. Giảng dạy của ICT/SMC về các vùng và "dàn dựng" (khẳng định của khung lý thuyết). Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

@@ -7,6 +7,8 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
 import { Callout } from '../../../../shared/components/Callout';
 import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
@@ -35,7 +37,7 @@ The minor resistance level was pure inducement.
 
 ## The Golden Rule of Liquidity
 
-The most important lesson in this entire knowledge base is this: **Do not place your stop loss where everyone else does.**
+A central rule for stop placement: **do not place your stop loss where everyone else does.**
 
 If you are buying at a support level that has been touched four times and looks perfectly clean, and your stop sits just below that line, your stop is part of the cluster of sell orders under the level. Whether anyone is targeting it is a framework claim; that it is an obvious pool is not. Place the stop beyond the structure plus an ATR-based buffer, not at the obvious spot.
 
@@ -47,10 +49,69 @@ How do you avoid becoming liquidity?
 1. **Wait for the sweep:** Let the obvious level get swept, wait for the reversal (a close-based CHoCH) and enter after it. This reduces the chance of being the one swept, and it does not remove it.
 2. **Hide your stops:** Place your stop loss beyond a major structural point that has *already* swept a liquidity pool.
 
-<KeyTakeaways items={[
-        "ICT/SMC calls an obvious minor level an inducement: a zone expected to attract early entries before price sweeps it (framework claim).",
-        "Obvious retail support/resistance levels often get swept; that they are deliberately engineered is a framework claim.",
-        "If you cannot see where the stops are, assume yours are in the pool too.",
-        "Prefer entering after the sweep and a confirmed reaction, not before."
-  ]} 
+## Operational definition for this KB
+
+Inducement is a framework term with no single agreed definition. The KB uses a checkable version:
+
+<StepFlow steps={[
+  "**Identify the higher-timeframe target zone** (a zone you would trade from, for example an order block or FVG on H1).",
+  "**Mark a minor swing on M15/M5 between price and that zone** that a trader would use as an entry or stop reference.",
+  "**Inducement candidate:** price takes that minor swing (wick beyond, close back inside) *before* it reaches the target zone.",
+  "**Confirm only afterwards:** if price then reacts at the target zone with a close-based CHoCH, the minor sweep can be labeled inducement. If it does not, the label was wrong."
+]} />
+
+The label is applied after the sequence, so it cannot be used as an entry signal on its own. It is a way to describe why not to act on the first obvious level.
+
+<CompareTable
+  title="Inducement versus a plain sweep versus a plain pullback"
+  headers={['', 'Inducement (framework term)', 'Sweep', 'Pullback']}
+  rows={[
+    ['Level involved', 'Minor level before a larger zone', 'Any obvious pool', 'No pool required'],
+    ['What you can observe', 'Minor swing taken, then reaction at the larger zone', 'Wick beyond, close back inside', 'A retrace into value'],
+    ['Intent claim', 'Engineered to trap early entries (framework claim)', 'Stop hunt implies intent (framework claim)', 'None'],
+    ['Usable as a trigger?', 'No, a label applied afterwards', 'Yes, with a confirmed reaction', 'Yes, under a strategy\'s rules']
+  ]}
 />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: inducement, then the larger zone reacts
+
+H1 downtrend. A bearish order block (supply) on H1 spans 2335.00 to 2338.00 (proximal 2335.00, distal 2338.00). Price pulls back from 2320.00. On M15 it makes a minor swing high at 2331.50 and pulls back to 2329.00; many traders would short here and place stops above 2331.50. At 14:20 UTC price wicks to 2332.30 and closes at 2330.40: the minor high is swept. It then rises into the H1 order block, reaching 2335.60 at 14:55 UTC, and an M5 candle closes below the proximal edge with a bearish CHoCH. The entry is 2334.00 and the stop is 2338.60 (above distal 2338.00 with a $0.60 buffer, risk $4.60 = 46 pips). The first target is the M15 low at 2326.00 ($8.00, about 1.7R). Afterwards the earlier sweep of 2331.50 can be called inducement. A trader who shorted at 2331.00 with a stop at 2332.50 was stopped out by the same move.
+
+### Example 2: counter-example, post-hoc labelling
+
+On another day price sweeps a minor high, keeps rising and closes through the H1 zone's distal edge. A trader who labeled the first sweep "inducement" and shorted at the zone is stopped out. Nothing about the first sweep said it would be followed by a reaction. The lesson: the label cannot be applied in advance, and a close through the distal edge means the zone has failed.
+
+<Callout type="trap" title="Labeling every minor level as inducement">
+Any chart has dozens of minor swings; calling the one that was swept "inducement" after the fact always works. Use it as a caution (do not enter on the first obvious level), not as a signal. If you cannot state before the session which zone you expect to react and how you will confirm it, you have no inducement trade.
+</Callout>
+
+## Related lessons
+
+[Sweeps, Grabs & Stop Hunts](/liquidity/sweeps-grabs-and-stop-hunts) · [The Liquidity Map](/liquidity/the-liquidity-map) · [Order Blocks](/order-block/what-is-ob) · [CHoCH](/price-action/choch) · [ATR-Based Stops](/volatility/atr-based-stops)
+
+## Frequently asked questions
+
+**Q: Is inducement an ICT term or an SMC term?**
+A: It is used in ICT-derived teaching, with several slightly different meanings across teachers. The KB's version above is an operational choice, not the canonical one.
+
+**Q: How is inducement different from a sweep?**
+A: A sweep is the observable event. Inducement is a role the sweep played in a larger sequence, assigned after the fact.
+
+**Q: Can I trade the inducement itself?**
+A: Not on this definition. Trade the confirmed reaction at the zone, and treat the minor sweep as information.
+
+**Q: What if the stop would be too wide if I wait for the zone?**
+A: Skip the trade. Do not tighten the stop to fit the target.
+
+<KeyTakeaways items={[
+  "Inducement is a framework term: a minor level that is taken before price reacts at a larger zone. The label is applied afterwards.",
+  "The KB's definition is checkable: minor swing taken, then a close-based CHoCH at the higher-timeframe zone.",
+  "Intent (that the level was engineered) is a framework claim; obvious levels attracting stops is observable.",
+  "Do not put your stop on the obvious level; place it beyond structure plus an ATR buffer. If that is too wide for the target, skip the trade.",
+  "Enter after the sweep and a confirmed reaction, not on the first obvious level."
+]} />
+
+---
+*References:* ICT/SMC teaching on inducement (framework claims; definitions vary between teachers). Osler, C. (2003). *Journal of Finance* 58(5), on clustered orders. Wyckoff, R. (shakeout/spring concepts) for the classical parallel. Citations written from memory; verify before relying on them.
