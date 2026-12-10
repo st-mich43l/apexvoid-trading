@@ -8,78 +8,110 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { TradeWorkflowSim } from '../../components/TradeWorkflowSim';
 import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { chartRegistry } from '../chartRegistry';
+import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 
 # HTF → LTF Workflow
 
 <ConceptCard title="Top-Down Analysis" icon="🔭">
-Top-Down Analysis is the practice of determining the overarching market direction on a Higher Timeframe (HTF), locating a specific zone of interest on an Intermediate Timeframe (ITF), and executing the trade on a Lower Timeframe (LTF).
+Top-down analysis means deciding direction on a higher timeframe (HTF), finding a location on an intermediate one, and executing on a lower timeframe (LTF). Each timeframe answers one question and no more: *which way?*, *where?*, *now?*
 </ConceptCard>
 
-If you open a 5-minute chart without knowing what the Daily chart looks like, you are driving blindfolded. The lower timeframes are noisy and full of false signals. The higher timeframes show the larger structure that lower-timeframe moves sit inside.
+Open an M5 chart without knowing what H4 and D1 look like and you are reading a few hours of price without its context. Lower timeframes contain more noise, so more of their signals fail. Higher timeframes show the larger structure those moves sit inside.
 
-The HTF → LTF workflow is how we align our micro entries with macro capital flows.
+This page gives the KB's routine for combining the two. It is a **working convention** with rules you can test, not a claim that it outperforms other approaches. See also [Timeframes & Multi-Timeframe Analysis](/foundations/timeframes-mtf).
 
-## The Timeframe Triad
+*Educational content, not trade advice.*
 
-Professional traders typically use a triad of timeframes. The specific timeframes depend on your style (Day Trader vs. Swing Trader), but the relationship remains the same.
+## The timeframe roles
 
-1. **The Bias Timeframe (HTF):** Dictates direction. You only trade in this direction.
-2. **The POI Timeframe (ITF):** Dictates location. Where will you look for an entry?
-3. **The Entry Timeframe (LTF):** Dictates execution. When exactly do you pull the trigger?
+The [glossary](/together/glossary) fixes the roles used throughout the KB: HTF (H4 / D1) sets bias, setups are found on M5, M15 and H1, and M1 is for execution only.
 
-### Common Triads
-- **Day Trader:** Daily (Bias) → 1H (POI) → 5m (Entry)
-- **Scalper:** 4H (Bias) → 15m (POI) → 1m (Entry)
-- **Swing Trader:** Weekly (Bias) → Daily (POI) → 4H (Entry)
+<CompareTable
+  title="Timeframe roles (house method)"
+  headers={["Role", "Question it answers", "Timeframes", "Output"]}
+  rows={[
+    ["Bias", "Which way, and where is the next liquidity?", "D1, H4", "Long, short or no trade; a target area"],
+    ["Setup / location", "Where is a zone worth waiting for?", "H1, M15, M5", "A zone with an invalidation level"],
+    ["Execution", "Has price reacted, and where exactly do I enter?", "M1 (with M5 for the trigger)", "Entry, stop, size"],
+  ]}
+/>
+
+Other styles use other triads (a swing trader might use W1, D1 and H4). That is a convention, not a rule, and is outside the KB's house method.
 
 <TradeWorkflowSim />
 
-## Step 1: The HTF Bias (Direction)
+## The four steps
 
-Start your day by looking at your HTF (e.g., Daily chart). Your only goal here is to answer two questions:
-1. What is the current market structure (Bullish, Bearish, Ranging)?
-2. Where is the next major Draw on Liquidity (DOL)?
+<StepFlow steps={[
+  "**Bias (D1, H4).** Is structure making higher highs and higher lows, lower highs and lower lows, or ranging? Where is the next obvious liquidity pool? If the answer is unclear, there is no trade.",
+  "**Location (H1, M15).** In the direction of bias, where is a zone in the discount (for longs) or premium (for shorts) half of the dealing range? Mark it, set an alert, and do nothing else yet.",
+  "**Reaction (M5).** When price enters the zone, wait for evidence: a sweep of a nearby low, then a close beyond a swing against the move, ideally with displacement. A touch is not a reaction.",
+  "**Execution (M1).** Enter in the reaction's pullback. Put the stop beyond the structure that proves the idea wrong, add the ATR buffer, and size from the stop. If it is too wide for the target, skip."
+]} />
 
-If the Daily chart is making Higher Highs and the next obvious liquidity pool is a prominent swing high above current price, your bias is **Bullish**. For the rest of the day, you are generally only looking for long setups.
+<AnnotatedChart chartData={chartRegistry.PD} />
 
-## Step 2: The ITF POI (Location)
+The location step uses the dealing range: [Premium/Discount](/smc/premium-discount-eq). Reactions are defined on the [CHoCH](/price-action/choch) and [Liquidity Sweep](/smc/liquidity-sweep) pages, and the entry on [Scaling Into a Zone](/risk-management/scaling-into-a-zone).
 
-Drop down to your Intermediate Timeframe (e.g., 1H chart). Now that you know you want to buy, you need to find *where* price is offering a discount (the lower half of the dealing range; see [Premium/Discount](/smc/premium-discount-eq)).
+## What a lower timeframe does and does not do
 
-You are looking for Points of Interest (POIs) that align with your bullish bias. This could be:
-- An untested 1H Bullish Order Block.
-- A 1H Fair Value Gap (FVG) resting in a Discount array.
-- A sweep of the previous session's lows.
+A lower timeframe lets you see the reaction sooner and place the entry more precisely. It does **not** move the level that proves the idea wrong. That level comes from structure on the setup timeframe, and the ATR buffer comes from noise on the entry timeframe. Compressing the stop to a few pips because the M1 chart "shows" a tiny swing is the usual way this workflow goes wrong: see [ATR-Based Stops](/volatility/atr-based-stops). Spread also matters more as the stop shrinks.
 
-Mark these zones on your chart. **Do not execute yet.** Set alerts at these zones and wait.
+## Worked example 1: all three layers agree (idealized)
 
-<Callout type="trap" title="The Premature Entry Trap">
-Setting a blind limit order at an ITF POI is dangerous. A 1H Order Block is just an idea. It might hold, or price might smash right through it. You must drop to the LTF for confirmation.
+*Idealized XAU/USD prices, chosen so the arithmetic is checkable. Not real data.*
+
+- **Bias.** D1 and H4 are making higher highs and higher lows. The next liquidity is the H4 swing high at **2350.00**.
+- **Location.** The H1 dealing range is 2290.00–2350.00, so the equilibrium is 2320.00. An H1 bullish order block spans **2306.00–2311.00**, inside the discount half. An alert is set.
+- **Reaction.** During the London killzone ([Killzones & Sessions](/ict/killzones-sessions)) price enters the zone, sweeps down to **2304.00** on M5 and closes back above 2306.00. An M5 candle then closes at 2310.40, beyond the last lower high (a CHoCH), leaving a fair value gap of 2307.60–2308.80.
+- **Execution.** Limit entry at the top of the gap, **2308.80**. ATR(14) on M5 is 2.00, so the buffer is 0.5 × 2.00 = 1.00 and the stop is 2304.00 − 1.00 = **2303.00**.
+
+| Item | Value | Arithmetic |
+|---|---|---|
+| Stop distance | $5.80 (58 pips) | 2308.80 − 2303.00 |
+| Size at 1% of $10,000 | 0.17 lot | $100 ÷ ($5.80 × 100) = 0.172, rounded down; actual risk $98.60 |
+| First target | 2326.00 | The H1 swing high below the H4 target |
+| Reward / risk | 2.97R | (2326.00 − 2308.80) ÷ 5.80 = 17.20 ÷ 5.80 |
+
+The trade clears the 2R gate. The H4 high at 2350.00 is a later target, not the first.
+
+## Worked example 2: location without reaction (counter-example)
+
+Same bias and the same zone, but when price enters 2306.00–2311.00 there is no sweep and no CHoCH. M5 candles keep making lower lows inside the zone, then an M5 candle closes at 2305.00 and the H1 candle closes at 2303.50, beyond the zone's low. The order block is invalidated.
+
+A trader who placed a blind limit order at the zone is stopped out. A trader who waited for the reaction has no position and loses nothing but the opportunity. That asymmetry is the reason step 3 exists.
+
+## Worked example 3: the layers disagree
+
+D1 is bullish but H4 has just made a CHoCH to the downside, and the M15 setup is a long. The bias timeframes conflict, so step 1 has no clear answer. The rule is to wait until H4 resolves, or to treat the trade as a counter-trend scalp with reduced risk and a first target at 1R, never as a full-size trend trade. Taking the long at full size because "D1 is bullish" is choosing the timeframe that agrees with you.
+
+<Callout type="trap" title="The premature entry trap">
+A blind limit order at an H1 zone treats the zone as a fact. It is a hypothesis: price may hold there or run straight through. Wait for the reaction on M5 and execute on M1. If the reaction never comes, you were right not to enter.
 </Callout>
 
-## Step 3: The LTF Entry (Execution)
+## Frequently asked questions
 
-When your alert fires and price enters your 1H POI, drop to your Lower Timeframe (e.g., 5m or 1m chart). 
+**Q: Can I skip the middle timeframe?**
+A: Doing so removes the location step, which is what keeps you from trading the middle of a range. A zone on H1 or M15 is the minimum.
 
-You are now watching price action inside the "kill box." You do not buy just because price touched the zone. You wait for the LTF structure to shift in your favor. 
+**Q: How many timeframes are too many?**
+A: Three roles is enough. Each extra chart adds conflicting readings, and none of them changes where the idea is invalidated.
 
-**The Execution Trigger:**
-1. Wait for a LTF Liquidity Sweep inside the HTF POI.
-2. Wait for a LTF Change of Character (CHoCH) with energetic displacement.
-3. Wait for price to pull back into the newly created LTF Order Block or FVG.
-4. Execute the trade. Place your stop loss below the LTF swing low.
+**Q: What if the HTF bias is ranging?**
+A: Then the bias step returns "no directional bias". Either trade the range with a range method, or stay out. See [Mean Reversion](/strategies/mean-reversion) and [The Wait Protocol](/strategies/the-wait-protocol).
 
-## The Power of the Workflow
-
-Why go through all this effort? **Risk to Reward (R:R).**
-
-If you trade directly off the Daily chart, your stop loss might need to be 100 pips wide. By framing the idea on the Daily chart, finding the zone on the 1H, and executing on the 1m, you can reduce your stop loss to 5 pips. 
-
-When your 5-pip risk catches a move dictated by the Daily trend, your Risk to Reward ratio becomes exponential (e.g., 1:10 or 1:20 R:R). This asymmetry is how fortunes are built.
+**Q: Does top-down analysis guarantee a better reward-to-risk ratio?**
+A: No. It can improve the *location* of the entry, but the stop is still set by structure and noise. Reward-to-risk depends on how far the next structure is, not on the timeframe you press the button on.
 
 <KeyTakeaways items={[
-  "Never execute on a LTF without HTF context.",
-  "The HTF gives you direction; the ITF gives you location; the LTF gives you confirmation.",
-  "Wait for price to come to your POIs. Do not chase price in the middle of a range.",
-  "Top-Down Analysis allows for extremely tight stop losses on macro-driven moves, unlocking asymmetric R:R."
+  "Each timeframe has one job: HTF sets bias, the setup timeframe sets location, M5 confirms the reaction and M1 executes.",
+  "Do not enter on a touch of an HTF zone. Wait for a confirmed reaction.",
+  "A lower timeframe improves entry precision but does not move the level that invalidates the idea.",
+  "If the stop that structure and noise require is too wide for the target, skip the trade. Never compress it.",
+  "When timeframes disagree, wait or reduce risk. Do not pick the timeframe that agrees with you."
 ]} />
+
+---
+*References (written from memory; verify before relying on them):* Elder, A. (1993). *Trading for a Living* (the "triple screen" multi-timeframe idea). Murphy, J.J. (1999). *Technical Analysis of the Financial Markets*, on multiple-timeframe analysis. The house roles come from the KB glossary and are conventions.

@@ -7,67 +7,135 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { chartRegistry } from '../chartRegistry';
+import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { FrameworkClaim } from '../../../../shared/components/FrameworkClaim';
 
-# Sự Liên Kết Giữa Các Hệ Thống
+# Sự Liên Kết Giữa Các Hệ Thống (Frameworks)
 
-<ConceptCard title="Khung Tiếp Cận Tổng Thể (The Meta Framework)" icon="🧩">
-Smart Money Concepts (SMC), Inner Circle Trader (ICT), Price Action Cổ Điển và Cung & Cầu thường chỉ vào cùng một đặc điểm trên biểu đồ dưới những tên khác nhau. Việc chúng có chung một nguyên nhân gốc (thanh khoản và dòng lệnh) hay không là lập trường của SMC và chưa ngã ngũ; KB dùng các đặc điểm chung quan sát được và giữ riêng các lời giải thích.
+<ConceptCard title="Framework (hệ thống)" icon="🧩">
+Một framework là một bộ thuật ngữ cộng với một bộ lời giải thích. Phân tích hành động giá cổ điển, Cung & Cầu (Supply & Demand, S&D), Smart Money Concepts (SMC) và Inner Circle Trader (ICT) chỉ vào những đặc điểm biểu đồ trùng nhau rất nhiều. Chúng khác nhau chủ yếu ở tên gọi và ở *lý do* mà mỗi bên đưa ra cho việc giá phản ứng tại đó.
 </ConceptCard>
 
-Nếu bạn dành đủ thời gian trong các cộng đồng giao dịch, bạn sẽ thấy những tranh luận bất tận về hệ thống nào "tốt nhất". Trader price action chê trader chỉ báo. Trader SMC chê trader hỗ trợ/kháng cự. Một số người theo ICT tuyên bố giao dịch theo một "thuật toán" duy nhất (IPDA), đó là tuyên bố của framework.
+Trên mạng, cuộc tranh luận về hệ thống "tốt nhất" không bao giờ dứt. Thực tế các hệ thống đồng ý với nhau nhiều hơn những gì người theo chúng thừa nhận: tất cả đều đánh dấu các điểm swing, các vùng nơi giá quay đầu mạnh và các nhịp di chuyển để lại khoảng trống. Trang này chỉ ra chỗ nào sự trùng lặp là thật, chỗ nào chỉ gần đúng, và vì sao KB dùng một định nghĩa vận hành cho mỗi thuật ngữ.
 
-Điểm đơn giản hơn: biểu đồ không quan tâm bạn gọi một mức giá là gì. Order Block và Supply Zone là hai tên cho một vùng tương tự, và KB cho mỗi cái các quy tắc vận hành (xem [bảng thuật ngữ](/together/glossary)). Nguyên nhân nào đứng sau chúng thì không quan sát được từ biểu đồ.
+*Nội dung giáo dục, không phải lời khuyên giao dịch.*
 
-## Giá Trị Cốt Lõi Bền Vững (The Durable Core)
+## Đặc điểm quan sát được so với lời giải thích
 
-Ngành giáo dục giao dịch là một ngành kinh doanh. Các nhà giáo dục khác nhau đóng gói cùng một khái niệm dưới những cái tên mới để tạo sự khác biệt và bán khóa học. Tuy nhiên, giá trị cốt lõi bền vững của tất cả các hệ thống biểu đồ thành công đều dựa trên bốn sự thật phổ quát:
+Mỗi framework có hai tầng. **Tầng quan sát** là thứ ai cũng đánh dấu được trên biểu đồ: một đỉnh swing, một nến đóng cửa vượt qua nó, biên độ một nến, khoảng trống giữa các bấc. **Tầng giải thích** là một tuyên bố về việc *vì sao* giá hành xử như vậy, ví dụ lệnh chờ nằm sẵn hoặc một thuật toán "phân phối" giá.
 
-1. **Cấu trúc thị trường (Market Structure):** Xác định xu hướng (Đỉnh Cao Hơn / Đáy Cao Hơn hoặc Đỉnh Thấp Hơn / Đáy Thấp Hơn).
-2. **Các Vùng Giá Quan Trọng (Key Levels - Ở Đâu):** Xác định các khu vực mà lệnh được tập trung dày đặc (Các điểm Swing, Đỉnh/Đáy phiên, sự mất cân bằng lịch sử).
-3. **Sự Hợp Lưu (Confluence - Tại Sao & Khi Nào):** Xếp chồng các bằng chứng độc lập: mức giá, khung giờ, cấu trúc và động lượng (momentum).
-4. **Quản Lý Rủi Ro (Risk Management):** Thực tế toán học rằng sự sống còn đi trước lợi nhuận.
+Tầng quan sát có thể được định nghĩa bằng quy tắc và kiểm chứng. Tầng giải thích thường không thể kiểm chứng chỉ từ biểu đồ, nên KB gắn nhãn nó là tuyên bố của framework ở mọi nơi nó xuất hiện.
 
-<Callout type="note" title="Một Góc Nhìn Khách Quan">
-ApexVoid Trading không ủng hộ một "hệ thống bí mật" nào. Dù bạn gọi một vùng là "Order Block" hay "Supply Zone", KB đòi hỏi những điều như nhau: một định nghĩa rõ ràng, một phản ứng đã xác nhận và một stop xác định.
-</Callout>
+<FrameworkClaim
+  observable="Giá thường quay đầu, dừng hoặc tăng tốc gần các điểm swing trước đó và gần điểm xuất phát của một nhịp di chuyển mạnh. Điều này đánh dấu được bằng quy tắc rõ ràng."
+  claim="SMC và ICT dạy rằng phản ứng đến từ các lệnh chờ và dòng lệnh của tổ chức, và ICT còn mô tả giá được một thuật toán 'phân phối' (thường gọi là IPDA). Cả hai đều không quan sát trực tiếp được trên biểu đồ của nhà giao dịch cá nhân."
+/>
 
-## Hướng Dẫn Dịch Thuật Tổng Quan (The Grand Translation Guide)
+## Dòng lịch sử ngắn
 
-Để trở thành một trader thành thạo, bạn phải học cách "dịch" giữa các "ngôn ngữ" khác nhau của phân tích kỹ thuật. Dưới đây là hướng dẫn dịch thuật cho các khái niệm phổ biến nhất qua các hệ thống chính.
+| Phương pháp | Nguồn gốc xấp xỉ | Đóng góp |
+|---|---|---|
+| Lý thuyết Dow | Đầu những năm 1900, Charles Dow, sau đó được người khác hệ thống hóa | Xu hướng là đỉnh cao hơn, đáy cao hơn; sự xác nhận |
+| Wyckoff | Thập niên 1910–1930 | Tích lũy và phân phối, nỗ lực so với kết quả |
+| Phân tích biểu đồ cổ điển | Được hệ thống hóa trong giáo trình giữa thế kỷ | Hỗ trợ, kháng cự, đường xu hướng, mô hình giá |
+| Cung & Cầu | Được các nhà giáo dục giao dịch phổ biến trong vài thập kỷ gần đây | Vùng vẽ tại đáy (base) của một nhịp mạnh |
+| ICT | Michael Huddleston, các bài giảng công khai từ thập niên 2010 | Quét thanh khoản, FVG, killzone, premium và discount |
+| SMC | Phiên bản cộng đồng của ICT, chủ yếu từ cuối thập niên 2010 | Từ vựng đơn giản hóa: BOS, CHoCH, order block |
 
-<CompareTable 
-  headers={["Khái Niệm / Cơ Chế", "Classic Price Action", "Supply & Demand", "SMC / ICT"]}
+Mốc thời gian chỉ là xấp xỉ, và các mục sau không có tài liệu học thuật đứng sau. Hãy xem bảng như định hướng, và kiểm tra nguồn gốc trước khi trích dẫn. Xem [Nguồn gốc Lý thuyết Dow](/dow-theory/origins-history) và [Kết Nối Với Các Framework Hiện Đại](/dow-theory/connection-to-modern-frameworks).
+
+## Bảng dịch thuật, kèm lưu ý
+
+Các hàng dưới đây là tương đương *xấp xỉ*. Nơi KB có quy tắc chính xác, cột cuối nêu ra quy tắc đó.
+
+<CompareTable
+  title="Cùng một đặc điểm, nhiều tên gọi"
+  headers={["Đặc điểm quan sát", "Hành động giá cổ điển", "Cung & Cầu", "SMC / ICT", "Định nghĩa vận hành của KB"]}
   rows={[
-    ["Tiếp Diễn Xu Hướng (Trend Continuation)", "Phá Vỡ (Breakout) / Bật Cạnh Xu Hướng (Trendline Bounce)", "Mô Hình Tiếp Diễn", "Phá Vỡ Cấu Trúc (Break of Structure - BOS)"],
-    ["Đảo Chiều Xu Hướng (Trend Reversal)", "Vai Đầu Vai / Hai Đỉnh (Double Top)", "Chuyển Đổi Đường Cong (Curve Shift)", "Thay Đổi Tính Chất (Change of Character - CHoCH)"],
-    ["Phá Vỡ Giả (False Breakout)", "Fakeout / Bẫy Tăng (Bull Trap)", "Kiểm Tra Thất Bại (Failed Test)", "Quét Thanh Khoản (Liquidity Sweep) / Stop Hunt"],
-    ["Điểm Bơm Thanh Khoản Cuối Cùng", "Hỗ Trợ / Kháng Cự (Support / Resistance)", "Base / Rally-Base-Rally", "Khối Lệnh (Order Block - OB)"],
-    ["Giá Phân Phối Kém Hiệu Quả", "Gap / Nến Động Lượng (Momentum)", "Mất Cân Bằng (Imbalance)", "Khoảng Trống Giá Hợp Lý (Fair Value Gap - FVG)"],
-    ["Vùng Vào Lệnh Thoái Đoái", "Pullback Về Hỗ Trợ", "Trở Về Nguồn Cội", "Điểm Vào Lệnh Tối Ưu (Optimal Trade Entry - OTE)"]
+    ["Xu hướng tiếp diễn", "Phá vỡ, nảy trên đường xu hướng", "Mô hình tiếp diễn", "Break of Structure (BOS)", "Nến **đóng cửa** vượt swing gần nhất theo hướng xu hướng"],
+    ["Xu hướng có thể đảo chiều", "Hai đỉnh, vai-đầu-vai", "Dịch chuyển đường cong (curve shift)", "Change of Character (CHoCH), còn gọi MSS", "Đóng cửa vượt swing được bảo vệ ngược xu hướng"],
+    ["Bấc vượt mức rồi quay lại", "Phá vỡ giả, bẫy tăng/giảm", "Kiểm tra thất bại", "Quét thanh khoản, săn dừng lỗ", "Bấc vượt swing hoặc đỉnh/đáy bằng nhau, đóng cửa quay lại bên trong"],
+    ["Điểm xuất phát của nhịp mạnh", "Hỗ trợ hoặc kháng cự", "Base (rally-base-rally)", "Order block", "Xem trang [order block](/order-block/what-is-ob) và [vùng cung cầu](/support-resistance/supply-and-demand-zones)"],
+    ["Giá đi quá nhanh", "Gap, nến động lượng", "Mất cân bằng (imbalance)", "Fair value gap", "Khoảng trống ba nến, tính từ bấc đến bấc"],
+    ["Vùng hồi giá", "Hồi về hỗ trợ", "Quay về điểm xuất phát", "Optimal trade entry, discount", "Xem [Premium/Discount](/smc/premium-discount-eq)"],
   ]}
 />
 
-### Nghiên Cứu Tình Huống: "Bật Hỗ Trợ" so với "Giảm Thiểu" (Mitigation)
+Chú ý từ *xấp xỉ*. Order block thường là một nến, còn vùng S&D là nhiều nến, nên ranh giới khác nhau. Hai tên gọi này không thể thay thế cho nhau.
 
-Hãy tưởng tượng một kịch bản trong đó giá tăng mạnh từ một mức giá cụ thể, sau đó hồi lại mức đó vài ngày sau và tiếp tục tăng. 
+## Cách nhìn điều này trên biểu đồ
 
-- **Retail Trader** vẽ một đường ngang và nói, *"Hỗ trợ đã giữ vững."*
-- **Trader theo S&D** vẽ một hộp quanh vùng đi ngang trước đợt tăng và nói, *"Vùng Cầu (Demand zone) đã được kiểm tra."*
-- **Trader theo SMC** đánh dấu cây nến giảm cuối cùng trước đợt tăng và nói, *"Bullish Order Block đã được mitigate."*
+Lấy một nhịp swing rõ ràng và đánh dấu nó theo ba cách.
 
-Ai đúng? Mỗi bên mô tả cùng một vùng ở một mức độ chi tiết khác nhau. Vì sao giá phản ứng ở đó là câu hỏi riêng: lời giải thích của SMC (các lệnh giới hạn đang chờ ở mức giá đó) là tuyên bố của framework, còn lời giải thích cổ điển (cung vượt cầu) là sự đơn giản hóa.
+<StepFlow steps={[
+  "**Tìm điểm xuất phát.** Xác định nến hoặc vùng base nhỏ nơi nhịp di chuyển mạnh bắt đầu.",
+  "**Đánh dấu theo từng bộ thuật ngữ.** Một đường ngang tại swing, một hộp quanh base và nến ngược chiều cuối cùng trước nhịp di chuyển.",
+  "**So sánh ranh giới.** Ghi nhận chỗ ba dấu trùng nhau và chỗ chúng khác nhau.",
+  "**Quyết định mức vô hiệu hóa trước.** Chọn mức chứng minh ý tưởng sai trước khi nhìn phần lời, rồi kiểm tra dừng lỗ với ATR."
+]} />
 
-## Thoát Khỏi Sự Giáo Điều (Escaping the Dogma)
+<AnnotatedChart chartData={chartRegistry.OB} />
 
-Sự nguy hiểm của việc quá gắn bó với một hệ thống duy nhất là sự giáo điều. Khi bạn tin rằng hệ thống của mình là sự thật *duy nhất*, bạn trở nên cứng nhắc. Thị trường luôn năng động; chúng đòi hỏi sự linh hoạt.
+## Ví dụ minh họa 1: một vùng, ba nhãn (lý tưởng hóa)
 
-<Callout type="trap" title="Sự Sùng Bái Tính Phức Tạp (The Cult of Complexity)">
-Nhiều trader áp dụng các hệ thống phức tạp (như ICT) vì sự phức tạp làm họ cảm thấy như đang sở hữu kiến thức "bí mật". Phức tạp không đồng nghĩa với lợi nhuận. Nếu một cú phá vỡ đường xu hướng đơn giản kết hợp với quản lý rủi ro vững chắc hiệu quả với bạn, đừng từ bỏ nó chỉ vì một Youtuber bảo rằng nó là "retail".
+*Giá XAU/USD lý tưởng hóa, chọn để phép tính dễ kiểm tra. Không phải dữ liệu thực.*
+
+Giá tăng từ một base giữa **2306.00 và 2312.00**. Nến giảm cuối cùng trước nhịp tăng trải từ **2309.00 đến 2312.00**. Vài ngày sau giá hồi về 2312.40 rồi tăng tiếp.
+
+- Nhà giao dịch cổ điển nói "hỗ trợ đã giữ" quanh 2306.00–2312.00.
+- Nhà giao dịch S&D nói vùng cầu 2306.00–2312.00 đã được kiểm tra lại.
+- Nhà giao dịch SMC nói order block tăng 2309.00–2312.00 đã được mitigate.
+
+Cả ba mô tả cùng một sự kiện. Phản ứng tại 2312.40 là quan sát được. Việc nó đến từ lệnh chờ, từ nguồn cung cạn kiệt, hay chỉ vì nhiều người cùng nhìn một mức giá, biểu đồ không cho biết.
+
+## Ví dụ minh họa 2: cùng vùng, chọn nhãn để có dừng lỗ đẹp (phản ví dụ)
+
+Lấy cùng biểu đồ, đặt lệnh chờ tại **2312.00** với mục tiêu đầu tiên **2324.00**. ATR(14) là 2.00, nên đệm là 0.4 × 2.00 = 0.80.
+
+| Dừng lỗ dựa trên | Giá dừng lỗ | Rủi ro mỗi oz | Lời mỗi oz | R tới mục tiêu |
+|---|---|---|---|---|
+| Đáy base S&D (2306.00 − 0.80) | 2305.20 | $6.80 | $12.00 | 12.00 ÷ 6.80 = **1.76R** |
+| Đáy order block (2309.00 − 0.80) | 2308.20 | $3.80 | $12.00 | 12.00 ÷ 3.80 = **3.16R** |
+
+Cùng giá vào, cùng mục tiêu, tỷ lệ gần như gấp đôi chỉ vì nhãn. Theo ngưỡng 2R của KB, dừng lỗ thứ nhất **trượt** và dừng lỗ thứ hai **đạt**. Đó chính là lý do nhãn không được quyết định dừng lỗ. Nếu đáy base mới là nơi ý tưởng thật sự sai, đáp án đúng là bỏ qua, không phải chuyển sang nhãn làm tỷ lệ nhìn đẹp hơn.
+
+<Callout type="trap" title="Chọn nhãn để có kết quả đẹp (Label shopping)">
+Chọn framework, hoặc ranh giới vùng, *sau khi* thấy cách nào cho tỷ lệ lời/lỗ đẹp nhất là tự khớp dữ liệu (curve-fitting) ngay trong lúc giao dịch. Hãy quyết định mức nào vô hiệu hóa ý tưởng **trước** khi tính R, và để mức đó đặt dừng lỗ. Nếu dừng lỗ quá rộng so với mục tiêu, hãy bỏ qua lệnh.
 </Callout>
 
+## Chỗ các framework thực sự khác nhau
+
+- **Nhấn mạnh về thời gian và phiên.** ICT nhấn mạnh killzone và khung giờ; phân tích cổ điển thường không.
+- **Mô hình vào lệnh.** S&D thường vào ở mép vùng và đặt dừng lỗ phía ngoài. SMC và ICT thường chờ một CHoCH khung nhỏ trong vùng trước.
+- **Lời giải thích.** Phân tích cổ điển nói về cung và cầu; SMC nói về lệnh chờ; ICT nói về thuật toán. Chỉ hai cái đầu là từ vựng vi cấu trúc thị trường thông thường, và ngay cả khi đó việc áp lên biểu đồ vàng giao ngay cũng khá lỏng lẻo.
+
+<Callout type="note" title="Sự sùng bái tính phức tạp">
+Một bộ thuật ngữ cầu kỳ hơn không phải bằng chứng của phương pháp tốt hơn. Nếu một mức giá đơn giản cộng với phản ứng được xác nhận và rủi ro cố định hiệu quả với bạn sau khi kiểm tra trên dữ liệu của chính bạn, không có lý do gì phải chuyển sang framework nặng nề hơn.
+</Callout>
+
+## Câu hỏi thường gặp
+
+**Hỏi: Order block có phải chỉ là cung cầu với tên mới không?**
+Đáp: Trùng nhau phần lớn, nhưng không giống hệt. Order block thường là một nến còn vùng S&D là nhiều nến, nên ranh giới và mức dừng lỗ khác nhau.
+
+**Hỏi: Framework nào có lợi nhuận cao nhất?**
+Đáp: Không có bằng chứng so sánh trực tiếp đáng tin cậy. Kết quả phụ thuộc vào quy tắc, quản lý rủi ro và kỷ luật của nhà giao dịch nhiều hơn là thuật ngữ.
+
+**Hỏi: Tôi có phải tin lời giải thích của SMC hay ICT mới dùng được công cụ của chúng không?**
+Đáp: Không. Quét thanh khoản, khoảng trống và phá vỡ cấu trúc đều có thể đánh dấu bằng quy tắc rõ ràng và kiểm tra mà không cần chấp nhận bất kỳ tuyên bố nào về tổ chức.
+
+**Hỏi: Vì sao KB dùng một định nghĩa cho mỗi thuật ngữ?**
+Đáp: Vì trộn lẫn định nghĩa giữa các trang khiến setup không lặp lại được. [Bảng thuật ngữ](/together/glossary) giữ phiên bản chuẩn.
+
 <KeyTakeaways items={[
-  "Tập trung vào các *cơ chế* (tại sao giá di chuyển) thay vì các *nhãn dán* (cái tên guru đặt cho nó).",
-  "Tất cả các hệ thống đều chia sẻ một nguồn gốc chung bắt nguồn từ Lý thuyết Dow (Dow Theory) và Wyckoff.",
-  "Làm chủ các khái niệm cốt lõi về thanh khoản (liquidity) và cấu trúc (structure), và bạn sẽ hiểu bất kỳ hệ thống nào.",
-  "Những trader giỏi nhất là những người \"đa ngôn ngữ\" — họ có thể đọc biểu đồ qua nhiều lăng kính để tìm kiếm sự hợp lưu (confluence)."
+  "Các framework chia sẻ một tầng quan sát (swing, đóng cửa, khoảng trống) và khác nhau chủ yếu ở tên gọi và lời giải thích.",
+  "Tầng giải thích (lệnh chờ, thuật toán) không kiểm chứng được từ biểu đồ; KB gắn nhãn đó là tuyên bố của framework.",
+  "Bản dịch giữa các bộ thuật ngữ chỉ là xấp xỉ: order block và vùng cầu có ranh giới khác nhau.",
+  "Quyết định mức vô hiệu hóa trước khi tính R; đừng chọn nhãn để tỷ lệ nhìn đẹp hơn.",
+  "Dùng một định nghĩa vận hành cho mỗi thuật ngữ (xem bảng thuật ngữ) và kiểm tra mọi phương pháp trên dữ liệu của chính bạn."
 ]} />
+
+---
+*Tài liệu tham khảo (viết theo trí nhớ; hãy kiểm tra trước khi dựa vào):* Edwards, R.D. & Magee, J. (1948). *Technical Analysis of Stock Trends*. Murphy, J.J. (1999). *Technical Analysis of the Financial Markets*. Menkhoff, L. & Taylor, M.P. (2007). The obstinate passion of foreign exchange professionals: technical analysis. *Journal of Economic Literature*, 45(4). Thuật ngữ ICT và SMC đến từ các bài giảng công khai của Huddleston và tài liệu cộng đồng, không phải nguồn bình duyệt.
