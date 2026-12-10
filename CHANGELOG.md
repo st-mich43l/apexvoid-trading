@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (AVT-2.2)
+- Refined the responsive shell around a compact 64px mobile header, fluid homepage hero, consistent phone-sized actions, safe-area-aware page padding, and a two-column mobile footer with compact repository links.
+- Improved keyboard behavior for the mobile navigation and Knowledge Base curriculum drawer, including initial focus, Escape-to-close, focus return, and drawer focus containment.
+- Tightened Knowledge Base mobile reading typography and category cards, preserved chart sizing, and kept wide tables scrollable within the article column; compacted Trading Bot cards and architecture presentation.
+- Release version advanced to 0.2.2.
+
 ### Changed (AVT-2.1)
 - Replaced the temporary trading mark and AV favicon with the official ApexVoid black-hole symbol from the parent brand, including its theme-specific purple variants.
 - Added a shared ApexVoid logo component for the navigation, footer, Knowledge Base sidebar, and loading states; added official favicon sizes and brand social image metadata.

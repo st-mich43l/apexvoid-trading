@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { formatSectionLabel, navigation } from '../content/nav';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
@@ -12,6 +12,8 @@ interface SidebarProps {
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const location = useLocation();
   const { lang } = useLanguage();
+  const sidebarRef = useRef<HTMLElement>(null);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 1023px)').matches);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
     const init: Record<string, boolean> = {};
     navigation.forEach(sec => init[sec.prefix] = true);
@@ -31,6 +33,39 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     }
   }, [location.pathname]);
 
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 1023px)');
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen || !isMobile) return;
+    sidebarRef.current?.querySelector<HTMLElement>('button, a')?.focus();
+    const handleKeys = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = sidebarRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]');
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeys);
+    return () => document.removeEventListener('keydown', handleKeys);
+  }, [isMobile, isOpen, onClose]);
+
   return (
     <>
       {/* Mobile overlay */}
@@ -44,15 +79,21 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       )}
 
       <aside
+        ref={sidebarRef}
         id="curriculum-sidebar"
+        role={isMobile && isOpen ? 'dialog' : undefined}
+        aria-modal={isMobile && isOpen ? true : undefined}
+        aria-label={isMobile && isOpen ? (lang === 'vi' ? 'Danh mục bài học' : 'Lesson navigation') : undefined}
+        aria-hidden={isMobile && !isOpen}
+        inert={isMobile && !isOpen}
         className={`
-          fixed top-[68px] left-0 h-[calc(100dvh-68px)] w-[280px] bg-bg-base border-r border-border z-[60]
+          fixed top-[var(--av-header-height)] left-0 h-[calc(100dvh-var(--av-header-height))] w-[280px] bg-bg-base border-r border-border z-[60]
           transition-transform duration-300 ease-in-out overflow-y-auto
-          lg:sticky lg:top-[68px] lg:h-[calc(100vh-68px)] lg:translate-x-0 lg:z-20
+          lg:sticky lg:top-[var(--av-header-height)] lg:h-[calc(100vh-var(--av-header-height))] lg:translate-x-0 lg:z-20
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
-        <button onClick={onClose} className="absolute right-3 top-3 z-10 rounded border border-border px-2 py-1 text-sm text-text lg:hidden" aria-label={lang === 'vi' ? 'Đóng danh mục bài học' : 'Close lesson navigation'}>×</button>
+        <button onClick={onClose} className="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded border border-border text-sm text-text lg:hidden" aria-label={lang === 'vi' ? 'Đóng danh mục bài học' : 'Close lesson navigation'}>×</button>
         <div className="border-b border-border px-5 pb-4 pt-5">
           <p className="m-0 text-xs font-medium text-text-muted">{lang === 'vi' ? 'THƯ VIỆN HỌC TẬP' : 'LEARNING LIBRARY'}</p>
           <Link to="/knowledge-base" className="mt-1 inline-flex items-center gap-2.5 text-sm font-semibold text-text no-underline hover:text-accent" onClick={onClose}>
@@ -70,7 +111,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             return (
               <div key={section.prefix} className="mb-1">
                 <button
-                  className={`w-full flex items-center gap-2 px-3 py-2 text-sm rounded-md transition-colors cursor-pointer
+                  className={`min-h-11 w-full flex items-center gap-2 px-3 py-2 text-sm rounded-md transition-colors cursor-pointer
                     ${hasActive ? 'text-text bg-bg-elevated' : 'text-text-muted hover:text-text hover:bg-bg-elevated/50'}
                   `}
                   aria-expanded={!isCollapsed}
@@ -95,7 +136,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                           key={item.slug}
                           to={item.path}
                           onClick={onClose}
-                          className={`block px-3 py-1.5 text-sm rounded-md mb-0.5 no-underline transition-colors
+                          className={`flex min-h-11 items-center px-3 py-2 text-sm rounded-md mb-0.5 no-underline transition-colors
                             ${active
                               ? 'text-accent bg-accent/10 font-medium'
                               : 'text-text-muted hover:text-text hover:bg-bg-elevated/50'
