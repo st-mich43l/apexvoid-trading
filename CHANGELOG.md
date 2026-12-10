@@ -11,6 +11,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added (KB2)
 - `strategies/` module rewritten to the 11-part strategy template, EN + VI: thesis, market condition, HTF context, setup, trigger, entry, stop (with the skip rule: never tighten a stop to fit a target), targets and management, invalidation, bullish/bearish/failed worked examples (idealized XAU, 1 pip = $0.10, arithmetic checkable), pre-trade checklist, FAQ, trap callout and references. Pages are now 1,100 to 2,100 words each.
 - `InlineText` renders `[label](/path)` links, so table cells and `items=[...]` props can link to lessons.
+- Thin modules brought up to `content-standards.md`, EN + VI, one commit per module: `support-resistance` (4 pages), `liquidity` (6), `volatility` (5), `wyckoff` (5), `divergence` (3), `gold-context` (5), `dow-theory` (5), `risk-management` (9), `confluence` (3), `scalping-masterclass` (4), `together` (`how-frameworks-relate`, `htf-ltf-workflow`) and `start-here/introduction`. Each page now has an operational definition, a how-to-see-it section, at least two worked examples including a counter-example (idealized XAU/USD prices with checkable arithmetic), a trap callout, a FAQ of three or more questions, 3-5 key takeaways and references flagged "verify before relying on them". Pages are 950 to 2,100 words.
+- Exact tables replace prose claims where arithmetic is possible: risk-of-ruin streak probabilities, drawdown recovery, R by fill level for scale-ins, real yield as nominal minus breakeven, ATR stops (structure + ATR buffer, skip when too wide).
+- `HTF -> LTF` workflow aligned with the glossary roles (D1/H4 bias, H1/M15/M5 setup, M1 execution); the unsupported "1:10 to 1:20 R:R from a 5-pip stop" claim was removed.
+
+### Changed (widgets, KB2)
+- `ATRStopSizer`: structure + ATR buffer input, R to target, take/skip verdict that never tightens the stop; labelled inputs, `aria-pressed` direction buttons, semantic bull/bear colours.
+- `TrendPhaseVisualizer`: keyboard-accessible controls (`aria-pressed`, group role, live status); smart-money text labelled as a framework claim; the fourth phase is labelled as illustrative, not a Dow phase.
+- `ConfluenceMeter`: accessible controls and neutral wording (no probability claims).
+- `TradeWorkflowSim`: neutral wording, timeframe roles match the glossary, live-region feedback.
+- `ATRStopSizer` is now also used on the scalping-masterclass indicator page so that module has an interactive element.
 
 ### Fixed
 - `KeyTakeaways` rendered empty on 154 lesson usages (`items=`, `points=`, `takeaways=`) because the component only read `children`. It now declares `items: ReactNode[]` (children still accepted) and every usage is migrated to `items=`.
