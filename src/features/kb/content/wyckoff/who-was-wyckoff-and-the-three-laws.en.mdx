@@ -6,12 +6,14 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Who Was Richard Wyckoff?
 
-Richard D. Wyckoff (1873–1934) was an American stock market pioneer. Alongside Dow, Gann, and Elliott, Wyckoff is considered one of the founding fathers of modern technical analysis. Unlike many who focused purely on math or geometry, Wyckoff analyzed the market based on its true driver: the intentions and footprint of the "Composite Operator" (smart money or institutional institutions).
+Rather than starting from mathematics or geometry, Wyckoff read price and volume as the record of supply and demand. He used the "Composite Operator", a single imagined large participant, as a thinking device for that reading.
 
-He developed his methodology by observing the activities of successful operators of his time, such as Jesse Livermore and J.P. Morgan.
+Wyckoff wrote that he built his method by studying the operations of successful traders of his era, among them Jesse Livermore and J.P. Morgan. The KB cannot verify this; it is part of the method's lineage.
 
 ## Wyckoff's Three Fundamental Laws
 
@@ -30,7 +32,7 @@ Wyckoff traders use price action and volume to assess the balance of supply and 
 In order to have an effect (a trend), you must first have a cause (a consolidation). 
 *   **Cause:** The period of accumulation or distribution, in which (in Wyckoff's teaching) the Composite Operator is building a position. The Composite Operator is a teaching device.
 *   **Effect:** The subsequent markup (uptrend) or markdown (downtrend).
-The size of the "cause" (the length of the sideways range) is directly proportional to the size of the "effect" (the resulting trend). Point and Figure charts were traditionally used by Wyckoff to measure this cause and project targets.
+In Wyckoff's teaching the size of the "cause" (the width of the sideways range) sets the size of the "effect" (the resulting trend), and he measured it with Point and Figure counts. This is a rule of thumb from his course, not a tested relationship, and the KB has no XAU/USD data on it.
 
 ### 3. The Law of Effort vs. Result
 
@@ -42,11 +44,70 @@ This law looks at the divergence between volume (effort) and price action (resul
 The Wyckoff Method is not about rigid, fixed patterns. It is a logic-based framework for interpreting the motives behind price and volume.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-        "Wyckoff taught students to read the tape as if one 'Composite Operator' were acting; it is a thinking device, not observed fact.",
-    "Law 1: Supply and demand determine direction.",
-    "Law 2: Consolidations (cause) lead to trends (effect).",
-    "Law 3: Volume (effort) must validate price movement (result)."
+## What you can check on a chart
+
+The three laws are heuristics from Wyckoff's course. They are useful because each can be turned into something checkable, and the KB marks which part is observable and which is Wyckoff's explanation.
+
+<CompareTable
+  title="The three laws: observable test versus Wyckoff's explanation"
+  headers={['Law', 'What you can observe', "Wyckoff's explanation (framework claim)", 'Caution']}
+  rows={[
+    ['Supply and demand', 'Swings, closes and ranges: which side is making progress', 'A Composite Operator absorbs the other side', 'Price shows the balance, not who is trading'],
+    ['Cause and effect', 'Width/duration of a range versus the size of the move that follows it', 'The size of the cause fixes the size of the effect', 'Not a tested relationship; check it on your own data'],
+    ['Effort versus result', 'A large-range or high tick-volume stretch with little net progress', 'Opposing orders are absorbing the effort', 'Spot gold has tick volume only (a count of updates, not size)']
   ]}
 />
+
+<StepFlow steps={[
+  "**Law 1, per swing:** note which side closes beyond the prior swing. If neither does, the market is balanced.",
+  "**Law 2, per range:** measure the range height in dollars and, after it resolves, the distance to the next major swing. Record both; do not assume they match.",
+  "**Law 3, per stretch:** compare progress (close to close) with the stretch's range and its tick volume relative to its 20-bar average.",
+  "**Write down the conclusion before the next move,** so the law is tested rather than fitted afterwards."
+]} />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: effort without result
+
+On M15, three consecutive candles print tick volume about 2 times the 20-bar average, with ranges of $3.50, $3.80 and $3.20 (ATR(14) is $3.00), but the net progress from the first open to the third close is only $0.80. That is a lot of effort for a small result. A Wyckoff reader suspects absorption at that level. A trader waits for the next move before using it: price closes $4.40 below the stretch low on the fourth candle, so the sellers were winning.
+
+### Example 2: the same pattern that resolves the other way
+
+Same three candles, but price then breaks above the stretch high with a $4.10 candle and holds. The absorption was of selling, and the move continued up. The pattern said "effort met resistance", not which side would win. It is a reason to watch, not to trade.
+
+### Example 3: cause and effect as a check, not a rule
+
+A range of $22.00 in height (2290.00 to 2312.00) over seven days is followed by a $38.00 advance. Another $22.00 range on a different week is followed by a $6.00 move before the range re-forms. If the law held mechanically, both would give the same effect. Record these outcomes yourself; the KB has no measured relationship for gold.
+
+<Callout type="trap" title="Treating the Composite Operator as a real participant">
+It is a thinking device. When you read a chart as "the operator is accumulating", you are making a claim the chart cannot verify. Say what you see (a range, a failed break, a volume stretch) and keep the operator out of your stop and size decisions.
+</Callout>
+
+## Related lessons
+
+[Accumulation](/wyckoff/accumulation-schematic) · [Distribution](/wyckoff/distribution-schematic) · [Phases and Events](/wyckoff/phases-and-events) · [Spring and Upthrust](/wyckoff/the-spring-and-upthrust) · [Dow Theory Origins](/dow-theory/origins-history) · [Glossary](/together/glossary)
+
+## Frequently asked questions
+
+**Q: Did Wyckoff really study Livermore and Morgan?**
+A: Wyckoff wrote that he drew on the methods of leading operators of his time. The KB cannot verify who he studied or how closely; the claim is part of the method's lineage, not evidence for it.
+
+**Q: Is Wyckoff's method tested?**
+A: Core ideas are in his course and later summaries (Pruden, 2007). The KB knows of no controlled test of the schematics on XAU/USD, so treat them as a descriptive vocabulary.
+
+**Q: Can I use these laws on gold with tick volume?**
+A: Law 1 and 2 work on price alone. Law 3 is weaker, because tick volume is a count of price updates and not traded size.
+
+**Q: How does this relate to SMC?**
+A: Much of SMC (sweeps, mitigation, premium/discount) can be read as a re-labeling of Wyckoff ideas. See the lineage notes in [Spring and Upthrust](/wyckoff/the-spring-and-upthrust).
+
+<KeyTakeaways items={[
+  "Wyckoff (1873 to 1934) taught three heuristics: supply and demand, cause and effect, effort versus result.",
+  "Each law has an observable part you can test on your own data; the 'Composite Operator' explanation is a thinking device, not a fact.",
+  "Cause and effect is a rule of thumb from his course; the KB has no measured relationship for XAU/USD.",
+  "On spot gold, volume is tick volume, so effort-versus-result is a weaker signal than on exchange-traded markets.",
+  "Write the conclusion before the next move so the law is tested, not fitted."
+]} />
+
+---
+*References:* Wyckoff, R. D. (1910, as Rollo Tape). *Studies in Tape Reading*. Wyckoff, R. D. (1919). *The Day Trader's Bible* (later reissued). Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Wyckoff Stock Market Institute course material. Citations written from memory; verify before relying on them.

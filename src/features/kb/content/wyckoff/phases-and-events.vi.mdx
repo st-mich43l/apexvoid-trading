@@ -6,6 +6,9 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Callout } from '../../../../shared/components/Callout';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { WyckoffPhaseLabeler } from '../../components/WyckoffPhaseLabeler';
 
 # Các Giai đoạn Wyckoff từ A đến E
@@ -22,19 +25,19 @@ Giai đoạn A đánh dấu sự cạn kiệt của xu hướng diễn ra trư�
 ### Giai đoạn B: Xây dựng Nguyên nhân
 Giai đoạn B thường là giai đoạn dài nhất. Trong mô hình của Wyckoff, đây là nơi Composite Operator (công cụ giảng dạy, không phải một thực thể có thật) xây dựng vị thế cốt lõi (tích lũy hoặc phân phối). Biểu đồ chỉ cho thấy vùng đi ngang và các lần kiểm tra, không cho thấy ai đang giao dịch.
 *   **Sự kiện:** Nhiều lần ST (Kiểm tra Thứ cấp) và các dao động (swings) trong phạm vi được thiết lập ở Giai đoạn A.
-*   **Mục đích:** Để hấp thụ nguồn cung (hoặc cầu) trôi nổi. Biến động và khối lượng thường thu hẹp khi Giai đoạn B diễn ra, cho thấy quá trình hấp thụ đang sắp hoàn tất.
+*   **Mục đích:** Theo cách kể của Wyckoff, để hấp thụ nguồn cung (hoặc cầu) trôi nổi. Biến động thường thu hẹp khi Giai đoạn B diễn ra, được đọc là sự hấp thụ sắp hoàn tất; KB không có dữ liệu đã đo về điều này cho vàng.
 
 ### Giai đoạn C: Kiểm tra (Cái Bẫy)
 Giai đoạn C là khoảnh khắc quyết định của sơ đồ. Nó liên quan đến một động thái lừa dối để kiểm tra lượng cung/cầu còn lại và bẫy các nhà giao dịch nhỏ lẻ.
 *   **Sự kiện Tích lũy:** Cú Spring hoặc Shakeout.
 *   **Sự kiện Phân phối:** Cú Upthrust (UT) hoặc UTAD.
-*   **Mục đích:** Quét thanh khoản và đảm bảo đường đi ít kháng cự nhất được thông thoáng cho đợt đẩy giá/giảm giá (markup/markdown) sắp tới.
+*   **Mục đích:** Theo cách kể của Wyckoff, để thử lượng cung hoặc cầu còn lại trước nhịp đi. Theo thuật ngữ hiện đại, sự kiện này là một cú quét mép range.
 
 ### Giai đoạn D: Xu hướng trong Phạm vi
 Giai đoạn D là sự chuyển đổi từ giai đoạn tích lũy đi ngang sang xu hướng có hướng mới. Giá bắt đầu thể hiện ý định định hướng rõ ràng nhưng vẫn nằm một phần trong ranh giới của phạm vi ban đầu.
 *   **Sự kiện Tích lũy:** SOS (Dấu hiệu Sức mạnh), LPS (Điểm Hỗ trợ Cuối cùng).
 *   **Sự kiện Phân phối:** SOW (Dấu hiệu Điểm yếu), LPSY (Điểm Cung cấp Cuối cùng).
-*   **Mục đích:** Xác nhận kết quả của Giai đoạn C. Thị trường lúc này bị chi phối bởi Composite Operator theo hướng của xu hướng mới.
+*   **Mục đích:** Xác nhận kết quả của Giai đoạn C. Giá lúc này tiến triển theo hướng mới trong khi vẫn một phần nằm trong range.
 
 ### Giai đoạn E: Xu hướng Bùng nổ
 Giai đoạn E là sự phá vỡ (breakout) khỏi phạm vi giao dịch và sự mở ra của một xu hướng lớn (Markup hoặc Markdown).
@@ -46,12 +49,79 @@ Kiểm tra kiến thức của bạn bằng cách xác định các giai đoạn
 
 <WyckoffPhaseLabeler />
 
-<KeyTakeaways 
-  items={[
-    "Giai đoạn A dừng lại xu hướng trước đó.",
-    "Giai đoạn B xây dựng 'Nguyên nhân' thông qua việc củng cố và hấp thụ.",
-    "Giai đoạn C là cái bẫy lừa dối (Spring/UTAD) để lấy thanh khoản.",
-    "Giai đoạn D xác nhận hướng xu hướng mới trong ranh giới phạm vi.",
-    "Giai đoạn E là cú phá vỡ (breakout) cuối cùng và xu hướng bền vững."
+## Điều kiện kiểm tra được cho từng giai đoạn
+
+Một nhãn giai đoạn là khẳng định về việc range đang ở đâu trong vòng đời của nó. KB yêu cầu một điều kiện bạn có thể kiểm tra và một cách để bị sai.
+
+<CompareTable
+  title="Giai đoạn A đến E như điều kiện trên biểu đồ (quy ước KB)"
+  headers={['Giai đoạn', 'Khi nào gọi được?', 'Điều kiện', 'Sai nếu']}
+  rows={[
+    ['A', 'Sau khi AR hình thành', 'Một nến cao trào (biên độ ít nhất 1,5 × ATR(14)) theo sau bởi một swing đã xác nhận theo hướng ngược lại', 'Xu hướng trước đó đơn giản là tiếp tục']
+    ,['B', 'Khi các swing còn nằm trong range', 'Ít nhất hai swing trong ranh giới SC và AR; không có giá đóng cửa vượt cả hai', 'Đóng cửa vượt một ranh giới']
+    ,['C', 'Sau sự kiện dựa trên giá đóng cửa', 'Râu vượt một ranh giới và đóng cửa quay lại bên trong (Spring hoặc Upthrust)', 'Giá đóng cửa vẫn ở ngoài ranh giới']
+    ,['D', 'Sau khi đóng cửa vượt ranh giới đối diện', 'Đóng cửa SOS hoặc SOW, rồi một backup giữ được ranh giới đã bị phá', 'Đóng cửa quay lại trong range']
+    ,['E', 'Sau khi backup giữ được', 'Giá rời xa range và tạo các swing mới theo hướng đó', 'Giá quay lại trong range']
   ]}
 />
+
+<StepFlow steps={[
+  "**Nói 'range' cho đến khi Giai đoạn A hoàn tất.** Một nhịp giảm không có cao trào và không có AR vẫn là xu hướng.",
+  "**Ở lại Giai đoạn B khi chưa có ranh giới nào bị đóng cửa vượt:** đừng giao dịch ở giữa; coi các mép là vùng sweep ứng viên.",
+  "**Chỉ gọi Giai đoạn C sau sự kiện dựa trên giá đóng cửa** (Spring hoặc Upthrust đóng cửa quay lại bên trong).",
+  "**Gọi Giai đoạn D sau khi đóng cửa vượt ranh giới đối diện** và một backup giữ được.",
+  "**Chỉ giao dịch ở backup** với stop sau nó cộng đệm ATR; nếu stop quá rộng so với mục tiêu, bỏ qua."
+]} />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: gắn nhãn một giai đoạn tích lũy trong thời gian thực
+
+Dùng range từ [Tích lũy](/wyckoff/accumulation-schematic) (đáy SC 2290.00, đỉnh AR 2312.00):
+
+- **Ngày 1 đến 2:** một nhịp giảm với nến cao trào $7,20 và một nhịp tăng tới 2312.00. Giai đoạn A hoàn tất sau AR; trước đó, thị trường chỉ "đang giảm".
+- **Ngày 2 đến 6:** các swing giữa 2292.50 và 2310.50, không cái nào đóng cửa vượt 2290.00 hay 2312.00. Giai đoạn B; không có gì để giao dịch ở giữa.
+- **Ngày 7:** râu xuống 2287.50, đóng cửa H1 ở 2293.00. Giai đoạn C hợp lệ từ lúc này, và chỉ từ lúc này.
+- **Ngày 8:** đóng cửa H1 ở 2314.50, rồi một backup giữ 2312.10. Giai đoạn D; lệnh là điểm vào ở backup.
+- **Sau đó:** giá tạo các swing high mới trên 2314.50: Giai đoạn E.
+
+### Ví dụ 2: phản ví dụ, range không bao giờ đến Giai đoạn C
+
+Cùng Giai đoạn A và B, nhưng giá đóng cửa ở 2288.80 vào ngày 5 và tiếp tục giảm. Range chỉ là quãng nghỉ của xu hướng giảm. Một trader đã gắn nhãn Giai đoạn B và mua ở mép dưới bị quét stop. Nhãn chỉ là một giả thuyết, và giá đóng cửa vượt ranh giới là bằng chứng chống lại nó.
+
+### Ví dụ 3: phản ví dụ, gắn nhãn lại cho khớp
+
+Một range không đạt SOS mà bị phá xuống. Trader gắn nhãn lại cùng các nến đó là phân phối, tuyên bố "tích lũy" ban đầu thực ra luôn là phân phối. Nếu một nhãn có thể bị đổi sau kết quả mà không cần quy tắc mới nào, nó không có nội dung dự báo. Hãy cố định các điều kiện từ trước và chấp nhận rằng một số range không phân loại được cho đến khi chúng được giải quyết.
+
+<Callout type="trap" title="Bỏ qua Giai đoạn B">
+Cám dỗ là nhảy từ "có một range" sang "Giai đoạn C sắp tới". Không có các swing và phép thử định nghĩa Giai đoạn B, bạn chỉ đang đoán mép nào sẽ bị thử và cú phá sẽ đi hướng nào. Giao dịch ở giữa range là trả spread mà không có lợi thế.
+</Callout>
+
+## Bài liên quan
+
+[Tích lũy](/wyckoff/accumulation-schematic) · [Phân phối](/wyckoff/distribution-schematic) · [Spring và Upthrust](/wyckoff/the-spring-and-upthrust) · [Chế độ biến động](/volatility/volatility-regimes) · [Mean Reversion](/strategies/mean-reversion)
+
+## Câu hỏi thường gặp
+
+**H: Năm giai đoạn là của Wyckoff hay của giáo viên sau này?**
+Đ: Các giai đoạn đánh chữ A đến E đến từ giảng dạy Wyckoff về sau (tài liệu của Wyckoff Stock Market Institute và các giáo viên như Pruden) dựa trên ý tưởng gốc của Wyckoff. KB dùng chúng như một bộ từ vựng.
+
+**H: Giai đoạn B có luôn dài nhất không?**
+Đ: Thường được mô tả như vậy. KB không có số đo thời lượng cho vàng; đừng dùng thời lượng làm bằng chứng.
+
+**H: Các giai đoạn có dùng được trên M5 không?**
+Đ: Bộ từ vựng áp dụng được ở mọi quy mô, nhưng các range khung ngắn nhiễu hơn. KB đánh dấu range trên H1 và canh điểm vào trên M15/M5.
+
+**H: Vì sao giao dịch ở backup thay vì ở Spring?**
+Đ: Vì backup đến sau một xác nhận dựa trên giá đóng cửa, với stop xác định bên dưới. Spring đến sớm hơn và rẻ hơn nhưng chưa được xác nhận.
+
+<KeyTakeaways items={[
+  "Giai đoạn A đến E mô tả range đang ở đâu trong vòng đời; mỗi giai đoạn cần một điều kiện kiểm tra được và một cách để bị sai.",
+  "Nói 'range' cho đến khi Giai đoạn A hoàn tất; chỉ gọi Giai đoạn C sau một Spring hoặc Upthrust dựa trên giá đóng cửa.",
+  "Đừng giao dịch ở giữa range Giai đoạn B; các mép là vùng sweep ứng viên.",
+  "Giao dịch ở backup trong Giai đoạn D với stop sau nó cộng đệm ATR, và bỏ qua nếu stop quá rộng so với mục tiêu.",
+  "Một nhãn có thể bị đổi sau kết quả mà không cần quy tắc mới thì không có nội dung dự báo."
+]} />
+
+---
+*Tài liệu tham khảo:* Tài liệu giáo trình của Wyckoff Stock Market Institute. Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

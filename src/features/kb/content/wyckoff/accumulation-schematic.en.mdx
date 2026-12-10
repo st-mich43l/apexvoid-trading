@@ -7,6 +7,9 @@ import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { chartRegistry } from '../chartRegistry';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Callout } from '../../../../shared/components/Callout';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Wyckoff Accumulation
 
@@ -23,15 +26,81 @@ Accumulation ranges can be broken down into named events that describe the trans
 5.  **The Spring (or Shakeout):** Price drops below the range lows (the SC/ST support), then returns inside. This traps breakout sellers and shakes out weak long holders. In Wyckoff's account the Composite Operator buys this selling. Observable: a break of the range low that fails and closes back inside. See [Spring & Upthrust](/wyckoff/the-spring-and-upthrust).
 6.  **Test of the Spring:** A higher low after the spring on low volume, confirming sellers are gone.
 7.  **Sign of Strength (SOS):** A strong, high-volume bullish move that breaks the top of the trading range (resistance).
-8.  **Last Point of Support (LPS) / Backup (BU):** Following the SOS, price pulls back to retest the broken resistance as new support. This is the optimal entry point.
+8.  **Last Point of Support (LPS) / Backup (BU):** Following the SOS, price pulls back to retest the broken resistance as new support. Many Wyckoff traders treat this as the lower-risk entry because the stop can sit just below the pullback low; it is a candidate entry, not a guarantee.
 
 <AnnotatedChart chartData={chartRegistry.WYCK} />
 
-<KeyTakeaways 
-  items={[
-        "Accumulation is a base-building range; Wyckoff explains it as supply being absorbed by a Composite Operator (a teaching device).",
-    "The Selling Climax (SC) and Automatic Rally (AR) define the range boundaries.",
-    "The Spring is a liquidity sweep designed to trap retail traders.",
-    "The Last Point of Support (LPS) offers the highest probability entry for a markup."
+## Operational checks for each event
+
+The schematic is a template. On a real chart, each event gets a checkable condition so the label can be wrong. These are KB working conventions, applied on H1 for the range and M15/M5 for entries.
+
+<CompareTable
+  title="Accumulation events as chart conditions (KB conventions)"
+  headers={['Event', 'Condition to call it', 'Evidence it is wrong']}
+  rows={[
+    ['SC', 'Lowest low of the decline; bar range at least 1.5 × ATR(14); closes in its upper half', 'Price keeps making lower lows below it without a bounce'],
+    ['AR', 'First rally after the SC that makes a confirmed swing high; its high is the range top', 'No swing high forms and the decline resumes'],
+    ['ST', 'Revisit of the SC area that holds above the SC low', 'A close below the SC low (the range is breaking down)'],
+    ['Spring', 'Wick below the SC/ST low that closes back inside the range', 'A close below that low that does not recover'],
+    ['SOS', 'A close above the AR high (the range top)', 'A wick above it that closes back inside'],
+    ['LPS / BU', 'A pullback after the SOS that holds above the broken range top', 'A close back below the range top']
   ]}
 />
+
+<StepFlow steps={[
+  "**Mark the range on H1:** the SC low and the AR high. Measure its height in dollars.",
+  "**Log the events in order** with their UTC times. If the order does not fit (for example no SC), do not force the label.",
+  "**Wait for a close-based event:** a Spring that closes back inside, then an SOS that closes above the range top.",
+  "**Enter on the backup, not the breakout:** after the SOS, wait for the pullback to hold the old range top and for an M15/M5 bullish CHoCH.",
+  "**Place the stop** below the backup low plus an ATR buffer. If it is too wide for the target, skip; never tighten it.",
+  "**Targets:** a swing high from the larger structure first, then a range-height projection (a KB convention, not Wyckoff's Point and Figure count)."
+]} />
+
+## Worked examples (Idealized XAU/USD; 1 pip = $0.10)
+
+### Example 1: a textbook-shaped range that works
+
+H1. A decline ends in a Selling Climax with a low of 2290.00 (range $7.20 versus ATR(14) $4.00, close in the upper half). The Automatic Rally tops at 2312.00, so the range is $22.00 high. A Secondary Test lows at 2292.50, above the SC low. Days later the Spring wicks to 2287.50 and the H1 candle closes at 2293.00, back inside. A higher low follows at 2294.00. At 14:00 UTC an H1 candle closes at 2314.50, above the range top: a Sign of Strength. Price then backs up and holds at 2312.10 (the Last Point of Support), and an M15 bullish CHoCH prints.
+
+Entry 2314.00. Stop 2312.10 minus 0.5 × M15 ATR ($3.00) = 2310.60, risk $3.40 = 34 pips. First target 2326.00, a prior H4 swing high, $12.00 = 3.5R. Second target the range-height projection 2312.00 + 22.00 = 2334.00, $20.00 = 5.9R. This is an idealized sample, not a measured result.
+
+### Example 2: counter-example, the Spring that does not recover
+
+Same range. The H1 candle that pierces 2290.00 closes at 2286.80 and the next closes at 2285.00. There is no return inside. The accumulation read is wrong; the range is breaking down. A buyer who entered at 2289.00 with a stop at 2286.00 ($3.00, 30 pips) takes a 1R loss. The condition "closes back inside" is the line between a Spring and a breakdown.
+
+### Example 3: counter-example, hindsight labeling
+
+A trader looks at a finished chart and labels PS, SC, AR, ST, Spring, SOS. In real time the trader could have called the SC only after the AR, the Spring only after the close back inside, and could not have known whether this range would end up as accumulation or as a pause in a downtrend. Label the events as they close, and say "range" until the evidence supports more.
+
+<Callout type="trap" title="Buying the Spring wick instead of waiting for the SOS and backup">
+Entering at the wick treats an unconfirmed event as a signal. Many ranges break down. The KB's version waits for a close back inside, then a close above the range top, then a backup that holds, accepting that the entry is later and the stop is wider.
+</Callout>
+
+## Related lessons
+
+[Distribution](/wyckoff/distribution-schematic) · [Phases and Events](/wyckoff/phases-and-events) · [Spring and Upthrust](/wyckoff/the-spring-and-upthrust) · [ATR-Based Stops](/volatility/atr-based-stops) · [Role Reversal](/support-resistance/role-reversal-flip)
+
+## Frequently asked questions
+
+**Q: Do all accumulation ranges contain a Spring?**
+A: No. Wyckoff teachers describe variants with and without one. A range that goes straight to a Sign of Strength is still labeled accumulation by some and not by others.
+
+**Q: How long does an accumulation take?**
+A: Wyckoff's account links duration to the size of the following move. The KB has no measured relationship for XAU/USD, so do not use duration as a target.
+
+**Q: Is volume needed to confirm the SC?**
+A: Wyckoff used volume. Spot gold only has tick volume (a count of price updates), so the KB uses range and close position instead.
+
+**Q: What if the range breaks down instead?**
+A: Then it was distribution or a pause. That is the main risk; the stop exists for it.
+
+<KeyTakeaways items={[
+  "Accumulation is a base-building range after a decline; the 'Composite Operator' account of it is a teaching device, not data.",
+  "Each event needs a close-based condition and a way to be wrong: SC, AR, ST, Spring, SOS, LPS.",
+  "Enter on the backup after a Sign of Strength, with a stop beyond the backup low plus an ATR buffer; skip if too wide for the target.",
+  "A Spring that closes below the range low and does not recover means the range is breaking down.",
+  "Label events as they close; labeling a finished chart proves nothing."
+]} />
+
+---
+*References:* Wyckoff, R. D. course material (Wyckoff Stock Market Institute). Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Citations written from memory; verify before relying on them.

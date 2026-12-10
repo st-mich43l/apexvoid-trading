@@ -6,12 +6,14 @@ export const frontmatter = {
 import { ConceptCard } from '../../../../shared/components/ConceptCard';
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 
 # Richard Wyckoff là ai?
 
-Richard D. Wyckoff (1873–1934) là một nhà tiên phong trên thị trường chứng khoán Mỹ. Cùng với Dow, Gann và Elliott, Wyckoff được coi là một trong những người cha đẻ của phân tích kỹ thuật hiện đại. Không giống như nhiều người chỉ tập trung hoàn toàn vào toán học hoặc hình học, Wyckoff phân tích thị trường dựa trên động lực thực sự của nó: ý định và dấu chân của "Composite Operator" (smart money hay các tổ chức).
+Thay vì bắt đầu từ toán học hay hình học, Wyckoff đọc giá và khối lượng như bản ghi của cung và cầu. Ông dùng "Composite Operator", một người chơi lớn duy nhất được hình dung ra, như công cụ tư duy cho việc đọc đó.
 
-Ông đã phát triển phương pháp luận của mình bằng cách quan sát hoạt động của các nhà điều hành thành công cùng thời, như Jesse Livermore và J.P. Morgan.
+Wyckoff viết rằng ông xây dựng phương pháp bằng cách nghiên cứu hoạt động của các trader thành công cùng thời, trong đó có Jesse Livermore và J.P. Morgan. KB không thể xác minh điều này; nó là một phần dòng dõi của phương pháp.
 
 ## Ba Quy luật Nền tảng của Wyckoff
 
@@ -30,7 +32,7 @@ Các nhà giao dịch theo Wyckoff sử dụng hành động giá (price action)
 Để có một kết quả (một xu hướng), trước tiên bạn phải có một nguyên nhân (một sự củng cố - consolidation).
 *   **Nguyên nhân:** Thời kỳ tích lũy hoặc phân phối, trong đó (theo giảng dạy của Wyckoff) Composite Operator đang xây vị thế. Composite Operator là một công cụ giảng dạy.
 *   **Kết quả:** Đợt đẩy giá (uptrend) hoặc giảm giá (downtrend) theo sau.
-Quy mô của "nguyên nhân" (chiều dài của phạm vi đi ngang) tỷ lệ thuận trực tiếp với quy mô của "kết quả" (xu hướng sinh ra). Biểu đồ Điểm và Hình (Point and Figure charts) trước đây được Wyckoff sử dụng để đo lường nguyên nhân này và dự phóng các mục tiêu (targets).
+Trong giảng dạy của Wyckoff, quy mô của "nguyên nhân" (bề rộng của range đi ngang) quyết định quy mô của "kết quả" (xu hướng sinh ra), và ông đo nó bằng số đếm trên biểu đồ Point and Figure. Đây là quy tắc ngón tay cái từ giáo trình của ông, không phải mối quan hệ đã kiểm chứng, và KB không có dữ liệu XAU/USD về nó.
 
 ### 3. Quy luật Nỗ lực vs Kết quả (Effort vs. Result)
 
@@ -42,11 +44,70 @@ Quy luật này xem xét sự phân kỳ (divergence) giữa khối lượng (n�
 Phương pháp Wyckoff không nói về những mô hình cố định, cứng nhắc. Nó là một khuôn khổ dựa trên logic để diễn giải những động cơ đằng sau giá và khối lượng.
 </Callout>
 
-<KeyTakeaways 
-  items={[
-        "Wyckoff dạy học trò đọc tape như thể một 'Composite Operator' đang hành động; đó là công cụ tư duy, không phải sự thật quan sát được.",
-    "Quy luật 1: Cung và cầu quyết định hướng đi.",
-    "Quy luật 2: Sự củng cố (nguyên nhân) dẫn đến xu hướng (kết quả).",
-    "Quy luật 3: Khối lượng (nỗ lực) phải xác thực được chuyển động giá (kết quả)."
+## Điều bạn có thể kiểm tra trên biểu đồ
+
+Ba quy luật là các heuristic từ giáo trình của Wyckoff. Chúng hữu ích vì mỗi quy luật có thể chuyển thành thứ kiểm tra được, và KB phân biệt phần nào quan sát được và phần nào là lời giải thích của Wyckoff.
+
+<CompareTable
+  title="Ba quy luật: phép thử quan sát so với lời giải thích của Wyckoff"
+  headers={['Quy luật', 'Điều bạn quan sát được', 'Lời giải thích của Wyckoff (khẳng định của framework)', 'Lưu ý']}
+  rows={[
+    ['Cung và cầu', 'Swing, giá đóng cửa và các range: bên nào đang tiến triển', 'Một Composite Operator hấp thụ phía bên kia', 'Giá cho thấy sự cân bằng, không cho thấy ai đang giao dịch'],
+    ['Nhân và quả', 'Bề rộng/thời gian của một range so với độ lớn nhịp đi theo sau', 'Độ lớn của nguyên nhân quyết định độ lớn của kết quả', 'Không phải mối quan hệ đã được kiểm chứng; hãy kiểm tra trên dữ liệu của bạn'],
+    ['Nỗ lực so với kết quả', 'Một đoạn có biên độ lớn hoặc khối lượng tick cao nhưng tiến triển ròng ít', 'Các lệnh đối ứng đang hấp thụ nỗ lực', 'Vàng giao ngay chỉ có khối lượng tick (số lần cập nhật, không phải quy mô)']
   ]}
 />
+
+<StepFlow steps={[
+  "**Quy luật 1, theo từng swing:** ghi nhận bên nào đóng cửa vượt swing trước. Nếu không bên nào, thị trường đang cân bằng.",
+  "**Quy luật 2, theo từng range:** đo chiều cao range bằng đô la và, sau khi nó được giải quyết, khoảng cách tới swing lớn kế tiếp. Ghi lại cả hai; đừng giả định chúng khớp nhau.",
+  "**Quy luật 3, theo từng đoạn:** so sánh tiến triển (đóng cửa tới đóng cửa) với biên độ của đoạn và khối lượng tick của nó so với trung bình 20 nến.",
+  "**Ghi kết luận trước nhịp đi tiếp theo,** để quy luật được kiểm tra chứ không phải được khớp lại sau đó."
+]} />
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ 1: nỗ lực mà không có kết quả
+
+Trên M15, ba nến liên tiếp in khối lượng tick khoảng 2 lần trung bình 20 nến, với biên độ $3,50, $3,80 và $3,20 (ATR(14) là $3,00), nhưng tiến triển ròng từ giá mở của nến đầu tới giá đóng của nến thứ ba chỉ là $0,80. Đó là nhiều nỗ lực cho một kết quả nhỏ. Người đọc Wyckoff nghi ngờ có sự hấp thụ tại mức đó. Trader chờ nhịp đi kế tiếp trước khi dùng nó: ở nến thứ tư giá đóng cửa thấp hơn đáy của đoạn $4,40, nên bên bán đã thắng.
+
+### Ví dụ 2: cùng mẫu hình nhưng giải quyết theo hướng ngược lại
+
+Cùng ba nến đó, nhưng sau đó giá phá lên trên đỉnh của đoạn bằng một nến $4,10 và giữ được. Sự hấp thụ là của phía bán, và nhịp đi tiếp tục tăng. Mẫu hình nói "nỗ lực gặp kháng cự", không nói bên nào sẽ thắng. Nó là lý do để quan sát, không phải để vào lệnh.
+
+### Ví dụ 3: nhân và quả như một phép kiểm tra, không phải quy tắc
+
+Một range cao $22,00 (2290.00 đến 2312.00) trong bảy ngày được theo sau bởi một nhịp tăng $38,00. Một range $22,00 khác ở tuần khác được theo sau bởi nhịp đi $6,00 trước khi range hình thành lại. Nếu quy luật đúng một cách máy móc, cả hai sẽ cho cùng một kết quả. Hãy tự ghi lại các kết quả này; KB không có mối quan hệ đã đo cho vàng.
+
+<Callout type="trap" title="Coi Composite Operator là một người chơi có thật">
+Nó là một công cụ tư duy. Khi bạn đọc biểu đồ là "nhà điều hành đang tích lũy", bạn đang đưa ra một khẳng định mà biểu đồ không thể xác minh. Hãy nói điều bạn thấy (một range, một cú phá thất bại, một đoạn khối lượng) và giữ nhà điều hành ngoài các quyết định về stop và khối lượng.
+</Callout>
+
+## Bài liên quan
+
+[Tích lũy](/wyckoff/accumulation-schematic) · [Phân phối](/wyckoff/distribution-schematic) · [Các giai đoạn và sự kiện](/wyckoff/phases-and-events) · [Spring và Upthrust](/wyckoff/the-spring-and-upthrust) · [Nguồn gốc lý thuyết Dow](/dow-theory/origins-history) · [Bảng thuật ngữ](/together/glossary)
+
+## Câu hỏi thường gặp
+
+**H: Wyckoff có thật sự nghiên cứu Livermore và Morgan không?**
+Đ: Wyckoff viết rằng ông dựa vào phương pháp của các nhà điều hành hàng đầu thời đó. KB không thể xác minh ông nghiên cứu ai hay kỹ đến mức nào; khẳng định đó là một phần của dòng dõi phương pháp, không phải bằng chứng cho nó.
+
+**H: Phương pháp Wyckoff đã được kiểm chứng chưa?**
+Đ: Các ý tưởng cốt lõi nằm trong giáo trình của ông và các bản tóm tắt sau này (Pruden, 2007). KB không biết có thử nghiệm đối chứng nào của các sơ đồ trên XAU/USD, nên hãy coi chúng là một bộ từ vựng mô tả.
+
+**H: Tôi có dùng các quy luật này trên vàng với khối lượng tick được không?**
+Đ: Quy luật 1 và 2 dùng được chỉ với giá. Quy luật 3 yếu hơn, vì khối lượng tick là số lần cập nhật giá chứ không phải quy mô giao dịch.
+
+**H: Điều này liên quan thế nào tới SMC?**
+Đ: Nhiều thứ của SMC (sweep, mitigation, premium/discount) có thể đọc như một cách gắn nhãn lại các ý tưởng của Wyckoff. Xem ghi chú về dòng dõi trong [Spring và Upthrust](/wyckoff/the-spring-and-upthrust).
+
+<KeyTakeaways items={[
+  "Wyckoff (1873 đến 1934) dạy ba heuristic: cung và cầu, nhân và quả, nỗ lực so với kết quả.",
+  "Mỗi quy luật có phần quan sát được mà bạn có thể kiểm tra trên dữ liệu của mình; lời giải thích 'Composite Operator' là công cụ tư duy, không phải sự thật.",
+  "Nhân và quả là quy tắc ngón tay cái từ giáo trình của ông; KB không có mối quan hệ đã đo cho XAU/USD.",
+  "Trên vàng giao ngay, khối lượng là khối lượng tick, nên nỗ lực so với kết quả là tín hiệu yếu hơn trên các thị trường niêm yết.",
+  "Ghi kết luận trước nhịp đi kế tiếp để quy luật được kiểm tra, không phải được khớp lại."
+]} />
+
+---
+*Tài liệu tham khảo:* Wyckoff, R. D. (1910, dưới bút danh Rollo Tape). *Studies in Tape Reading*. Wyckoff, R. D. (1919). *The Day Trader's Bible* (tái bản sau này). Pruden, H. (2007). *The Three Skills of Top Trading*. Wiley. Tài liệu giáo trình của Wyckoff Stock Market Institute. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.
