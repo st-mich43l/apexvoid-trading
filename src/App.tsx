@@ -20,7 +20,7 @@ function MdxPage() {
     return loader ? lazy(loader as () => Promise<{ default: ComponentType }>) : null;
   }, [path, lang]);
   if (!LazyComponent) return <NotFound />;
-  return <Suspense fallback={<div className="py-12 text-center text-text-muted">{lang === 'vi' ? 'Đang tải bài học…' : 'Loading lesson…'}</div>}><MdxLayout><LazyComponent /></MdxLayout></Suspense>;
+  return <Suspense key={`${path}:${lang}`} fallback={<div className="grid min-h-[50vh] place-items-center py-12 text-center text-text-muted" role="status" aria-live="polite">{lang === 'vi' ? 'Đang tải bài học…' : 'Loading lesson…'}</div>}><MdxLayout key={`${path}:${lang}`}><LazyComponent /></MdxLayout></Suspense>;
 }
 
 function PlatformLayout() {
