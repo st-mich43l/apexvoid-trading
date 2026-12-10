@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (AVT-2.1)
+- Replaced the temporary trading mark and AV favicon with the official ApexVoid black-hole symbol from the parent brand, including its theme-specific purple variants.
+- Added a shared ApexVoid logo component for the navigation, footer, Knowledge Base sidebar, and loading states; added official favicon sizes and brand social image metadata.
+- Release version advanced to 0.2.1.
+
 ### Changed (AVT-2)
 - Replaced the AVT-1 documentation-portal presentation with the ApexVoid Quantum visual system: Be Vietnam Pro typography with Vietnamese subsets, JetBrains Mono for chart/technical data, semantic light/dark tokens, and a stronger branded responsive header and footer.
 - Recomposed the homepage, Knowledge Base academy landing page, and Trading Bot introduction with original chart illustrations, clearer discovery paths, verified capability descriptions, and a responsive service architecture diagram.

@@ -5,6 +5,7 @@ import { MdxLayout } from './features/kb/layouts/MdxLayout';
 import { useLanguage } from './shared/hooks/useLanguage';
 import { PlatformFooter } from './shared/components/PlatformFooter';
 import { PlatformHeader } from './shared/components/PlatformHeader';
+import { ApexVoidLogo } from './shared/components/ApexVoidLogo';
 
 const HomePage = lazy(() => import('./features/home/pages/HomePage'));
 const KnowledgeBasePage = lazy(() => import('./features/kb/pages/KnowledgeBasePage'));
@@ -24,11 +25,11 @@ function MdxPage() {
 }
 
 function PlatformLayout() {
-  return <div className="min-h-screen bg-bg-base text-text"><PlatformHeader /><Suspense fallback={<main className="min-h-[60vh] grid place-items-center text-text-muted">ApexVoid Trading</main>}><Outlet /></Suspense><PlatformFooter /></div>;
+  return <div className="min-h-screen bg-bg-base text-text"><PlatformHeader /><Suspense fallback={<main className="grid min-h-[60vh] place-items-center"><ApexVoidLogo variant="lockup" label="ApexVoid Trading" /></main>}><Outlet /></Suspense><PlatformFooter /></div>;
 }
 
 function KnowledgeBaseLayout() {
-  return <Suspense fallback={<div className="py-12 text-center text-text-muted">Loading…</div>}><KbShell><Outlet /></KbShell></Suspense>;
+  return <Suspense fallback={<div className="grid min-h-screen place-items-center"><ApexVoidLogo variant="lockup" label="ApexVoid Trading" /></div>}><KbShell><Outlet /></KbShell></Suspense>;
 }
 
 const KbShell = lazy(() => import('./features/kb/layouts/AppShell').then(({ AppShell }) => ({ default: AppShell })));
