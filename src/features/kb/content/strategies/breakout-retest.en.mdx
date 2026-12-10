@@ -5,6 +5,8 @@ import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { StrategyPicker } from '../../components/StrategyPicker';
 
 # Breakout & Retest
 
@@ -51,6 +53,14 @@ The classic guideline from exchange-traded markets (Murphy, *Technical Analysis 
   ]}
 />
 
+## Thesis and conditions
+
+**Thesis.** A level that has been defended repeatedly marks where one side was willing to act. When price *closes* beyond it and later returns without closing back through, the market has accepted the new price, and the old level plausibly turns from a barrier into a floor (or ceiling). This is the support/resistance role reversal described by Murphy (1999). It is a widely taught pattern, not a result with a published edge on XAU/USD; see the trade-off above.
+
+**Where it works:** a well-tested horizontal level (at least two prior touches), a break with a decisive close, an HTF bias that does not oppose the break. **Where it fails:** thin ranges that break and return repeatedly (false breaks), breaks driven by a news spike with wide spreads, and levels with only one touch.
+
+**HTF context:** on H1/H4 the break should not run directly into the next major level. If the next obstacle sits within one ATR, the retest trade has no room: skip it.
+
 ## Blueprint (long side; mirror for shorts)
 
 1. **Level.** A horizontal level tested at least twice, read on M15 or H1 (setup timeframe), with HTF bias that does not oppose the trade.
@@ -64,6 +74,75 @@ The classic guideline from exchange-traded markets (Murphy, *Technical Analysis 
 <Callout type="trap" title="Treating the breakout as a guaranteed flip">
 A level only flips if price is *accepted* beyond it. One strong candle is not acceptance. If price closes back inside the old range, the break has failed, and the trade is invalid at once. Accepting a loss at the structural stop is the plan working, not the plan failing.
 </Callout>
+
+## Management, invalidation and when not to trade
+
+**Entry.** On the close of the M5 rejection candle at the retest, or a limit at the level after the rejection. If the retest zone is wide, you can ladder entries (see [Scaling Into a Zone](/risk-management/scaling-into-a-zone)); total risk stays fixed.
+
+**Management.** Close about half at the next opposing level. Move the stop to breakeven only after that target fills. Trail beneath M5 swing lows, or exit on a close back below the level.
+
+**Invalid, or do not trade, when:**
+- a candle closes back through the broken level (the break failed; the trade is over);
+- the break candle was a spike on news with wide spreads (see [The Wait Protocol](/strategies/the-wait-protocol));
+- the level had only one touch;
+- the next major level is within one ATR of the entry;
+- price never retests: there is no trade, and chasing is a different strategy.
+
+## Worked examples (idealized XAU/USD; 1 pip = $0.10)
+
+### Bullish example
+
+An M15 resistance at **2320.00** has been touched three times. An M15 candle then closes at **2322.40**, an accepted break. Price drifts back to 2320.50. An M5 candle wicks to 2319.80 and closes at **2322.00**: a rejection at the level.
+
+1. Entry 2322.00. Stop 2318.80: the retest low (2319.80) minus $1.00. Risk = $3.20 = 32 pips.
+2. Target 1: the next HTF level at 2330.00, $8.00 = 80 pips, 2.5R. Half closes there, the stop goes to breakeven, the runner trails.
+
+### Bearish example
+
+An M15 support at **2300.00** has held three times. An M15 candle closes at **2297.60**. Price rallies back to 2300.20 and an M5 candle closes at **2298.00**, rejected under the level.
+
+1. Entry 2298.00. Stop 2301.20: the retest high (2300.20) plus $1.00. Risk = $3.20 = 32 pips.
+2. Target 1: 2290.00, $8.00 = 80 pips, 2.5R.
+
+### Failed example (the break that did not hold)
+
+Take the bullish setup. After the entry at 2322.00, an M5 candle closes at 2319.50, back below 2320.00, and the next M15 candle closes at 2318.50. The break has failed: the stop at 2318.80 fills for **−1R** ($3.20, 32 pips). A failed break often becomes a sweep of the highs; in that case the better reading may be the opposite trade (see [Liquidity Sweep](/smc/liquidity-sweep)), but only as a new setup with its own trigger, not as a revenge entry.
+
+<StrategyPicker 
+  scenario="Gold closes an M15 candle at 2322.40 above a level that has been touched three times (2320.00). It then drifts back to 2320.50, and an M5 candle closes at 2322.00 after wicking to 2319.80. What fits?"
+  options={[
+    { id: 'a', text: 'Short: the price is back near the old resistance', isCorrect: false, feedback: 'Incorrect. The close above the level was accepted and the retest was rejected; shorting there trades against a confirmed flip.' },
+    { id: 'b', text: 'Long on the rejection, stop below the retest low plus a buffer', isCorrect: true, feedback: 'Correct. Accepted break, retest, confirmed rejection. Skip if the stop is too wide for the next obstacle.' },
+    { id: 'c', text: 'Long with the stop just below the breakout candle to keep risk small', isCorrect: false, feedback: 'Incorrect. The breakout candle sits beyond the level; a stop there is inside the retest zone. If the structural stop is too wide, skip the trade.' }
+  ]}
+/>
+
+## Pre-trade checklist
+
+<StepFlow steps={[
+  "**Level:** at least two prior touches, marked as a zone, on M15 or H1.",
+  "**Break:** a candle has **closed** beyond the zone, not just wicked.",
+  "**Retest:** price returned to the zone; if it did not, there is no trade.",
+  "**Trigger:** an M5 candle rejected at the level and closed in the break direction.",
+  "**Stop:** beyond the retest extreme plus an ATR buffer; the target still pays your minimum reward.",
+  "**Room:** the next major HTF level is more than one ATR away.",
+  "**Calendar:** no major data within 30 minutes, and not a news spike break.",
+  "**Risk:** size from the stop; total risk within 2%."
+]} />
+
+## Frequently asked questions
+
+**Q: Should I buy the breakout instead and skip the retest?**
+A: That is a different trade with a wider stop and a more uncertain acceptance. The KB has no sourced win-rate comparison between the two; the retest buys a cleaner stop and costs you the breaks that never return.
+
+**Q: How close must the retest come?**
+A: Treat the level as a zone of a few pips either side, scaled to ATR. A retest that stops well short is a pullback, not a retest, and is not a setup.
+
+**Q: What about trendline breaks?**
+A: The same logic applies, but the level moves with time and has fewer objective anchors. The KB treats a line with two valid anchors as the minimum.
+
+**Q: Is a retest that wicks through the level a failure?**
+A: Only if a candle *closes* back through it. A wick through that closes back on the break side is a rejection, which is the trigger.
 
 ## Glossary and related lessons
 

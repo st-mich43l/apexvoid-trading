@@ -1,30 +1,116 @@
-export const frontmatter = { title: 'Overview: No Universal Best Strategy', description: 'Understanding market regimes and why a single strategy cannot work in all conditions.' };
+export const frontmatter = { title: 'Overview: No Universal Best Strategy', description: 'Why no single strategy works in every market regime, how to classify the regime with a structure test, and which KB strategy fits which regime.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { RegimeMatcher } from '../../components/RegimeMatcher';
 
-# The Illusion of the "Holy Grail"
+# Overview: No Universal Best Strategy
 
-The most common trap for developing traders is the search for a single, universally effective strategy. Evidence shows that strategies do not fail because they are fundamentally broken; they fail because the market environment (regime) changes while the trader's behavior remains static.
+A method that suits a trending market tends to struggle in a sideways one, and the reverse. The more useful skill is not finding the best strategy but recognizing which environment you are in before choosing one.
 
-<Callout type="note" title="The Evidence on Strategy Performance">
-Quantitative studies of trend-following CTAs (Commodity Trading Advisors) consistently show strong outperformance during secular trends, but deep drawdowns during consolidating or choppy markets. Mean-reversion systems exhibit the exact opposite profile. 
-</Callout>
+A **regime** is the prevailing character of price action on a given timeframe: trending, ranging or choppy. A **strategy** is a set of rules that has a defined setup, trigger, stop and target for one regime.
 
-## Understanding Market Regimes
+*Educational content, not trade advice. No performance figures are claimed for any strategy here.*
 
-A regime is the prevailing characteristic of market price action over a specific timeframe. The three primary regimes are:
-1. **Trending**: Directional conviction. Momentum persists.
-2. **Ranging (Sideways)**: Indecision or balance. Price respects boundaries.
-3. **Choppy**: High volatility without direction. Stop-loss hunting environment.
+## Why no single strategy fits every regime
 
-Your first job as a trader is not to blindly execute a setup, but to identify the current regime and deploy the correct playbook.
+The evidence is indirect but consistent in shape. Studies of managed futures and trend-following portfolios (for example Hurst, Ooi and Pedersen, 2017, covering a century of data) report positive long-run returns with long stretches of poor results when markets chop. Mean-reversion approaches are generally described as having the opposite profile: they do better in range-bound conditions and badly when a trend takes hold. These are portfolio-level results across many markets, not tests of any intraday gold rule in this KB.
+
+What the evidence does support is the logic of the page: **a rule's performance depends on the environment, so the environment has to be part of the rule.** That is why every strategy page in this module starts with its market condition.
+
+## The three regimes, defined by structure
+
+Do not decide the regime by feel. Use the swings on your setup timeframe (M15 or H1):
+
+1. **Trending.** The last three swings form higher highs and higher lows (or the mirror), with no closing CHoCH against the trend. A recent displacement leg is supporting evidence.
+2. **Ranging.** At least two touches of a high zone and two of a low zone within a similar band, with price closing back inside after probes. The range edges and midpoint can be marked.
+3. **Choppy.** Overlapping swings with neither pattern above. Candles may be large, but they do not make progress. This is where [The Wait Protocol](/strategies/the-wait-protocol) applies.
+
+<StepFlow steps={[
+  "**Mark the last three swings** on the setup timeframe (see [Swing High/Low](/key-levels/swing-high-low)).",
+  "**Do they progress without overlapping?** Yes: trending. Go to the HTF context and check for a CHoCH.",
+  "**Do they bounce between two repeated edges?** Yes: ranging. Mark the edges and the midpoint.",
+  "**Neither?** Choppy. Stand aside until the structure clears.",
+  "**Check the clock and the calendar** (UTC): an event window overrides the classification."
+]} />
+
+## Which strategy fits which regime
+
+<CompareTable
+  title="The KB's strategies at a glance"
+  headers={['Strategy', 'Regime', 'Trigger (M5, after a close)', 'Typical failure']}
+  rows={[
+    [
+      '[Trend-Following Pullback](/strategies/trend-following-pullback)',
+      'Trending',
+      'Rejection at a retracement zone, closing with the trend',
+      'The retracement is a reversal; a close through the protected swing'
+    ],
+    [
+      '[Breakout & Retest](/strategies/breakout-retest)',
+      'Trend start or range exit',
+      'Rejection at the retest of an accepted break',
+      'False break: a close back through the level'
+    ],
+    [
+      '[Momentum Continuation](/strategies/momentum-continuation)',
+      'Trending, after displacement',
+      'Close beyond a shallow, tight flag',
+      'A deep or sloppy flag; break fails to hold'
+    ],
+    [
+      '[Mean Reversion](/strategies/mean-reversion)',
+      'Ranging',
+      'Probe beyond an edge that closes back inside',
+      'The range breaks'
+    ],
+    [
+      '[The Wait Protocol](/strategies/the-wait-protocol)',
+      'Choppy, event windows, off-plan',
+      'None: a veto on new trades',
+      'Over-applying it and skipping valid setups'
+    ]
+  ]}
+/>
+
+Every strategy page follows the same eleven parts: thesis, market condition, HTF context, setup, trigger, entry, stop, targets and management, invalidation, worked examples (bullish, bearish and failed) and a pre-trade checklist. Each also applies the same skip rule: **if the structural stop is too wide for the target to pay, skip the trade; never tighten the stop.**
 
 <RegimeMatcher />
 
+## Regime changes and what to do about them
+
+Regimes change, and the change is usually visible only afterwards. Two practical consequences:
+
+- **Re-classify on a schedule.** At the start of each session, and after any displacement or major event, repeat the structure test. Do not carry yesterday's regime into today.
+- **Accept being wrong sometimes.** A range will break against a fade; a trend will end against a pullback entry. The stop is the cost of that, which is why the stop is not optional and not tightened.
+
+<Callout type="trap" title="Looking for the one strategy that always works">
+The usual path is to adopt the method that did best over the last few weeks and drop it when it stops working, which means switching right after the regime changes. The remedy is not a better method; it is a regime test and the discipline to use the matching method, or none.
+</Callout>
+
+## Frequently asked questions
+
+**Q: Can I trade only one of these strategies?**
+A: Yes, if you accept that you will be out of the market in the regimes it does not suit. Many traders specialize in the trending strategies and treat ranges as stand-aside periods.
+
+**Q: How do I know the regime is changing?**
+A: Common signs: a displacement leg out of a range, a CHoCH against a trend, or a squeeze in candle size that resolves. Each is a reason to re-run the structure test, not a prediction.
+
+**Q: Where do ICT/SMC concepts fit?**
+A: They are tools used inside these strategies (liquidity sweeps as triggers, order blocks and FVGs as zones). The KB treats their intent-based explanations as framework claims; see the [Glossary](/together/glossary).
+
+**Q: Are the examples real trades?**
+A: No. All prices on these pages are idealized illustrations with arithmetic you can check.
+
 <KeyTakeaways items={[
-  "There is no single strategy that works in all market conditions.",
-  "Your edge comes from matching the right strategy to the current market regime.",
-  "When the regime is unclear, preserving capital is the best position."
+  "No strategy suits every regime; the environment has to be part of the rule.",
+  "Classify the regime with a structure test on the setup timeframe, not by feel: trending, ranging or choppy.",
+  "Match the strategy to the regime or stand aside (The Wait Protocol).",
+  "Every strategy page uses the same eleven parts and the same skip rule: if the stop is too wide for the target, skip, never tighten.",
+  "Evidence cited here is portfolio-level and multi-market; none of it tests an intraday gold rule."
 ]} />
+
+---
+*References:* Hurst, B., Ooi, Y.H., Pedersen, L.H. (2017). "A Century of Evidence on Trend-Following Investing," AQR. Moskowitz, T., Ooi, Y.H., Pedersen, L.H. (2012). "Time series momentum." *Journal of Financial Economics* 104(2). Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Citations written from memory; verify before relying on them.

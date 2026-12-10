@@ -1,30 +1,116 @@
-export const frontmatter = { title: 'Tổng quan: Không có Chiến lược nào là Tốt nhất', description: 'Hiểu về các chế độ thị trường và tại sao một chiến lược duy nhất không thể hoạt động trong mọi điều kiện.' };
+export const frontmatter = { title: 'Tổng quan: Không có chiến lược tốt nhất cho mọi thị trường', description: 'Vì sao không có chiến lược nào hoạt động ở mọi chế độ thị trường, cách phân loại chế độ bằng phép thử cấu trúc, và chiến lược nào của KB phù hợp với chế độ nào.' };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { StepFlow } from '../../../../shared/components/StepFlow';
 import { RegimeMatcher } from '../../components/RegimeMatcher';
 
-# Ảo tưởng về "Chén Thánh"
+# Tổng quan: Không có chiến lược tốt nhất cho mọi thị trường
 
-Cạm bẫy phổ biến nhất đối với các nhà giao dịch đang phát triển là việc tìm kiếm một chiến lược duy nhất, hiệu quả trong mọi trường hợp. Các bằng chứng cho thấy các chiến lược không thất bại vì chúng sai lầm về mặt nền tảng; chúng thất bại bởi vì môi trường (chế độ - regime) thị trường thay đổi trong khi hành vi của nhà giao dịch vẫn giữ nguyên.
+Một phương pháp hợp với thị trường có xu hướng thường chật vật khi thị trường đi ngang, và ngược lại. Kỹ năng hữu ích hơn không phải tìm chiến lược tốt nhất mà là nhận ra mình đang ở môi trường nào trước khi chọn.
 
-<Callout type="note" title="Bằng chứng về Hiệu suất Chiến lược">
-Các nghiên cứu định lượng về các CTA (Commodity Trading Advisors) theo xu hướng (trend-following) liên tục cho thấy hiệu suất vượt trội mạnh mẽ trong các xu hướng dài hạn (secular trends), nhưng lại bị sụt giảm tài khoản (drawdowns) sâu trong các thị trường củng cố hoặc biến động nhiễu (choppy). Các hệ thống mean-reversion thể hiện hồ sơ hoàn toàn trái ngược.
-</Callout>
+Một **chế độ thị trường (regime)** là đặc tính chiếm ưu thế của hành động giá trên một khung thời gian: có xu hướng, đi ngang hoặc nhiễu. Một **chiến lược** là tập quy tắc có thiết lập, tín hiệu, stop và mục tiêu xác định cho một chế độ.
 
-## Hiểu về Các Chế độ Thị trường
+*Nội dung giáo dục, không phải lời khuyên giao dịch. Không có tuyên bố nào về hiệu suất cho bất kỳ chiến lược nào ở đây.*
 
-Một chế độ (regime) là đặc điểm thịnh hành của hành động giá thị trường trong một khung thời gian cụ thể. Ba chế độ chính là:
-1. **Có xu hướng (Trending)**: Định hướng rõ ràng (Directional conviction). Động lượng duy trì liên tục.
-2. **Đi ngang (Ranging/Sideways)**: Do dự hoặc cân bằng. Giá tôn trọng các ranh giới.
-3. **Nhiễu loạn (Choppy)**: Biến động cao không có hướng. Môi trường của việc săn dừng lỗ (stop-loss hunting).
+## Vì sao không chiến lược nào phù hợp với mọi chế độ
 
-Công việc đầu tiên của bạn với tư cách là một nhà giao dịch không phải là thực thi mù quáng một thiết lập (setup), mà là xác định chế độ hiện tại và triển khai sổ tay chiến lược (playbook) chính xác.
+Bằng chứng mang tính gián tiếp nhưng nhất quán về hình dạng. Các nghiên cứu về danh mục hợp đồng tương lai được quản lý và danh mục theo xu hướng (ví dụ Hurst, Ooi và Pedersen, 2017, bao phủ dữ liệu một thế kỷ) báo cáo lợi nhuận dương dài hạn kèm những giai đoạn dài kết quả kém khi thị trường nhiễu. Các cách tiếp cận hồi quy về trung bình thường được mô tả có hồ sơ ngược lại: tốt hơn khi thị trường đi ngang và tệ khi xuất hiện xu hướng. Đây là kết quả ở cấp danh mục trên nhiều thị trường, không phải kiểm định cho bất kỳ quy tắc vàng trong ngày nào của KB.
+
+Điều bằng chứng thực sự ủng hộ là logic của trang này: **hiệu quả của một quy tắc phụ thuộc vào môi trường, nên môi trường phải là một phần của quy tắc.** Đó là lý do mỗi trang chiến lược trong module này bắt đầu bằng điều kiện thị trường của nó.
+
+## Ba chế độ, định nghĩa bằng cấu trúc
+
+Đừng quyết định chế độ bằng cảm giác. Dùng các swing trên khung thiết lập của bạn (M15 hoặc H1):
+
+1. **Có xu hướng.** Ba swing gần nhất tạo đỉnh cao hơn và đáy cao hơn (hoặc ngược lại), không có CHoCH đóng cửa ngược xu hướng. Một nhịp displacement gần đây là bằng chứng hỗ trợ.
+2. **Đi ngang.** Ít nhất hai lần chạm vùng cao và hai lần chạm vùng thấp trong một dải tương tự, giá đóng cửa quay lại bên trong sau các cú thăm dò. Có thể đánh dấu các cạnh và điểm giữa.
+3. **Nhiễu.** Các swing chồng lấn, không theo mẫu nào ở trên. Nến có thể lớn nhưng không tiến triển. Đây là nơi [Giao thức chờ đợi](/strategies/the-wait-protocol) áp dụng.
+
+<StepFlow steps={[
+  "**Đánh dấu ba swing gần nhất** trên khung thiết lập (xem [Swing High/Low](/key-levels/swing-high-low)).",
+  "**Chúng có tiến triển mà không chồng lấn không?** Có: có xu hướng. Chuyển sang bối cảnh HTF và kiểm tra CHoCH.",
+  "**Chúng có nảy giữa hai cạnh lặp lại không?** Có: đi ngang. Đánh dấu hai cạnh và điểm giữa.",
+  "**Không cái nào?** Nhiễu. Đứng ngoài cho đến khi cấu trúc rõ lại.",
+  "**Kiểm tra đồng hồ và lịch** (UTC): khung giờ tin tức ghi đè việc phân loại."
+]} />
+
+## Chiến lược nào phù hợp chế độ nào
+
+<CompareTable
+  title="Các chiến lược của KB trong một cái nhìn"
+  headers={['Chiến lược', 'Chế độ', 'Tín hiệu (M5, sau khi đóng cửa)', 'Thất bại điển hình']}
+  rows={[
+    [
+      '[Pullback theo xu hướng](/strategies/trend-following-pullback)',
+      'Có xu hướng',
+      'Từ chối tại vùng hồi, đóng cửa theo xu hướng',
+      'Nhịp hồi là đảo chiều; đóng cửa xuyên swing được bảo vệ'
+    ],
+    [
+      '[Breakout & Retest](/strategies/breakout-retest)',
+      'Bắt đầu xu hướng hoặc thoát vùng đi ngang',
+      'Từ chối ở lần retest của cú phá đã được chấp nhận',
+      'Phá giả: đóng cửa quay lại xuyên mức'
+    ],
+    [
+      '[Tiếp diễn động lượng](/strategies/momentum-continuation)',
+      'Có xu hướng, sau displacement',
+      'Đóng cửa vượt một lá cờ nông và chặt',
+      'Lá cờ sâu hoặc lộn xộn; cú phá không giữ được'
+    ],
+    [
+      '[Hồi quy về trung bình](/strategies/mean-reversion)',
+      'Đi ngang',
+      'Thăm dò vượt cạnh rồi đóng cửa quay lại bên trong',
+      'Vùng đi ngang bị phá'
+    ],
+    [
+      '[Giao thức chờ đợi](/strategies/the-wait-protocol)',
+      'Nhiễu, khung giờ tin tức, ngoài kế hoạch',
+      'Không có: quyền phủ quyết các lệnh mới',
+      'Áp dụng quá mức và bỏ lỡ các thiết lập hợp lệ'
+    ]
+  ]}
+/>
+
+Mỗi trang chiến lược theo cùng mười một phần: luận điểm, điều kiện thị trường, bối cảnh HTF, thiết lập, tín hiệu, điểm vào, stop, mục tiêu và quản lý, vô hiệu, ví dụ (mua, bán và thất bại) và danh sách kiểm tra trước lệnh. Mỗi trang cũng áp dụng cùng một quy tắc bỏ lệnh: **nếu stop theo cấu trúc quá rộng so với mục tiêu, hãy bỏ lệnh; không bao giờ siết stop lại.**
 
 <RegimeMatcher />
 
+## Chế độ thay đổi và cách xử lý
+
+Chế độ thay đổi, và sự thay đổi thường chỉ thấy rõ sau đó. Hai hệ quả thực tế:
+
+- **Phân loại lại theo lịch.** Đầu mỗi phiên, và sau bất kỳ displacement hoặc sự kiện lớn nào, hãy lặp lại phép thử cấu trúc. Đừng mang chế độ của hôm qua sang hôm nay.
+- **Chấp nhận đôi khi sai.** Vùng đi ngang sẽ bị phá ngược với lệnh đánh ngược; xu hướng sẽ kết thúc ngược với lệnh vào pullback. Stop là chi phí của điều đó, nên stop không phải tùy chọn và không được siết lại.
+
+<Callout type="trap" title="Tìm một chiến lược luôn hiệu quả">
+Con đường quen thuộc là chọn phương pháp tốt nhất trong vài tuần qua và bỏ nó khi nó ngừng hiệu quả, tức là đổi ngay sau khi chế độ thay đổi. Cách khắc phục không phải một phương pháp tốt hơn; mà là một phép thử chế độ và kỷ luật dùng phương pháp phù hợp, hoặc không dùng gì.
+</Callout>
+
+## Câu hỏi thường gặp
+
+**H: Tôi có thể chỉ giao dịch một trong các chiến lược này không?**
+Đ: Có, nếu bạn chấp nhận đứng ngoài ở những chế độ nó không phù hợp. Nhiều trader chuyên các chiến lược theo xu hướng và coi vùng đi ngang là giai đoạn đứng ngoài.
+
+**H: Làm sao biết chế độ đang thay đổi?**
+Đ: Dấu hiệu thường gặp: một nhịp displacement ra khỏi vùng đi ngang, một CHoCH ngược xu hướng, hoặc một squeeze về kích thước nến được giải quyết. Mỗi dấu hiệu là lý do để chạy lại phép thử cấu trúc, không phải dự đoán.
+
+**H: Các khái niệm ICT/SMC nằm ở đâu?**
+Đ: Chúng là công cụ dùng bên trong các chiến lược này (liquidity sweep làm tín hiệu, order block và FVG làm vùng). KB coi các lời giải thích về ý đồ của chúng là khẳng định của khung lý thuyết; xem [Bảng thuật ngữ](/together/glossary).
+
+**H: Các ví dụ có phải lệnh thật không?**
+Đ: Không. Mọi mức giá trên các trang này là minh họa lý tưởng hóa với số học bạn có thể kiểm tra.
+
 <KeyTakeaways items={[
-  "Không có chiến lược duy nhất nào hoạt động trong mọi điều kiện thị trường.",
-  "Lợi thế của bạn đến từ việc kết hợp đúng chiến lược với chế độ thị trường hiện tại.",
-  "Khi chế độ không rõ ràng, bảo toàn vốn là vị thế tốt nhất."
+  "Không chiến lược nào phù hợp mọi chế độ; môi trường phải là một phần của quy tắc.",
+  "Phân loại chế độ bằng phép thử cấu trúc trên khung thiết lập, không bằng cảm giác: có xu hướng, đi ngang hoặc nhiễu.",
+  "Khớp chiến lược với chế độ hoặc đứng ngoài (Giao thức chờ đợi).",
+  "Mọi trang chiến lược dùng cùng mười một phần và cùng quy tắc bỏ lệnh: nếu stop quá rộng so với mục tiêu, bỏ lệnh, không bao giờ siết.",
+  "Bằng chứng được dẫn ở đây ở cấp danh mục và đa thị trường; không cái nào kiểm định một quy tắc vàng trong ngày."
 ]} />
+
+---
+*Tài liệu tham khảo:* Hurst, B., Ooi, Y.H., Pedersen, L.H. (2017). "A Century of Evidence on Trend-Following Investing," AQR. Moskowitz, T., Ooi, Y.H., Pedersen, L.H. (2012). "Time series momentum." *Journal of Financial Economics* 104(2). Murphy, J. (1999). *Technical Analysis of the Financial Markets*. Các trích dẫn viết theo trí nhớ; hãy kiểm tra lại trước khi dựa vào.

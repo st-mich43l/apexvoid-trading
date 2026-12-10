@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - `FrameworkClaim` component: a two-part box separating what a chart shows (observable/documented) from the ICT/SMC explanation (framework claim, not established fact). Used on the OB, FVG, sweep, liquidity, Judas swing, PD-array, Wyckoff and Dow pages.
 
+### Added (KB2)
+- `strategies/` module rewritten to the 11-part strategy template, EN + VI: thesis, market condition, HTF context, setup, trigger, entry, stop (with the skip rule: never tighten a stop to fit a target), targets and management, invalidation, bullish/bearish/failed worked examples (idealized XAU, 1 pip = $0.10, arithmetic checkable), pre-trade checklist, FAQ, trap callout and references. Pages are now 1,100 to 2,100 words each.
+- `InlineText` renders `[label](/path)` links, so table cells and `items=[...]` props can link to lessons.
+
 ### Fixed
 - `KeyTakeaways` rendered empty on 154 lesson usages (`items=`, `points=`, `takeaways=`) because the component only read `children`. It now declares `items: ReactNode[]` (children still accepted) and every usage is migrated to `items=`.
 - `CompareTable` (28 usages with `headers`/`rows`/`leftItems`/`rightItems`) and `StepFlow` (`steps=`) rendered nothing for the same reason; both now declare those props. `AnnotatedChart` now honours `isBull` and `description`.

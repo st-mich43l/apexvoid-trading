@@ -5,6 +5,8 @@ import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { StrategyPicker } from '../../components/StrategyPicker';
 
 # Phá vỡ & Kiểm tra lại (Breakout & Retest)
 
@@ -51,6 +53,14 @@ Nguyên tắc kinh điển từ các thị trường giao dịch trên sàn (Mur
   ]}
 />
 
+## Luận điểm và điều kiện
+
+**Luận điểm.** Một mức được bảo vệ nhiều lần đánh dấu nơi một phía sẵn sàng hành động. Khi giá *đóng cửa* vượt mức đó rồi quay lại mà không đóng cửa xuyên ngược trở lại, thị trường đã chấp nhận mức giá mới, và mức cũ có thể chuyển từ rào cản thành sàn (hoặc trần). Đây là sự đảo vai hỗ trợ/kháng cự mà Murphy (1999) mô tả. Đó là một mô hình được dạy rộng rãi, không phải một kết quả có lợi thế đã công bố trên XAU/USD; xem phần đánh đổi ở trên.
+
+**Hoạt động khi:** một mức ngang đã được kiểm tra kỹ (ít nhất hai lần chạm trước đó), cú phá có lần đóng cửa dứt khoát, thiên hướng HTF không đối nghịch cú phá. **Thất bại khi:** vùng đi ngang mỏng phá rồi quay lại liên tục (phá giả), cú phá do tin tức với spread rộng, và các mức chỉ có một lần chạm.
+
+**Bối cảnh HTF:** trên H1/H4, cú phá không nên chạy thẳng vào mức lớn kế tiếp. Nếu chướng ngại kế tiếp nằm trong một ATR, lệnh retest không có chỗ chạy: bỏ lệnh.
+
 ## Kế hoạch (phía mua; đảo ngược cho phía bán)
 
 1. **Mức giá.** Một mức ngang đã được kiểm tra ít nhất hai lần, đọc trên M15 hoặc H1 (khung tìm setup), với thiên hướng HTF không đi ngược lệnh.
@@ -64,6 +74,75 @@ Nguyên tắc kinh điển từ các thị trường giao dịch trên sàn (Mur
 <Callout type="trap" title="Coi breakout là chắc chắn đảo vai trò">
 Một mức chỉ đảo vai trò nếu giá được *chấp nhận* ở phía bên kia. Một nến mạnh chưa phải là sự chấp nhận. Nếu giá đóng cửa trở lại vùng cũ, cú phá đã thất bại và lệnh vô hiệu ngay lập tức. Chấp nhận thua tại stop cấu trúc là kế hoạch đang hoạt động đúng, không phải kế hoạch thất bại.
 </Callout>
+
+## Quản lý lệnh, vô hiệu và khi không nên giao dịch
+
+**Điểm vào.** Khi nến từ chối M5 ở lần retest đóng cửa, hoặc lệnh giới hạn tại mức sau khi có sự từ chối. Nếu vùng retest rộng, có thể chia lệnh (xem [Vào lệnh từng phần](/risk-management/scaling-into-a-zone)); tổng rủi ro giữ cố định.
+
+**Quản lý.** Đóng khoảng một nửa ở mức đối diện kế tiếp. Chỉ dời stop về hòa vốn sau khi mục tiêu đó khớp. Trượt stop dưới các swing low M5, hoặc thoát khi có lần đóng cửa quay lại dưới mức.
+
+**Vô hiệu, hoặc không giao dịch, khi:**
+- một nến đóng cửa quay lại xuyên mức đã phá (cú phá thất bại; lệnh kết thúc);
+- nến phá là một cú vọt do tin tức với spread rộng (xem [Giao thức chờ đợi](/strategies/the-wait-protocol));
+- mức chỉ có một lần chạm;
+- mức lớn kế tiếp nằm trong một ATR so với điểm vào;
+- giá không bao giờ retest: không có lệnh, và đuổi giá là một chiến lược khác.
+
+## Ví dụ thực hành (lý tưởng hóa XAU/USD; 1 pip = $0,10)
+
+### Ví dụ lệnh mua
+
+Một kháng cự M15 ở **2320.00** đã được chạm ba lần. Một nến M15 sau đó đóng cửa ở **2322.40**, một cú phá được chấp nhận. Giá trôi về 2320.50. Một nến M5 có râu xuống 2319.80 và đóng cửa ở **2322.00**: sự từ chối tại mức.
+
+1. Vào lệnh 2322.00. Stop 2318.80: đáy retest (2319.80) trừ $1,00. Rủi ro = $3,20 = 32 pip.
+2. Mục tiêu 1: mức HTF kế tiếp ở 2330.00, $8,00 = 80 pip, 2,5R. Đóng một nửa ở đó, dời stop về hòa vốn, phần còn lại trượt stop.
+
+### Ví dụ lệnh bán
+
+Một hỗ trợ M15 ở **2300.00** đã giữ ba lần. Một nến M15 đóng cửa ở **2297.60**. Giá hồi lên 2300.20 và một nến M5 đóng cửa ở **2298.00**, bị từ chối dưới mức.
+
+1. Vào lệnh 2298.00. Stop 2301.20: đỉnh retest (2300.20) cộng $1,00. Rủi ro = $3,20 = 32 pip.
+2. Mục tiêu 1: 2290.00, $8,00 = 80 pip, 2,5R.
+
+### Ví dụ thất bại (cú phá không giữ được)
+
+Lấy thiết lập mua ở trên. Sau khi vào ở 2322.00, một nến M5 đóng cửa ở 2319.50, quay lại dưới 2320.00, và nến M15 tiếp theo đóng cửa ở 2318.50. Cú phá đã thất bại: stop 2318.80 khớp với kết quả **−1R** ($3,20, 32 pip). Một cú phá thất bại thường trở thành cú quét đỉnh; khi đó cách đọc tốt hơn có thể là lệnh ngược lại (xem [Liquidity Sweep](/smc/liquidity-sweep)), nhưng chỉ như một thiết lập mới có tín hiệu riêng, không phải lệnh trả thù.
+
+<StrategyPicker 
+  scenario="Vàng đóng cửa một nến M15 ở 2322.40 trên một mức đã được chạm ba lần (2320.00). Sau đó giá trôi về 2320.50, và một nến M5 đóng cửa ở 2322.00 sau khi có râu xuống 2319.80. Cách nào phù hợp?"
+  options={[
+    { id: 'a', text: 'Bán: giá đã quay lại gần kháng cự cũ', isCorrect: false, feedback: 'Sai. Lần đóng cửa trên mức đã được chấp nhận và retest bị từ chối; bán ở đó là đánh ngược một sự đảo vai đã được xác nhận.' },
+    { id: 'b', text: 'Mua khi có sự từ chối, stop dưới đáy retest cộng khoảng đệm', isCorrect: true, feedback: 'Đúng. Cú phá được chấp nhận, retest, sự từ chối được xác nhận. Bỏ lệnh nếu stop quá rộng so với chướng ngại kế tiếp.' },
+    { id: 'c', text: 'Mua với stop ngay dưới nến phá để rủi ro nhỏ', isCorrect: false, feedback: 'Sai. Nến phá nằm ngoài mức; stop ở đó nằm trong vùng retest. Nếu stop theo cấu trúc quá rộng, hãy bỏ lệnh.' }
+  ]}
+/>
+
+## Danh sách kiểm tra trước lệnh
+
+<StepFlow steps={[
+  "**Mức:** ít nhất hai lần chạm trước đó, đánh dấu thành vùng, trên M15 hoặc H1.",
+  "**Cú phá:** một nến đã **đóng cửa** vượt vùng, không chỉ có râu.",
+  "**Retest:** giá đã quay lại vùng; nếu không, không có lệnh.",
+  "**Tín hiệu:** một nến M5 bị từ chối tại mức và đóng cửa theo hướng cú phá.",
+  "**Stop:** nằm ngoài cực trị retest cộng khoảng đệm ATR; mục tiêu vẫn trả đủ lợi nhuận tối thiểu.",
+  "**Khoảng chạy:** mức HTF lớn kế tiếp cách hơn một ATR.",
+  "**Lịch:** không có tin lớn trong 30 phút, và không phải cú phá do tin tức.",
+  "**Rủi ro:** khối lượng tính từ stop; tổng rủi ro trong 2%."
+]} />
+
+## Câu hỏi thường gặp
+
+**H: Tôi có nên mua breakout luôn và bỏ qua retest không?**
+Đ: Đó là một lệnh khác với stop rộng hơn và sự chấp nhận kém chắc chắn hơn. KB không có so sánh tỷ lệ thắng có nguồn giữa hai cách; retest đổi lấy stop gọn hơn và bạn mất các cú phá không bao giờ quay lại.
+
+**H: Retest phải gần mức đến mức nào?**
+Đ: Coi mức là một vùng vài pip mỗi phía, tính theo ATR. Một retest dừng xa mức là pullback, không phải retest, và không phải thiết lập.
+
+**H: Còn breakout đường xu hướng thì sao?**
+Đ: Cùng logic, nhưng mức di chuyển theo thời gian và có ít điểm neo khách quan hơn. KB coi một đường có hai điểm neo hợp lệ là tối thiểu.
+
+**H: Retest mà râu nến xuyên qua mức có phải thất bại không?**
+Đ: Chỉ khi một nến *đóng cửa* xuyên ngược lại. Râu xuyên qua nhưng đóng cửa trở lại phía cú phá là một sự từ chối, chính là tín hiệu.
 
 ## Thuật ngữ và bài liên quan
 
