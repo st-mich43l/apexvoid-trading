@@ -1,110 +1,169 @@
 export const frontmatter = {
-  title: 'Kích Thước Vị Thế (Rủi Ro Cố Định Theo Tỷ Lệ)',
-  description: 'Cách tính chính xác khối lượng lệnh dựa trên một tỷ lệ phần trăm cố định của tài khoản, tách rủi ro tài chính của bạn khỏi khoảng cách giá của thị trường.'
+  title: 'Khối Lượng Vị Thế (Rủi Ro Theo Tỷ Lệ Cố Định)',
+  description: 'Đổi ngân sách rủi ro và stop thành số lot hợp lệ: giá trị pip, quy đổi tiền tệ, chi phí, làm tròn, và vì sao ký quỹ không phải rủi ro.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { StepFlow } from '../../../../shared/components/StepFlow';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { RiskGeometry } from '../../../../shared/components/RiskGeometry';
+import { Sources } from '../../../../shared/components/Sources';
 import { PositionSizer } from '../../components/PositionSizer';
+import { Quiz } from '../../components/Quiz';
 
-{/* 1. Hook */}
-Hầu hết trader mới nhìn vào một setup, cảm thấy "tự tin" về nó, rồi tùy tiện quyết định vào 1.0 lot. Họ đặt stop loss cách 50 pip vì đó là nơi cấu trúc nằm. Nếu lệnh thua, họ vừa mất $500. Họ đã hoàn toàn giao quyền kiểm soát rủi ro cho thị trường. Trader chuyên nghiệp không bao giờ để thị trường quyết định mức rủi ro của họ. Họ quyết định chính xác số tiền sẵn sàng mất *trước tiên*, rồi mới tính khối lượng lot cần thiết để bài toán khớp.
+# Khối Lượng Vị Thế
 
-{/* 2. Definition */}
-**Kích Thước Vị Thế (Position Sizing)** là quy trình toán học xác định bạn nên mua hoặc bán bao nhiêu đơn vị (hay lot) của một tài sản.
-Mô hình định kích thước vị thế phổ biến nhất, và là mô hình KB sử dụng, là **Rủi Ro Cố Định Theo Tỷ Lệ (Fixed Fractional Risk)**. Trong mô hình này, bạn rủi ro một tỷ lệ phần trăm cố định trên tổng vốn tài khoản (ví dụ 1%) cho mỗi lệnh, bất kể stop loss rộng hay hẹp.
+Vị thế 1.00 lot vàng với stop 5.00 rủi ro khoảng $500; với stop 15.00 là khoảng $1,500. Nếu số lot cố định, biểu đồ quyết định bạn có thể mất bao nhiêu. Định cỡ vị thế đảo ngược thứ tự: chọn số tiền trước, rồi mới tính khối lượng.
 
-{/* 3. Deep Explanation */}
-## Toán Học Của Việc Định Kích Thước
+## Định nghĩa
 
-Để định kích thước vị thế đúng cách, bạn cần ba biến số:
-1. **Số Dư Tài Khoản:** Tổng vốn giao dịch của bạn (ví dụ $10,000).
-2. **Tỷ Lệ Rủi Ro:** Phần trăm nghiêm ngặt của tài khoản bạn sẵn sàng mất nếu lệnh chạm stop loss (ví dụ 1% = $100).
-3. **Rủi Ro Giá (Price Risk):** Khoảng cách vật lý giữa Giá Vào Lệnh và Giá Stop Loss của bạn.
+**Định cỡ theo tỷ lệ cố định** là rủi ro một phần nhất định của vốn hiện tại cho mỗi lệnh. Tỷ lệ giữ nguyên; số tiền tăng giảm theo tài khoản.
 
-### Công Thức
-Công thức tính kích thước vị thế là:
-`Kích Thước Vị Thế = Số Tiền Rủi Ro / (Rủi Ro Giá × Giá Trị Hợp Đồng)`
+`lot thô = số tiền rủi ro ÷ (lỗ mỗi lot tại stop + chi phí mỗi lot)`
 
-Nếu bạn giao dịch Forex (với 1 standard lot = $10 mỗi pip), và stop loss của bạn là 20 pip, thì Rủi Ro Giá × Giá Trị Hợp Đồng là $200 mỗi lot. Nếu bạn chỉ muốn rủi ro $100, bạn phải vào 0.5 lot.
-Nếu lệnh tiếp theo có stop loss 40 pip, Rủi Ro Giá × Giá Trị Hợp Đồng là $400 mỗi lot. Để giữ rủi ro đúng $100, bạn phải vào 0.25 lot.
+<StepFlow steps={[
+  "**Số tiền rủi ro:** vốn × tỷ lệ. $10,000 × 1% = $100.",
+  "**Stop:** mức giá chứng tỏ ý tưởng sai, chọn trên biểu đồ trước khi tính khối lượng.",
+  "**Lỗ mỗi lot:** khoảng cách stop × kích thước hợp đồng, quy đổi về tiền tài khoản.",
+  "**Chi phí mỗi lot:** spread, trượt giá dự kiến và phí.",
+  "**Làm tròn xuống** theo bước lot của broker. Nếu thấp hơn mức tối thiểu thì không vào lệnh."
+]} />
 
-Khi stop loss càng rộng, kích thước vị thế càng nhỏ. **Rủi ro tính bằng đô-la của bạn luôn giữ nguyên chính xác.**
+<Evidence kind="mechanics">Đây là số học. Kích thước hợp đồng, bước lot, lot tối thiểu và phí khác nhau theo broker và sản phẩm: hãy đọc thông số của broker thay vì mặc định theo ví dụ dưới đây.</Evidence>
 
-{/* 4. Visuals */}
-## Tương Tác: Máy Tính Kích Thước Vị Thế
+## Giá trị pip và tick
 
-Dùng máy tính bên dưới để luyện tập định kích thước. Thử đổi giá Stop-loss và quan sát Kích Thước Vị Thế tự điều chỉnh động để đảm bảo "Số tiền rủi ro" không bao giờ vượt quá Tỷ Lệ Rủi Ro chính xác của bạn.
+**Tick** là bước giá nhỏ nhất broker báo. **Pip** là quy ước gọi tên. Trang này dùng 1 pip = 0.10 trên vàng.
+
+<CompareTable
+  title="Giá trị một pip với 1.00 lot, tài khoản USD (hợp đồng ví dụ)"
+  headers={['Sản phẩm', 'Hợp đồng', 'Pip', 'Giá trị 1 pip']}
+  rows={[
+    ['XAU/USD', '100 oz', '0.10', '$10.00'],
+    ['EUR/USD', '100,000 EUR', '0.0001', '$10.00'],
+    ['USD/JPY tại 150.00', '100,000 USD', '0.01', '1,000 JPY = $6.67']
+  ]}
+/>
+
+Khi đồng định giá khác đồng tiền tài khoản, phải quy đổi. Tỷ giá cũng biến động nên khoản lỗ quy đổi chỉ là ước tính. [Công cụ tính pip và tick](/tools/pip-value) làm việc này.
+
+## Ký quỹ không phải rủi ro
+
+**Ký quỹ (margin)** là tài sản bảo đảm broker giữ để duy trì vị thế. **Rủi ro** là số tiền mất khi giá đi ngược. Đòn bẩy thay đổi cái thứ nhất, không thay đổi cái thứ hai.
+
+Với 0.33 lot vàng ở 2340.00, giá trị danh nghĩa là 0.33 × 100 × 2340.00 = $77,220. Đòn bẩy 1:100 cần ký quỹ $772.20; đòn bẩy 1:500 cần $154.44. Với stop 3.00, lỗ kế hoạch đều là $99.
+
+<Evidence kind="mechanics">Đòn bẩy cao khuếch đại cả lãi lẫn lỗ. Khách hàng có thể mất hết ký quỹ và có thể phải chịu thêm khoản lỗ vượt số tiền nạp ban đầu.</Evidence>
+
+## Máy tính
+
+Widget dùng chung bộ máy tính toán với [công cụ khối lượng vị thế](/tools/position-size).
 
 <PositionSizer />
 
-{/* 5. How to see it on a chart */}
-## Quy Trình Thực Thi
+<RiskGeometry
+  title={{ en: 'The same $100 budget, two stops', vi: 'Cùng ngân sách $100, hai điểm dừng' }}
+  levels={[
+    { kind: 'entry', price: 2340, note: { en: 'both plans', vi: 'cả hai kế hoạch' } },
+    { kind: 'stop', price: 2337, note: { en: '0.33 lot', vi: '0.33 lot' } },
+    { kind: 'stop', price: 2328, note: { en: '0.08 lot', vi: '0.08 lot' } },
+  ]}
+/>
 
-Đừng bao giờ đoán khối lượng lot. Khi bạn phát hiện một setup trên biểu đồ, tuân thủ quy trình cơ học nghiêm ngặt này:
+## Ví dụ có lời giải
 
-1. **Tìm Điểm Vào & Stop:** Dùng phân tích kỹ thuật của bạn (ví dụ mitigation một [Order Block](/knowledge-base/order-block/what-is-ob)) để xác định chính xác nơi bạn sẽ vào lệnh, và chính xác nơi stop loss phải đặt để vô hiệu hóa setup.
-2. **Xác Định Rủi Ro Giá:** Tính khoảng cách giữa hai điểm đó.
-3. **Nhập Vào Máy Tính:** Đưa Số Dư Tài Khoản, % Rủi Ro, Điểm Vào và Stop vào máy tính kích thước.
-4. **Thực Thi:** Máy tính sẽ cho ra một khối lượng lot cụ thể (ví dụ 0.33 lot). Vào sàn/nền tảng và nhập chính xác 0.33 lot.
+Mọi mức giá đều là giả lập. Tài khoản $10,000, rủi ro 1% = $100 nếu không nói khác. Mỗi ví dụ chỉ dùng thông tin biết trước khi vào lệnh, và không ví dụ nào cho biết lệnh kiểu đó thắng thường xuyên đến đâu.
 
-{/* 6. Worked Examples */}
-## Ví Dụ Thực Hành
+### 1. Mua vàng
 
-### Ví Dụ 1: Stop Hẹp (Tăng Khối Lượng)
+Giá vào 2340.00, stop 2337.00. Lỗ mỗi lot = 3.00 × 100 = $300. Lot thô 100 ÷ 300 = 0.333, làm tròn xuống 0.33 lot. Lỗ kế hoạch $99.
 
-**Kịch bản:** Bạn có tài khoản funded $100,000. Quy tắc nghiêm ngặt của bạn là rủi ro 1% mỗi lệnh ($1,000).
-1. Bạn phát hiện một [Optimal Trade Entry](/knowledge-base/ict/ote) hoàn hảo trên EUR/USD ở khung 5 phút.
-2. Setup cho phép một stop loss cực chính xác, chỉ 10 pip.
-3. Bạn đưa vào công thức: $1,000 / (10 pip × $10/pip) = **10.0 Lot**.
-4. Bạn thực thi 10.0 lot. Nếu chạm stop, bạn mất đúng $1,000.
+### 2. Bán vàng có chi phí
 
-**Diễn giải:**
-Vì phân tích kỹ thuật của bạn cho ra một stop loss hẹp, toán học cho phép bạn đòn bẩy lên tới vị thế 10.0 lot khổng lồ mà vẫn tuân thủ nghiêm ngặt giới hạn rủi ro 1%.
+Giá vào 2340.00, stop 2344.00. Spread 0.20, trượt giá 0.10, phí $7 mỗi lot. Lỗ mỗi lot = 400 + 30 + 7 = $437. Khối lượng 0.22 lot, lỗ kế hoạch $96.14. Bỏ qua chi phí sẽ ra 0.25 lot.
 
-### Ví Dụ 2: Stop Rộng (Giảm Khối Lượng)
+### 3. EUR/USD
 
-**Kịch bản:** Bạn có cùng tài khoản $100,000, rủi ro 1% ($1,000).
-1. Bạn phát hiện một lệnh swing vĩ mô trên khung 4 giờ.
-2. Vì là khung thời gian lớn hơn, stop loss theo cấu trúc phải đặt cách 100 pip để an toàn khỏi nhiễu trong phiên.
-3. Bạn đưa vào công thức: $1,000 / (100 pip × $10/pip) = **1.0 Lot**.
-4. Bạn thực thi 1.0 lot. Nếu chạm stop, bạn mất đúng $1,000.
+Giá vào 1.1000, stop 1.0980 (20 pip). Lỗ mỗi lot $200. Khối lượng 0.50 lot, lỗ kế hoạch $100.
 
-**Diễn giải:**
-Thị trường đòi hỏi một stop rộng hơn, nên toán học buộc kích thước vị thế co lại từ 10.0 lot xuống 1.0 lot. Rủi ro đô-la ($1,000) giống hệt Ví Dụ 1. Đây là cách bạn sống sót qua mọi môi trường thị trường.
+### 4. USD/JPY, có quy đổi
 
-{/* 7. Trap Callout */}
-<Callout type="trap" title="Bẫy Lot Cố Định">
-  Cách nhanh nhất để cháy tài khoản là giao dịch một khối lượng lot cố định (ví dụ luôn vào 1.0 lot) bất kể khoảng cách stop loss. Nếu bạn luôn vào 1.0 lot, một lệnh với stop 15 pip rủi ro $150, nhưng một lệnh với stop 60 pip rủi ro $600. Rủi ro của bạn hoàn toàn hỗn loạn và bị chi phối toàn bộ bởi biến động của thị trường, chứ không phải bởi việc quản lý vốn của bạn.
+Giá vào 150.00, stop 149.70 (30 pip). Lỗ mỗi lot = 30,000 JPY = $200 tại 150.00. Khối lượng 0.50 lot. Tại stop tỷ giá là 149.70 nên số thật nhỉnh hơn $100: quy đổi không cố định.
+
+### 5. Stop rộng
+
+Giá vào 2340.00, stop 2328.00. Lỗ mỗi lot $1,200. Khối lượng 0.08 lot, lỗ kế hoạch $96. Stop rộng hơn nghĩa là vị thế nhỏ hơn, không phải rủi ro lớn hơn.
+
+### 6. Thất bại: giá nhảy qua stop
+
+Giữ lệnh ở ví dụ 1 qua cuối tuần và thị trường mở lại tại 2332.00. Stop khớp gần giá mở: 8.00 × 100 × 0.33 = $264, tức 2.64% tài khoản. Định cỡ đúng vẫn không chặn được khoản lỗ.
+
+### 7. Không vào lệnh
+
+Tài khoản $500, rủi ro $5, stop 8.00. Lot thô 0.00625, thấp hơn mức tối thiểu 0.01. Bỏ lệnh. Kéo stop lại gần cho vừa khối lượng là đổi luôn ý tưởng giao dịch.
+
+## Các mô hình định cỡ khác
+
+<CompareTable
+  title="Các mô hình khác nhau thế nào"
+  headers={['Mô hình', 'Cách hoạt động', 'Điểm yếu chính']}
+  rows={[
+    ['Lot cố định', 'Lệnh nào cũng cùng khối lượng', 'Số tiền rủi ro đổi theo độ rộng stop'],
+    ['Số tiền cố định', 'Lệnh nào cũng rủi ro cùng số tiền', 'Tỷ lệ trên vốn tăng khi tài khoản giảm'],
+    ['Tỷ lệ cố định', 'Cùng tỷ lệ trên vốn hiện tại', 'Gỡ lỗ chậm hơn lúc rơi'],
+    ['Kelly', 'Tỷ lệ được chọn để tối đa tăng trưởng dài hạn', 'Cần tỷ lệ thắng và mức trả thật, thứ bạn không biết']
+  ]}
+/>
+
+Với một kèo thắng được *b* đơn vị hoặc mất 1, tỷ lệ Kelly là p − (1 − p) ÷ b. Với p = 0.55 và b = 1 là 10%. Nếu p thật là 0.50 thì tỷ lệ đúng bằng không, và cược 10% sẽ mất tiền theo thời gian. Sai số ước lượng là lý do phải đứng thấp hơn nhiều so với con số Kelly tính ra.
+
+<Callout type="trap" title="Đổi stop để được khối lượng mình muốn">
+Khi số lot trông quá nhỏ, bạn dễ muốn kéo stop lại gần. Stop phải nằm ở nơi ý tưởng thất bại. Chấp nhận khối lượng nhỏ hơn hoặc bỏ lệnh.
 </Callout>
 
-{/* 8. Modern Restatements / Cross-links */}
-## Diễn Giải Theo Các Framework Hiện Đại
+## Tự kiểm tra
 
-- **Prop Firms (FTMO, Topstep):** Định kích thước cố định theo tỷ lệ là nền tảng bắt buộc tuyệt đối để sống sót qua các bài đánh giá prop firm. Vì họ áp giới hạn drawdown hàng ngày nghiêm ngặt (ví dụ 5%), rủi ro hơn 0.5% hay 1.0% mỗi lệnh về mặt toán học đảm bảo bạn sẽ trượt thử thách trong một chuỗi thua thống kê bình thường.
-- **Tiêu Chuẩn Kelly (Kelly Criterion):** Một mô hình định kích thước động, nâng cao hơn, từ toán học/cờ bạc. Dù tối ưu về mặt toán học để tối đa hóa tăng trưởng, Kelly Criterion thường đề nghị rủi ro 10-20% mỗi lệnh, dẫn tới các drawdown tàn phá tâm lý con người. Cố định theo tỷ lệ (1-2%) là tiêu chuẩn ngành thực dụng.
+<Quiz
+  question="Tài khoản $5,000, rủi ro 2%, mua vàng với stop 4.00, 1 lot = 100 oz, không tính phí. Khối lượng bao nhiêu?"
+  options={[
+    { id: 'a', label: '2.50 lot', isCorrect: false, explanation: 'Dính stop sẽ mất $1,000, tức 20% tài khoản.' },
+    { id: 'b', label: '0.25 lot', isCorrect: true, explanation: '$100 ÷ (4.00 × 100) = 0.25 lot.' },
+    { id: 'c', label: '0.40 lot', isCorrect: false, explanation: '0.40 lot mất $160 với stop 4.00, vượt ngân sách $100.' }
+  ]}
+/>
 
-{/* 9. FAQ */}
-## Câu Hỏi Thường Gặp
+<Quiz
+  question="Bạn tăng đòn bẩy từ 1:100 lên 1:500 và giữ nguyên số lot cùng stop. Cái gì thay đổi?"
+  options={[
+    { id: 'a', label: 'Lỗ tại stop lớn gấp năm', isCorrect: false, explanation: 'Khoản lỗ phụ thuộc khối lượng, khoảng cách stop và giá trị hợp đồng. Đòn bẩy không nằm trong công thức đó.' },
+    { id: 'b', label: 'Ký quỹ yêu cầu nhỏ đi; lỗ tại stop không đổi', isCorrect: true, explanation: 'Đòn bẩy quyết định ký quỹ. Cái nguy là ký quỹ thấp cho phép bạn mở vị thế lớn hơn.' },
+    { id: 'c', label: 'Không gì cả', isCorrect: false, explanation: 'Ký quỹ yêu cầu giảm còn một phần năm.' }
+  ]}
+/>
 
-**Hỏi: Vì sao tính rủi ro theo phần trăm thay vì một số tiền cố định (ví dụ luôn $100)?**
-Đáp: Lãi kép. Nếu bạn rủi ro cố định $100 trên tài khoản $10,000, bạn đang rủi ro 1%. Nhưng nếu tài khoản tăng lên $20,000, thì $100 đó giờ chỉ còn 0.5% rủi ro. Bạn đang bóp nghẹt sức mạnh lãi kép. Ngược lại, nếu tài khoản giảm xuống $5,000, thì $100 đó giờ là 2% rủi ro. Một số tiền cố định buộc bạn rủi ro *nhiều hơn* tài khoản khi bạn thua, làm tăng tốc sự sụp đổ. Một tỷ lệ phần trăm cố định tự nhiên co giãn tăng khi bạn thắng và giảm khi bạn thua.
+## Câu hỏi thường gặp
 
-**Hỏi: 1% có phải là quy tắc cho mọi thứ?**
-Đáp: 1% là tiêu chuẩn cho vốn cá nhân. Tuy nhiên, nếu bạn giao dịch một tài khoản prop firm funded với drawdown tối đa 10%, thực ra bạn chỉ đang giao dịch một bộ đệm $10,000 trên một "tài khoản $100k". Trong prop firm, trader chuyên nghiệp thường rủi ro 0.25% đến 0.50% mỗi lệnh để sống sót qua các quy tắc drawdown chặt.
+**Hỏi: Vì sao dùng phần trăm thay vì cố định $100?**
+Đáp: $100 là 1% của $10,000 nhưng là 2% của $5,000: sau khi thua bạn lại rủi ro tỷ lệ lớn hơn. Dùng phần trăm thì số tiền rủi ro co lại khi vốn giảm.
 
-**Hỏi: Nếu tôi không dùng stop loss thì sao?**
-Đáp: Thì việc định kích thước vị thế là bất khả thi, vì Rủi Ro Giá của bạn về mặt kỹ thuật là vô hạn (tài sản về không). Giao dịch không có stop loss không phải là giao dịch; đó là cờ bạc.
+**Hỏi: Tôi dùng tài khoản được cấp vốn với mức sụt giảm tối đa 10%. Nên rủi ro bao nhiêu?**
+Đáp: Hãy định cỡ theo khoản lỗ được phép, không theo số dư danh nghĩa. Với $100,000 và giới hạn $10,000, rủi ro $1,000 mỗi lệnh là một phần mười số bạn được phép mất. Đọc quy định của công ty; mỗi nơi một khác.
 
-{/* 10. Key Takeaways */}
+**Hỏi: Nếu tôi không đặt stop thì sao?**
+Đáp: Khi đó không có mức giá nào xác định khoản lỗ kế hoạch, nên phương pháp này không định cỡ được. Lệnh mua có thể mất toàn bộ giá trị; lệnh bán không có giới hạn trên.
+
 <KeyTakeaways items={[
-  "Đừng bao giờ giao dịch với khối lượng lot cố định. Luôn để khoảng cách stop loss quyết định khối lượng lot.",
-  "Rủi Ro Cố Định Theo Tỷ Lệ nghĩa là rủi ro một phần trăm nghiêm ngặt của số dư tài khoản hiện tại (ví dụ 1%).",
-  "Khi stop loss càng rộng, kích thước vị thế phải càng nhỏ.",
-  "Rủi ro đô-la của bạn phải giống hệt nhau trên mỗi lệnh, bất kể khung thời gian hay công cụ.",
-  "Cách tiếp cận toán học này bảo vệ vốn của bạn trong các chuỗi thua bằng cách tự động thu nhỏ kích thước cược."
+  "Chọn số tiền trước, rồi stop, rồi tính khối lượng và làm tròn xuống.",
+  "Tính cả spread, trượt giá, phí; quy đổi về tiền tài khoản.",
+  "Ký quỹ là tài sản bảo đảm. Rủi ro là khối lượng × khoảng cách stop × giá trị hợp đồng.",
+  "Giá nhảy hoặc trượt có thể làm lỗ lớn hơn kế hoạch.",
+  "Khối lượng dưới mức tối thiểu của broker nghĩa là không vào lệnh."
 ]} />
 
----
-*Tài liệu tham khảo:*
-Định kích thước vị thế theo tỷ lệ cố định (một kỹ thuật quản lý rủi ro tiêu chuẩn). Các công thức trên trang này là số học, không phải khẳng định về hiệu suất.
+## Bài liên quan
+
+[Tại sao rủi ro là tất cả](/knowledge-base/risk-management/why-risk-is-everything) · [Quản lý lệnh và stop](/knowledge-base/risk-management/trade-management-and-stops) · [Stop theo ATR](/knowledge-base/volatility/atr-based-stops) · [Rủi ro phá sản và chuỗi thua](/knowledge-base/risk-management/risk-of-ruin-and-streaks)
+
+<Sources ids={['cftc-glossary', 'cftc-forex-advisory', 'kelly-1956', 'vince-1992']} />

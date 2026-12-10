@@ -1,109 +1,98 @@
 export const frontmatter = {
-  title: 'Bất Đối Xứng Sụt Giảm (Toán Học Của Sự Cháy Tài Khoản)',
-  description: 'Vì sao một khoản thua 50% cần lãi 100% chỉ để hòa vốn. Hiểu toán học lũy thừa của việc bảo toàn vốn.'
+  title: 'Phục Hồi Sụt Giảm',
+  description: 'Vì sao lỗ 50% cần lãi 100%, đo sụt giảm thế nào, đổi khối lượng ảnh hưởng việc gỡ ra sao, và những giới hạn nên viết sẵn.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { Sources } from '../../../../shared/components/Sources';
 import { DrawdownAsymmetry } from '../../components/DrawdownAsymmetry';
+import { Quiz } from '../../components/Quiz';
 
-{/* 1. Hook */}
-Nếu bạn mất $10, bạn chỉ cần kiếm $10 để lấy lại, đúng không? Đúng, theo giá trị danh nghĩa. Nhưng giao dịch là trò chơi của phần trăm. Nếu bạn bắt đầu với $10,000 và mất 50% tài khoản, giờ bạn còn $5,000. Để quay lại $10,000, bạn không cần lãi 50% trên $5,000 đó. Bạn cần lãi 100%. Cái hố bạn đào sâu gấp đôi độ dốc để leo ra. Sự bất đối xứng toán học này hủy hoại nhiều sự nghiệp hơn cả phân tích kỹ thuật tồi.
+# Phục Hồi Sụt Giảm
 
-{/* 2. Definition */}
-Một **Sụt Giảm (Drawdown)** là mức giảm từ đỉnh xuống đáy trong vốn tài khoản giao dịch của bạn. Nó đo lường bạn đã mất bao nhiêu tiền so với số dư đỉnh cao nhất mọi thời đại.
-**Bất Đối Xứng Sụt Giảm (Drawdown Asymmetry)** là quy luật toán học phát biểu rằng: khi sụt giảm của bạn tăng lên, phần trăm lãi cần thiết để phục hồi từ sụt giảm đó tăng theo cấp số *lũy thừa*.
+Mất một nửa của $10,000 thì còn $5,000. Lãi 50% mới được $7,500. Muốn về lại cần 100%.
 
-{/* 3. Deep Explanation */}
-## Đường Cong Bất Đối Xứng
+## Định nghĩa
 
-Toán học của việc phục hồi sụt giảm là tàn nhẫn và không khoan nhượng.
-Công thức tính mức lãi cần thiết để phục hồi từ một sụt giảm là:
-`Lãi Cần Thiết = Sụt Giảm / (1 - Sụt Giảm)`
+**Sụt giảm (drawdown)** là mức rơi từ đỉnh vốn tới đáy sau đó, tính theo phần trăm của đỉnh. Đỉnh là mức vốn cao nhất đã đạt, không phải số dư ban đầu.
 
-Hãy xem điều này diễn ra trong thực tế:
-- **Sụt Giảm 10%:** Bạn giảm từ $10,000 xuống $9,000. Để về $10k, bạn cần kiếm $1,000 trên số dư $9,000. Đó là **lãi 11%**. Một khoản thua 10% cần lãi 11%. Gần như không đáng kể.
-- **Sụt Giảm 20%:** Bạn giảm xuống $8,000. Bạn cần kiếm $2,000 trên số dư $8,000. Đó là **lãi 25%**. Khoảng cách đang nới rộng.
-- **Sụt Giảm 50%:** Bạn giảm xuống $5,000. Bạn cần kiếm $5,000 trên số dư $5,000. Đó là **lãi 100%**. Bạn phải nhân đôi số tiền còn lại chỉ để hòa vốn.
-- **Sụt Giảm 90%:** Bạn giảm xuống $1,000. Bạn cần kiếm $9,000 trên số dư $1,000. Đó là **lãi 900%**. Tài khoản của bạn xem như đã chết.
+`lãi cần = sụt giảm ÷ (1 − sụt giảm)`
 
-### Mệnh Lệnh Sống Còn
-Sự bất đối xứng này là lý do duy nhất vì sao trader chuyên nghiệp ám ảnh việc bảo toàn vốn. Nếu bạn giữ được sụt giảm dưới 15%, mức phục hồi cần thiết gần như 1-đổi-1. Nhưng nếu bạn tilt, giao dịch trả thù, và để tài khoản trượt vào sụt giảm 40%+, toán học về cơ bản đảm bảo bạn sẽ không bao giờ phục hồi nếu không bơm thêm vốn.
-
-{/* 4. Visuals */}
-## Tương Tác: Đường Cong Bất Đối Xứng
-
-Nghiên cứu đường cong bên dưới. Chú ý cách đường tương đối phẳng trong 20% đầu, rồi trở nên hoàn toàn thẳng đứng. Việc của bạn với tư cách trader là không bao giờ để tài khoản chạm phần thẳng đứng của đường cong.
+<Evidence kind="mechanics">Đây là số học. Đường cong này không phải hàm mũ: nó là d ÷ (1 − d), dốc ngày càng nhanh và tăng không giới hạn khi sụt giảm tiến gần 100%.</Evidence>
 
 <DrawdownAsymmetry />
 
-{/* 5. How to see it on a chart */}
-## Cách Chặn Sụt Giảm Của Bạn
+## Cái gì quyết định độ sâu
 
-Bạn không kiểm soát được khi nào chuỗi thua xảy ra. Nhưng bạn *có thể* kiểm soát cái hố sâu tới đâu khi chúng xảy ra.
+1. **Khối lượng mỗi lệnh.** Sau *n* lệnh thua với rủi ro *r* trên vốn hiện tại, sụt giảm là 1 − (1 − r)ⁿ.
+2. **Độ dài chuỗi thua.** Chuỗi dài càng dễ xuất hiện khi số lệnh tăng ([Rủi ro phá sản và chuỗi thua](/knowledge-base/risk-management/risk-of-ruin-and-streaks)).
+3. **Rủi ro đang mở.** Nhiều vị thế cùng thua một lúc giống như một vị thế lớn.
 
-1. **Định Kích Thước Vị Thế Nghiêm Ngặt:** Đừng bao giờ rủi ro hơn 1-2% tài khoản mỗi lệnh (xem [Kích Thước Vị Thế](/knowledge-base/risk-management/position-sizing)). Nếu bạn rủi ro 1% mỗi lệnh, bạn phải thua 10 lệnh liên tiếp mới chạm sụt giảm 10%.
-2. **Áp Giới Hạn Thua Hàng Ngày:** Đặt một quy tắc cứng: nếu bạn mất 3% tài khoản trong một ngày, bạn tắt màn hình và bỏ đi. Điều này ngăn giao dịch trả thù và tilt.
-3. **Giảm Khối Lượng Trong Chuỗi Thua:** Nếu bạn bước vào sụt giảm (ví dụ đang lỗ 5%), cắt rủi ro đi một nửa. Nếu bình thường bạn rủi ro 1%, hãy bắt đầu rủi ro 0.5%. Mục tiêu của bạn trong sụt giảm không phải là gỡ lại tiền ngay lập tức; mà là cầm máu cho tới khi điều kiện thị trường lại khớp với chiến lược của bạn.
+<Evidence kind="convention">Giảm nửa rủi ro sau một mức sụt giảm, hay dừng trong ngày khi lỗ tới mức đặt trước, là những quy tắc phổ biến. Ngưỡng là lựa chọn, không phải kết quả nghiên cứu. Khối lượng nhỏ hơn làm lỗ tiếp theo nhỏ hơn và cũng làm việc gỡ chậm hơn.</Evidence>
 
-{/* 6. Worked Examples */}
-## Ví Dụ Thực Hành
+## Ví dụ có lời giải
 
-### Ví Dụ 1: Người Chuyên Nghiệp (Đi Xuống Có Kiểm Soát)
+Tài khoản giả lập. Vốn ban đầu $10,000 nếu không nói khác.
 
-**Kịch bản:** Một trader gặp chuỗi thua lớn. Họ thua 7 lệnh liên tiếp.
-1. Họ rủi ro nghiêm ngặt 1% mỗi lệnh.
-2. Giờ họ đang trong **sụt giảm 7%**.
-3. Theo công thức `0.07 / (1 - 0.07)`, họ cần **lãi 7.5%** để phục hồi.
-4. Vì họ giao dịch với [Reward:Risk](/knowledge-base/risk-management/breakeven-math) 2:1, họ chỉ cần 4 lệnh thắng để xóa hoàn toàn chuỗi thua 7 lệnh và chạm đỉnh cao mới mọi thời đại.
+### 1. Bảy lệnh thua ở mức 1%
 
-**Diễn giải:**
-Trader nhận một trận đòn thống kê nặng nề, nhưng vì họ kiểm soát rủi ro, họ không bao giờ bước vào phần lũy thừa của đường cong sụt giảm. Phục hồi mang tính toán học, bình tĩnh và tất yếu.
+Mỗi lỗ là 1% vốn hiện tại: 1 − 0.99⁷ = 6.8% sụt giảm, cần +7.3%. Với lệnh thắng 2R (+2% mỗi lệnh), bốn lệnh thắng liên tiếp là gỡ xong. Không có gì bảo đảm bốn lệnh đó sẽ tới.
 
-### Ví Dụ 2: Con Bạc (Vòng Xoáy Tử Thần)
+### 2. Tăng khối lượng sau khi thua
 
-**Kịch bản:** Một trader gặp cùng chuỗi thua. Họ thua 3 lệnh liên tiếp khi rủi ro 2%. Họ lỗ 6%.
-1. Họ tức giận và quyết định "gỡ lại" ở lệnh tiếp theo.
-2. Họ rủi ro 10% tài khoản vào lệnh thứ 4. Nó thua. Họ lỗ 16%.
-3. Họ full-port margin vào lệnh thứ 5, rủi ro 34% tài khoản. Nó thua.
-4. Giờ họ đang trong **sụt giảm 50%**.
-5. Thị trường cuối cùng cũng khớp. Họ vào một lệnh và thắng. Nhưng vì chỉ còn một nửa số tiền, một cú thắng "bình thường" hầu như không nhúc nhích được gì. Họ nhận ra cần lợi nhuận 100% chỉ để quay về nơi họ đã đứng hôm qua.
+Ba lệnh thua 2%, rồi 10%, rồi 34% vốn hiện tại. Vốn: 0.98³ = 94.1%, rồi 84.7%, rồi 55.9%. Sụt giảm 44.1%, cần +78.9%. Ba lệnh đầu chỉ mất chưa tới 6%.
 
-**Diễn giải:**
-Bằng cách từ bỏ rủi ro cố định, trader rơi vào dốc thẳng đứng của đường cong bất đối xứng. Ngay cả khi lợi thế kỹ thuật của họ trở lại, thiệt hại toán học đã quá nghiêm trọng để vượt qua.
+### 3. Cái giá của việc giảm khối lượng
 
-{/* 7. Trap Callout */}
-<Callout type="trap" title="Bẫy Sụt Giảm Của Prop Firm">
-  Các công ty giao dịch tự doanh (tài khoản funded) thường áp quy tắc Sụt Giảm Tối Đa 10%. Nếu bạn chạm -10%, bạn mất tài khoản. Nhiều trader không nhận ra điều này thay đổi phép tính về căn bản. Nếu bạn có một "tài khoản $100,000" với sụt giảm tối đa $10,000, bạn không có $100k. Bạn có một tài khoản $10,000 với đòn bẩy 10:1. Nếu bạn rủi ro 1% của $100k ($1,000), thực ra bạn đang rủi ro **10%** vốn thật mỗi lệnh. Bạn sẽ cháy tài khoản trong 10 lệnh thua. Hãy điều chỉnh kích thước theo *giới hạn sụt giảm* của bạn, không phải số dư danh nghĩa.
+Từ sụt giảm 10% (cần +11.1%) với lệnh thắng 2R: rủi ro 1% thì sáu lệnh thắng liên tiếp gỡ xong; rủi ro 0.5% thì cần mười một. Giảm nửa khối lượng bảo vệ trước lệnh thua tiếp theo và làm đường về chậm lại.
+
+### 4. Giới hạn sụt giảm của công ty cấp vốn
+
+Tài khoản được cấp $100,000 với giới hạn lỗ $10,000. Rủi ro $1,000 mỗi lệnh thì mười lệnh thua liên tiếp là hết. Rủi ro $250 thì bốn mươi. Đọc quy định: có giới hạn đi theo đỉnh vốn hoặc đặt lại theo ngày.
+
+### 5. Đo từ đỉnh
+
+Vốn tăng từ $10,000 lên $12,000 rồi giảm còn $10,200. Tài khoản vẫn lãi 2% so với ban đầu nhưng đang sụt giảm 15%, cần +17.6% để về đỉnh.
+
+### 6. Không vào lệnh
+
+Giới hạn ngày 3% đã viết trước phiên. Sau khi lỗ đủ 3% thì xuất hiện một setup đạt mọi quy tắc. Câu trả lời vẫn là không vào.
+
+<Callout type="trap" title="Tăng khối lượng để gỡ">
+Tăng khối lượng sau khi thua nghĩa là khoản lỗ kế tiếp lớn hơn, trên một tài khoản nhỏ hơn. Nếu nguyên nhân gây sụt giảm chưa đổi, việc này chỉ làm nó sâu thêm.
 </Callout>
 
-{/* 8. Modern Restatements / Cross-links */}
-## Diễn Giải Theo Các Framework Hiện Đại
+## Tự kiểm tra
 
-- **Quỹ Phòng Hộ (Hedge Funds):** Các quỹ chuyên nghiệp thường có giới hạn rủi ro làm giảm kích thước vị thế khi sụt giảm sâu hơn; ngưỡng cụ thể tùy quỹ và ở đây không có nguồn cho con số nào. Ý chính vẫn áp dụng: vì việc phục hồi là bất đối xứng, giảm kích thước sớm rẻ hơn so với phục hồi muộn.
-- **Văn Hóa Giao Dịch Bán Lẻ:** Mạng xã hội tôn vinh việc "gồng lỗ" (diamond hand) qua các sụt giảm khổng lồ. Về mặt toán học, giữ một vị thế -80% với hy vọng nó bật lại là tự sát về mặt thống kê.
+<Quiz
+  question="Tài khoản đang thấp hơn đỉnh 30%. Cần lãi bao nhiêu từ đây để về đỉnh?"
+  options={[
+    { id: 'a', label: '30%', isCorrect: false, explanation: '30% của số dư nhỏ hơn chỉ đưa vốn về 91% của đỉnh.' },
+    { id: 'b', label: '42.9%', isCorrect: true, explanation: '0.30 ÷ 0.70 = 42.9%.' },
+    { id: 'c', label: '60%', isCorrect: false, explanation: 'Công thức là d ÷ (1 − d), không phải 2d.' }
+  ]}
+/>
 
-{/* 9. FAQ */}
-## Câu Hỏi Thường Gặp
+## Câu hỏi thường gặp
 
-**Hỏi: Nếu tôi đang trong sụt giảm sâu, tôi có nên tăng rủi ro để ra nhanh hơn không?**
-Đáp: Đây là ngụy biện Martingale, và đó là cách tài khoản đi từ -50% xuống -100%. Nếu chiến lược của bạn đang lệch pha với thị trường (gây ra sụt giảm), đặt cược *nhiều hơn* tiền vào một chiến lược lệch pha đảm bảo cháy tài khoản. Bạn phải giảm rủi ro, không phải tăng.
+**Hỏi: Sụt giảm tối đa trong kiểm thử có phải mức xấu nhất?**
+Đáp: Không. Nó là mức xấu nhất trong mẫu đó. Dữ liệu dài hơn có thêm cơ hội tạo ra mức sâu hơn, chi phí và điều kiện đổi khác cũng cộng thêm. Hãy quyết định mức bạn chịu được và định cỡ sao cho trường hợp xấu hơn kiểm thử vẫn nằm trong đó.
 
-**Hỏi: Làm sao xử lý sụt giảm về mặt cảm xúc?**
-Đáp: Bằng cách chấp nhận phép tính trước khi đặt lệnh. Nếu bạn thật sự chấp nhận rằng mình có tỷ lệ thắng 40%, bạn phải chấp nhận về mặt toán học rằng một chuỗi thua 5 lệnh là điều chắc chắn về thống kê. Nếu bạn định kích thước vị thế sao cho một chuỗi thua 5 lệnh chỉ tốn bạn 5%, thì không có nỗi đau cảm xúc nào cả.
+**Hỏi: Sụt giảm sâu có nghĩa là chiến lược đã hỏng?**
+Đáp: Chưa chắc. Hãy so với mức mà tỷ lệ thắng và khối lượng dự báo, rồi xem lại trước khi thay đổi.
 
-**Hỏi: "Sụt Giảm Tối Đa" (MDD) trong backtest là gì?**
-Đáp: Đó là mức giảm từ đỉnh xuống đáy lớn nhất mà chiến lược của bạn từng trải qua trong lịch sử. MDD của backtest là một ước lượng lạc quan về trường hợp xấu nhất trong tương lai: lịch sử giao dịch thật càng dài thì càng có chỗ cho mức sụt giảm sâu hơn, và trượt giá cùng spread làm nó tệ thêm. Một số người thực hành lập kế hoạch cho mức sụt giảm gấp 1,5 đến 2 lần con số backtest. Đó là quy tắc kinh nghiệm, không phải con số suy ra. Hãy quyết định trước mức sụt giảm bạn chịu được, và định cỡ để một trường hợp xấu hơn hợp lý vẫn nằm trong đó.
-
-{/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Thua và lãi không đối xứng. Một khoản thua 50% cần lãi 100% để phục hồi.",
-  "Phục hồi sụt giảm mang tính lũy thừa. Hố càng sâu, dốc càng đứng.",
-  "Mục tiêu chính của quản lý rủi ro là giữ sụt giảm dưới 15%, nơi phục hồi vẫn còn tuyến tính.",
-  "Đừng bao giờ tăng rủi ro trong một chuỗi thua. Hãy cắt rủi ro đi một nửa.",
-  "Bảo toàn vốn quan trọng hơn tăng trưởng vốn. Bạn không thể chơi tiếp nếu không còn vốn."
+  "Lãi cần = sụt giảm ÷ (1 − sụt giảm).",
+  "Đo từ đỉnh, không đo từ vốn ban đầu.",
+  "Khối lượng mỗi lệnh quyết định chuỗi thua đưa bạn xuống sâu đến đâu.",
+  "Giảm khối lượng làm chậm cả việc lỗ thêm lẫn việc gỡ.",
+  "Viết giới hạn trước khi cần đến."
 ]} />
 
----
-*Tài liệu tham khảo:*
-Toán học của sự cháy tài khoản. Hồ sơ lợi nhuận bất đối xứng trong quản lý danh mục.
+## Bài liên quan
+
+[Tại sao rủi ro là tất cả](/knowledge-base/risk-management/why-risk-is-everything) · [Rủi ro phá sản và chuỗi thua](/knowledge-base/risk-management/risk-of-ruin-and-streaks) · [Khối lượng vị thế](/knowledge-base/risk-management/position-sizing)
+
+<Sources ids={['vince-1992', 'cftc-forex-advisory']} />

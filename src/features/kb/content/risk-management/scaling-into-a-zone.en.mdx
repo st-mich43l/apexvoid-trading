@@ -1,6 +1,6 @@
-export const frontmatter = { 
-  title: 'Scaling Into a Zone (Laddered Limit Entries)', 
-  description: 'How to ladder limit orders across a Point of Interest while keeping total risk equal to Σ(leg size × distance to stop).' 
+export const frontmatter = {
+  title: 'Scaling Into a Zone (Laddered Limit Entries)',
+  description: 'Laddering limit orders across a zone with one stop: how risk adds up, why stop-outs are normally full size, and when partial fills matter.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
@@ -8,135 +8,166 @@ import { chartRegistry } from '../chartRegistry';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { RiskGeometry } from '../../../../shared/components/RiskGeometry';
+import { Sources } from '../../../../shared/components/Sources';
 import { ScaleInPlanner } from '../../components/ScaleInPlanner';
 import { AnnotatedChart } from '../../../../shared/components/AnnotatedChart';
+import { Quiz } from '../../components/Quiz';
 
 # Scaling Into a Zone
 
 <AnnotatedChart chartData={chartRegistry.SCALE} />
 
-Price rarely reverses at the exact edge of a structural zone such as a Fair Value Gap (FVG) or an Order Block (OB). It may react at the front, in the middle, or only after it has run through most of the zone. Instead of betting on one price, you can place a **ladder of limit orders** across the zone, all sharing **one stop** placed beyond the zone.
+Price does not have to turn at the edge of a zone. A **ladder** places several limit orders across it, all sharing **one stop** beyond the far edge.
 
-<Callout type="note" title="Not 'Zone DCA'">
-Some traders call this "Zone DCA". That is a misnomer. Dollar-cost averaging means buying a fixed amount at **regular time intervals** regardless of price. A ladder is a set of **pre-planned limit orders at chosen prices**, with a hard stop, sized so the total loss is capped. This site calls it **laddered limit entries**.
+<Callout type="note" title="Not dollar-cost averaging">
+Dollar-cost averaging buys a fixed amount at regular time intervals whatever the price. A ladder is a set of limit orders at chosen prices, planned together with a stop. This site calls it laddered limit entries.
 </Callout>
 
-## The risk maths (the part that matters)
+## The Risk Arithmetic
 
-Every rung that fills adds risk. If the stop is hit after all rungs filled, the loss is:
+**Planned risk = Σ (leg size × distance from that leg to the stop) × contract value**
 
-**Total risk = Σ (leg size × distance from that leg's entry to the stop)**
+Choose the leg sizes so that the sum for **all** legs equals your cap, before placing the first order.
 
-in account currency, using the contract value (on XAU/USD, 1 standard lot = 100 oz, so a 1.00 move on 1 lot is $100). Two consequences follow:
+### Example ladder (synthetic XAU/USD short)
 
-1. **Size the ladder from the full-fill case.** Choose leg sizes so that the sum above equals your risk cap (for example 1% or 2% of equity) *before* you place the first order.
-2. **A front-only fill is a smaller position and a smaller loss.** If price reverses after the first rung only, you hold one leg, not the planned total. Your realised risk is that leg's risk. The planned profit is smaller too: the ladder trades a better average price for the chance of being under-sized on the moves that never reach the deep rungs.
+Account $18,000, cap 1% = $180. Supply zone 2660.00–2664.00. Legs of 0.10 lot at 2660.00, 2662.00 and 2664.00. One stop at 2668.00.
 
-### Worked example (idealized numbers, XAU/USD short)
-
-Account $18,000. Risk cap 1% = $180. Supply zone 2660.00–2664.00 (40 pips wide). Three rungs of 0.10 lot at 2660.00, 2662.00 and 2664.00. One stop at 2668.00, above the zone.
-
-| Rungs filled | Position | Distance to stop of each filled leg | Risk if stopped out |
-|---|---|---|---|
-| Front only (2660.00) | 0.10 lot | 80 pips (8.00) | 0.10 × 100 × 8.00 = $80 |
-| Front + middle | 0.20 lot | 80 and 60 pips (8.00, 6.00) | 0.10 × 100 × (8.00 + 6.00) = $140 |
-| All three | 0.30 lot | 80, 60, 40 pips (8.00, 6.00, 4.00) | 0.10 × 100 × (8.00 + 6.00 + 4.00) = $180 |
-
-The weighted average entry with all three filled is 2662.00, so the check is 0.30 lot × 100 × 6.00 = $180, which matches. Notice the realised risk is $80 or $140 on trades where price turns early, and only reaches the $180 cap on the full-fill case.
-
-The stop must sit **outside the zone**. If it sits inside, the deep rungs are entered beyond your invalidation point, and the setup is invalid.
-
-## Laddered entries vs. Martingale
-
-Averaging down is not the same as a planned ladder.
-
-<CompareTable 
-  title="Planned ladder vs. toxic averaging"
-  headers={['Laddered limit entries', 'Martingale / averaging down']}
-  rows={[
-    ['All legs and the stop are fixed before the first order', 'Added reactively, from panic or hope'],
-    ['Total risk is capped (Σ leg size × distance)', 'Risk expands with each add'],
-    ['One structural stop, respected', 'Stop moved or removed'],
-    ['Legs at structural prices in the zone', 'Legs at random prices ("it has to bounce")'],
-    ['Size does not grow after a loss', 'Size is doubled after a loss']
+<RiskGeometry
+  title={{ en: 'Three legs, one stop', vi: 'Ba bậc, một điểm dừng' }}
+  levels={[
+    { kind: 'stop', price: 2668, note: { en: 'all legs', vi: 'mọi bậc' } },
+    { kind: 'entry', price: 2664, note: { en: '0.10 lot · $40', vi: '0.10 lot · $40' } },
+    { kind: 'entry', price: 2662, note: { en: '0.10 lot · $60', vi: '0.10 lot · $60' } },
+    { kind: 'entry', price: 2660, note: { en: '0.10 lot · $80', vi: '0.10 lot · $80' } },
+    { kind: 'target', price: 2650 },
   ]}
 />
 
-## Laddered Limit Entries Planner
+<CompareTable
+  title="Risk, reward and ratio by fill level"
+  headers={['Filled', 'Average entry', 'Open risk to 2668.00', 'Reward at 2650.00', 'Reward ÷ open risk']}
+  rows={[
+    ['Front leg only', '2660.00', '$80', '$100', '1.25R'],
+    ['Two legs', '2661.00', '$140', '$220', '1.57R'],
+    ['All three', '2662.00', '$180', '$360', '2.00R']
+  ]}
+/>
 
-Use the tool below. The table shows, for each rung, the distance to the stop in pips and the **cumulative lots and risk if price fills only up to that rung**. Compare the "filled to here" columns with the full-fill cap.
+## A Stop-Out Is Normally the Full Amount
+
+To travel from the first leg to a stop at 2668.00, price must trade through 2662.00 and 2664.00. Those orders fill on the way. So the $80 and $140 rows are **open risk at that moment**, not typical losses.
+
+A smaller stop-out happens only if you cancel the unfilled legs first, and price later returns to the stop.
+
+This creates an imbalance: losing trades are full size, while winning trades are often smaller, because price left before the deep legs filled.
+
+<CompareTable
+  title="Two mixes of the same ten trades (target 2650.00, stop 2668.00)"
+  headers={['Mix', 'Arithmetic', 'Result']}
+  rows={[
+    ['4 stop-outs, 4 front-only winners, 2 full-fill winners', '4 × −$180 + 4 × $100 + 2 × $360', '+$400'],
+    ['5 stop-outs, 5 front-only winners', '5 × −$180 + 5 × $100', '−$400']
+  ]}
+/>
+
+The second mix wins half its trades and each winner is "1.25R", yet it loses. Measure results against the **planned** risk of $180, not against the risk of the legs that happened to fill.
+
+<Evidence kind="mechanics">A resting limit order may fill partially or not at all. A stop becomes a market order and may fill worse than its price.</Evidence>
+
+## Ladders and Martingale
+
+<CompareTable
+  title="A planned ladder is not averaging down"
+  headers={['Planned ladder', 'Martingale / averaging down']}
+  rows={[
+    ['All legs and the stop fixed before the first order', 'Orders added in reaction to a loss'],
+    ['Total planned risk fixed', 'Risk grows with each add'],
+    ['Stop stays', 'Stop moved or removed'],
+    ['Size does not grow after a loss', 'Size increased after a loss']
+  ]}
+/>
+
+## Planner
 
 <ScaleInPlanner />
 
-<Callout type="trap" title="Laddering to avoid a decision">
-A ladder does not fix a bad zone. If the stop is too wide for the target to pay, **skip the trade**. Do not squeeze the stop inside the zone or add more rungs to "average" your way out. The same entry-zone, stop and target rules apply as for a single order.
+## Building a Ladder
+
+<StepFlow steps={[
+  "**Mark the zone** edges and grade it ([Zone Quality](/knowledge-base/support-resistance/zone-quality)).",
+  "**Place one stop** beyond the far edge, plus a volatility buffer.",
+  "**Size all legs** so the full-fill loss equals your cap.",
+  "**Write the cancel rule:** when are unfilled legs removed, for example when the setup's time window ends or price reaches the target."
+]} />
+
+## Worked Examples
+
+Synthetic prices; the ladder above unless stated. No example says how often a zone holds.
+
+### 1. Short, full fill, target reached
+
+All three legs fill and price falls to 2650.00. Profit $360 = 2.00R of the $180 plan.
+
+### 2. Short, front leg only, target reached
+
+Price turns at 2660.50 and falls to 2650.00. Profit $100, which is 0.56 of the planned $180, even though it is 1.25R on the leg that filled.
+
+### 3. Long, the mirror image
+
+Demand zone 2340.00–2344.00. Legs of 0.10 lot at 2344.00, 2342.00 and 2340.00, stop 2336.00. Distances 8.00, 6.00, 4.00. Full-fill risk $180.
+
+### 4. Failure: stop-out through the zone
+
+All legs fill and price continues to 2668.00. Loss $180. The zone idea is invalid; no further legs are added.
+
+### 5. Failure: gap beyond the stop
+
+The market reopens at 2672.00 with all legs filled. Loss = 0.30 × 100 × (2672.00 − 2662.00) = $300, or 1.67R.
+
+### 6. Ambiguous: cancelled legs
+
+Only the front leg fills, price drifts sideways past the setup's time window, and you cancel the other two. If price now runs to the stop, the loss is $80. Cancelling legs also removes the chance of a better average. Decide the rule before, not during.
+
+### 7. No trade
+
+The only structural target is 2658.00. Full fill earns 4.00 × 100 × 0.30 = $120 against $180 risk, 0.67R. Do not move the stop inside the zone to improve the ratio. Skip.
+
+<Callout type="trap" title="Adding legs to avoid a loss">
+A ladder does not repair a bad zone. Adding a fourth order after price breaks through is averaging down, whatever it is called.
 </Callout>
 
-## Reward Side: R Multiples by Fill Level (Idealized XAU/USD short; $18,000 account)
+## Check Yourself
 
-Use the same ladder as above: rungs of 0.10 lot at 2660.00, 2662.00 and 2664.00, stop 2668.00, and a target at 2650.00 (below the zone).
-
-<CompareTable
-  title="Risk, reward and R at each fill level"
-  headers={['Rungs filled', 'Average entry', 'Risk if stopped', 'Reward at 2650.00', 'R']}
-  rows={[
-    ['Front only (0.10 lot)', '2660.00', '$80', '0.10 × 100 × 10.00 = $100', '1.25R'],
-    ['Front + middle (0.20 lot)', '2661.00', '$140', '0.20 × 100 × 11.00 = $220', '1.57R'],
-    ['All three (0.30 lot)', '2662.00', '$180', '0.30 × 100 × 12.00 = $360', '2.00R']
+<Quiz
+  question="Your three-leg ladder has its stop beyond every leg. Only the first leg has filled and no order is cancelled. If the stop is later hit, what is the planned loss?"
+  options={[
+    { id: 'a', label: 'The first leg’s risk only', isCorrect: false, explanation: 'Price cannot reach the stop without passing the other two limit prices, which fill them on the way.' },
+    { id: 'b', label: 'The full three-leg amount', isCorrect: true, explanation: 'All legs fill before the stop is reached, so plan for the whole amount, plus any slippage.' },
+    { id: 'c', label: 'Nothing, because the zone was not completed', isCorrect: false, explanation: 'Filled legs are open positions with a stop.' }
   ]}
 />
 
-The ratio is best when the deep rungs fill, because the average entry is better. When only the front rung fills, the position is smaller and the ratio is lower. Check that the *front-only* case still clears your minimum before you place the ladder.
+## Frequently Asked Questions
 
-## Building a Ladder in Five Steps
+**Q: How many legs?**
+A: Two or three suit most zones. More legs add management without changing the arithmetic, and the broker minimum limits how small each can be.
 
-<StepFlow steps={[
-  "**Mark the zone** edges (proximal and distal) and grade it ([Zone Quality](/knowledge-base/support-resistance/zone-quality)).",
-  "**Place one stop** beyond the distal edge, plus an ATR buffer.",
-  "**Size for the full-fill case** so that Σ (leg size × distance to stop) equals the risk cap.",
-  "**Place the rungs** at structural prices inside the zone, with no more rungs than the zone can separate.",
-  "**Cancel unfilled rungs** if price closes through the distal edge or the setup's time window ends."
+**Q: Does laddering improve results?**
+A: It changes the average entry and the size by fill level. This site has no measured comparison with a single order on gold. Test it on your own logged trades.
+
+<KeyTakeaways items={[
+  "Size the ladder from the full-fill loss.",
+  "A stop beyond all legs is normally reached only after all have filled: stop-outs are full size.",
+  "Winners are often partial. Measure results against planned risk.",
+  "Write the cancel rule before placing orders.",
+  "Gaps can exceed the plan; adding legs after the fact is averaging down."
 ]} />
-
-## More Worked Examples
-
-### Example 2: the full ladder is stopped out
-
-All three rungs fill and price runs through 2668.00. Loss = $180, which is 1% of $18,000. The cap held. The ladder does not make losing trades smaller than planned; it keeps them at or below the plan.
-
-### Example 3: counter-example, the market never reaches the ladder
-
-Price turns at 2659.00 without touching the first rung at 2660.00. No order fills and there is no trade. A ladder's price improvement has this cost: some moves are missed. If you then chase the move with a market order, you are no longer running the plan.
-
-<Callout type="note" title="Laddering and expectancy">
-The KB has no measured comparison between a single limit order and a ladder on gold. Laddering changes the average entry and the position size by fill level, so its effect on expectancy depends on how often each rung fills. Test it on your own logged trades before treating it as an improvement.
-</Callout>
 
 ## Related Lessons
 
-[Position Sizing](/knowledge-base/risk-management/position-sizing) · [Trade Management & Stops](/knowledge-base/risk-management/trade-management-and-stops) · [ATR-Based Stops](/knowledge-base/volatility/atr-based-stops) · [Supply & Demand Zones](/knowledge-base/support-resistance/supply-and-demand-zones) · [The Risk Checklist](/knowledge-base/risk-management/the-risk-checklist)
+[Position Sizing](/knowledge-base/risk-management/position-sizing) · [Trade Management & Stops](/knowledge-base/risk-management/trade-management-and-stops) · [Supply & Demand Zones](/knowledge-base/support-resistance/supply-and-demand-zones) · [The Risk Checklist](/knowledge-base/risk-management/the-risk-checklist)
 
-## Frequently Asked Questions
-
-**Q: How many rungs should a ladder have?**
-A: Two or three are enough for most zones. More rungs add order management without changing the arithmetic, and a narrow zone gives little room to separate them.
-
-**Q: Does laddering improve results?**
-A: It changes the average entry and the size by fill level. Whether that improves results is untested in the KB, so treat it as a choice to evaluate on your own data.
-
-**Q: Can I add a rung after the stop is set?**
-A: No. All rungs and the stop are fixed before the first order. Adding size afterwards is averaging down.
-
-**Q: What if the stop would have to sit inside the zone?**
-A: Then the zone is too narrow or the stop too tight for the plan. Skip the trade; do not move the stop inside the zone.
-
-<KeyTakeaways items={[
-  "A ladder is a set of pre-planned limit orders with one stop beyond the zone. It is not dollar-cost averaging.",
-  "Total risk = Σ (leg size × distance to stop). Size the full ladder to your risk cap before placing the first order.",
-  "A front-only fill is a smaller position with a lower reward ratio (1.25R versus 2.00R in the example); check that case too.",
-  "The stop goes outside the zone and never moves. Adding size after the plan is set is Martingale.",
-  "Laddering has no measured advantage in the KB; evaluate it on your own logged trades."
-]} />
-
----
-*References:* Standard position-sizing arithmetic (risk = position size × stop distance × contract value). Vince, R. (1992). *The Mathematics of Money Management*. For the definition of dollar-cost averaging: any standard investment text, e.g. Bodie, Kane & Marcus, *Investments*. Arithmetic in examples is computed from the stated numbers. Citations written from memory; verify before relying on them.
+<Sources ids={['cftc-glossary', 'cftc-forex-advisory']} />

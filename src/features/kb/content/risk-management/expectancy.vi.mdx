@@ -1,115 +1,109 @@
 export const frontmatter = {
-  title: 'Kỳ Vọng & R-Multiples',
-  description: 'Cách chứng minh về mặt toán học liệu chiến lược của bạn có thực sự hiệu quả. Rời khỏi đô-la và pip để đo lợi thế thống kê thực sự của bạn.'
+  title: 'Kỳ Vọng và Bội Số R',
+  description: 'Kết quả trung bình mỗi lệnh tính bằng R, trước và sau chi phí, độ bất định của ước lượng, và vì sao số dương không phải lời hứa.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { Sources } from '../../../../shared/components/Sources';
 import { ExpectancyLab } from '../../components/ExpectancyLab';
+import { Quiz } from '../../components/Quiz';
 
-{/* 1. Hook */}
-Trader A kiếm $500 trên một lệnh. Trader B kiếm $5,000 trên một lệnh. Ai là trader giỏi hơn? Người nghiệp dư cho rằng Trader B giỏi hơn vì số tiền lớn hơn. Nhưng nếu Trader B rủi ro $20,000 để kiếm $5,000 đó (một lợi nhuận tệ 0.25:1), trong khi Trader A chỉ rủi ro $100 để kiếm $500 (một lợi nhuận xuất sắc 5:1) thì sao? Số tiền không nói lên điều gì về kỹ năng của một trader hay tính khả thi của hệ thống. Để đánh giá hiệu suất thực sự, chuyên gia đo mọi thứ bằng "R".
+# Kỳ Vọng và Bội Số R
 
-{/* 2. Definition */}
-**R (Risk)** là đơn vị đo lường cơ bản trong giao dịch. Nó đại diện cho lượng vốn chính xác bạn đã rủi ro trên một lệnh. Nếu bạn rủi ro $100, thì 1R = $100. Nếu bạn kiếm $300 trên lệnh đó, bạn đã kiếm +3R.
+Lãi $500 khi rủi ro $100 khác hẳn lãi $500 khi rủi ro $2,000. Đo bằng bội số của số tiền rủi ro thì mới so sánh được.
 
-**Kỳ Vọng (Expectancy)** là một phép tính thống kê cho bạn biết chính xác chiến lược của bạn được kỳ vọng tạo ra bao nhiêu tiền (đo bằng R) trung bình mỗi lệnh, tính cả tỷ lệ thắng và các lệnh thắng/thua trung bình.
+## Định nghĩa
 
-{/* 3. Deep Explanation */}
-## Công Thức Kỳ Vọng
+- **1R:** rủi ro kế hoạch của lệnh. Rủi ro $100 thì lãi $300 là +3R.
+- **Kỳ vọng:** kết quả trung bình mỗi lệnh, tính bằng R.
 
-Để biết bạn có lợi thế toán học hay không, bạn tính Kỳ Vọng mỗi lệnh.
-Công thức là:
-`Kỳ Vọng = (Tỷ lệ Thắng × Lãi Trung Bình theo R) − (Tỷ lệ Thua × Lỗ Trung Bình theo R)`
+`gộp = tỷ lệ thắng × lãi trung bình − tỷ lệ thua × lỗ trung bình`
 
-### Ví Dụ Tính Toán
-Giả sử nhật ký giao dịch của bạn cho thấy như sau qua 100 lệnh gần nhất:
-- **Tỷ Lệ Thắng:** 40% (Bạn thắng 40 lệnh, thua 60 lệnh).
-- **Lãi Trung Bình:** +2.5R (Khi thắng, bạn kiếm gấp 2.5 lần rủi ro).
-- **Lỗ Trung Bình:** -1.0R (Khi thua, bạn mất đúng 1R).
+`ròng = gộp − chi phí trung bình mỗi lệnh`
 
-Đưa vào công thức:
-- Phần Thắng: (0.40 × 2.5R) = +1.0R
-- Phần Thua: (0.60 × 1.0R) = -0.6R
-- **Tổng Kỳ Vọng:** 1.0R - 0.6R = **+0.4R**
+Lệnh đóng hòa vốn cũng thuộc mẫu: tỷ lệ và kết quả trung bình của chúng là số hạng thứ ba.
 
-Điều này nghĩa là *trung bình*, mỗi lần bạn nhấn nút "Mua" hay "Bán", bạn đang kiếm +0.4R. Nếu rủi ro chuẩn của bạn là $100 mỗi lệnh, mỗi cú nhấp chuột đáng giá $40, ngay cả khi lệnh cụ thể đó thua.
+<Evidence kind="mechanics">Công thức là một phép trung bình. Dùng cho tương lai tức là giả định các kết quả độc lập, tỷ lệ thắng và mức trả không đổi. Thị trường thay đổi, và kỳ vọng đo được chỉ là ước lượng của những gì đã tạo ra các lệnh đó.</Evidence>
 
-Nếu Kỳ Vọng của bạn là số dương, bạn có lợi thế toán học. Bạn chỉ cần thực thi hệ thống một cách hoàn hảo qua một mẫu đủ lớn. Nếu Kỳ Vọng âm, bạn đang chầm chậm chảy máu đến chết, bất kể bạn "cảm thấy" tốt về biểu đồ tới đâu.
+## Nó nói gì và không nói gì
 
-{/* 4. Visuals */}
-## Tương Tác: Phòng Thí Nghiệm Kỳ Vọng
-
-Dùng các thanh trượt bên dưới để điều chỉnh Tỷ Lệ Thắng, Lãi Trung Bình và Lỗ Trung Bình. Máy tính sẽ xác định Kỳ Vọng mỗi lệnh của bạn, và biểu đồ sẽ dự phóng đường đi trung bình mượt mà của đường cong vốn qua 100 lệnh.
+Kỳ vọng ròng dương nghĩa là, **nếu** các xác suất và mức trả đó tiếp tục đúng, trung bình qua nhiều lệnh sẽ dương. Nó không nói rằng lệnh tiếp theo, một trăm lệnh tiếp theo hay tài khoản của bạn sẽ lãi.
 
 <ExpectancyLab />
 
-{/* 5. How to see it on a chart */}
-## Tư Duy Theo Xác Suất
+## Ước lượng chắc chắn đến đâu?
 
-Một khi bạn biết hệ thống của mình có kỳ vọng dương (ví dụ +0.35R), giao dịch biến từ một tàu lượn cảm xúc căng thẳng thành một hoạt động sòng bạc thống kê nhàm chán.
+Sai số chuẩn của số trung bình bằng độ lệch chuẩn của kết quả lệnh chia cho √n. Với độ lệch chuẩn 1.5R và 100 lệnh, nó khoảng 0.15R, nên khoảng 95% xấp xỉ là ±0.30R. Kỳ vọng đo được +0.20R vẫn phù hợp với bất cứ giá trị nào từ khoảng −0.10R đến +0.50R.
 
-1. **Tư Duy Sòng Bạc:** Một sòng bạc không quan tâm nếu người chơi tiếp theo trúng jackpot ở máy đánh bạc. Họ biết cỗ máy được lập trình với kỳ vọng dương cho nhà cái qua 10,000 lượt quay. Bạn phải nhìn các lệnh của mình theo cùng cách đó.
-2. **Vi Mô và Vĩ Mô:** Ở mức vi mô (một lệnh đơn), kết quả hoàn toàn ngẫu nhiên. Nó có thể thắng, có thể thua. Nhưng ở mức vĩ mô (một chuỗi 100 lệnh), kết quả chắc chắn về mặt toán học, do Kỳ Vọng của bạn quyết định.
-3. **Thực Thi Là Tất Cả:** Kỳ Vọng chỉ hiệu quả nếu bạn thực thi hệ thống một cách nhất quán. Nếu bạn tùy tiện dời stop loss hay chốt lời sớm, bạn phá vỡ phép tính. Bạn không còn giao dịch một hệ thống nữa; bạn đang cờ bạc.
+<Evidence kind="research">Kiểm thử quy tắc trên dữ liệu quá khứ còn có vấn đề chọn lọc: thử nhiều biến thể thì biến thể tốt nhất trông hay một phần do may. Hãy đếm số biến thể đã thử và kiểm tra biến thể được chọn trên dữ liệu chưa dùng.</Evidence>
 
-{/* 6. Worked Examples */}
-## Ví Dụ Thực Hành
+## Ví dụ có lời giải
 
-### Ví Dụ 1: Con Rùa (Tỷ Lệ Thắng Thấp, R Cao)
+Nhật ký giả lập. Mỗi ví dụ nói điều đã đo được, không nói điều sẽ xảy ra.
 
-**Kịch bản:** Một trader theo xu hướng bắt các cú lớn nhưng thường bị chặt tơi tả.
-- Tỷ Lệ Thắng: 25%
-- Lãi TB: +4.0R
-- Lỗ TB: -1.0R
-- Kỳ Vọng = (0.25 × 4.0) - (0.75 × 1.0) = 1.0 - 0.75 = **+0.25R**
+### 1. Tỷ lệ thắng vừa, lãi lớn hơn lỗ
 
-**Diễn giải:**
-Trader này thua 3 trên mỗi 4 lệnh. Về mặt tâm lý, điều này rất khổ. Tuy nhiên, vì các lệnh thắng khổng lồ (4R), họ có kỳ vọng dương cực kỳ có lãi là +0.25R mỗi lệnh. Qua 100 lệnh, họ sẽ ròng +25R.
+40% thắng 2.5R, 60% thua 1R: gộp +0.40R. Chi phí 0.1R: +0.30R. Sau 100 lệnh tổng kỳ vọng là +30R, với khoảng dao động rộng quanh đó.
 
-### Ví Dụ 2: Scalper (Tỷ Lệ Thắng Cao, R Thấp)
+### 2. Hiếm khi thắng lớn
 
-**Kịch bản:** Một scalper chốt lời nhỏ, nhanh nhưng thỉnh thoảng để lệnh thua chạy.
-- Tỷ Lệ Thắng: 70%
-- Lãi TB: +0.5R
-- Lỗ TB: -1.5R
-- Kỳ Vọng = (0.70 × 0.5) - (0.30 × 1.5) = 0.35 - 0.45 = **-0.10R**
+25% thắng 4R, 75% thua 1R: gộp +0.25R. Chuỗi thua dài là một phần của kiểu này.
 
-**Diễn giải:**
-Trader này thắng liên tục. Họ cảm thấy tuyệt vời 70% thời gian. Nhưng về mặt toán học, kỳ vọng của họ âm (-0.10R mỗi lệnh). Họ chắc chắn sẽ cháy tài khoản qua một mẫu đủ lớn. Họ không có lợi thế; họ có một ảo ảnh.
+### 3. Thắng nhỏ thường xuyên, thua lớn hơn
 
-{/* 7. Trap Callout */}
-<Callout type="trap" title="Bẫy Phương Sai (Đường Đi Gồ Ghề)">
-  Biểu đồ Phòng Thí Nghiệm Kỳ Vọng cho thấy một đường thẳng mượt mà dự phóng lợi nhuận của bạn qua 100 lệnh. **Giao dịch thật không bao giờ trông như thế.** Trong thực tế, đường cong vốn của bạn sẽ cực kỳ gồ ghề. Bạn có thể thua 8 lệnh liên tiếp (một sụt giảm khó chịu) trước khi chạm một chuỗi thắng. Kỳ Vọng là kết quả *trung bình* qua một mẫu lớn. Bạn phải dùng toán học [Bất Đối Xứng Sụt Giảm](/knowledge-base/risk-management/drawdown-recovery) để đảm bảo rủi ro của bạn đủ nhỏ để sống sót qua những thung lũng gồ ghề không thể tránh khỏi.
+70% thắng 0.5R, 30% thua 1.5R: gộp −0.10R. Thắng đa số ngày mà trung bình vẫn lỗ.
+
+### 4. Dương trước chi phí, âm sau chi phí
+
+52% thắng và 48% thua, đều 1R: gộp +0.04R. Chi phí 0.1R: −0.06R.
+
+### 5. Có lệnh hòa vốn
+
+40% thắng 2R, 40% thua 1R, 20% đóng hòa: gộp +0.40R. Bỏ lệnh hòa khỏi mẫu sẽ thổi phồng thành +0.50R.
+
+### 6. Mơ hồ: dữ liệu ngắn
+
+Hai mươi lệnh, 12 thắng 8 thua 1R: +0.20R. Với độ lệch chuẩn gần 1R, sai số chuẩn khoảng 0.22R. Không phân biệt được với số không.
+
+### 7. Thất bại: số trung bình che mất thay đổi
+
+50 lệnh đầu trung bình +0.35R, 50 lệnh sau −0.15R. Tổng cho +0.10R. Hãy xem kết quả theo giai đoạn và theo điều kiện thị trường, không chỉ một con số.
+
+<Callout type="trap" title="Coi trung bình kiểm thử là thu nhập">
+"+0.4R mỗi lệnh với rủi ro $100 là $40 một lệnh" không phải lịch trả lương. Từng kết quả là −$100 hoặc +$250, và chính số trung bình cũng có thể sai.
 </Callout>
 
-{/* 8. Modern Restatements / Cross-links */}
-## Diễn Giải Theo Các Framework Hiện Đại
+## Tự kiểm tra
 
-- **Tiến Sĩ Van Tharp:** Khái niệm đo hiệu suất theo "R-multiples" được nhà tâm lý học giao dịch Tiến sĩ Van Tharp phổ biến mạnh mẽ. Nó cách mạng hóa giao dịch bán lẻ bằng cách loại bỏ số tiền đô-la và tập trung hoàn toàn vào thực thi thống kê.
-- **SMC / ICT:** Các mô hình SMC/ICT được thiết kế quanh một stop nhỏ tại một vùng và mục tiêu ở xa, cho R-multiple kế hoạch cao (xem [các mảng Premium/Discount](/knowledge-base/ict/pd-arrays)). 5R theo kế hoạch không phải 5R thực hiện được: stop sát cũng bị chạm thường hơn, và không nguồn nào trong KB đo ảnh hưởng ròng lên kỳ vọng.
+<Quiz
+  question="40% thắng trung bình 2R, 60% thua trung bình 1R, chi phí 0.1R mỗi lệnh. Kỳ vọng ròng?"
+  options={[
+    { id: 'a', label: '+0.20R', isCorrect: false, explanation: 'Đó là số gộp: 0.40 × 2 − 0.60 × 1.' },
+    { id: 'b', label: '+0.10R', isCorrect: true, explanation: '0.80 − 0.60 − 0.10 = +0.10R.' },
+    { id: 'c', label: '+0.70R', isCorrect: false, explanation: 'Khoản lỗ và chi phí phải trừ đi, không cộng vào.' }
+  ]}
+/>
 
-{/* 9. FAQ */}
-## Câu Hỏi Thường Gặp
+## Câu hỏi thường gặp
 
-**Hỏi: Tôi cần bao nhiêu lệnh để tính Kỳ Vọng thực sự của mình?**
-Đáp: Không có con số kỳ diệu. Độ bất định của R trung bình giảm theo căn bậc hai của số lệnh: sai số chuẩn bằng độ lệch chuẩn mỗi lệnh chia cho √n. Với độ lệch chuẩn khoảng 1,5R, 100 lệnh vẫn để lại sai số chuẩn khoảng 0,15R, nên ngay cả 100 lệnh cũng không chứng minh được một lợi thế nhỏ. Dưới khoảng 30 lệnh của *cùng một* setup phần lớn là nhiễu. Hãy coi kỳ vọng là một ước lượng có khoảng dao động, không phải sự thật.
+**Hỏi: Cần bao nhiêu lệnh?**
+Đáp: Không có con số cố định. Lợi thế càng nhỏ càng cần nhiều lệnh: muốn giảm một nửa độ bất định phải có gấp bốn số lệnh.
 
-**Hỏi: Lỗ trung bình của tôi đúng -1.0R. Vì sao nó lại có thể khác?**
-Đáp: Nếu bạn luôn tôn trọng stop loss, lỗ trung bình của bạn nên rất gần -1.0R. Tuy nhiên, trượt giá (trong các sự kiện tin tức) có thể gây lỗ -1.1R. Ngược lại, nếu bạn chủ động quản lý lệnh và cắt lỗ sớm khi cấu trúc gãy trước khi stop bị chạm, lỗ trung bình của bạn có thể là -0.6R, cải thiện đáng kể kỳ vọng.
+**Hỏi: Vì sao lỗ trung bình của tôi khác 1R?**
+Đáp: Trượt giá và giá nhảy làm lỗ lớn hơn. Đóng sớm theo quy tắc viết sẵn có thể làm lỗ nhỏ hơn, đồng thời cũng đổi tỷ lệ thắng.
 
-**Hỏi: Tôi có nên nhắm kỳ vọng cao nhất có thể không?**
-Đáp: Có, nhưng thực tế, bất kỳ hệ thống nào tạo kỳ vọng trên **+0.20R** đều xuất sắc. Nếu bạn tạo +0.50R trở lên, bạn đang in tiền.
-
-{/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Ngừng tư duy theo đô-la hay pip. Đo mọi rủi ro và phần thưởng theo bội số của 'R'.",
-  "Kỳ Vọng là công thức toán học chứng minh liệu chiến lược của bạn có lợi thế thực sự hay không.",
-  "Kỳ vọng dương nghĩa là bạn sẽ kiếm tiền qua một mẫu lớn, bất kể kết quả từng lệnh.",
-  "Bạn không thể đánh giá kỳ vọng dựa trên 3 lệnh. Bạn phải theo dõi qua 50-100 lệnh.",
-  "Một khi bạn chứng minh được kỳ vọng, việc duy nhất của bạn là thực thi cơ học hoàn hảo."
+  "Kỳ vọng là kết quả trung bình mỗi lệnh tính bằng R; hãy báo cáo sau chi phí.",
+  "Nó mô tả một mẫu. Dùng cho tương lai là giả định xác suất và mức trả không đổi.",
+  "Dữ liệu ngắn quá nhiễu để tách lợi thế nhỏ khỏi số không.",
+  "Số dương không bảo đảm có lãi."
 ]} />
 
----
-*Tài liệu tham khảo:*
-Lý thuyết R-Multiple và toán học Kỳ Vọng, được Tiến sĩ Van Tharp phổ biến trong *Trade Your Way to Financial Freedom*.
+## Bài liên quan
+
+[Tỷ lệ thắng và lợi nhuận:rủi ro](/knowledge-base/risk-management/breakeven-math) · [Rủi ro phá sản và chuỗi thua](/knowledge-base/risk-management/risk-of-ruin-and-streaks) · [Khối lượng vị thế](/knowledge-base/risk-management/position-sizing)
+
+<Sources ids={['tharp-1999', 'aronson-2006']} />

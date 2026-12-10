@@ -229,11 +229,11 @@ const CH: ChartData[] = [
  },
  {
   id:"SCALE", title:"Scaling Into a Zone", sub:"execution · laddered limit entries",
-  def:"Split one planned position across a zone instead of firing at a single price. Cap total risk (Σ leg size × distance to stop) with one stop beyond the zone; ladder the fills to improve the average entry and survive being early. A front-only fill is a smaller position. This is planned scale-in — not averaging down.",
+  def:"Split one planned position across a zone instead of firing at a single price. Cap total risk (Σ leg size × distance to stop) with one stop beyond the zone; ladder the fills to improve the average entry. A front-only fill is a smaller position; a stop-out after a full fill loses the whole planned amount. This is planned scale-in — not averaging down.",
   read:[
     "Treat the entry as a <b>zone, not a line</b>. Here: supply 4174–4180, one stop above at 4184.",
-    "Decide <b>total size</b> so risk from the avg entry to the stop = your cap (0.20 lot ≈ 2%).",
-    "<b>Ladder the fills</b>: 0.05 at 4174/4176/4178/4180 → avg ≈ 4177. Early reversal? already filled. Runs the zone? better average + full size.",
+    "Decide <b>total size</b> so the loss from the average entry to the stop = your cap (here 0.20 lot × 7.00 = $140 before costs).",
+    "<b>Ladder the fills</b>: 0.05 at 4174/4176/4178/4180 → avg ≈ 4177. Early reversal: only the front legs fill. Price through the zone: all legs fill, and a stop-out loses the full planned amount.",
     "On reversal, <b>scale out</b>: bank partial at TP1, push stop to breakeven, let the rest run."
   ],
   trap:"This is NOT martingale. Legit scale-in has a <b>hard stop</b> and a <b>fixed total size set up front</b>. Adding to a loser with no stop to \"lower the average\" is how accounts blow up.",
@@ -241,7 +241,7 @@ const CH: ChartData[] = [
   c:[[4162,4166,4160,4165],[4165,4170,4164,4169],[4169,4174,4168,4173],[4173,4176,4172,4176],[4176,4178,4175,4178],[4178,4181,4177,4180],[4180,4182,4176,4177],[4177,4178,4170,4171],[4171,4172,4164,4165],[4165,4166,4158,4160],[4160,4162,4154,4156],[4156,4158,4150,4152]],
   a:[
     {t:"zone",p1:4180,p2:4174,color:"bear",label:"supply · sell zone"},
-    {t:"level",p:4184,dash:1,color:"ema",label:"stop 4184 · risk cap 2%"},
+    {t:"level",p:4184,dash:1,color:"ema",label:"stop 4184 · $140 at 0.20 lot"},
     {t:"level",p:4177,dash:1,color:"accent2",label:""},
     {t:"entries",pts:[{i:2,p:4174},{i:3,p:4176},{i:4,p:4178},{i:5,p:4180}],label:"0.05 ×4 → avg 4177"},
     {t:"level",p:4165,dash:1,color:"ok",label:"TP1 · scale out"},

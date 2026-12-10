@@ -7,12 +7,17 @@ import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { CompareTable } from '../../../../shared/components/CompareTable';
 import { StepFlow } from '../../../../shared/components/StepFlow';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { Sources } from '../../../../shared/components/Sources';
+import { Quiz } from '../../components/Quiz';
 
 # Risk of Ruin & Losing Streaks
 
-**Risk of ruin** is the probability that an account falls to a level where trading can no longer continue. The KB uses a **50% drawdown** as the ruin level, which is a convention; at that point a 100% gain is needed to recover ([Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery)).
+**Risk of ruin** is the probability that an account falls to a level where trading can no longer continue. This site uses a **50% drawdown** as the ruin level; at that point a 100% gain is needed to recover ([Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery)).
 
-Accounts rarely fail because the analysis was poor. They fail because the size per trade was too large for the losing streaks that ordinary variance produces.
+<Evidence kind="convention">The 50% ruin level is a choice. A funded-account rule or your own tolerance may end trading much earlier.</Evidence>
+
+A size that is too large for ordinary losing streaks can end an account even when the trade selection has an edge.
 
 <Callout type="warn" title="Streaks are normal; their length depends on win rate and sample size">
 Streaks of five to seven losses are routine over a long record. Much longer streaks are plausible but not certain. The table below shows the actual probabilities. Size your risk so that the streak you expect to meet is survivable, and the one you hope never to meet is not fatal.
@@ -20,7 +25,7 @@ Streaks of five to seven losses are routine over a long record. Much longer stre
 
 ## How Often Do Streaks Occur?
 
-The table assumes each trade is independent with a fixed win rate. Real trades are not perfectly independent and win rates drift, so treat the numbers as a baseline. They are computed exactly with a simple recursion, so you can reproduce them.
+The table assumes each trade is independent with a fixed win rate and a fixed outcome distribution. Real trades can be correlated and conditions change, which can make long streaks more likely than shown. They are computed exactly with a simple recursion, so you can reproduce them.
 
 <CompareTable
   title="Chance of at least one losing streak of this length"
@@ -66,7 +71,7 @@ For a simplified model (each trade wins or loses exactly one unit, win probabili
   ]}
 />
 
-The model has strong assumptions: a known win rate, independent trades and symmetric payoffs. A 55% win rate estimated from a short record is uncertain, and the true figure may be lower. At a win rate of 50% or less, the model gives ruin as certain in the long run.
+The model has strong assumptions: a known win rate, independent trades and symmetric payoffs. A 55% win rate estimated from a short record is uncertain, and the true figure may be lower. At a win rate of 50% or less with equal wins and losses, the model gives ruin as certain in the long run. Costs are not in this model and make every row worse.
 
 ## Sizing for a Streak
 
@@ -91,9 +96,32 @@ After 10 losses at 5%: $10,000 × 0.95¹⁰ = $5,987, a 40.1% drawdown. Recovery
 
 A trader risks 1% on a strategy with a 50% win rate, 1R wins and 1R losses, and spread and commission that cost about 0.1R per trade. Expectancy = 0.5 × 1 − 0.5 × 1 − 0.1 = −0.10R per trade. Small size delays the loss; after 200 trades the expected result is about −20R, or −20% at 1R = 1%. Sizing controls how fast you lose, and expectancy decides whether you do ([Expectancy](/knowledge-base/risk-management/expectancy)).
 
+### Example 4: a lower win rate
+
+At 40% wins over 100 trades, the chance of at least one run of five or more losses is 97.6%. A trader with large winners and this win rate should expect such runs and size for them.
+
+### Example 5: ambiguous, the win rate is uncertain
+
+At 2% risk (25 units) the model gives 0.66% ruin for a 55% win rate. If the true rate is 50%, it gives certain ruin in the long run. Five percentage points are well inside the error of a short record.
+
+### Example 6: no trade, correlated positions
+
+Three open trades each risk 2% and all depend on a weak US dollar. If they stop out together the account loses about 6% in one event, which the independent-trades tables do not describe. Reduce size or decline the third trade.
+
 <Callout type="trap" title="Treating a short record as a known win rate">
 A win rate of 60% over 20 trades could easily be a true rate of 45%. Ruin estimates built on a short record look precise and are not. Use a conservative win rate, test with a larger sample, and keep a margin of safety in the size.
 </Callout>
+
+## Check Yourself
+
+<Quiz
+  question="Risk is 2% of current equity per trade. What is the drawdown after 10 straight losses?"
+  options={[
+    { id: 'a', label: '20%', isCorrect: false, explanation: 'That would be 2% of the starting balance each time. Each loss here is 2% of what is left.' },
+    { id: 'b', label: '18.3%', isCorrect: true, explanation: '1 − 0.98¹⁰ = 18.3%.' },
+    { id: 'c', label: '10%', isCorrect: false, explanation: 'Ten losses of 2% cost far more than 10%.' }
+  ]}
+/>
 
 ## Related Lessons
 
@@ -121,5 +149,4 @@ A: It is a model. Use it to compare sizes against one another, not to trust the 
   "Win-rate estimates from short records are unreliable; keep a margin of safety in the size."
 ]} />
 
----
-*References:* Vince, R. (1992). *The Mathematics of Money Management*. Feller, W. (1968). *An Introduction to Probability Theory and Its Applications* (gambler's ruin). Tharp, V. K. (2007). *Trade Your Way to Financial Freedom*. The streak and drawdown figures are computed from the stated assumptions. Citations written from memory; verify before relying on them.
+<Sources ids={['feller-1950', 'vince-1992']} />

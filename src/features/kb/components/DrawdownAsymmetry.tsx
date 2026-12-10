@@ -1,7 +1,15 @@
 import { type FC } from 'react';
 import { recovery } from '../../../shared/trading/risk.ts';
+import { useLanguage } from '../../../shared/hooks/useLanguage';
+
+const COPY = {
+  en: { title: 'Drawdown recovery is asymmetric', lead: 'A loss needs a larger percentage gain to recover:', axis: 'drawdown →', dd: 'Drawdown', gain: 'Gain to recover', takeaway: 'Takeaway', body: 'After a 50% loss the account must gain 100% to get back to even. The required gain grows faster than the loss at every step.' },
+  vi: { title: 'Phục hồi sụt giảm là bất đối xứng', lead: 'Một khoản lỗ cần mức lãi phần trăm lớn hơn để gỡ lại:', axis: 'sụt giảm →', dd: 'Sụt giảm', gain: 'Lãi cần để gỡ', takeaway: 'Điều cần nhớ', body: 'Sau khi lỗ 50%, tài khoản phải lãi 100% mới về lại điểm cũ. Mức lãi cần thiết luôn tăng nhanh hơn mức lỗ.' },
+} as const;
 
 export const DrawdownAsymmetry: FC = () => {
+  const { lang } = useLanguage();
+  const text = COPY[lang];
   const W = 440, H = 260, l = 48, r = 16, t = 18, b = 34;
   const x0 = 0, x1 = 0.7, y0 = 0, y1 = 250;
   
@@ -22,9 +30,9 @@ export const DrawdownAsymmetry: FC = () => {
   return (
     <div className="w-full bg-bg-surface border border-border rounded-lg p-6 my-6">
       <div className="mb-6">
-        <h3 className="text-lg font-bold text-text m-0">Drawdown recovery is asymmetric</h3>
+        <h3 className="text-lg font-bold text-text m-0">{text.title}</h3>
         <p className="text-sm text-text-muted mt-1">
-          A loss needs a bigger gain to recover: <code>gain = DD / (1 − DD)</code>.
+          {text.lead} <code>gain = DD / (1 − DD)</code>
         </p>
       </div>
       
@@ -58,7 +66,7 @@ export const DrawdownAsymmetry: FC = () => {
               <circle cx={x(0.5)} cy={y(Math.min(y1, fn(0.5)))} r="3.6" fill="var(--color-bear)" />
               <text x={x(0.5)} y={y(Math.min(y1, fn(0.5)))-9} textAnchor="middle" fontFamily="monospace" fontSize="10" fill="var(--color-text)" fontWeight="600">50→100%</text>
               
-              <text x={l} y={H-1} fontFamily="monospace" fontSize="10" fill="var(--color-text-muted)">drawdown →</text>
+              <text x={l} y={H-1} fontFamily="monospace" fontSize="10" fill="var(--color-text-muted)">{text.axis}</text>
             </svg>
           </div>
         </div>
@@ -67,8 +75,8 @@ export const DrawdownAsymmetry: FC = () => {
           <table className="w-full text-right text-sm font-mono border-collapse">
             <thead>
               <tr>
-                <th className="text-left py-2 px-3 text-text-muted font-medium uppercase tracking-wider border-b border-border text-xs">Drawdown</th>
-                <th className="py-2 px-3 text-text-muted font-medium uppercase tracking-wider border-b border-border text-xs">Gain to recover</th>
+                <th className="text-left py-2 px-3 text-text-muted font-medium uppercase tracking-wider border-b border-border text-xs">{text.dd}</th>
+                <th className="py-2 px-3 text-text-muted font-medium uppercase tracking-wider border-b border-border text-xs">{text.gain}</th>
               </tr>
             </thead>
             <tbody>
@@ -87,8 +95,8 @@ export const DrawdownAsymmetry: FC = () => {
           </table>
           
           <div className="mt-6 border-l-2 border-bear bg-bear/5 p-3 rounded-r text-sm text-text-muted leading-relaxed">
-            <b className="text-xs font-mono text-bear uppercase tracking-wider block mb-1">Takeaway</b>
-            Losing 50% requires a <span className="text-bear font-bold">+100%</span> gain to get back to even. Protect the downside first; the upside takes care of itself.
+            <b className="text-xs font-mono text-bear uppercase tracking-wider block mb-1">{text.takeaway}</b>
+            {text.body}
           </div>
         </div>
       </div>

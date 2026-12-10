@@ -95,7 +95,7 @@ export default function EntryZoneTool() {
   };
 
   return <ToolShell slug="entry-zone" assumptions={[
-    t('Every leg shares one stop. The budget is sized on the full fill, so a partial fill risks less.', 'Mọi lệnh dùng chung một điểm dừng. Ngân sách tính theo khớp toàn bộ, nên khớp một phần rủi ro ít hơn.'),
+    t('Every leg shares one stop and the budget is sized on the full fill. Price must pass every leg to reach a stop beyond them, so a normal stop-out is the full-fill loss. A partial row applies only if you cancel the unfilled legs.', 'Mọi lệnh dùng chung một điểm dừng và ngân sách tính theo khớp toàn bộ. Giá phải đi qua mọi lệnh mới tới được điểm dừng phía sau, nên dính stop thông thường là lỗ khớp đủ. Dòng khớp một phần chỉ đúng khi bạn hủy các lệnh chưa khớp.'),
     t('Legs are filled in the order price reaches them. Each lot size is rounded down to the broker step.', 'Lệnh khớp theo thứ tự giá chạm tới. Khối lượng mỗi lệnh làm tròn xuống theo bước lot của broker.'),
     t('The per-order maximum limits one leg; the aggregate limit caps all legs together and scales them down.', 'Lot tối đa mỗi lệnh giới hạn từng lệnh; giới hạn tổng áp cho tất cả và thu nhỏ đồng đều.'),
     t('The stop is only ever rounded away from the entries. A rule that fails is reported, not fixed for you.', 'Điểm dừng chỉ được làm tròn ra xa giá vào. Quy tắc không đạt sẽ được báo, công cụ không tự sửa.'),

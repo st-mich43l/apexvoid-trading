@@ -1,115 +1,109 @@
 export const frontmatter = {
   title: 'Expectancy & R-Multiples',
-  description: 'How to mathematically prove if your strategy actually works. Moving away from dollars and pips to measure your true statistical edge.'
+  description: 'Average result per trade in R, gross and net of costs, how uncertain an estimate is, and why a positive figure is not a promise.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
+import { CompareTable } from '../../../../shared/components/CompareTable';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { Sources } from '../../../../shared/components/Sources';
 import { ExpectancyLab } from '../../components/ExpectancyLab';
+import { Quiz } from '../../components/Quiz';
 
-{/* 1. Hook */}
-Trader A makes $500 on a trade. Trader B makes $5,000 on a trade. Who is the better trader? The amateur assumes Trader B is better because the dollar amount is higher. But what if Trader B risked $20,000 to make that $5,000 (a terrible 0.25:1 return), while Trader A risked only $100 to make their $500 (a brilliant 5:1 return)? Dollar amounts tell you nothing about a trader's skill or the viability of their system. To evaluate true performance, professionals measure everything in "R".
+# Expectancy & R-Multiples
 
-{/* 2. Definition */}
-**R (Risk)** is the base unit of measurement in trading. It represents the exact amount of capital you risked on a single trade. If you risk $100, then 1R = $100. If you make $300 on that trade, you made +3R. 
+A $500 gain from risking $100 is a different result from a $500 gain from risking $2,000. Measuring in multiples of the amount risked makes them comparable.
 
-**Expectancy** is a statistical calculation that tells you exactly how much money (measured in R) your strategy is expected to generate on average per trade, factoring in both your win rate and your average winners/losers.
+## Definitions
 
-{/* 3. Deep Explanation */}
-## The Expectancy Formula
+- **1R:** the planned risk on the trade. With $100 at risk, +$300 is +3R.
+- **Expectancy:** the average result per trade, in R.
 
-To know if you have a mathematical edge, you calculate Expectancy per trade. 
-The formula is:
-`Expectancy = (Win % × Average Win in R) − (Loss % × Average Loss in R)`
+`gross = win rate × average win − loss rate × average loss`
 
-### Example Calculation
-Let's say your trading journal shows the following over your last 100 trades:
-- **Win Rate:** 40% (You win 40 trades, you lose 60 trades).
-- **Average Win:** +2.5R (When you win, you make 2.5 times your risk).
-- **Average Loss:** -1.0R (When you lose, you lose exactly 1R).
+`net = gross − average cost per trade`
 
-Plug it into the formula:
-- Win Side: (0.40 × 2.5R) = +1.0R
-- Loss Side: (0.60 × 1.0R) = -0.6R
-- **Total Expectancy:** 1.0R - 0.6R = **+0.4R**
+Trades that close at breakeven count in the sample too: their share and their average result are a third term.
 
-This means that *on average*, every time you click the "Buy" or "Sell" button, you are making +0.4R. If your standard risk is $100 per trade, every click of the mouse is worth $40, even if that specific trade results in a loss. 
+<Evidence kind="mechanics">The formula is an average. Applying it to the future assumes that outcomes are independent and that win rate and payoffs stay the same. Markets change, and a measured expectancy is only an estimate of what produced those trades.</Evidence>
 
-If your Expectancy is a positive number, you have a mathematical edge. You just need to execute the system flawlessly over a large sample size. If your Expectancy is negative, you are slowly bleeding to death, no matter how "good" you feel about your charts.
+## What It Does and Does Not Say
 
-{/* 4. Visuals */}
-## Interactive: The Expectancy Lab
-
-Use the sliders below to adjust your Win Rate, Average Win, and Average Loss. The calculator will determine your Expectancy per trade, and the chart will project the smooth, average path of your equity curve over 100 trades.
+A positive net expectancy means that, **if** those probabilities and payoffs continue to hold, the average over many trades is positive. It does not say that the next trade, the next hundred trades or your account will gain.
 
 <ExpectancyLab />
 
-{/* 5. How to see it on a chart */}
-## Thinking in Probabilities
+## How Uncertain Is the Estimate?
 
-Once you know your system has a positive expectancy (e.g., +0.35R), trading transforms from a stressful emotional rollercoaster into a boring, statistical casino operation.
+The standard error of an average is the standard deviation of trade results divided by √n. With a standard deviation of 1.5R and 100 trades, it is about 0.15R, so a rough 95% range is ±0.30R. A measured +0.20R is then compatible with anything from about −0.10R to +0.50R.
 
-1. **The Casino Mindset:** A casino does not care if the next player hits the jackpot on the slot machine. They know the machine is programmed with a positive expectancy for the house over 10,000 spins. You must view your trades the same way.
-2. **The Micro vs. The Macro:** In the micro (a single trade), the outcome is completely random. It could win, it could lose. But in the macro (a series of 100 trades), the outcome is mathematically certain, dictated by your Expectancy.
-3. **Execution is Everything:** Expectancy only works if you execute the system consistently. If you randomly move your stop loss or take profits early, you break the math. You are no longer trading a system; you are gambling.
+<Evidence kind="research">Testing trading rules on past data also carries a selection problem: after trying many variations, the best one looks good partly by chance. Count the variations you tried and test the chosen one on data you did not use.</Evidence>
 
-{/* 6. Worked Examples */}
 ## Worked Examples
 
-### Example 1: The Turtle (Low Win Rate, High R)
+Synthetic journals. Each states what was measured, not what will happen.
 
-**Scenario:** A trend trader catches massive moves but gets chopped up often.
-- Win Rate: 25%
-- Avg Win: +4.0R
-- Avg Loss: -1.0R
-- Expectancy = (0.25 × 4.0) - (0.75 × 1.0) = 1.0 - 0.75 = **+0.25R**
+### 1. Moderate win rate, larger wins
 
-**Walkthrough:**
-This trader loses 3 out of every 4 trades. Psychologically, this is grueling. However, because their winners are massive (4R), they have a highly profitable positive expectancy of +0.25R per trade. Over 100 trades, they will net +25R.
+40% wins at 2.5R, 60% losses at 1R: gross +0.40R. With 0.1R costs: +0.30R. Over 100 trades the expected total is +30R, with a wide range around it.
 
-### Example 2: The Scalper (High Win Rate, Low R)
+### 2. Rare large wins
 
-**Scenario:** A scalper takes tiny, quick profits but occasionally lets a loser run.
-- Win Rate: 70%
-- Avg Win: +0.5R
-- Avg Loss: -1.5R
-- Expectancy = (0.70 × 0.5) - (0.30 × 1.5) = 0.35 - 0.45 = **-0.10R**
+25% wins at 4R, 75% losses at 1R: gross +0.25R. Long losing runs are part of this profile.
 
-**Walkthrough:**
-This trader wins constantly. They feel amazing 70% of the time. But mathematically, their expectancy is negative (-0.10R per trade). They are guaranteed to blow their account over a large enough sample size. They do not have an edge; they have an illusion.
+### 3. Frequent small wins, larger losses
 
-{/* 7. Trap Callout */}
-<Callout type="trap" title="The Variance Trap (The Jagged Path)">
-  The Expectancy Lab chart shows a smooth, straight line projecting your profit over 100 trades. **Live trading never looks like this.** In reality, your equity curve will be heavily jagged. You might lose 8 trades in a row (a nasty drawdown) before hitting a streak of winners. Expectancy is the *average* outcome over a large sample. You must use [Drawdown Asymmetry](/knowledge-base/risk-management/drawdown-recovery) math to ensure your risk is small enough to survive the inevitable jagged valleys.
+70% wins at 0.5R, 30% losses at 1.5R: gross −0.10R. It wins most days and loses money on average.
+
+### 4. Positive before costs, negative after
+
+52% wins and 48% losses, both 1R: gross +0.04R. With 0.1R costs: −0.06R.
+
+### 5. With breakeven trades
+
+40% wins at 2R, 40% losses at 1R, 20% closed at breakeven: gross +0.40R. Dropping the breakeven trades from the sample would overstate it at +0.50R.
+
+### 6. Ambiguous: a short record
+
+Twenty trades, 12 wins and 8 losses of 1R: +0.20R. With a standard deviation near 1R, the standard error is about 0.22R. The record cannot be told apart from zero.
+
+### 7. Failure: the average hid a change
+
+The first 50 trades average +0.35R and the next 50 average −0.15R. The total says +0.10R. Check results by period and by market condition, not only in one number.
+
+<Callout type="trap" title="Treating a back-test average as income">
+"+0.4R per trade at $100 risk is $40 a trade" is not a payment schedule. Individual results are −$100 or +$250, and the average itself may be wrong.
 </Callout>
 
-{/* 8. Modern Restatements / Cross-links */}
-## Modern Framework Translations
+## Check Yourself
 
-- **Dr. Van Tharp:** The concept of measuring performance in "R-multiples" was heavily popularized by trading psychologist Dr. Van Tharp. It revolutionized retail trading by stripping away dollar amounts and focusing entirely on statistical execution.
-- **SMC / ICT:** SMC/ICT models are designed around a small stop at a zone and a distant target, which gives a high planned R-multiple (see [Premium/Discount arrays](/knowledge-base/ict/pd-arrays)). A planned 5R is not a realized 5R: a tight stop is also hit more often, and no source in this KB measures the net effect on expectancy.
+<Quiz
+  question="40% wins averaging 2R, 60% losses averaging 1R, costs 0.1R per trade. Net expectancy?"
+  options={[
+    { id: 'a', label: '+0.20R', isCorrect: false, explanation: 'That is gross: 0.40 × 2 − 0.60 × 1.' },
+    { id: 'b', label: '+0.10R', isCorrect: true, explanation: '0.80 − 0.60 − 0.10 = +0.10R.' },
+    { id: 'c', label: '+0.70R', isCorrect: false, explanation: 'Losses and costs must be subtracted, not added.' }
+  ]}
+/>
 
-{/* 9. FAQ */}
 ## Frequently Asked Questions
 
-**Q: How many trades do I need to calculate my true Expectancy?**
-A: There is no magic number. The uncertainty of your average R shrinks with the square root of the number of trades: the standard error is the per-trade standard deviation divided by √n. With a standard deviation of about 1.5R, 100 trades leave a standard error of roughly 0.15R, so even 100 trades cannot prove a small edge. Fewer than about 30 trades of the *same* setup is mostly noise. Treat expectancy as an estimate with a range, not a fact.
+**Q: How many trades do I need?**
+A: There is no fixed number. The smaller the edge, the more trades are needed: halving the uncertainty takes four times as many.
 
-**Q: My average loss is exactly -1.0R. Why would it ever be different?**
-A: If you always respect your stop loss, your average loss should be very close to -1.0R. However, slippage (during news events) might cause a loss of -1.1R. Conversely, if you actively manage trades and cut a loser early when structure breaks before your stop is hit, your average loss might be -0.6R, which vastly improves your expectancy.
+**Q: Why might my average loss differ from 1R?**
+A: Slippage and gaps make losses larger. Closing early, if that is your written rule, can make them smaller, and also changes the win rate.
 
-**Q: Should I aim for the highest expectancy possible?**
-A: Yes, but realistically, any system that produces an expectancy above **+0.20R** is excellent. If you are generating +0.50R or higher, you are printing money.
-
-{/* 10. Key Takeaways */}
 <KeyTakeaways items={[
-  "Stop thinking in dollars or pips. Measure all risk and reward in multiples of 'R'.",
-  "Expectancy is the mathematical formula that proves whether your strategy has a true edge.",
-  "A positive expectancy means you will make money over a large sample size, regardless of individual trade outcomes.",
-  "You cannot evaluate your expectancy based on 3 trades. You must track it over 50-100 trades.",
-  "Once you prove your expectancy, your only job is flawless mechanical execution."
+  "Expectancy is the average result per trade in R; report it net of costs.",
+  "It describes a sample. Applying it forward assumes the same probabilities and payoffs.",
+  "Short records are too noisy to separate a small edge from zero.",
+  "A positive figure does not guarantee profit."
 ]} />
 
----
-*References:*
-R-Multiple Theory and Expectancy mathematics, popularized by Dr. Van Tharp in *Trade Your Way to Financial Freedom*.
+## Related Lessons
+
+[Win Rate vs Reward:Risk](/knowledge-base/risk-management/breakeven-math) · [Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks) · [Position Sizing](/knowledge-base/risk-management/position-sizing)
+
+<Sources ids={['tharp-1999', 'aronson-2006']} />

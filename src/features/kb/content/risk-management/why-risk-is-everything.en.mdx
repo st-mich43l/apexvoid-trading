@@ -1,36 +1,45 @@
-export const frontmatter = { 
-  title: 'Why Risk is Everything', 
-  description: 'Risk is the amount you lose if your stop is hit. Why sizing and survival matter more than predicting the next move, with checkable numbers.' 
+export const frontmatter = {
+  title: 'Why Risk is Everything',
+  description: 'Risk is what you lose if the trade fails. Why sizing decides survival, what a stop can and cannot promise, and checkable examples.'
 };
 
 import { Callout } from '../../../../shared/components/Callout';
 import { KeyTakeaways } from '../../../../shared/components/KeyTakeaways';
 import { StepFlow } from '../../../../shared/components/StepFlow';
 import { CompareTable } from '../../../../shared/components/CompareTable';
+import { Evidence } from '../../../../shared/components/FrameworkClaim';
+import { RiskGeometry } from '../../../../shared/components/RiskGeometry';
+import { Sources } from '../../../../shared/components/Sources';
+import { Quiz } from '../../components/Quiz';
 
 # Why Risk is Everything
 
-Much trading education spends its time on entries: patterns, indicators and bias. Sizing and exits get less attention, even though they decide how much a wrong trade costs. That is an observation about common habits, not a measured split.
-
-You cannot control whether a given trade wins. You can control how much it costs when it loses. That is what risk management does.
+You cannot control whether a given trade wins. You can control how large the position is, and so roughly how much it costs when it fails. Risk management is the set of written rules that does this.
 
 ## Definition
 
-In this KB, **risk** on a trade is the amount you lose if the stop is hit: position size × stop distance × contract value. On XAU/USD, 1 lot = 100 oz and 1 pip = $0.10, so 0.10 lot with a 5.00 stop (50 pips) risks 0.10 × 100 × 5.00 = $50.
+**Planned risk** is the amount you expect to lose if the trade closes at your stop: position size × stop distance × contract value, plus costs. On XAU/USD with a 100 oz contract, 0.10 lot and a 5.00 stop (50 pips) is 0.10 × 100 × 5.00 = $50 before costs.
 
-**Risk management** is the set of written rules that cap that number per trade, per day and for the account as a whole. See [Position Sizing](/knowledge-base/risk-management/position-sizing) for the calculation.
+**Realised loss** is what the account actually loses. It can differ.
 
-<Callout type="warn" title="A high win rate does not protect you">
-Win rate alone says nothing about profit. Take a 60% win rate with an average win of 0.5R and an average loss of 1R. Expectancy per trade = 0.60 × 0.5 − 0.40 × 1.0 = −0.10R. The strategy wins most trades and still loses money. See [Expectancy](/knowledge-base/risk-management/expectancy).
-</Callout>
+<Evidence kind="mechanics">A stop order becomes a market order when its price is reached, so it can fill at a worse price. Leveraged forex customers can lose more than their margin, and in some cases more than their deposit. A stop limits the loss you plan for; it does not guarantee a maximum.</Evidence>
+
+<RiskGeometry
+  title={{ en: 'Planned risk and reward on one long', vi: 'Rủi ro và lợi nhuận kế hoạch của một lệnh mua' }}
+  levels={[
+    { kind: 'target', price: 2350, note: { en: '+10.00 = 2R', vi: '+10.00 = 2R' } },
+    { kind: 'entry', price: 2340, note: { en: '0.20 lot', vi: '0.20 lot' } },
+    { kind: 'stop', price: 2335, note: { en: '-5.00 = 1R', vi: '-5.00 = 1R' } },
+  ]}
+/>
 
 ## Survival Comes First
 
-The first job is to stay in the game. A loss has to be recovered from a smaller balance, so the gain needed grows faster than the loss. The required gain is loss ÷ (1 − loss).
+A loss has to be recovered from a smaller balance, so the gain needed is loss ÷ (1 − loss). It grows faster than the loss.
 
 <CompareTable
   title="Gain needed to recover from a drawdown"
-  headers={['Drawdown', 'Gain needed to get back to the start', 'Example on $10,000']}
+  headers={['Drawdown', 'Gain needed', 'Example on $10,000']}
   rows={[
     ['10%', '11.1%', '$9,000 needs +$1,000'],
     ['20%', '25.0%', '$8,000 needs +$2,000'],
@@ -40,59 +49,79 @@ The first job is to stay in the game. A loss has to be recovered from a smaller 
   ]}
 />
 
-The curve is steep rather than exponential: each extra point of drawdown costs more than the last to recover. This is why many risk guides suggest limiting a single trade to 1–2% of equity. That range is a widely taught convention, not a law. See [Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery).
+A high win rate does not remove this. With 60% wins of 0.5R and 40% losses of 1R, expectancy is 0.60 × 0.5 − 0.40 × 1.0 = −0.10R per trade: most trades win and the account still shrinks.
 
 ## The Three Layers of a Risk Plan
 
 <StepFlow steps={[
-  "**Per trade:** a fixed percentage of equity, converted to lots from the stop distance ([Position Sizing](/knowledge-base/risk-management/position-sizing)).",
-  "**Per day:** a loss limit chosen in advance. When it is hit, you stop. The KB does not prescribe the number; write yours down before the session.",
-  "**Per account:** the drawdown at which you stop trading and review. Losing streaks are a statistical certainty over a long record ([Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks))."
+  "**Per trade:** a fixed share of equity, converted to lots from the stop distance ([Position Sizing](/knowledge-base/risk-management/position-sizing)).",
+  "**Per day:** a loss limit written before the session. When it is hit, you stop.",
+  "**Per account:** the drawdown at which you stop and review ([Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks))."
 ]} />
 
-## Worked Examples (Idealized XAU/USD; $10,000 account; 1 pip = $0.10)
+<Evidence kind="convention">Many guides teach 1–2% of equity per trade. It is a widely used convention, not a law or a research result. Choose the number from the drawdown you can tolerate, then test it against the streak table.</Evidence>
 
-### Example 1: sizing from the stop
+## Worked Examples
 
-Risk 1% = $100. Stop distance 5.00 (50 pips). Lots = 100 ÷ (5.00 × 100) = 0.20 lot. If the stop is hit, the loss is 0.20 × 100 × 5.00 = $100, which is 1% of the account. Recovery needs $100 ÷ $9,900 = 1.01%.
+All prices are synthetic. Account $10,000, planned risk 1% = $100 unless stated. XAU/USD, 1 lot = 100 oz. Costs are ignored unless stated. One result never shows how often a setup works.
 
-### Example 2: sizing up on a "perfect" setup
+### 1. Long: size from the stop
 
-The same trade sized at 10% risks $1,000. A stop-out leaves $9,000 and needs +11.1% to recover. The setup did not change; the cost of being wrong rose tenfold. Nothing on the chart tells you which trade is the loser in advance.
+Known before entry: entry 2340.00, stop 2335.00. Size = 100 ÷ (5.00 × 100) = 0.20 lot. If the stop fills at 2335.00 the loss is $100. The idea is invalidated at the stop.
 
-### Example 3: counter-example, the plan that was not kept
+### 2. Short: the same budget, a different stop
 
-A trader plans 1% risk (0.20 lot, stop at 5.00). The trade goes against them and they widen the stop to 8.00 "to give it room". The stop is hit anyway. Loss = 0.20 × 100 × 8.00 = $160, or 1.6% instead of 1%. A risk cap only works if the stop stays where the size was calculated. The KB rule is that a stop is never widened ([Trade Management & Stops](/knowledge-base/risk-management/trade-management-and-stops)).
+Entry 2340.00, stop 2344.00 (4.00 above). Size = 100 ÷ (4.00 × 100) = 0.25 lot. Planned loss $100. The stop is nearer, so the position is larger; the money at risk is the same.
+
+### 3. Same chart, ten times the size
+
+At 10% risk the long in example 1 becomes 2.00 lot and a $1,000 planned loss. A stop-out leaves $9,000, which needs +11.1% to recover. Nothing on the chart told you which trade would be the loser.
+
+### 4. Failure: the stop slips
+
+Example 1 is entered, then news moves price and the stop fills at 2333.50 instead of 2335.00. Loss = 0.20 × 100 × 6.50 = $130, or 1.3R. The plan was sound and the loss still exceeded it. Leave room for this: it is why the per-day limit should not be set exactly at a multiple of 1R.
+
+### 5. Ambiguous: two trades, one driver
+
+You hold a long XAU/USD and a long EUR/USD, each risking $100. Both are partly bets against the US dollar. They are not independent, so a dollar rally can stop out both for $200. How correlated they are changes over time; if you are unsure, count them as one risk.
+
+### 6. No trade: the minimum size is too large
+
+Account $500, risk 1% = $5, stop 8.00 wide. The smallest position, 0.01 lot, would lose 0.01 × 100 × 8.00 = $8. That exceeds the budget, so there is no valid position. The answer is to skip, not to tighten the stop.
 
 <Callout type="trap" title="Sizing up because a setup feels certain">
-The feeling of certainty comes from the trader, not from the market. A confident setup can fail to a news release, a large order or ordinary noise. Size is set by the stop distance and the risk cap, and confidence is not an input. If you want to take only your best setups, take fewer of them at the same size.
+Confidence is a feeling, not a measured probability. A convincing setup can still fail to a news release, a large order or ordinary noise. Size comes from the stop distance and the risk cap.
 </Callout>
 
-## Related Lessons
+## Check Yourself
 
-[Position Sizing](/knowledge-base/risk-management/position-sizing) · [Expectancy](/knowledge-base/risk-management/expectancy) · [Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery) · [Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks) · [The Risk Checklist](/knowledge-base/risk-management/the-risk-checklist)
+<Quiz
+  question="A $10,000 account falls 20%. What gain on the remaining balance returns it to $10,000?"
+  options={[
+    { id: 'a', label: '20%', isCorrect: false, explanation: '20% of $8,000 is $1,600, which leaves $9,600. The base is smaller than before the loss.' },
+    { id: 'b', label: '25%', isCorrect: true, explanation: 'You need $2,000 on $8,000: 0.20 ÷ (1 − 0.20) = 25%.' },
+    { id: 'c', label: '40%', isCorrect: false, explanation: '40% of $8,000 is $3,200, more than the $2,000 lost.' }
+  ]}
+/>
 
 ## Frequently Asked Questions
 
-**Q: Is 1% the right number for everyone?**
-A: No. 1–2% is a common convention. The right number depends on your stop width, how many trades you run at once and how large a drawdown you can tolerate. Test it with the streak table in [Risk of Ruin & Streaks](/knowledge-base/risk-management/risk-of-ruin-and-streaks).
-
 **Q: Can good risk management fix a strategy with no edge?**
-A: No. It slows the loss; it cannot create a profit. A strategy with negative expectancy still loses at 0.5% risk, only more slowly.
-
-**Q: Why not risk more when I am confident?**
-A: Confidence is not a measured probability. Using it to set size turns your mood into a risk parameter.
+A: No. It slows the loss. A strategy with negative expectancy still loses at 0.5% risk, only more slowly.
 
 **Q: Should risk be the same on every trade?**
-A: Keeping it constant is the simplest rule and the one the KB uses. Variable sizing needs a tested reason and a written rule.
+A: A constant share is the simplest rule and the one this site uses. Variable sizing needs a tested reason and a written rule.
 
 <KeyTakeaways items={[
-  "Risk on a trade is position size × stop distance × contract value; it is the loss if the stop is hit.",
-  "Win rate alone says nothing: 60% wins at 0.5R against 1R losses is −0.10R per trade.",
+  "Planned risk = size × stop distance × contract value, plus costs. The realised loss can be larger.",
   "The gain needed to recover is loss ÷ (1 − loss): 50% down needs +100%.",
-  "A risk plan has three layers: per trade, per day, per account. Write all three before you trade.",
-  "A cap only works if the stop is kept where the size was calculated; widening it breaks the cap."
+  "Write a limit per trade, per day and for the account before trading.",
+  "1–2% per trade is a convention, not a law.",
+  "If the smallest position exceeds the budget, there is no trade."
 ]} />
 
----
-*References:* Vince, R. (1992). *The Mathematics of Money Management*. Tharp, V. K. (2007). *Trade Your Way to Financial Freedom* (2nd ed.). Elder, A. (2002). *Come Into My Trading Room* (the 2% and 6% rules). Percentages in the tables are computed from the stated formulas. Citations written from memory; verify before relying on them.
+## Related Lessons
+
+[Position Sizing](/knowledge-base/risk-management/position-sizing) · [Expectancy](/knowledge-base/risk-management/expectancy) · [Drawdown Recovery](/knowledge-base/risk-management/drawdown-recovery) · [The Risk Checklist](/knowledge-base/risk-management/the-risk-checklist)
+
+<Sources ids={['cftc-glossary', 'cftc-forex-advisory', 'vince-1992']} />

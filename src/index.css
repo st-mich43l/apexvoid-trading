@@ -134,6 +134,8 @@
 .prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; margin: 1.6rem 0; border-collapse: collapse; font-size: .92rem; -webkit-overflow-scrolling: touch; }
 .prose th { border-bottom: 1px solid var(--av-border); padding: .75rem; color: var(--av-text); text-align: left; font-weight: 600; }
 .prose td { border-bottom: 1px solid var(--av-border); padding: .75rem; color: var(--av-muted); vertical-align: top; }
+/* Wide tables scroll; breaking inside a cell would split prices and words mid-way. */
+.prose th, .prose td { overflow-wrap: normal; word-break: normal; }
 .prose hr { margin: 2rem 0; border-color: var(--av-border); }
 .prose img, .prose svg, .prose canvas, .prose video { max-width: 100%; }
 .prose img, .prose video { height: auto; }

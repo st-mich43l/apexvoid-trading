@@ -47,3 +47,20 @@ export function FrameworkClaim({ observable, claim }: FrameworkClaimProps) {
     </div>
   );
 }
+
+const KINDS = {
+  mechanics: { en: 'Established mechanics', vi: 'Cơ chế đã xác lập', edge: 'border-l-ok' },
+  research: { en: 'Empirical evidence', vi: 'Bằng chứng thực nghiệm', edge: 'border-l-accent' },
+  framework: { en: 'Trading framework', vi: 'Khung giao dịch', edge: 'border-l-warn' },
+  convention: { en: 'ApexVoid convention', vi: 'Quy ước ApexVoid', edge: 'border-l-warn' },
+} as const;
+
+/** Labels one claim with its evidence category (see content-standards.md). */
+export function Evidence({ kind, children }: { kind: keyof typeof KINDS; children: ReactNode }) {
+  const { lang } = useLanguage();
+  return (
+    <aside data-evidence={kind} className={`my-5 rounded-md border border-border border-l-4 ${KINDS[kind].edge} bg-bg-elevated px-4 py-3 text-sm leading-relaxed text-text-muted`}>
+      <strong className="mr-2 text-text">{KINDS[kind][lang]}.</strong>{children}
+    </aside>
+  );
+}

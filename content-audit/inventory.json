@@ -1,0 +1,1033 @@
+{
+ "updated": "2026-12-10",
+ "lessons": [
+  {
+   "id": "confluence/grading-levels",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "confluence/stacking-factors",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "confluence/what-is-confluence",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "divergence/regular-vs-hidden",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "divergence/trading-divergence-safely",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "divergence/what-divergence-is",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "dow-theory/connection-to-modern-frameworks",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "dow-theory/criticisms-limitations",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "dow-theory/origins-history",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "dow-theory/the-six-tenets",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "dow-theory/trend-mechanics",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "foundations/candles-volume",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "foundations/liquidity-intuition",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "foundations/market-structure",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "foundations/timeframes-mtf",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "gold-context/dxy-and-real-yields",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "gold-context/risk-on-risk-off",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "gold-context/the-economic-calendar",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "gold-context/trading-around-news",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "gold-context/why-gold-moves",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "ict/judas-swing",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "ict/killzones-sessions",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "ict/ote",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "ict/pd-arrays",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "key-levels/pdh-pdl-pwh-pwl",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "key-levels/round-numbers",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "key-levels/session-high-low",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "key-levels/swing-high-low",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "liquidity/buy-side-vs-sell-side",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "liquidity/inducement-and-becoming-liquidity",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "liquidity/sweeps-grabs-and-stop-hunts",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "liquidity/the-liquidity-map",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "liquidity/using-liquidity-as-a-target",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "liquidity/what-liquidity-is",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "momentum/dynamic-support-resistance",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "momentum/ema-200-the-trend-filter",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "momentum/ema-50-and-the-stack",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "momentum/golden-and-death-cross",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "momentum/momentum-shift",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "momentum/what-an-ema-is",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "order-block/identify-manually",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "order-block/mitigation-retest",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "order-block/real-vs-fake",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "order-block/what-is-ob",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "price-action/bos",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "price-action/choch",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "price-action/displacement-imbalance",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "price-action/reading-without-indicators",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "risk-management/breakeven-math",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P1",
+     "dimension": "math",
+     "issue": "Breakeven formula and widget ignored costs.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "technical",
+     "issue": "Called a 30% win rate at 3R wildly profitable and any point under the curve a bleed to zero.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Stated an unsupported industry-standard 2:1 minimum.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "No short, ambiguous or no-trade case.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "fixed",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "ok",
+    "examples": "open",
+    "translation": "ok"
+   }
+  },
+  {
+   "id": "risk-management/drawdown-recovery",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P0",
+     "dimension": "math",
+     "issue": "Called the recovery curve exponential.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P0",
+     "dimension": "math",
+     "issue": "Escalation example reported a 50% drawdown for sizes that compound to 44.1%.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P0",
+     "dimension": "technical",
+     "issue": "Said drawdowns beyond 40% essentially guarantee no recovery.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "technical",
+     "issue": "Called recovery from a seven-loss streak inevitable and under 15% almost one-to-one.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "fixed",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "ok",
+    "examples": "open",
+    "translation": "ok"
+   }
+  },
+  {
+   "id": "risk-management/expectancy",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P0",
+     "dimension": "technical",
+     "issue": "Said long-run outcomes are mathematically certain and a positive figure will make money.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "technical",
+     "issue": "Unsupported quality thresholds and casino analogy.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "math",
+     "issue": "Costs and breakeven trades missing from the calculation.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "fixed",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "ok",
+    "examples": "open",
+    "translation": "ok"
+   }
+  },
+  {
+   "id": "risk-management/position-sizing",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P0",
+     "dimension": "technical",
+     "issue": "Said sizing keeps dollar loss exact and a stop-out loses exactly the budget.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P0",
+     "dimension": "technical",
+     "issue": "Said risking over 0.5–1% mathematically guarantees failing a funded-account challenge.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "math",
+     "issue": "Said dollar risk is identical on every trade, which contradicts fractional sizing.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "technical",
+     "issue": "Unsupported Kelly range of 10–20%, with no formula or assumptions.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "technical",
+     "issue": "Missing pip value, currency conversion, costs, volume rounding, minimum size and margin versus risk.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P3",
+     "dimension": "translation",
+     "issue": "Vietnamese used a different number format from English and the calculators.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "fixed",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "ok",
+    "examples": "open",
+    "translation": "fixed"
+   }
+  },
+  {
+   "id": "risk-management/risk-of-ruin-and-streaks",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P1",
+     "dimension": "technical",
+     "issue": "Unsupported claim about why accounts usually fail.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "technical",
+     "issue": "Assumptions omitted correlation and costs.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "visuals",
+     "issue": "Tables only; no diagram.",
+     "status": "open"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P3",
+     "dimension": "translation",
+     "issue": "Vietnamese used a different number format from English and the calculators.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "ok",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "open",
+    "examples": "open",
+    "translation": "fixed"
+   }
+  },
+  {
+   "id": "risk-management/scaling-into-a-zone",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P0",
+     "dimension": "technical",
+     "issue": "Presented smaller losses from partial fills as typical, although a stop beyond all legs is reached only after all fill. Also corrected in the ladder widget and the Entry Zone Planner note.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "visuals",
+     "issue": "Chart text claimed the ladder helps survive being early and quoted a 2% risk with no account size.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Did not show that losers are full size while winners are often partial.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    },
+    {
+     "severity": "P3",
+     "dimension": "visuals",
+     "issue": "The annotated chart text has no Vietnamese version.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "ok",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "open",
+    "examples": "open",
+    "translation": "ok"
+   }
+  },
+  {
+   "id": "risk-management/the-risk-checklist",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P2",
+     "dimension": "technical",
+     "issue": "Risk gate omitted costs and margin.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "No short, open-risk or ambiguous case.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "visuals",
+     "issue": "Tables only; no diagram.",
+     "status": "open"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P3",
+     "dimension": "translation",
+     "issue": "Vietnamese used a different number format from English and the calculators.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "ok",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "open",
+    "examples": "open",
+    "translation": "fixed"
+   }
+  },
+  {
+   "id": "risk-management/trade-management-and-stops",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P1",
+     "dimension": "technical",
+     "issue": "Did not explain that stop orders do not guarantee a price, nor stop versus stop-limit or bid/ask triggering.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "technical",
+     "issue": "Said moving to breakeven removes the risk of a full loss.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "No short, gap or return-to-entry-then-target case.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P3",
+     "dimension": "translation",
+     "issue": "Vietnamese used a different number format from English and the calculators.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "ok",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "ok",
+    "examples": "open",
+    "translation": "fixed"
+   }
+  },
+  {
+   "id": "risk-management/why-risk-is-everything",
+   "batch": "4A",
+   "status": "reviewed",
+   "findings": [
+    {
+     "severity": "P1",
+     "dimension": "technical",
+     "issue": "Presented the planned loss as the exact loss when the stop is hit.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "No short, slippage, correlated-risk or no-trade case.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "visuals",
+     "issue": "No diagram or knowledge check.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P1",
+     "dimension": "sources",
+     "issue": "Reference list was written from memory; replaced with registry entries.",
+     "status": "fixed"
+    },
+    {
+     "severity": "P2",
+     "dimension": "examples",
+     "issue": "Historical origin of the concept is covered only through the reference list.",
+     "status": "open"
+    }
+   ],
+   "checks": {
+    "technical": "fixed",
+    "math": "ok",
+    "sources": "fixed",
+    "terminology": "ok",
+    "visuals": "fixed",
+    "examples": "open",
+    "translation": "ok"
+   }
+  },
+  {
+   "id": "scalping-masterclass/chart-patterns-for-scalping",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "scalping-masterclass/indicator-confluence-system",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "scalping-masterclass/price-action-and-structure",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "scalping-masterclass/the-scalper-mindset",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "smc/buyside-sellside-liquidity",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "smc/fvg",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "smc/liquidity-sweep",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "smc/premium-discount-eq",
+   "batch": "4C",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "start-here/introduction",
+   "batch": "4F",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "strategies/breakout-retest",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "strategies/mean-reversion",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "strategies/momentum-continuation",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "strategies/overview-no-universal-best",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "strategies/the-wait-protocol",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "strategies/trend-following-pullback",
+   "batch": "4E",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "support-resistance/role-reversal-flip",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "support-resistance/supply-and-demand-zones",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "support-resistance/support-and-resistance",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "support-resistance/zone-quality",
+   "batch": "4B",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "together/glossary",
+   "batch": "4F",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "together/how-frameworks-relate",
+   "batch": "4F",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "together/htf-ltf-workflow",
+   "batch": "4F",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "volatility/atr-based-stops",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "volatility/atr-explained",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "volatility/volatility-and-position-size",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "volatility/volatility-regimes",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "volatility/what-is-volatility",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "wyckoff/accumulation-schematic",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "wyckoff/distribution-schematic",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "wyckoff/phases-and-events",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "wyckoff/the-spring-and-upthrust",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  },
+  {
+   "id": "wyckoff/who-was-wyckoff-and-the-three-laws",
+   "batch": "4D",
+   "status": "not-reviewed",
+   "findings": [],
+   "checks": null
+  }
+ ]
+}
