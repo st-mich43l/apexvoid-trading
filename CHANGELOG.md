@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Trading Bot architecture diagram
+- The card-and-arrow diagram is replaced by a routed SVG drawing with numbered steps, a line key and separate wide and narrow layouts, matching the one on apexvoid.net.
+- The drawing shows the service names used in the source, and both directions between the analysis engine and Redis.
+
 ### AVT-4A: audit inventory, sources and risk management
 - Audit inventory for all 89 lesson pairs (`content-audit/`); the nine risk management pairs are reviewed.
 - Research source registry (`src/shared/research/sources.ts`) distinguishing pages that were read from citations only confirmed.
