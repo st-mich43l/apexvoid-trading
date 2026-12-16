@@ -71,14 +71,30 @@ test('ApexVoid mark preserves the reference geometry and theme gradients', () =>
   assert.ok(!html.includes('/favicon-32.png'));
 });
 
-test('architecture uses one responsive, localized layout with independent connector tracks', () => {
-  const diagram = readFileSync(join(root, 'src/features/trading-bot/components/ArchitectureDiagram.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/index.css'), 'utf8');
-  assert.doesNotMatch(diagram, /<text\b|overflow-hidden|DesktopDiagram/);
-  for (const service of ['cTrader Engine', 'Redis', 'Analysis Engine', 'Kafka', 'Algo Bot', 'PostgreSQL', 'Telegram']) assert.ok(diagram.includes(service));
-  for (const label of ['backEn', 'backVi', 'TradePlan V8', 'cancel intents']) assert.ok(diagram.includes(label));
-  assert.match(css, /container-type: inline-size/);
-  assert.match(css, /@container \(min-width: 1060px\)/);
-  assert.match(css, /av-arch-flow.*grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(css, /av-arch-support-grid.*repeat\(2, minmax\(0, 1fr\)\)/);
+test('architecture drawing is complete, localized and keeps arrows off components', async () => {
+  const { nodes, links, steps, layouts } = await import('../src/features/trading-bot/architecture/model.ts');
+  const { routePoints } = await import('../src/features/trading-bot/architecture/geometry.ts');
+  const ids = nodes.map((node) => node.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(new Set(links.map((link) => link.id)).size, links.length);
+  for (const text of [...nodes.flatMap((node) => [node.name, node.role, ...node.lines]), ...links.map((link) => link.label), ...steps]) {
+    assert.ok(text.length === 2 && text.every((value) => value.trim()), 'every string needs English and Vietnamese');
+  }
+  steps.forEach((_, index) => assert.ok(links.some((link) => link.step === index + 1), `step ${index + 1} has no connection`));
+  for (const [name, layout] of Object.entries(layouts)) {
+    assert.deepEqual(Object.keys(layout.boxes).sort(), [...ids].sort(), name);
+    for (const link of links) {
+      const route = layout.routes[link.id];
+      assert.ok(route && ids.includes(link.from) && ids.includes(link.to), `${name}: ${link.id}`);
+      const points = routePoints(route, layout.boxes[link.from], layout.boxes[link.to]);
+      for (let i = 1; i < points.length; i++) {
+        const [[ax, ay], [bx, by]] = [points[i - 1], points[i]];
+        assert.ok(ax === bx || ay === by, `${name}: ${link.id} is not right-angled`);
+        for (const [id, [x, y, w, h]] of Object.entries(layout.boxes)) {
+          const crosses = Math.max(ax, bx) > x && Math.min(ax, bx) < x + w && Math.max(ay, by) > y && Math.min(ay, by) < y + h;
+          assert.ok(!crosses, `${name}: ${link.id} runs through ${id}`);
+        }
+      }
+    }
+  }
 });
